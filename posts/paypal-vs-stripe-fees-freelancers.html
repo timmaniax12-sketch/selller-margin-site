@@ -76,15 +76,17 @@
       </div>
 
       <h2 id="rates">2026 rates side by side</h2>
-      <table>
-        <thead><tr><th>Processor</th><th>Standard card fee</th><th>Notes</th></tr></thead>
-        <tbody>
-          <tr><td>Stripe</td><td>2.9% + $0.30</td><td>Domestic cards. +1.5% for international cards, +1% for currency conversion.</td></tr>
-          <tr><td>PayPal</td><td>3.49% + $0.49</td><td>Goods and services. Sending to friends and family is free but offers no seller protection.</td></tr>
-          <tr><td>Stripe ACH</td><td>0.8%, capped at $5</td><td>US bank debits only. Dramatically cheaper above a few hundred dollars.</td></tr>
-          <tr><td>PayPal invoicing</td><td>Same as goods and services</td><td>The invoice product itself is free; the transaction fee is not.</td></tr>
-        </tbody>
-      </table>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Processor</th><th>Standard card fee</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>Stripe</td><td>2.9% + $0.30</td><td>Domestic cards. +1.5% for international cards, +1% for currency conversion.</td></tr>
+            <tr><td>PayPal</td><td>3.49% + $0.49</td><td>Goods and services. Sending to friends and family is free but offers no seller protection.</td></tr>
+            <tr><td>Stripe ACH</td><td>0.8%, capped at $5</td><td>US bank debits only. Dramatically cheaper above a few hundred dollars.</td></tr>
+            <tr><td>PayPal invoicing</td><td>Same as goods and services</td><td>The invoice product itself is free; the transaction fee is not.</td></tr>
+          </tbody>
+        </table>
+      </div>
       <p>Stripe is cheaper on paper at every amount, and the gap widens with invoice size because its fixed fee is smaller. What PayPal buys for that difference is familiarity: many small clients and international buyers already have an account and will not create a new checkout flow for a $200 job.</p>
 
       <h2 id="math">Why 2.9% is never 2.9%</h2>
@@ -104,14 +106,16 @@
 
       <h2 id="examples">Invoice amounts at three sizes</h2>
       <p>What you must invoice to keep the stated amount, and the effective rate you end up paying.</p>
-      <table>
-        <thead><tr><th>You want to receive</th><th>Stripe invoice</th><th>Stripe effective rate</th><th>PayPal invoice</th><th>PayPal effective rate</th></tr></thead>
-        <tbody>
-          <tr><td>$100</td><td>$103.30</td><td>3.19%</td><td>$104.12</td><td>3.96%</td></tr>
-          <tr><td>$1,000</td><td>$1,030.17</td><td>2.93%</td><td>$1,036.66</td><td>3.54%</td></tr>
-          <tr><td>$5,000</td><td>$5,149.43</td><td>2.90%</td><td>$5,181.31</td><td>3.50%</td></tr>
-        </tbody>
-      </table>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>You want to receive</th><th>Stripe invoice</th><th>Stripe effective rate</th><th>PayPal invoice</th><th>PayPal effective rate</th></tr></thead>
+          <tbody>
+            <tr><td>$100</td><td>$103.30</td><td>3.19%</td><td>$104.12</td><td>3.96%</td></tr>
+            <tr><td>$1,000</td><td>$1,030.17</td><td>2.93%</td><td>$1,036.66</td><td>3.54%</td></tr>
+            <tr><td>$5,000</td><td>$5,149.43</td><td>2.90%</td><td>$5,181.31</td><td>3.50%</td></tr>
+          </tbody>
+        </table>
+      </div>
       <p>At $100 the two processors differ by $0.82; at $5,000 they differ by $31.88. If most of your work is small, the difference is noise and you should choose whichever the client will actually pay with. If you invoice four figures regularly, Stripe or ACH is worth the setup.</p>
 
       <h2 id="extra">Fees that change the answer</h2>
