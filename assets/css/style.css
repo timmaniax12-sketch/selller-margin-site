@@ -522,6 +522,13 @@ input[type="range"] { width: 100%; accent-color: var(--emerald); height: 22px; }
   .tab { font-size: 0.82rem; padding: 8px 11px; }
 }
 
+/* All five calculator tabs stay visible on small phones instead of hiding in a scroller */
+@media (max-width: 420px) {
+  .tabs { flex-wrap: wrap; overflow-x: visible; gap: 5px; }
+  .tab { flex: 1 1 auto; font-size: 0.8rem; padding: 8px 10px; text-align: center; }
+  .tabs .tab:last-child { flex: 0 1 auto; }
+}
+
 @media print {
   .site-header, .site-footer, .tabs, .hero-actions { display: none; }
   .panel { display: block !important; }
