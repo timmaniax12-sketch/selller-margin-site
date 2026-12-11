@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://timmaniax12-sketch.github.io/seller-margin-site/sitemap.xml

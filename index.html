@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SellerMargin — Free Etsy, Amazon FBA, Shopify, TikTok &amp; 1099 Profit Calculators</title>
+<meta name="description" content="Free profit and fee calculators for online sellers and freelancers. Work out Etsy fees, Amazon FBA vs Shopify profit, PayPal and Stripe reverse fees, TikTok Shop commissions, and 2026 US 1099 quarterly taxes — instantly, in your browser.">
+<link rel="canonical" href="https://timmaniax12-sketch.github.io/seller-margin-site/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SellerMargin">
+<meta property="og:title" content="SellerMargin — Online Seller &amp; Freelancer Profit Calculators">
+<meta property="og:description" content="Five free calculators that show your real profit after platform fees: Etsy, Amazon FBA vs Shopify, PayPal and Stripe, TikTok Shop, and US 1099 taxes.">
+<meta property="og:url" content="https://timmaniax12-sketch.github.io/seller-margin-site/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "SellerMargin",
+  "url": "https://timmaniax12-sketch.github.io/seller-margin-site/",
+  "description": "Free profit and fee calculators for online sellers and freelancers: Etsy, Amazon FBA vs Shopify, PayPal and Stripe, TikTok Shop, and US 1099 taxes.",
+  "publisher": { "@type": "Organization", "name": "SellerMargin" }
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#calculators">Skip to calculators</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="SellerMargin home">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="13" width="3.4" height="6" rx="1" fill="#fff" opacity=".85"/><rect x="10.3" y="9" width="3.4" height="10" rx="1" fill="#fff" opacity=".93"/><rect x="16.6" y="5" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+      </span>
+      <span class="brand-name">Seller<span>Margin</span></span>
+    </a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#calculators" class="is-active">Calculators</a>
+      <a href="posts/index.html">Guides</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a class="nav-cta" href="index.html#calculators">Open calculators</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <span class="eyebrow"><span class="dot"></span>Updated for 2026 fee schedules</span>
+      <h1>Know your real profit before you list.</h1>
+      <p class="lead">Five free calculators for online sellers and freelancers — Etsy, Amazon FBA vs Shopify, PayPal and Stripe, TikTok Shop, and US 1099 taxes. Every figure updates as you type, and nothing you enter leaves your browser.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#calculators">Start with a calculator</a>
+        <a class="btn btn-ghost" href="posts/index.html">Read the fee guides</a>
+      </div>
+      <div class="hero-chips">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>No sign-up, no email</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Runs entirely on your device</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Works on mobile</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= QUICK LINKS ================= -->
+  <section class="section tight">
+    <div class="wrap">
+      <div class="calc-links">
+        <a class="calc-link" href="#calc-etsy" data-goto-tab="etsy">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M6 3h12l2 5v13H4V8l2-5z"/><path d="M4 8h16"/><path d="M12 12v5"/></svg></span>
+          <strong>Etsy fees</strong>
+          <span>Transaction, listing, payment and Offsite Ads fees — plus your break-even price.</span>
+        </a>
+        <a class="calc-link" href="#calc-fba" data-goto-tab="fba">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 9l9-5 9 5v10l-9 5-9-5z"/><path d="M3 9l9 5 9-5"/><path d="M12 14v10"/></svg></span>
+          <strong>FBA vs Shopify</strong>
+          <span>One product, two channels: profit per order side by side.</span>
+        </a>
+        <a class="calc-link" href="#calc-reverse" data-goto-tab="reverse">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></span>
+          <strong>Reverse fees</strong>
+          <span>Start from the amount you want to receive and work back to the invoice.</span>
+        </a>
+        <a class="calc-link" href="#calc-tiktok" data-goto-tab="tiktok">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M9 18a3 3 0 1 0 3-3V4c1 2.2 2.6 3.6 5 3.8"/></svg></span>
+          <strong>TikTok Shop</strong>
+          <span>Platform commission, affiliate cuts and real ROI per order.</span>
+        </a>
+        <a class="calc-link" href="#calc-tax" data-goto-tab="tax">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12h.01M8 17h2M12 17h2M16 17h.01"/></svg></span>
+          <strong>1099 tax</strong>
+          <span>Self-employment tax, federal income tax and what to set aside each quarter.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CALCULATORS ================= -->
+  <section class="section" id="calculators">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Five calculators, one page</h2>
+        <p>Switch tabs to move between platforms. Each calculator includes the full fee formula, the charges sellers usually miss, a worked example and a short FAQ. Defaults reflect 2026 US rates — change any field to match your own numbers.</p>
+      </div>
+
+      <div class="calc-card">
+        <div class="tabs" role="tablist" aria-label="Calculators">
+          <button class="tab is-active" role="tab" aria-selected="true" data-tab="etsy"><span class="badge">01</span>Etsy fees</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="fba"><span class="badge">02</span>FBA vs Shopify</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="reverse"><span class="badge">03</span>PayPal &amp; Stripe</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="tiktok"><span class="badge">04</span>TikTok Shop</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="tax"><span class="badge">05</span>1099 tax</button>
+        </div>
+
+        <!-- ---------- 01 ETSY ---------- -->
+        <div class="panel is-active" id="panel-etsy" role="tabpanel">
+          <div class="panel-head">
+            <h3>Etsy Fee &amp; Profit Calculator</h3>
+            <p>See what a single Etsy order really leaves you after the transaction fee, listing fee, payment processing, optional Offsite Ads and your own product and shipping costs.</p>
+          </div>
+
+          <div class="calc-grid">
+            <form class="inputs" id="etsy-form" onsubmit="return false">
+              <label class="field"><span>Item price <small>(what the buyer pays for the product)</small></span>
+                <span class="input-wrap has-prefix"><span class="prefix">$</span><input type="number" id="e-price" value="25" min="0" step="0.01" inputmode="decimal"></span>
+              </label>
+              <label class="field"><span>Shipping charged to the buyer</span>
+                <span class="input-wrap has-prefix"><span class="prefix">$</span><input type="number" id="e-ship" value="5" min="0" step="0.01" inputmode="decimal"></span>
+              </label>
+              <div class="field-row">
+                <label class="field"><span>Cost of goods</span>
+                  <span class="input-wrap has-prefix"><span class="prefix">$</span><input type="number" id="e-cogs" value="8" min="0" step="0.01" inputmode="decimal"></span>
+                </label>
+                <label class="field"><span>Actual shipping cost</span>
+                  <span class="input-wrap has-prefix"><span class="prefix">$</span><input type="number" id="e-shipcost" value="4.50" min="0" step="0.01" inputmode="decimal"></span>
+                </label>
+              </div>
+              <label class="field"><span>Offsite Ads</span>
+                <select id="e-offsite">
+                  <option value="0">Not in Offsite Ads (0%)</option>
+                  <option value="0.12">Offsite Ads, under $10k/yr (12%)</option>
+                  <option value="0.15">Offsite Ads, $10k+/yr (15%)</option>
+                </select>
+              </label>
+              <div class="presets" data-preset-group="etsy">
+                <span class="lbl">Try:</span>
+                <button type="button" class="preset is-on" data-preset-group="etsy" data-preset="mug">$25 mug</button>
+                <button type="button" class="preset" data-preset-group="etsy" data-preset="candle">$18 candle + ads</button>
+                <button type="button" class="preset" data-preset-group="etsy" data-preset="digital">$12 digital</button>
+                <button type="button" class="preset" data-preset-group="etsy" data-preset="jewelry">$45 jewelry</button>
+              </div>
+            </form>
+
+            <div class="outputs">
+              <div class="result-hero">
+                <span class="result-label">Net profit per order</span>
+                <strong class="result-value" id="e-profit">$0.00</strong>
+                <div class="result-meta">
+                  <span class="pill" id="e-margin">0%</span>
+                  <span class="pill" id="e-total-pill">Total fees</span>
+                </div>
+              </div>
+              <table class="breakdown"><tbody id="e-breakdown"></tbody></table>
+              <div class="callout" id="e-breakeven"></div>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <h4>Where the order total goes</h4>
+            <p class="cap">Bars are scaled to the order total, so the gap between fees and profit is the gap in your bank account.</p>
+            <svg id="e-chart"></svg>
+          </div>
+
+          <div class="guide">
+            <div class="guide-head">
+              <h3>How Etsy fees really work</h3>
+              <span class="updated">Last updated: December 2026</span>
+            </div>
+            <div class="guide-grid">
+              <div>
+                <p>Etsy does not take one commission. It takes several small ones, and most of them are charged on the order total rather than on the item price. That is why a $25 mug with $5 shipping pays fees on $30, and why the listing fee quietly reappears every time the item sells.</p>
+                <div class="formula">Net profit =
+  (item price + shipping charged)
+  − <b>6.5%</b> transaction fee   (on the order total)
+  − <b>$0.20</b> listing fee
+  − <b>3% + $0.25</b> payment processing
+  − Offsite Ads fee (<b>0% / 12% / 15%</b>)
+  − cost of goods − actual shipping label</div>
+                <p>The calculator applies each fee in the same order Etsy does, then subtracts what you actually paid for the product and the postage label. The break-even price at the bottom is the item price where profit hits exactly zero — the floor you should never price below.</p>
+                <h4>Fees sellers forget</h4>
+                <ul>
+                  <li><strong>Shipping is fee-bearing.</strong> The 6.5% and payment processing both apply to the shipping you charge, so "free shipping" built into the price is not free.</li>
+                  <li><strong>Listing fees renew.</strong> $0.20 per listing, auto-renewed every four months, and charged again each time a single-quantity listing sells.</li>
+                  <li><strong>Offsite Ads is not optional above $10k.</strong> Sellers under $10,000 in the past 365 days pay 12% and can opt out; above that, the 15% fee is mandatory on attributed orders.</li>
+                  <li><strong>Currency conversion.</strong> If your listing currency differs from your bank's, Etsy adds roughly 2.5% on conversion.</li>
+                  <li><strong>Etsy Ads is separate.</strong> On-site promoted listings are a real ad spend, not a fee — track it outside this calculator.</li>
+                  <li><strong>Sales tax is not yours.</strong> Etsy collects and remits marketplace tax in most US states; it is not revenue.</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Worked example: the $25 mug</h4>
+                <p>A mug sells for $25 with $5 shipping. It costs $8 to make and $4.50 to post.</p>
+                <ul>
+                  <li>Order total: $30.00</li>
+                  <li>Transaction fee 6.5%: −$1.95</li>
+                  <li>Listing fee: −$0.20</li>
+                  <li>Payment processing 3% + $0.25: −$1.15</li>
+                  <li>Cost of goods: −$8.00</li>
+                  <li>Shipping label: −$4.50</li>
+                  <li><strong>Net profit: $14.20 (47.3% margin)</strong></li>
+                </ul>
+                <p>Now the same mug arrives through an Offsite Ad, which costs 15% of the order total ($4.50). Profit drops to <strong>$9.70</strong> and margin to 32.3%. Break-even rises from $9.31 to $12.15. That is the number to watch when you decide whether paid placement is worth it.</p>
+                <p>A 20% margin is generally considered thin for handmade goods, 30–45% workable, and 50%+ gives you room to absorb returns, price rises in materials and the occasional ad click that never converts.</p>
+                <div class="faq">
+                  <details>
+                    <summary>Does Etsy charge the transaction fee on shipping?</summary>
+                    <p>Yes. The 6.5% transaction fee is calculated on the full order total: item price plus shipping charged, and in most jurisdictions the sales tax Etsy collects on your behalf. Charging separate shipping does not avoid the fee.</p>
+                  </details>
+                  <details>
+                    <summary>Why is my real profit lower than Etsy's numbers?</summary>
+                    <p>Etsy's dashboard knows its own fees. It does not know what your materials cost or what you paid for the label. This calculator subtracts both, which is why the figure here is the one that matches your bank account.</p>
+                  </details>
+                  <details>
+                    <summary>How do I raise margin without raising the price?</summary>
+                    <p>Three levers move the most: reduce packaging and material cost, negotiate or consolidate shipping, and bundle low-margin items with higher-margin ones. A fourth is turning off Offsite Ads while you are under the $10k threshold and measuring whether organic Etsy search replaces the lost sales.</p>
+                  </details>
+                  <details>
+                    <summary>Is the $0.20 listing fee charged on every sale?</summary>
+                    <p>For a single-quantity listing, yes — the listing renews automatically after each sale. For multi-quantity listings, the fee is charged once per listing and renews when the quantity runs out or after four months.</p>
+                  </details>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ---------- 02 FBA VS SHOPIFY ---------- -->
+        <div class="panel" id="panel-fba" role="tabpanel">
+          <div class="panel-head">
+            <h3>Amazon FBA vs Shopify Profit Calculator</h3>
+            <p>Put the same product through both channels and compare what each one actually leaves you per order — including the Shopify subscription spread across your monthly volume.</p>
+          </div>
+
+          <div class="calc-grid">
+            <form class="inputs" id="fba-form" onsubmit="return false">
+              <div class="field-row">
+                <label class="field"><span>Sale price</span>
+                  <span class="input-wrap has-prefix"><span class="prefix">$</span><input type="number" id="f-price" value="29.99" min="0" step="0.01" inputmode="decimal"></span>
+                </label>
+                <label class="field"><span>Cost of goods</span>
+                  <span class="input-wrap has-prefix"><span class="prefix">$</span><input type="number" id="f-cogs" value="8" min="0" step="0.01" inputmode="decimal"></span>
+                </label>
+              </div>
+              <div class="field-row">
+                <label class="field"><span>Amazon referral fee</span>
+                  <span class="input-wrap has-unit"><span class="unit">%</span><input type="number" id="f-referral" value="15" min="0" max="45" step="0.1" inputmode="decimal"></span>
+                </label>
+                <label class="field"><span>FBA fulfillment fee</span>
+                  <span class="input-wrap has-prefix"><span class="prefix">$</span><input type="number" id="f-fba" value="5.20" min="0" step="0.01" inputmode="decimal"></span>
+                </label>
+              </div>
+              <div class="field-row">
+                <label class="field"><span>Your shipping cost <small>(Shopify)</small></span>
+                  <span class="input-wrap has-prefix"><span class="prefix">$</span><input type="number" id="f-selfship" value="5.00" min="0" step="0.01" inputmode="decimal"></span>
+                </label>
+                <label class="field"><span>Shopify plan <small>per month</small></span>
+                  <span class="input-wrap has-prefix"><span class="prefix">$</span><input type="number" id="f-plan" value="39" min="0" step="1" inputmode="decimal"></span>
+                </label>
+              </div>
+              <label class="field"><span>Orders per month <small>(used to spread the Shopify plan)</small></span>
+                <span class="input-wrap has-unit"><span class="unit">orders</span><input type="number" id="f-orders" value="100" min="1" step="1" inputmode="numeric"></span>
+              </label>
+              <div class="presets" data-preset-group="fba">
+                <span class="lbl">Try:</span>
+                <button type="button" class="preset" data-preset-group="fba" data-preset="small">Small standard $19.99</button>
+                <button type="button" class="preset" data-preset-group="fba" data-preset="large">Large standard $34.99</button>
+                <button type="button" class="preset" data-preset-group="fba" data-preset="apparel">Apparel $49.99</button>
+              </div>
+            </form>
+
+            <div class="outputs">
+              <div class="result-hero">
+                <span class="result-label">Amazon FBA — profit per order</span>
+                <strong class="result-value" id="f-amz-profit">$0.00</strong>
+                <div class="result-meta">
+                  <span class="pill" id="f-amz-margin">0%</span>
+                  <span class="pill">FBA fees + referral</span>
+                </div>
+              </div>
+              <div class="result-hero">
+                <span class="result-label">Shopify — profit per order</span>
+                <strong class="result-value" id="f-shop-profit">$0.00</strong>
+                <div class="result-meta">
+                  <span class="pill" id="f-shop-margin">0%</span>
+                  <span class="pill">Plan + your shipping</span>
+                </div>
+              </div>
+              <div class="callout" id="f-verdict"></div>
+            </div>
+          </div>
+
+          <div class="calc-grid" style="margin-top:22px">
+            <div>
+              <h4 style="font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--slate-500);margin-bottom:10px">Amazon FBA, per order</h4>
+              <table class="breakdown"><tbody id="f-amz-bd"></tbody></table>
+            </div>
+            <div>
+              <h4 style="font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--slate-500);margin-bottom:10px">Shopify, per order</h4>
+              <table class="breakdown"><tbody id="f-shop-bd"></tbody></table>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <h4>Net profit per order by channel</h4>
+            <p class="cap">Same product, same price. The difference is the fee structure and who handles the parcel.</p>
+            <svg id="f-chart"></svg>
+          </div>
+
+          <div class="guide">
+            <div class="guide-head">
+              <h3>FBA vs Shopify in 2026</h3>
+              <span class="updated">Last updated: December 2026</span>
+            </div>
+            <div class="guide-grid">
+              <div>
+                <p>Amazon FBA sells for you but charges a referral fee and a fulfillment fee on every unit. Shopify charges almost nothing per order but hands you the marketing, the shipping and a monthly bill. The comparison only makes sense per order and at a realistic volume, which is what this calculator does.</p>
+                <div class="formula">Amazon FBA =
+  price − (price × referral %) − FBA fee − COGS
+
+Shopify =
+  price − (price × 2.9% + $0.30)
+        − your shipping − COGS
+        − (plan ÷ orders per month)</div>
+                <h4>Costs the headline numbers hide</h4>
+                <ul>
+                  <li><strong>Referral fees vary by category</strong> — 15% is typical, but some categories run 8% and others 20%+, with a $0.30 minimum per unit.</li>
+                  <li><strong>FBA fees are size- and weight-tiered</strong> and rise in the fourth quarter. Check the exact tier for your packaged unit, not the average.</li>
+                  <li><strong>Inbound freight and storage</strong> — getting stock to a warehouse and keeping it there are separate from the fulfillment fee, and aged-inventory surcharges apply after 180 days.</li>
+                  <li><strong>Returns and refunds</strong> eat a refund administration fee on Amazon and can leave you with unsellable units.</li>
+                  <li><strong>PPC is usually the biggest line</strong> on Amazon and does not appear here. Subtract your ad spend per order to see true contribution profit.</li>
+                  <li><strong>Shopify has a stack of small bills</strong>: apps, theme, domain, email, and an extra 1% if you use a payment gateway other than Shopify Payments.</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Worked example: a $29.99 item</h4>
+                <p>Cost of goods $8, Amazon referral 15%, FBA fee $5.20, your own shipping $5.00, Shopify plan $39 across 100 orders, and $0.39 of plan cost per order.</p>
+                <ul>
+                  <li><strong>Amazon FBA:</strong> $29.99 − $4.50 referral − $5.20 FBA − $8.00 COGS = <strong>$12.29</strong></li>
+                  <li><strong>Shopify:</strong> $29.99 − $1.17 processing − $5.00 shipping − $8.00 COGS − $0.39 plan = <strong>$15.43</strong></li>
+                  <li>Shopify leads by $3.14 per order, or $314 a month at 100 orders.</li>
+                </ul>
+                <p>The gap flips as volume falls. At 20 orders a month the plan share becomes $1.95 and Shopify drops to $13.87 — still ahead here, but only because the product is light and cheap to ship. For a heavy item, or one where Amazon's own traffic does the selling, FBA usually wins on total profit even at a lower per-order margin.</p>
+                <p>One thing this calculator deliberately leaves out: customer acquisition cost. Amazon brings demand to the listing; Shopify does not unless you pay for it. If you spend $8 on ads for every Shopify order, the comparison changes completely — add that to your shipping line or subtract it from the Shopify result.</p>
+                <div class="faq">
+                  <details>
+                    <summary>Why does FBA look worse per order but better in total?</summary>
+                    <p>Fees are higher per unit, but Amazon supplies buyers. The fair comparison is profit per order <em>after</em> acquisition cost: subtract your ad spend per sale from both channels before you decide.</p>
+                  </details>
+                  <details>
+                    <summary>Should I include the Shopify plan in per-order profit?</summary>
+                    <p>Yes, if you want an honest per-order number. Divide the monthly plan by your order count. At low volume the plan dominates; at 500+ orders it barely registers.</p>
+                  </details>
+                  <details>
+                    <summary>Can I run both channels?</summary>
+                    <p>Many sellers do: FBA for discovery and Prime delivery, Shopify for repeat customers and higher-margin bundles. The risk is channel conflict on price — keep the landed price consistent or Amazon may suppress the listing.</p>
+                  </details>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ---------- 03 REVERSE FEES ---------- -->
+        <div class="panel" id="panel-reverse" role="tabpanel">
+          <div class="panel-head">
+            <h3>PayPal &amp; Stripe Reverse Fee Calculator</h3>
+            <p>Enter the amount you need to land in your account and this works backwards to the invoice — so processing fees never come out of your own pocket.</p>
+          </div>
+
+          <div class="calc-grid">
+            <form class="inputs" id="reverse-form" onsubmit="return false">
+              <label class="field"><span>Amount you want to receive</span>
+                <span class="input-wrap has-prefix"><span class="prefix">$</span><input type="number" id="r-target" value="1000" min="0" step="0.01" inputmode="decimal"></span>
+              </label>
+              <label class="field"><span>Processor</span>
+                <select id="r-processor">
+                  <option value="stripe">Stripe — 2.9% + $0.30</option>
+                  <option value="paypal">PayPal — 3.49% + $0.49</option>
+                  <option value="custom">Custom rate</option>
+                </select>
+              </label>
+              <div class="field-row" id="r-custom-fields" style="display:none">
+                <label class="field"><span>Custom %</span>
+                  <span class="input-wrap has-unit"><span class="unit">%</span><input type="number" id="r-pct" value="2.9" min="0" max="99" step="0.01" inputmode="decimal"></span>
+                </label>
+                <label class="field"><span>Custom fixed fee</span>
+                  <span class="input-wrap has-prefix"><span class="prefix">$</span><input type="number" id="r-fixed" value="0.30" min="0" step="0.01" inputmode="decimal"></span>
+                </label>
+              </div>
+              <div class="presets" data-preset-group="reverse">
+                <span class="lbl">Try:</span>
+                <button type="button" class="preset" data-preset-group="reverse" data-preset="small">$500 invoice</button>
+                <button type="button" class="preset is-on" data-preset-group="reverse" data-preset="mid">$1,000 invoice</button>
+                <button type="button" class="preset" data-preset-group="reverse" data-preset="big">$5,000 retainer</button>
+              </div>
+            </form>
+
+            <div class="outputs">
+              <div class="result-hero">
+                <span class="result-label">Invoice this amount</span>
+                <strong class="result-value" id="r-gross">$0.00</strong>
+                <div class="result-meta">
+                  <span class="pill" id="r-label">Stripe</span>
+                  <span class="pill" id="r-rate">0%</span>
+                </div>
+              </div>
+              <table class="breakdown">
+                <tbody>
+                  <tr><th>You receive</th><td id="r-net-cell">$1,000.00</td></tr>
+                  <tr><th>Processor keeps</th><td id="r-fee">$0.00</td></tr>
+                  <tr class="total"><th>Effective rate</th><td id="r-rate-cell">0%</td></tr>
+                </tbody>
+              </table>
+              <div class="callout" id="r-note"></div>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <h4>Invoice needed for the same take-home</h4>
+            <p class="cap">Comparing processors on the same $ amount you want to keep.</p>
+            <svg id="r-chart"></svg>
+          </div>
+
+          <div class="table-wrap" style="margin-top:22px">
+            <table class="breakdown" id="r-table"></table>
+          </div>
+
+          <div class="guide">
+            <div class="guide-head">
+              <h3>How to invoice without losing margin</h3>
+              <span class="updated">Last updated: December 2026</span>
+            </div>
+            <div class="guide-grid">
+              <div>
+                <p>A processor fee has a percentage part and a fixed part. The percentage is easy; the fixed part is what makes small invoices painful — on a $20 invoice, $0.30 is 1.5% before the percentage even applies. Reversing the formula is the only way to invoice a clean round number and still receive it.</p>
+                <div class="formula">Invoice = (target + fixed fee) ÷ (1 − percentage fee)
+
+Stripe:  ($1,000 + $0.30) ÷ 0.971  = $1,030.17
+PayPal:  ($1,000 + $0.49) ÷ 0.9651 = $1,036.66</div>
+                <p>Notice the effective rate is slightly higher than the headline rate — 2.93% for Stripe on $1,000 instead of 2.90% — because the fixed fee is spread over the invoice amount. On a $50 invoice the effective rate climbs to 3.5%.</p>
+                <h4>Fees that change the answer</h4>
+                <ul>
+                  <li><strong>International cards:</strong> Stripe adds 1.5%, plus 1% for currency conversion. PayPal's cross-border rate is higher again.</li>
+                  <li><strong>Chargebacks:</strong> a $15 dispute fee on Stripe, and you usually lose the amount too.</li>
+                  <li><strong>Refunds:</strong> the percentage fee is not returned, and the fixed fee usually is not either.</li>
+                  <li><strong>ACH and bank debits</strong> are far cheaper — 0.8% capped at $5 on Stripe — and worth offering above a few hundred dollars.</li>
+                  <li><strong>Currency:</strong> invoice in the currency you bank in, or accept a second conversion loss.</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Worked example: a $1,000 project</h4>
+                <p>You quote a flat $1,000 and the client pays by card.</p>
+                <ul>
+                  <li><strong>Invoice $1,000 with Stripe:</strong> you receive $970.70. You lost $29.30 without noticing.</li>
+                  <li><strong>Invoice $1,030.17:</strong> you receive exactly $1,000.00. The client pays $30.17 more, which is the true cost of card acceptance.</li>
+                  <li><strong>Same with PayPal:</strong> invoice $1,036.66 to receive $1,000.00.</li>
+                </ul>
+                <p>Two practical habits follow. First, state in your contract whether fees are absorbed or passed through — retrofitting this after the work is awkward. Second, for retainers and large invoices, offer bank transfer or ACH at a discount; at $5,000 the Stripe card fee is $145, while ACH costs about $5.</p>
+                <div class="faq">
+                  <details>
+                    <summary>Should I add the fee on top or absorb it?</summary>
+                    <p>Either is fine if it is stated up front. Absorbing is simpler and keeps the quoted price clean; passing it through needs a line on the invoice so the client sees why the total is higher than the quote.</p>
+                  </details>
+                  <details>
+                    <summary>Why is my invoice amount not exactly target × 1.029?</summary>
+                    <p>Because the fee is charged on the invoice, not on the target. Multiplying by 1.029 under-collects slightly; the correct divisor form adds the fixed fee before dividing, which is what this calculator does.</p>
+                  </details>
+                  <details>
+                    <summary>Does the calculator work for other processors?</summary>
+                    <p>Yes — pick Custom rate and enter any percentage and fixed fee, for example 2.6% + $0.10 for a negotiated merchant account or 5.5% for a high-risk gateway.</p>
+                  </details>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ---------- 04 TIKTOK ---------- -->
+        <div class="panel" id="panel-tiktok" role="tabpanel">
+          <div class="panel-head">
+            <h3>TikTok Shop Seller Profit Calculator</h3>
+            <p>Work out what a TikTok Shop order leaves after the platform commission and any affiliate payout — and the ROI on the money tied up in each unit.</p>
+          </div>
+
+          <div class="calc-grid">
+            <form class="inputs" id="tiktok-form" onsubmit="return false">
+              <div class="field-row">
+                <label class="field"><span>Sale price</span>
+                  <span class="input-wrap has-prefix"><span class="prefix">$</span><input type="number" id="t-price" value="29.99" min="0" step="0.01" inputmode="decimal"></span>
+                </label>
+                <label class="field"><span>Cost of goods</span>
+                  <span class="input-wrap has-prefix"><span class="prefix">$</span><input type="number" id="t-cogs" value="9" min="0" step="0.01" inputmode="decimal"></span>
+                </label>
+              </div>
+              <div class="field-row">
+                <label class="field"><span>Shipping &amp; handling</span>
+                  <span class="input-wrap has-prefix"><span class="prefix">$</span><input type="number" id="t-ship" value="4.50" min="0" step="0.01" inputmode="decimal"></span>
+                </label>
+                <label class="field"><span>Other per-order fees</span>
+                  <span class="input-wrap has-prefix"><span class="prefix">$</span><input type="number" id="t-fixed" value="0" min="0" step="0.01" inputmode="decimal"></span>
+                </label>
+              </div>
+              <div class="field-row">
+                <label class="field"><span>Platform commission</span>
+                  <span class="input-wrap has-unit"><span class="unit">%</span><input type="number" id="t-platform" value="6" min="0" max="50" step="0.1" inputmode="decimal"></span>
+                </label>
+                <label class="field"><span>Affiliate commission</span>
+                  <span class="input-wrap has-unit"><span class="unit">%</span><input type="number" id="t-affiliate" value="10" min="0" max="50" step="0.1" inputmode="decimal"></span>
+                </label>
+              </div>
+              <div class="presets" data-preset-group="tiktok">
+                <span class="lbl">Try:</span>
+                <button type="button" class="preset is-on" data-preset-group="tiktok" data-preset="beauty">$29.99 beauty</button>
+                <button type="button" class="preset" data-preset-group="tiktok" data-preset="accessory">$14.99 accessory</button>
+                <button type="button" class="preset" data-preset-group="tiktok" data-preset="apparel">$59.99 apparel</button>
+              </div>
+            </form>
+
+            <div class="outputs">
+              <div class="result-hero">
+                <span class="result-label">Net profit per order</span>
+                <strong class="result-value" id="t-profit">$0.00</strong>
+                <div class="result-meta">
+                  <span class="pill" id="t-roi">0% ROI</span>
+                  <span class="pill" id="t-margin">0%</span>
+                </div>
+              </div>
+              <table class="breakdown"><tbody id="t-breakdown"></tbody></table>
+              <div class="callout" id="t-breakeven"></div>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <h4>Where the sale price goes</h4>
+            <p class="cap">Commission, affiliate payout and landed cost against what you keep.</p>
+            <svg id="t-chart"></svg>
+          </div>
+
+          <div class="guide">
+            <div class="guide-head">
+              <h3>TikTok Shop commission and affiliate math</h3>
+              <span class="updated">Last updated: December 2026</span>
+            </div>
+            <div class="guide-grid">
+              <div>
+                <p>TikTok Shop looks like a low-fee channel next to Amazon, and on paper the 6% referral fee is. The catch is that most sellers also pay creators a commission to move the product, and those two percentages stack on the same sale price.</p>
+                <div class="formula">Net profit =
+  price
+  − <b>platform commission</b> (typically 6%)
+  − <b>affiliate commission</b> (0–30%, you set it)
+  − cost of goods − shipping − other fees
+
+ROI = net profit ÷ (COGS + shipping + other fees)</div>
+                <p>ROI is the number that matters for a physical product business: it tells you how much profit each dollar of inventory and postage returns. 50% is solid, 100% is excellent, and anything under 15% usually disappears the moment a return or a discounted shipping promotion appears.</p>
+                <h4>Costs that surprise TikTok sellers</h4>
+                <ul>
+                  <li><strong>Affiliate commissions are on top of the referral fee</strong>, and the creator can set a higher rate than you planned if your open plan allows negotiation.</li>
+                  <li><strong>Free-shipping subsidies</strong> and seller-funded discounts are charged as a separate line, not inside the 6%.</li>
+                  <li><strong>Returns</strong> — refunds reverse the commission but not always the affiliate payout or your original outbound postage.</li>
+                  <li><strong>Sample costs:</strong> sending free product to creators is a real marketing expense that never shows up per order.</li>
+                  <li><strong>Category rates vary.</strong> 6% is the common benchmark; some categories and markets differ, so check your seller center before you price.</li>
+                  <li><strong>Live shopping and ads</strong> are separate spend. Add them to shipping to keep the ROI honest.</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Worked example: a $29.99 beauty item</h4>
+                <p>Cost of goods $9, shipping $4.50, platform commission 6%, affiliate commission 10%.</p>
+                <ul>
+                  <li>Platform commission: −$1.80</li>
+                  <li>Affiliate commission: −$3.00</li>
+                  <li>Cost of goods and shipping: −$13.50</li>
+                  <li><strong>Net profit: $11.69 (39.0% margin, 86.6% ROI)</strong></li>
+                </ul>
+                <p>Raise the affiliate rate to 20% to get more creators and profit falls to $8.69 — still healthy, but the break-even price rises from $16.07 to $18.24. That is the trade-off to model before you promise a creator a rate.</p>
+                <p>On a $14.99 accessory with $3.20 COGS and $3.50 shipping, a 15% affiliate rate leaves just $5.14 per order and a 76.7% ROI. Cheap items survive on TikTok only with volume and low return rates; expensive ones carry the commission more comfortably.</p>
+                <div class="faq">
+                  <details>
+                    <summary>Is the 6% commission on the sale price or the total with shipping?</summary>
+                    <p>On the item sale price after seller-funded discounts. Shipping charged to the buyer is generally not part of the commission base, which is why the calculator applies the percentage to the price alone.</p>
+                  </details>
+                  <details>
+                    <summary>How much should I offer affiliates?</summary>
+                    <p>10–20% is the usual range for beauty and apparel; low-ticket accessories often need 20%+ to attract creators at all. Model the profit at the rate you plan to offer, not the rate you hope to negotiate.</p>
+                  </details>
+                  <details>
+                    <summary>What ROI should I aim for?</summary>
+                    <p>Above 50% gives you room for returns, samples and ads. Below 15% a single refund or an unexpected shipping surcharge can turn the order negative.</p>
+                  </details>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ---------- 05 TAX ---------- -->
+        <div class="panel" id="panel-tax" role="tabpanel">
+          <div class="panel-head">
+            <h3>US 1099 Self-Employment &amp; Quarterly Tax Estimator</h3>
+            <p>Estimate self-employment tax, federal income tax and the amount to send the IRS each quarter on your side income or freelance profit. 2026 brackets and standard deduction built in.</p>
+          </div>
+
+          <div class="calc-grid">
+            <form class="inputs" id="tax-form" onsubmit="return false">
+              <label class="field"><span>Expected annual net self-employment profit</span>
+                <span class="input-wrap has-prefix"><span class="prefix">$</span><input type="number" id="x-net" value="40000" min="0" step="100" inputmode="decimal"></span>
+              </label>
+              <div class="field-row">
+                <label class="field"><span>Filing status</span>
+                  <select id="x-status">
+                    <option value="single">Single</option>
+                    <option value="mfj">Married filing jointly</option>
+                    <option value="hoh">Head of household</option>
+                  </select>
+                </label>
+                <label class="field"><span>Other W-2 income <small>(optional)</small></span>
+                  <span class="input-wrap has-prefix"><span class="prefix">$</span><input type="number" id="x-other" value="0" min="0" step="1000" inputmode="decimal"></span>
+                </label>
+              </div>
+              <div class="field-row">
+                <label class="field"><span>State income tax <small>(optional, %)</small></span>
+                  <span class="input-wrap has-unit"><span class="unit">%</span><input type="number" id="x-state" value="0" min="0" max="20" step="0.1" inputmode="decimal"></span>
+                </label>
+                <div class="field" style="align-content:end">
+                  <label class="check"><input type="checkbox" id="x-qbi" checked><span>Apply the 20% QBI deduction (estimate)</span></label>
+                </div>
+              </div>
+              <div class="presets" data-preset-group="tax">
+                <span class="lbl">Try:</span>
+                <button type="button" class="preset" data-preset-group="tax" data-preset="side">$30k side income</button>
+                <button type="button" class="preset" data-preset-group="tax" data-preset="freelance">$60k freelance</button>
+                <button type="button" class="preset" data-preset-group="tax" data-preset="agency">$100k married</button>
+              </div>
+            </form>
+
+            <div class="outputs">
+              <div class="result-hero">
+                <span class="result-label">Set aside each quarter</span>
+                <strong class="result-value" id="x-quarter">$0</strong>
+                <div class="result-meta">
+                  <span class="pill" id="x-rate">0%</span>
+                  <span class="pill">4 payments a year</span>
+                </div>
+              </div>
+              <div class="stat-grid">
+                <div class="stat"><span>Self-employment</span><strong id="x-se">$0</strong></div>
+                <div class="stat"><span>Federal income</span><strong id="x-fed">$0</strong></div>
+                <div class="stat"><span>Total tax</span><strong id="x-total">$0</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="breakdown-panel">
+            <table class="breakdown"><tbody id="x-breakdown"></tbody></table>
+            <div class="callout" id="x-note"></div>
+          </div>
+
+          <div class="chart-card">
+            <h4>Your profit, split</h4>
+            <p class="cap">Self-employment tax, income tax and what stays with you.</p>
+            <svg id="x-chart"></svg>
+          </div>
+
+          <div class="guide">
+            <div class="guide-head">
+              <h3>1099 quarterly taxes for side hustlers</h3>
+              <span class="updated">Last updated: December 2026</span>
+            </div>
+            <div class="guide-grid">
+              <div>
+                <p>When you are paid on a 1099 you become both employee and employer for tax purposes. That means a self-employment tax on top of income tax, and four estimated payments during the year instead of withholding from a paycheck.</p>
+                <div class="formula">SE tax    = net profit × 92.35% × 15.3%
+            (12.4% Social Security + 2.9% Medicare)
+
+Taxable   = net profit + other income
+            − ½ SE tax − standard deduction
+            − QBI deduction (estimated)
+
+Federal   = 2026 brackets on taxable income
+Quarterly = (SE tax + federal income tax) ÷ 4</div>
+                <h4>2026 numbers this calculator uses</h4>
+                <ul>
+                  <li><strong>Standard deduction:</strong> $16,100 single, $24,150 head of household, $32,200 married filing jointly.</li>
+                  <li><strong>Brackets:</strong> 10% to $12,400, 12% to $50,400, 22% to $105,700, 24% to $201,775 (single); married brackets double roughly at each step.</li>
+                  <li><strong>Social Security cap:</strong> the 12.4% part applies to the first $184,500 of combined wages and net earnings; Medicare's 2.9% has no cap.</li>
+                  <li><strong>Underpayment penalty:</strong> safe harbor is 90% of this year's tax or 100% of last year's (110% if your prior-year AGI was over $150,000).</li>
+                  <li><strong>Deadlines:</strong> April 15, June 15, September 15, 2026, and January 15, 2027.</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Worked example: $40,000 of side income</h4>
+                <p>Single filer, no other income, standard deduction, QBI applied.</p>
+                <ul>
+                  <li>Net earnings for SE tax: $40,000 × 92.35% = $36,940</li>
+                  <li>Social Security: $4,580.56 &nbsp;·&nbsp; Medicare: $1,071.26</li>
+                  <li><strong>SE tax: $5,652</strong></li>
+                  <li>Half of SE tax deduction: $2,826</li>
+                  <li>QBI estimate: $4,215 &nbsp;·&nbsp; standard deduction: $16,100</li>
+                  <li>Taxable income: $16,859 → <strong>federal income tax $1,775</strong></li>
+                  <li><strong>Total to plan for: $7,427 — about $1,857 per quarter</strong></li>
+                </ul>
+                <p>That leaves roughly $32,573 of the $40,000, an effective rate of 18.6%. Notice that the effective rate rises with income much faster than people expect: at $100,000 of self-employment profit the federal burden is about 22%, and at $200,000 it is closer to 27% — before state tax.</p>
+                <div class="faq">
+                  <details>
+                    <summary>Do I owe quarterly taxes if this is a side gig?</summary>
+                    <p>Yes, once you expect to owe $1,000 or more in tax for the year. Many side hustlers avoid the penalty by increasing withholding on their W-2 job instead — the same money, less paperwork.</p>
+                  </details>
+                  <details>
+                    <summary>What is the QBI deduction?</summary>
+                    <p>A deduction of up to 20% of qualified business income for pass-through businesses. It phases out for some service businesses at higher incomes, which is why this calculator treats it as an estimate you can switch off.</p>
+                  </details>
+                  <details>
+                    <summary>Why is the SE tax higher than 15.3% of my profit?</summary>
+                    <p>It is 15.3% of 92.35% of your profit, which is designed to mirror the employee-plus-employer split on wages. The half you "pay as employer" is then deductible against income tax.</p>
+                  </details>
+                  <details>
+                    <summary>Is this tax advice?</summary>
+                    <p>No. This is an estimate built from published 2026 federal figures. It ignores credits, itemized deductions, state rules, the additional Medicare tax and many other details. Confirm with a licensed tax professional before you rely on a number.</p>
+                  </details>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GUIDES ================= -->
+  <section class="section soft" id="guides">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>In-depth fee guides</h2>
+        <p>Longer explanations for the numbers behind each calculator: what platforms charge in 2026, where the hidden costs sit, and how to price around them.</p>
+      </div>
+      <div class="post-list">
+        <a class="post-card" href="posts/etsy-seller-fees-2026.html">
+          <span class="post-tag">Etsy</span>
+          <h3>2026 Etsy Seller Fees Explained: How Much Does Etsy Really Take?</h3>
+          <p>Every fee on an Etsy order, added up — and why a 6.5% platform ends up taking 12–15% of your revenue.</p>
+          <span class="meta">9 min read</span>
+        </a>
+        <a class="post-card" href="posts/paypal-vs-stripe-fees-freelancers.html">
+          <span class="post-tag">Payments</span>
+          <h3>PayPal vs Stripe Fees for Freelancers: How to Invoice Without Losing Margin</h3>
+          <p>The reverse-fee formula, real invoice math, and when a 3% processor fee actually costs you 4%.</p>
+          <span class="meta">7 min read</span>
+        </a>
+        <a class="post-card" href="posts/amazon-fba-vs-shopify-2026.html">
+          <span class="post-tag">Channels</span>
+          <h3>Amazon FBA vs Shopify in 2026: Which Leaves More Profit Per Order?</h3>
+          <p>A line-by-line comparison of fees, fulfillment and acquisition cost on the same product.</p>
+          <span class="meta">8 min read</span>
+        </a>
+        <a class="post-card" href="posts/tiktok-shop-fees-break-even.html">
+          <span class="post-tag">TikTok Shop</span>
+          <h3>TikTok Shop Commission &amp; Affiliate Fees: A Seller's Break-Even Guide</h3>
+          <p>How the 6% referral fee and creator commissions stack, and the price floor that keeps orders profitable.</p>
+          <span class="meta">7 min read</span>
+        </a>
+        <a class="post-card" href="posts/1099-quarterly-taxes-2026.html">
+          <span class="post-tag">Taxes</span>
+          <h3>US 1099 Quarterly Taxes for Side Hustlers: 2026 Deadlines &amp; Simple Formula</h3>
+          <p>The SE tax formula, the four payment dates, and a simple way to set money aside every month.</p>
+          <span class="meta">8 min read</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TRUST ================= -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>How these numbers are built</h2>
+        <p>Each calculator uses the published 2026 fee schedule for its platform and shows the formula in full, so you can check the arithmetic yourself. No account, no tracking of what you type, no upsell.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>Editorial method</h3>
+          <p>Rates are taken from platform fee pages and IRS publications, then re-checked each quarter. Where a rate varies by category, size or state, the calculator starts from the most common US value and lets you override it.</p>
+          <a href="about.html">Read our editorial policy →</a>
+        </div>
+        <div class="contact-card">
+          <h3>Privacy by design</h3>
+          <p>All math runs in your browser with JavaScript. Nothing you type is transmitted, stored or logged by us. Advertising cookies, where shown, are covered in our privacy notice.</p>
+          <a href="privacy.html">Privacy &amp; cookie notice →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="13" width="3.4" height="6" rx="1" fill="#fff" opacity=".85"/><rect x="10.3" y="9" width="3.4" height="10" rx="1" fill="#fff" opacity=".93"/><rect x="16.6" y="5" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+          </span>
+          <span class="brand-name">Seller<span>Margin</span></span>
+        </a>
+        <p>Free profit calculators and plain-English fee guides for online sellers and freelancers.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Calculators</h4>
+        <a href="index.html#calc-etsy">Etsy fees</a>
+        <a href="index.html#calc-fba">FBA vs Shopify</a>
+        <a href="index.html#calc-reverse">PayPal &amp; Stripe</a>
+        <a href="index.html#calc-tiktok">TikTok Shop</a>
+        <a href="index.html#calc-tax">1099 tax</a>
+      </div>
+      <div class="footer-col">
+        <h4>Guides</h4>
+        <a href="posts/etsy-seller-fees-2026.html">Etsy fees 2026</a>
+        <a href="posts/paypal-vs-stripe-fees-freelancers.html">PayPal vs Stripe</a>
+        <a href="posts/amazon-fba-vs-shopify-2026.html">FBA vs Shopify</a>
+        <a href="posts/tiktok-shop-fees-break-even.html">TikTok Shop fees</a>
+        <a href="posts/1099-quarterly-taxes-2026.html">1099 quarterly taxes</a>
+      </div>
+      <div class="footer-col">
+        <h4>Site</h4>
+        <a href="about.html">About &amp; editorial policy</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="terms.html">Terms &amp; disclaimer</a>
+        <a href="posts/index.html">All guides</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 SellerMargin. Calculators are free and run in your browser.</p>
+      <p>Not affiliated with Etsy, Amazon, Shopify, TikTok, PayPal, Stripe or the IRS.</p>
+    </div>
+    <p class="footer-disclaimer">Figures are estimates provided for planning only and do not constitute financial, tax or legal advice. Platform fees and tax rules change; confirm current rates with the platform or a licensed professional before making business decisions.</p>
+  </div>
+</footer>
+
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>
