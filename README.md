@@ -2,7 +2,7 @@
 
 A static, dependency-free site: five profit and fee calculators for online sellers and freelancers, five long-form fee guides, and the trust pages required for AdSense review.
 
-**Live:** https://timmaniax12-sketch.github.io/seller-margin-site/
+**Live:** https://timmaniax12-sketch.github.io/selller-margin-site/
 
 ## Structure
 
@@ -47,7 +47,7 @@ python3 -m http.server 8000
 
 - Source: branch `main`, folder `/` (root).
 - No build step, no Jekyll (`.nojekyll` present).
-- Every internal link is relative, so the project can be moved to a custom domain or Cloudflare Pages later **without edits**, with one exception: `404.html` uses absolute `/seller-margin-site/...` paths because GitHub Pages serves it from the project root. Change that prefix when the site moves to a domain root.
+- Every internal link is relative, so the project can be moved to a custom domain or Cloudflare Pages later **without edits**, with one exception: `404.html` uses absolute `/selller-margin-site/...` paths because GitHub Pages serves it from the project root. Change that prefix when the site moves to a domain root.
 
 ## Content and rate sources
 
