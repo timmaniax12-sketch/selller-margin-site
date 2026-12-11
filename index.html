@@ -118,6 +118,11 @@
         </div>
 
         <!-- ---------- 01 ETSY ---------- -->
+        <noscript>
+          <div class="callout warn" style="margin:26px 26px 0">
+            <strong>JavaScript is off.</strong> The calculators need JavaScript to recalculate; the eyebrow figures below show the default example only. The fee guides under each tab, and the <a href="posts/index.html">in-depth guides</a>, work without it.
+          </div>
+        </noscript>
         <div class="panel is-active" id="panel-etsy" role="tabpanel">
           <div class="panel-head">
             <h3>Etsy Fee &amp; Profit Calculator</h3>
@@ -159,14 +164,14 @@
             <div class="outputs">
               <div class="result-hero">
                 <span class="result-label">Net profit per order</span>
-                <strong class="result-value" id="e-profit">$0.00</strong>
+                <strong class="result-value" id="e-profit">$14.20</strong>
                 <div class="result-meta">
-                  <span class="pill" id="e-margin">0%</span>
-                  <span class="pill" id="e-total-pill">Total fees</span>
+                  <span class="pill good" id="e-margin">47.3% margin</span>
+                  <span class="pill" id="e-total-pill">Total fees $3.30 (11.0%)</span>
                 </div>
               </div>
               <table class="breakdown"><tbody id="e-breakdown"></tbody></table>
-              <div class="callout" id="e-breakeven"></div>
+              <div class="callout" id="e-breakeven"><strong>Break-even sale price: $9.31</strong> — at that item price, with $5.00 shipping charged and $8.00 COGS, you would cover every fee and make exactly $0.</div>
             </div>
           </div>
 
@@ -286,21 +291,21 @@
             <div class="outputs">
               <div class="result-hero">
                 <span class="result-label">Amazon FBA — profit per order</span>
-                <strong class="result-value" id="f-amz-profit">$0.00</strong>
+                <strong class="result-value" id="f-amz-profit">$12.29</strong>
                 <div class="result-meta">
-                  <span class="pill" id="f-amz-margin">0%</span>
+                  <span class="pill good" id="f-amz-margin">41.0% margin</span>
                   <span class="pill">FBA fees + referral</span>
                 </div>
               </div>
               <div class="result-hero">
                 <span class="result-label">Shopify — profit per order</span>
-                <strong class="result-value" id="f-shop-profit">$0.00</strong>
+                <strong class="result-value" id="f-shop-profit">$15.43</strong>
                 <div class="result-meta">
-                  <span class="pill" id="f-shop-margin">0%</span>
+                  <span class="pill good" id="f-shop-margin">51.5% margin</span>
                   <span class="pill">Plan + your shipping</span>
                 </div>
               </div>
-              <div class="callout" id="f-verdict"></div>
+              <div class="callout" id="f-verdict"><strong>Shopify keeps $3.14 more per order</strong> at a $29.99 price. Over 100 orders a month that is $314 in difference ($1,229/mo vs $1,543/mo).</div>
             </div>
           </div>
 
@@ -413,20 +418,20 @@ Shopify =
             <div class="outputs">
               <div class="result-hero">
                 <span class="result-label">Invoice this amount</span>
-                <strong class="result-value" id="r-gross">$0.00</strong>
+                <strong class="result-value" id="r-gross">$1,030.18</strong>
                 <div class="result-meta">
                   <span class="pill" id="r-label">Stripe</span>
-                  <span class="pill" id="r-rate">0%</span>
+                  <span class="pill" id="r-rate">2.9% effective</span>
                 </div>
               </div>
               <table class="breakdown">
                 <tbody>
                   <tr><th>You receive</th><td id="r-net-cell">$1,000.00</td></tr>
-                  <tr><th>Processor keeps</th><td id="r-fee">$0.00</td></tr>
-                  <tr class="total"><th>Effective rate</th><td id="r-rate-cell">0%</td></tr>
+                  <tr><th>Processor keeps</th><td id="r-fee">$30.18</td></tr>
+                  <tr class="total"><th>Effective rate</th><td id="r-rate-cell">2.9%</td></tr>
                 </tbody>
               </table>
-              <div class="callout" id="r-note"></div>
+              <div class="callout" id="r-note">To land <strong>$1,000.00</strong> in your account with Stripe, invoice <strong>$1,030.18</strong>. The processor keeps $30.18, which is 2.9% of the invoice.</div>
             </div>
           </div>
 
@@ -437,7 +442,14 @@ Shopify =
           </div>
 
           <div class="table-wrap" style="margin-top:22px">
-            <table class="breakdown" id="r-table"></table>
+            <table class="breakdown" id="r-table">
+              <thead><tr><th>Processor</th><th>Invoice</th><th>Fees</th><th>Effective</th></tr></thead>
+              <tbody>
+                <tr><th>Stripe (2.9% + $0.30)</th><td>$1,030.18</td><td>$30.18</td><td>2.9%</td></tr>
+                <tr><th>PayPal (3.49% + $0.49)</th><td>$1,036.67</td><td>$36.67</td><td>3.5%</td></tr>
+                <tr><th>Your custom rate</th><td>$1,030.18</td><td>$30.18</td><td>2.9%</td></tr>
+              </tbody>
+            </table>
           </div>
 
           <div class="guide">
@@ -534,14 +546,14 @@ PayPal:  ($1,000 + $0.49) ÷ 0.9651 = $1,036.66</div>
             <div class="outputs">
               <div class="result-hero">
                 <span class="result-label">Net profit per order</span>
-                <strong class="result-value" id="t-profit">$0.00</strong>
+                <strong class="result-value" id="t-profit">$11.69</strong>
                 <div class="result-meta">
-                  <span class="pill" id="t-roi">0% ROI</span>
-                  <span class="pill" id="t-margin">0%</span>
+                  <span class="pill good" id="t-roi">86.6% ROI</span>
+                  <span class="pill good" id="t-margin">39.0%</span>
                 </div>
               </div>
               <table class="breakdown"><tbody id="t-breakdown"></tbody></table>
-              <div class="callout" id="t-breakeven"></div>
+              <div class="callout" id="t-breakeven"><strong>Break-even sale price: $16.07</strong> — below this price the platform and affiliate cuts plus your costs wipe out the order.</div>
             </div>
           </div>
 
@@ -650,23 +662,23 @@ ROI = net profit ÷ (COGS + shipping + other fees)</div>
             <div class="outputs">
               <div class="result-hero">
                 <span class="result-label">Set aside each quarter</span>
-                <strong class="result-value" id="x-quarter">$0</strong>
+                <strong class="result-value" id="x-quarter">$1,857</strong>
                 <div class="result-meta">
-                  <span class="pill" id="x-rate">0%</span>
+                  <span class="pill" id="x-rate">18.6% effective</span>
                   <span class="pill">4 payments a year</span>
                 </div>
               </div>
               <div class="stat-grid">
-                <div class="stat"><span>Self-employment</span><strong id="x-se">$0</strong></div>
-                <div class="stat"><span>Federal income</span><strong id="x-fed">$0</strong></div>
-                <div class="stat"><span>Total tax</span><strong id="x-total">$0</strong></div>
+                <div class="stat"><span>Self-employment</span><strong id="x-se">$5,652</strong></div>
+                <div class="stat"><span>Federal income</span><strong id="x-fed">$1,775</strong></div>
+                <div class="stat"><span>Total tax</span><strong id="x-total">$7,427</strong></div>
               </div>
             </div>
           </div>
 
           <div class="breakdown-panel">
             <table class="breakdown"><tbody id="x-breakdown"></tbody></table>
-            <div class="callout" id="x-note"></div>
+            <div class="callout" id="x-note">Plan for about <strong>$7,427</strong> in federal tax on $40,000 of self-employment profit — roughly <strong>$1,857</strong> per quarter. After tax you keep about $32,573.</div>
           </div>
 
           <div class="chart-card">
