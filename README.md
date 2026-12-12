@@ -1,8 +1,8 @@
-# SellerMargin — Online Seller & Freelancer Profit Calculators
+# FeeAndNet — Online Seller & Freelancer Profit Calculators
 
 A static, dependency-free site: five profit and fee calculators for online sellers and freelancers, five long-form fee guides, and the trust pages required for AdSense review.
 
-**Live:** https://timmaniax12-sketch.github.io/selller-margin-site/
+**Live:** https://feeandnet.com/
 
 ## Structure
 
@@ -43,11 +43,13 @@ python3 -m http.server 8000
 # then open http://localhost:8000/
 ```
 
-## GitHub Pages
+## Hosting
 
-- Source: branch `main`, folder `/` (root).
+- Custom domain: `feeandnet.com` (apex, per `CNAME`), served by GitHub Pages from branch `main`, folder `/` (root).
 - No build step, no Jekyll (`.nojekyll` present).
-- Every internal link is relative, so the project can be moved to a custom domain or Cloudflare Pages later **without edits**, with one exception: `404.html` uses absolute `/selller-margin-site/...` paths because GitHub Pages serves it from the project root. Change that prefix when the site moves to a domain root.
+- GitHub Pages URL `https://timmaniax12-sketch.github.io/selller-margin-site/` still resolves but redirects to the custom domain.
+- Every internal link is relative; `404.html` uses root-absolute paths (`/posts/...`) because GitHub Pages serves it from the domain root.
+- DNS at the registrar: four `A` records on `@` (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153) and `www` CNAME to `timmaniax12-sketch.github.io`.
 
 ## Content and rate sources
 

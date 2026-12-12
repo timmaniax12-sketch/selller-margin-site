@@ -1,4 +1,4 @@
-/* SellerMargin — calculator engine
+/* FeeAndNet — calculator engine
    All math is client-side; nothing is sent anywhere. */
 (function () {
   "use strict";
