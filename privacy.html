@@ -17,7 +17,7 @@ gtag('config', 'G-M99F76B2J4');
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
+<body data-analytics-category="Legal">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
@@ -52,7 +52,7 @@ gtag('config', 'G-M99F76B2J4');
   <div class="wrap">
     <article class="legal">
       <div class="tldr">
-        <p><strong>In short:</strong> calculator inputs stay on your device. Our host logs standard technical request data. Google AdSense may set advertising cookies, including the DoubleClick cookie, and you can opt out of personalised advertising at <a href="https://adssettings.google.com" rel="nofollow noopener" target="_blank">Google Ads Settings</a>. We do not sell personal information.</p>
+        <p><strong>In short:</strong> calculator inputs stay on your device. Our host logs standard technical request data, and we keep our own anonymous count of page views, referral sources and calculator use — no cookies, no cross-site tracking, and no link to your name or email. Google AdSense may set advertising cookies, including the DoubleClick cookie, and you can opt out of personalised advertising at <a href="https://adssettings.google.com" rel="nofollow noopener" target="_blank">Google Ads Settings</a>. We do not sell personal information.</p>
       </div>
 
       <h2>1. Who we are</h2>
@@ -70,7 +70,7 @@ gtag('config', 'G-M99F76B2J4');
         <li>The page requested, the referring page and the time of the request</li>
         <li>Standard HTTP status and error information</li>
       </ul>
-      <p>Our site is hosted on GitHub Pages. GitHub may process this data under its own privacy statement. We do not combine hosting logs with any other data to identify individual visitors.</p>
+      <p>Our site is hosted on Cloudflare Pages and its database runs on Cloudflare D1. Cloudflare may process this data under its own privacy statement. We do not combine hosting logs with any other data to identify individual visitors.</p>
 
       <h2>4. Cookies and advertising</h2>
       <p>This site is supported by advertising. We may use Google AdSense, a service provided by Google, to display ads. Google and its partners use cookies to serve ads based on your prior visits to this and other websites.</p>
@@ -89,7 +89,17 @@ gtag('config', 'G-M99F76B2J4');
       <p>Opting out of personalised advertising does not remove ads; it makes them less relevant. If you are in a jurisdiction where ads may only be shown with consent and you decline, we may show a non-personalised or no advertising on your visit.</p>
 
       <h2>5. Analytics</h2>
-      <p>We do not currently run a third-party analytics product on this site. If we add one, this notice will be updated before it is activated, and the data collected will be limited to aggregate usage such as page views and referral sources.</p>
+      <p>We measure how the site is used with our own first-party analytics, served from feeandnet.com and stored in our own database. We do not use Google Analytics or any other third-party analytics product, and this measurement is not used for advertising or profiling.</p>
+      <p>What is recorded per visit:</p>
+      <ul>
+        <li>The page requested, its title and its category (for example “Etsy” or “Taxes”)</li>
+        <li>The referring site (for example google.com), the device type (desktop or mobile) and the country and region Cloudflare derives from the connection</li>
+        <li>Which calculator tab was opened and which links were clicked</li>
+        <li>Terms typed into the site's own guide search box after a pause in typing</li>
+        <li>Active time on the page, counted only while the tab is visible and focused, in 15-second increments</li>
+      </ul>
+      <p>To tell one visit from another without cookies, the page generates a random identifier and keeps it in your browser's local storage (and a per-session identifier in session storage). It contains no personal information, is not shared with anyone, and identifies a browser rather than a person. The numbers you enter into a calculator are never sent.</p>
+      <p>We honour the Global Privacy Control and Do Not Track browser signals: when either is on, nothing is recorded. You can also opt out yourself at any time by opening any page once with <code>?exclude_analytics=1</code> added to the address; that browser then stops sending measurement events until you visit with <code>?exclude_analytics=0</code>. Clearing site data removes the identifier as well.</p>
 
       <h2>6. How we use information</h2>
       <ul>
@@ -108,7 +118,7 @@ gtag('config', 'G-M99F76B2J4');
       <p>To exercise a right, email <a href="mailto:timmaniax12@gmail.com">timmaniax12@gmail.com</a>. Because we hold no calculator data and very little else, we may be able to say only that we hold nothing that identifies you, which is itself a complete answer.</p>
 
       <h2>9. Data retention</h2>
-      <p>Hosting logs are retained by the host under its own policy, typically for a short period. Emails you send us are kept until the matter is resolved and, where a correction was made, as a record of the change.</p>
+      <p>Hosting logs are retained by the host under its own policy, typically for a short period. Our anonymous analytics events are kept for aggregate trend comparison for no more than two years and are not linked to any account, name or email address. Emails you send us are kept until the matter is resolved and, where a correction was made, as a record of the change.</p>
 
       <h2>10. Children</h2>
       <p>This site is intended for people running or considering a business or freelance work. It is not directed at children under 13, and we do not knowingly collect personal information from them.</p>
@@ -117,7 +127,7 @@ gtag('config', 'G-M99F76B2J4');
       <p>Our host and advertising partner are based in the United States, so information described above may be processed there. Where required, transfers rely on standard contractual clauses or an equivalent mechanism used by those providers.</p>
 
       <h2>12. Changes to this notice</h2>
-      <p>If this policy changes materially — for example, if we add analytics or a new advertising partner — we will update the effective date at the top and describe the change here. Continued use of the site after an update means you accept the revised notice.</p>
+      <p>If this policy changes materially — for example, if we change how analytics work or add a new advertising partner — we will update the effective date at the top and describe the change here. Continued use of the site after an update means you accept the revised notice.</p>
 
       <h2>13. Contact</h2>
       <p>Privacy questions and requests: <a href="mailto:timmaniax12@gmail.com">timmaniax12@gmail.com</a>. We aim to respond within five business days.</p>
@@ -172,5 +182,6 @@ gtag('config', 'G-M99F76B2J4');
 </footer>
 
 <script src="assets/js/app.js" defer></script>
+<script src="assets/analytics.js" defer></script>
 </body>
 </html>

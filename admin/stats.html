@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>방문자 통계 | FeeAndNet</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--ink:#0f172a;--green:#059669;--green-dk:#047857;--line:#e2e8e3;--bg:#f6f8f7;--muted:#5f6f68}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'Noto Sans KR',sans-serif;line-height:1.5}
+.wrap{max-width:1120px;margin:28px auto 56px;padding:0 16px}
+h1{font-size:26px;margin:14px 0 6px}
+h2{font-size:16px;margin:0 0 10px;color:var(--ink)}
+h2 span{font-weight:400;font-size:12px;color:var(--muted);margin-left:6px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.metric{background:#f2faf6;border:1px solid #dff0e7;border-radius:12px;padding:14px}
+.metric small{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
+.metric b{font-size:24px;color:var(--green-dk);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted);font-size:13px}
+a{color:var(--green-dk)}
+input,select,button{font:inherit;padding:9px 11px;border:1px solid #d5e0d8;border-radius:9px;background:#fff}
+input#token{min-width:260px}
+button{background:var(--green);color:#fff;border:0;font-weight:600;cursor:pointer}
+button:hover{background:var(--green-dk)}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:8px 9px;border-bottom:1px solid #eef2ef;font-size:14px;vertical-align:top}
+th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:8px;background:linear-gradient(90deg,#10b981,#059669);border-radius:6px;min-width:2px}
+.bar-cell{width:38%}
+.reco{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:#fbfdfb}
+.reco b{display:block;margin-bottom:4px}
+.pill{display:inline-block;background:#eef6f1;color:var(--green-dk);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a href="/">← FeeAndNet 홈으로</a>
+  <h1>방문자 통계</h1>
+  <p class="muted">FeeAndNet이 직접 수집한 익명 통계입니다. 검색엔진(구글·Bing)·애드센스 데이터의 전체를 대신하지 않습니다.</p>
+
+  <section class="card">
+    <div class="row">
+      <label>관리자 키
+        <input id="token" type="password" autocomplete="current-password" placeholder="Cloudflare ANALYTICS_ADMIN_TOKEN 값">
+      </label>
+      <label>기간
+        <select id="days">
+          <option value="7">최근 7일</option>
+          <option value="30" selected>최근 30일</option>
+          <option value="90">최근 90일</option>
+        </select>
+      </label>
+      <button id="load">통계 불러오기</button>
+    </div>
+    <p id="status" class="muted">관리자 키를 입력하고 통계를 불러오세요. 키는 Cloudflare Pages 프로젝트의 환경변수 ANALYTICS_ADMIN_TOKEN 값입니다.</p>
+  </section>
+
+  <div id="results" hidden>
+    <div class="grid" id="metrics"></div>
+
+    <section class="card"><h2>일별 방문 추이 <span>방문자 기준 막대</span></h2><div id="daily"></div></section>
+
+    <div class="two">
+      <section class="card"><h2>유입 경로</h2><div id="sources"></div></section>
+      <section class="card"><h2>기기별 조회</h2><div id="devices"></div></section>
+    </div>
+
+    <section class="card"><h2>인기 페이지 TOP 10</h2><div id="top"></div></section>
+
+    <div class="two">
+      <section class="card"><h2>사이트 내부 검색어 <span>가이드 검색창</span></h2><div id="searches"></div></section>
+      <section class="card"><h2>계산기 사용 현황 <span>탭 클릭 기준</span></h2><div id="calculators"></div></section>
+    </div>
+
+    <div class="two">
+      <section class="card"><h2>카테고리별 조회</h2><div id="categories"></div></section>
+      <section class="card"><h2>많이 클릭된 링크</h2><div id="clicks"></div></section>
+    </div>
+
+    <div class="two">
+      <section class="card"><h2>국가별 방문자</h2><div id="countries"></div></section>
+      <section class="card"><h2>지역별 방문자</h2><div id="regions"></div></section>
+    </div>
+
+    <section class="card"><h2>실제 활성 체류시간</h2><div id="engagement" class="muted"></div></section>
+
+    <section class="card">
+      <h2>방문자 행동 기반 콘텐츠 주제 추천</h2>
+      <p class="muted">내부 검색어, 클릭, 카테고리별 조회, 활성 체류시간을 함께 참고한 추천입니다.</p>
+      <div id="recommendations"></div>
+    </section>
+  </div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const fmt = n => Number(n || 0).toLocaleString('ko-KR');
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function table(rows, cols) {
+  if (!rows || !rows.length) return '<p class="muted">아직 데이터가 없습니다.</p>';
+  return '<div style="overflow:auto"><table><thead><tr>' +
+    cols.map(c => `<th class="${c[2] === 'num' ? 'num' : ''}">${c[1]}</th>`).join('') +
+    '</tr></thead><tbody>' +
+    rows.map(r => '<tr>' + cols.map(c => {
+      const v = r[c[0]];
+      if (c[2] === 'num') return `<td class="num">${fmt(v)}</td>`;
+      if (c[0] === 'path') return `<td><a href="${esc(v)}" target="_blank" rel="noopener">${esc(v)}</a></td>`;
+      return `<td>${esc(v)}</td>`;
+    }).join('') + '</tr>').join('') +
+    '</tbody></table></div>';
+}
+
+function dailyTable(rows) {
+  if (!rows || !rows.length) return '<p class="muted">아직 데이터가 없습니다.</p>';
+  const max = Math.max(...rows.map(r => Number(r.visitors) || 0), 1);
+  return '<div style="overflow:auto"><table><thead><tr><th>날짜</th><th class="num">방문자</th><th class="num">페이지 조회</th><th class="bar-cell">추이</th></tr></thead><tbody>' +
+    rows.map(r => `<tr><td>${esc(r.day)}</td><td class="num">${fmt(r.visitors)}</td><td class="num">${fmt(r.pageviews)}</td><td class="bar-cell"><div class="bar" style="width:${Math.max(2, Math.round((Number(r.visitors) / max) * 100))}%"></div></td></tr>`).join('') +
+    '</tbody></table></div>';
+}
+
+$('load').onclick = async () => {
+  const token = $('token').value.trim();
+  if (!token) { $('status').textContent = '관리자 키를 입력하세요.'; return; }
+  $('status').textContent = '불러오는 중...';
+  try {
+    const r = await fetch(`/api/admin/analytics?days=${encodeURIComponent($('days').value)}`, {
+      headers: { Authorization: `Bearer ${token}` },
+      cache: 'no-store'
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error || `통계 조회 실패 (HTTP ${r.status})`);
+
+    $('results').hidden = false;
+    $('metrics').innerHTML = [
+      ['오늘 방문자', d.today?.visitors],
+      ['오늘 페이지 조회', d.today?.pageviews],
+      ['어제 방문자', d.yesterday?.visitors],
+      [`최근 ${d.days}일 방문자`, d.totals?.visitors],
+      [`최근 ${d.days}일 페이지 조회`, d.totals?.pageviews],
+      ['전체 누적 방문자', d.allTime?.visitors],
+      ['전체 누적 페이지 조회', d.allTime?.pageviews],
+      ['최근 5분 활동 방문자', d.activeVisitors]
+    ].map(x => `<div class="metric"><small>${x[0]}</small><b>${fmt(x[1])}</b></div>`).join('');
+
+    $('daily').innerHTML = dailyTable(d.daily);
+    $('sources').innerHTML = table(d.sources, [['source', '유입 경로'], ['visits', '방문', 'num']]);
+    $('devices').innerHTML = table(d.devices, [['device', '기기'], ['views', '조회', 'num']]);
+    $('top').innerHTML = table(d.topPages, [['path', '페이지'], ['category', '카테고리'], ['views', '조회', 'num'], ['visitors', '방문자', 'num']]);
+    $('searches').innerHTML = table(d.searches, [['query', '검색어'], ['searches', '검색 횟수', 'num']]);
+    $('calculators').innerHTML = table(d.calculatorUsage, [['target', '계산기'], ['uses', '사용 횟수', 'num']]);
+    $('categories').innerHTML = table(d.categories, [['category', '카테고리'], ['views', '조회', 'num']]);
+    $('clicks').innerHTML = table((d.clickTargets || []).slice(0, 10), [['target', '링크'], ['category', '페이지 카테고리'], ['clicks', '클릭', 'num']]);
+    $('countries').innerHTML = table(d.countries, [['country', '국가 코드'], ['visitors', '방문자', 'num']]);
+    $('regions').innerHTML = table(d.regions, [['country', '국가'], ['region', '지역'], ['visitors', '방문자', 'num']]);
+
+    const eng = d.engagement || {};
+    $('engagement').innerHTML = `측정된 활성 체류시간 합계 <b>${Math.round((eng.active_seconds || 0) / 60)}분</b> · 페이지 조회당 평균 약 <b>${fmt(d.avgActiveSeconds)}초</b> (활성 기록 ${fmt(eng.heartbeats)}회)`;
+
+    $('recommendations').innerHTML = (d.recommendations && d.recommendations.length)
+      ? d.recommendations.map((x, i) => `<article class="reco"><b>${i + 1}. ${esc(x.title)}</b><p class="muted" style="margin:2px 0 6px"><span class="pill">${esc(x.category)}</span></p><p style="margin:0">${esc(x.reason)}</p></article>`).join('')
+      : '<p class="muted">데이터가 쌓이면 방문자 행동을 바탕으로 주제를 추천합니다.</p>';
+
+    $('status').textContent = `통계를 불러왔습니다 (${d.days}일 기준).`;
+  } catch (e) {
+    $('status').textContent = e.message;
+  }
+};
+$('token').addEventListener('keydown', e => { if (e.key === 'Enter') $('load').click(); });
+</script>
+</body>
+</html>
