@@ -7,13 +7,13 @@ A static, dependency-free site: five profit and fee calculators for online selle
 ## Structure
 
 ```
-index.html                     All five calculators (tabbed) + per-calculator guides + guide index
-posts/index.html               Guide listing
-posts/etsy-seller-fees-2026.html
-posts/paypal-vs-stripe-fees-freelancers.html
-posts/amazon-fba-vs-shopify-2026.html
-posts/tiktok-shop-fees-break-even.html
-posts/1099-quarterly-taxes-2026.html
+/                              All five calculators (tabbed) + per-calculator guides + guide index
+posts/index               Guide listing
+posts/etsy-seller-fees-2026
+posts/paypal-vs-stripe-fees-freelancers
+posts/amazon-fba-vs-shopify-2026
+posts/tiktok-shop-fees-break-even
+posts/1099-quarterly-taxes-2026
 about.html                     Editorial policy and methodology
 privacy.html                   Privacy policy + Google AdSense cookie notice
 terms.html                     Terms and financial disclaimer
