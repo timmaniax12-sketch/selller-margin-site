@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M99F76B2J4"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-M99F76B2J4');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PayPal Goods &amp; Services Fee (2.99%-3.49%) Math</title>
+<meta name="description" content="PayPal charges 2.99% with no fixed fee on a goods and services payment, but 3.49% + $0.49 through Checkout. The difference changes small invoices.">
+<link rel="canonical" href="https://feeandnet.com/posts/paypal-goods-and-services-fee-math.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PayPal Goods &amp; Services Fee (2.99%-3.49%) Math">
+<meta property="og:description" content="One payment can cost eight different rates. How the goods and services fee works, and the formula that puts the fee on the buyer where it belongs.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "PayPal Goods & Services Fee (2.99%-3.49%) Math",
+  "description": "PayPal goods and services fees in 2026: 2.99% with no fixed fee on send money payments, 3.49% + $0.49 for Checkout, card and international surcharges, and the reverse-fee formula for invoicing.",
+  "datePublished": "2026-12-12",
+  "dateModified": "2026-12-12",
+  "author": {
+    "@type": "Organization",
+    "name": "FeeAndNet"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "FeeAndNet"
+  },
+  "mainEntityOfPage": "https://feeandnet.com/posts/paypal-goods-and-services-fee-math.html"
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="FeeAndNet home">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="13" width="3.4" height="6" rx="1" fill="#fff" opacity=".85"/><rect x="10.3" y="9" width="3.4" height="10" rx="1" fill="#fff" opacity=".93"/><rect x="16.6" y="5" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+      </span>
+      <span class="brand-name">Fee<span>And</span>Net</span>
+    </a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#calculators">Calculators</a>
+      <a href="index.html" class="is-active">Guides</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+      <a class="nav-cta" href="../index.html#calc-etsy">Open calculators</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Guides</a> / PayPal goods and services</div>
+      <span class="post-tag">Payments</span>
+      <h1>PayPal Goods and Services Fee (2.99%-3.49%) and Reverse-Fee Invoicing</h1>
+      <p class="lead">PayPal&#x27;s fee depends on how the money arrives, not on what it is for. A $100 goods and services payment costs $2.99; the same $100 paid through Checkout costs $3.98. That one distinction is worth more than any negotiation with a processor.</p>
+      <p class="meta">Published December 12, 2026 · 7 min read</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <article class="prose">
+<p class="kicker">PayPal publishes eight standard commercial rates, and the one a seller quotes depends on where they read it. The rate that applies to you is set by the button the buyer pressed — Checkout, a card form, a QR code, or the Send Money screen — which is why quoting "3.49% + 49 cents" for every sale is wrong about half the time.</p>
+
+      <div class="toc">
+        <strong>In this guide</strong>
+        <ol>
+          <li><a href="#card">The 2026 rate card</a></li>
+          <li><a href="#same">The same $100, three ways</a></li>
+          <li><a href="#fixed">Why the fixed fee punishes small invoices</a></li>
+          <li><a href="#reverse">The reverse-fee formula</a></li>
+          <li><a href="#international">International buyers and currency</a></li>
+          <li><a href="#protection">Protection, and why not to use friends and family</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </div>
+
+      <h2 id="card">The 2026 rate card</h2>
+      <p>US rates for a US seller receiving US dollars, as published on PayPal's business fee page updated 4 November 2026. The fixed fee is $0.49 unless shown otherwise.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>How the buyer pays</th><th>Rate</th><th>Fixed fee</th><th>On $100</th></tr></thead>
+          <tbody>
+            <tr><td>Goods and services (Send Money)</td><td>2.99%</td><td>None</td><td>$2.99</td></tr>
+            <tr><td>PayPal Checkout or Guest Checkout</td><td>3.49%</td><td>$0.49</td><td>$3.98</td></tr>
+            <tr><td>Standard credit or debit card</td><td>2.99%</td><td>$0.49</td><td>$3.48</td></tr>
+            <tr><td>Advanced card fields</td><td>2.89%</td><td>$0.29</td><td>$3.18</td></tr>
+            <tr><td>Pay Later</td><td>4.99%</td><td>$0.49</td><td>$5.48</td></tr>
+            <tr><td>QR code, in person</td><td>2.29%</td><td>$0.09</td><td>$2.38</td></tr>
+            <tr><td>Micropayments</td><td>4.99%</td><td>$0.09</td><td>$5.08</td></tr>
+            <tr><td>Buyer outside the US</td><td>+1.50%</td><td>Same</td><td>+$1.50</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The 2.99% goods and services row is the cheapest standard way to be paid through PayPal, and it carries no fixed fee at all. That single detail is why an invoice sent as a money request can cost a third of what a Checkout button costs on a small sale.</p>
+
+      <h2 id="same">The same $100, three ways</h2>
+      <p>The fee is charged on the amount sent, so the seller receives the difference. On $100:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Route</th><th>Fee</th><th>You receive</th><th>Effective rate</th></tr></thead>
+          <tbody>
+            <tr><td>Goods and services</td><td>$2.99</td><td>$97.01</td><td>2.99%</td></tr>
+            <tr><td>Standard card</td><td>$3.48</td><td>$96.52</td><td>3.48%</td></tr>
+            <tr><td>Checkout</td><td>$3.98</td><td>$96.02</td><td>3.98%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Ninety-nine cents between the cheapest and most expensive route. That is not enough to change a business, but it is enough to change a habit: sellers who always send an invoice through the Checkout product are paying the highest rate for the same protection.</p>
+
+      <h2 id="fixed">Why the fixed fee punishes small invoices</h2>
+      <p>The percentage is flat across all three routes; the fixed fee is not. On a $10 payment that $0.49 is worth more than the percentage itself.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Invoice</th><th>Goods and services</th><th>Effective rate</th><th>Checkout</th><th>Effective rate</th></tr></thead>
+          <tbody>
+            <tr><td>$10</td><td>$0.30</td><td>3.0%</td><td>$0.84</td><td>8.4%</td></tr>
+            <tr><td>$25</td><td>$0.75</td><td>3.0%</td><td>$1.36</td><td>5.4%</td></tr>
+            <tr><td>$100</td><td>$2.99</td><td>3.0%</td><td>$3.98</td><td>4.0%</td></tr>
+            <tr><td>$500</td><td>$14.95</td><td>3.0%</td><td>$17.94</td><td>3.6%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>At $10 the gap is 5.4 points — more than the difference between a good processor and a bad one, on every small sale. If you sell patterns, presets, small digital items or single prints through PayPal, the money-request route is not a marginal optimisation; it is the difference between 3% and 8.4%.</p>
+
+      <h2 id="reverse">The reverse-fee formula</h2>
+      <p>Adding 3% to an invoice does not recover a 3% fee, because the fee is charged on the larger amount. To receive a target, divide by the complement of the rate after adding the fixed fee:</p>
+      <blockquote><p>Invoice = (target + fixed fee) ÷ (1 − percentage rate)</p></blockquote>
+      <p>For $1,000 through Checkout: ($1,000 + $0.49) ÷ (1 − 0.0349) = $1,036.67. The buyer pays that, PayPal keeps $36.67, and $1,000 lands. For the goods and services route there is no fixed fee, so the same target gives $1,000 ÷ 0.9701 = $1,030.82.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>You need to receive</th><th>Goods and services invoice</th><th>Checkout invoice</th></tr></thead>
+          <tbody>
+            <tr><td>$100</td><td>$103.08</td><td>$104.13</td></tr>
+            <tr><td>$500</td><td>$515.41</td><td>$518.59</td></tr>
+            <tr><td>$1,000</td><td>$1,030.82</td><td>$1,036.67</td></tr>
+            <tr><td>$5,000</td><td>$5,154.11</td><td>$5,181.32</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Round up to the next cent or the next whole dollar; rounding down means you absorb the difference on every invoice. And decide in advance whether you are passing the fee on: some clients treat a 3% surcharge as a hidden cost and some expect it. Stating it as a line — "card payments add 3.5%, bank transfer has no fee" — is cleaner than quietly inflating the price.</p>
+      <div class="callout">
+        <strong>Get the invoice right the first time.</strong> The <a href="../index.html#calc-reverse">reverse fee calculator</a> does this division for you, with PayPal, Stripe and custom rates, and shows the effective rate the client is actually paying.
+      </div>
+
+      <h2 id="international">International buyers and currency</h2>
+      <p>Two separate costs apply when the buyer is abroad. A cross-border commercial payment adds 1.50% to the domestic rate, so a Checkout payment from a buyer outside the US costs 4.99% + $0.49. And if PayPal converts the currency, its rate carries a spread on top of the base exchange rate — 4.00% for goods and services and payouts in another currency, 3.00% for other conversions, or as disclosed at the transaction.</p>
+      <p>A $200 sale to a European buyer paid through Checkout, then converted to euros, can therefore cost around 9% before postage: 4.99% + $0.49 in fees and a 4% conversion spread. That is not a reason to refuse international orders; it is a reason to price them separately, quote in your own currency, and consider a multi-currency payout route for anything recurring.</p>
+
+      <h2 id="protection">Protection, and why not to use friends and family</h2>
+      <p>Goods and services payments include PayPal's purchase protection for the buyer and seller protection for you, provided you ship to the address in the transaction and can show delivery. Friends and family payments carry neither. A sale sent as friends and family is outside PayPal's terms for commercial transactions, which means the buyer can dispute the payment as unauthorised and you have no seller protection to stand on.</p>
+      <p>The saving looks like 3% and the risk is the whole order. If a buyer offers to "send it as a gift to save you the fee", decline politely and send a money request instead — it is the same screen, the same 2.99%, and it keeps the protection.</p>
+      <p>One more thing worth knowing: PayPal reports goods and services volume on Form 1099-K when the reporting threshold is met, so keeping personal and business payments separate saves a painful reconciliation in January.</p>
+
+      <h2 id="faq">FAQ</h2>
+      <div class="faq">
+        <details>
+          <summary>Is the PayPal goods and services fee 2.99% or 3.49%?</summary>
+          <p>Both exist. A goods and services payment sent through Send Money costs 2.99% with no fixed fee. A payment through PayPal Checkout or Guest Checkout costs 3.49% + $0.49. A standard card payment is 2.99% + $0.49.</p>
+        </details>
+        <details>
+          <summary>Who pays the fee on a goods and services payment?</summary>
+          <p>The recipient, always. The sender chooses the amount; PayPal deducts its fee before the money reaches the seller's balance. A seller who needs a specific amount must invoice above it.</p>
+        </details>
+        <details>
+          <summary>Does PayPal charge the fee on tax and shipping?</summary>
+          <p>The fee is charged on the total amount sent, which includes shipping and any tax included in the request. There is no separate line that escapes the percentage.</p>
+        </details>
+        <details>
+          <summary>Can I get the fee back if I refund?</summary>
+          <p>PayPal generally returns the variable part of the fee on a full refund but keeps the fixed fee, so a refunded $100 goods and services payment costs nothing in percentage terms while a refunded Checkout payment still costs $0.49.</p>
+        </details>
+        <details>
+          <summary>Is 2.99% cheaper than Stripe?</summary>
+          <p>On the same $100, Stripe charges $3.20 and a PayPal goods and services payment charges $2.99, so yes by 21 cents. Through Checkout, PayPal costs $3.98 and is more expensive than Stripe.</p>
+        </details>
+      </div>
+
+      <div class="article-cta">
+        <div>
+          <h3>Invoice so the fee is not yours</h3>
+          <p>Enter the amount you need to keep and the calculator returns the invoice, the fee and the effective rate.</p>
+        </div>
+        <a class="btn btn-primary" href="../index.html#calc-reverse">Open the reverse fee calculator</a>
+      </div>
+
+      <div class="article-foot">
+        <p><strong>Editorial note:</strong> rates are US figures from PayPal's business fee page updated 4 November 2026. PayPal changes rates and product names periodically, and the rate depends on the payment route; confirm on your own transaction details. This article is general information, not financial advice.</p>
+        <p>Read next: <a href="paypal-vs-stripe-fees-freelancers.html">PayPal vs Stripe for freelancers</a> · <a href="stripe-vs-square-fees-2026.html">Stripe vs Square fees in 2026</a></p>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="13" width="3.4" height="6" rx="1" fill="#fff" opacity=".85"/><rect x="10.3" y="9" width="3.4" height="10" rx="1" fill="#fff" opacity=".93"/><rect x="16.6" y="5" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+          </span>
+          <span class="brand-name">Fee<span>And</span>Net</span>
+        </a>
+        <p>Free profit calculators and plain-English fee guides for online sellers and freelancers.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Calculators</h4>
+        <a href="../index.html#calc-etsy">Etsy fees</a>
+        <a href="../index.html#calc-fba">FBA vs Shopify</a>
+        <a href="../index.html#calc-reverse">PayPal &amp; Stripe</a>
+        <a href="../index.html#calc-tiktok">TikTok Shop</a>
+        <a href="../index.html#calc-tax">1099 tax</a>
+      </div>
+      <div class="footer-col">
+        <h4>Guides</h4>
+        <a href="etsy-seller-fees-2026.html">Etsy fees 2026</a>
+        <a href="paypal-vs-stripe-fees-freelancers.html">PayPal vs Stripe</a>
+        <a href="amazon-fba-vs-shopify-2026.html">FBA vs Shopify</a>
+        <a href="tiktok-shop-fees-break-even.html">TikTok Shop fees</a>
+        <a href="1099-quarterly-taxes-2026.html">1099 quarterly taxes</a>
+      </div>
+      <div class="footer-col">
+        <h4>Site</h4>
+        <a href="../about.html">About &amp; editorial policy</a>
+        <a href="../contact.html">Contact</a>
+        <a href="../privacy.html">Privacy policy</a>
+        <a href="../terms.html">Terms &amp; disclaimer</a>
+        <a href="index.html">All guides</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 FeeAndNet. Calculators are free and run in your browser.</p>
+      <p>Not affiliated with Etsy, Amazon, Shopify, TikTok, PayPal, Stripe or the IRS.</p>
+    </div>
+    <p class="footer-disclaimer">Figures are estimates provided for planning only and do not constitute financial, tax or legal advice. Platform fees and tax rules change; confirm current rates with the platform or a licensed professional before making business decisions.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/app.js" defer></script>
+</body>
+</html>

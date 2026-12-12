@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M99F76B2J4"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-M99F76B2J4');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amazon Low-Inventory-Level Fee in 2026: Rates and Small-Batch Math</title>
+<meta name="description" content="Charged per unit shipped whenever the 30-day and 90-day supply figures both fall below 28 days. The 2026 rates and the restock maths that avoids it.">
+<link rel="canonical" href="https://feeandnet.com/posts/amazon-low-inventory-level-fee-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Amazon Low-Inventory-Level Fee in 2026: Rates and Small-Batch Math">
+<meta property="og:description" content="Why a stockout costs money even when you still have stock: the two-window rule, the per-unit rates and the batch size that keeps you clear.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Amazon Low-Inventory-Level Fee in 2026: Rates and Small-Batch Math",
+  "description": "How Amazon's low-inventory-level fee works in 2026: the two-window 28-day rule, FNSKU-level measurement, per-unit rates by size tier, and restock maths for small-batch sellers.",
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-12",
+  "author": {
+    "@type": "Organization",
+    "name": "FeeAndNet"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "FeeAndNet"
+  },
+  "mainEntityOfPage": "https://feeandnet.com/posts/amazon-low-inventory-level-fee-guide.html"
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="FeeAndNet home">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="13" width="3.4" height="6" rx="1" fill="#fff" opacity=".85"/><rect x="10.3" y="9" width="3.4" height="10" rx="1" fill="#fff" opacity=".93"/><rect x="16.6" y="5" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+      </span>
+      <span class="brand-name">Fee<span>And</span>Net</span>
+    </a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#calculators">Calculators</a>
+      <a href="index.html" class="is-active">Guides</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+      <a class="nav-cta" href="../index.html#calc-etsy">Open calculators</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Guides</a> / Low-inventory fee</div>
+      <span class="post-tag">Amazon FBA</span>
+      <h1>Amazon&#x27;s Low-Inventory-Level Fee and How to Protect Small-Batch Margins</h1>
+      <p class="lead">Amazon&#x27;s low-inventory-level fee charges you for running thin. It is not a storage charge or a stockout penalty; it is a per-unit surcharge on every order shipped while your supply sits below a threshold, which makes it uniquely punishing for sellers who order in small batches to protect cash flow.</p>
+      <p class="meta">Published December 9, 2026 · 7 min read</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <article class="prose">
+<p class="kicker">Most FBA fees charge you for what you store. This one charges you for what you do not store. Introduced in 2024 and widened in 2026 to bulky items and to FNSKU-level measurement, the low-inventory-level fee adds a per-unit charge to the fulfillment fee whenever a product's supply falls under 28 days — precisely the position a cautious, small-batch seller is in most of the year.</p>
+
+      <div class="toc">
+        <strong>In this guide</strong>
+        <ol>
+          <li><a href="#rule">The two-window rule</a></li>
+          <li><a href="#rates">The 2026 rates</a></li>
+          <li><a href="#who">Who is exempt</a></li>
+          <li><a href="#cost">What it costs at volume</a></li>
+          <li><a href="#batch">The batch size that keeps you clear</a></li>
+          <li><a href="#tactics">Five tactics that work</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </div>
+
+      <h2 id="rule">The two-window rule</h2>
+      <p>Amazon measures historical days of supply — average daily sellable units divided by average daily units shipped — over two windows: the last 30 days and the last 90 days. The fee applies only when <strong>both</strong> figures are below 28 days. Keep either window at 28 days or more and the charge is zero.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>30-day supply</th><th>90-day supply</th><th>Fee?</th></tr></thead>
+          <tbody>
+            <tr><td>42 days</td><td>17 days</td><td>No — one window is healthy</td></tr>
+            <tr><td>20 days</td><td>40 days</td><td>No — one window is healthy</td></tr>
+            <tr><td>24 days</td><td>22 days</td><td>Yes — both below 28</td></tr>
+            <tr><td>9 days</td><td>11 days</td><td>Yes — and at the highest rate</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>When the fee does apply, the rate band is set by the <em>higher</em> of the two figures. A product at 12 days long-term and 24 days short-term pays the 21–28 day rate, not the under-14 rate — a small mercy that sellers rarely notice.</p>
+      <p>Three mechanics matter in practice. The metric updates weekly, so you are always charged on a number describing the recent past. Inbound units do not count until they are received and sellable, so a shipment stuck at the dock does nothing for your figure. And since January 2026 the measurement is at seller-FNSKU level rather than parent-ASIN, which means one thin variation no longer drags its siblings into the fee — and one healthy variation no longer shields a thin one.</p>
+
+      <h2 id="rates">The 2026 rates</h2>
+      <p>Charged per unit shipped, added to the fulfillment fee at the moment the order ships.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Size tier</th><th>Shipping weight</th><th>Under 14 days</th><th>14–21 days</th><th>21–28 days</th></tr></thead>
+          <tbody>
+            <tr><td>Small standard</td><td>Up to 16 oz</td><td>$0.89</td><td>$0.63</td><td>$0.32</td></tr>
+            <tr><td>Large standard</td><td>Up to 3 lb</td><td>$0.97</td><td>$0.70</td><td>$0.36</td></tr>
+            <tr><td>Large standard</td><td>3+ to 20 lb</td><td>$1.11</td><td>$0.87</td><td>$0.47</td></tr>
+            <tr><td>Small bulky</td><td>Up to 50 lb</td><td>$1.85</td><td>$1.02</td><td>$0.51</td></tr>
+            <tr><td>Large bulky</td><td>Up to 50 lb</td><td>$2.09</td><td>$1.15</td><td>$0.57</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Small and large bulky products entered the fee on January 15, 2026. Before that date it applied to standard-size products only, which is why older articles describe it as a standard-size charge.</p>
+
+      <h2 id="who">Who is exempt</h2>
+      <ul>
+        <li>New Professional sellers, for the first 365 days after their first inventory-received date.</li>
+        <li>New-to-FBA parent products for 180 days, if enrolled in FBA New Selection.</li>
+        <li>SKUs where 70% or more of inventory was auto-replenished through Amazon Warehousing and Distribution over the prior 90 days.</li>
+        <li>Products that sold fewer than 20 units in the past 7 days.</li>
+        <li>The Grocery category.</li>
+      </ul>
+      <p>The fourth exemption is the one small sellers should know. A product selling under about three units a day never triggers the fee, because Amazon's measure of thin supply is really a measure of demand. This fee targets popular products that are chronically understocked — not the long tail.</p>
+
+      <h2 id="cost">What it costs at volume</h2>
+      <p>A large-standard SKU up to 3 lb selling 360 units a month:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Supply position</th><th>Rate per unit</th><th>Monthly cost</th><th>At $29.99 price</th></tr></thead>
+          <tbody>
+            <tr><td>28 days or more</td><td>$0.00</td><td>$0</td><td>0 points</td></tr>
+            <tr><td>21–28 days</td><td>$0.36</td><td>$129.60</td><td>1.2 points of margin</td></tr>
+            <tr><td>14–21 days</td><td>$0.70</td><td>$252.00</td><td>2.3 points</td></tr>
+            <tr><td>Under 14 days</td><td>$0.97</td><td>$349.20</td><td>3.2 points</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Two to three points of margin is survivable. The real damage is the pairing: the fee arrives exactly when you are nearly out of stock, which is also when conversion drops because the listing shows a longer delivery estimate, and when you are most likely to be buying expedited inventory at a premium. Sellers who model only the fee underestimate the cost of the position by a wide margin.</p>
+
+      <h2 id="batch">The batch size that keeps you clear</h2>
+      <p>Days of supply is a ratio, so the batch size that keeps you above 28 days depends on demand, lead time and how often you replenish.</p>
+      <blockquote><p>Units needed above the line = daily sales × 28, plus demand during lead time</p></blockquote>
+      <p>For a SKU selling 12 units a day with a 30-day supplier lead time and a 14-day safety margin:</p>
+      <ul>
+        <li>28 days of cover at the moment of restock = 336 units.</li>
+        <li>Demand during lead time and safety = 12 × 44 = 528 units.</li>
+        <li>Reorder point = 528 units; order quantity = 336 + 528 − on-hand.</li>
+      </ul>
+      <p>In practice that means two shipments rather than one large bet: a base layer that keeps the 90-day figure healthy and a rolling replenishment that keeps the 30-day figure above 28. Because only one window needs to clear, a well-timed shipment that lifts the 30-day figure stops the fee even while the long-term number is still low.</p>
+
+      <h2 id="tactics">Five tactics that work</h2>
+      <ul>
+        <li><strong>Ship sooner, smaller and more often.</strong> Three shipments of 300 units keep supply above the line more reliably than one shipment of 900 that sells down over a quarter.</li>
+        <li><strong>Count received, not shipped.</strong> Inbound stock in transit does nothing. Build the receiving lag into the reorder point, not into hope.</li>
+        <li><strong>Watch the FNSKU report.</strong> Since 2026 the fee is calculated per FNSKU, and the report flags the SKUs at risk before the charge appears.</li>
+        <li><strong>Use AWD for the buffer.</strong> Stock auto-replenished from Amazon Warehousing and Distribution can exempt a SKU entirely if 70% or more of inventory comes that way.</li>
+        <li><strong>Do not split one thin SKU into four.</strong> Variation-level measurement cuts both ways: a popular size can now be healthy while the others are thin, and each is charged separately.</li>
+      </ul>
+      <p>Price with the fee in mind as well. On a 20% margin product, a $0.97 charge is nearly 16% of profit; on a 45% margin product it is 7%. The <a href="../index.html#calc-fba">FBA calculator</a> shows the margin after fulfillment fees, so you can see how much headroom a SKU has before a thin month turns it into a loss.</p>
+
+      <h2 id="faq">FAQ</h2>
+      <div class="faq">
+        <details>
+          <summary>Is the fee charged once or per unit?</summary>
+          <p>Per unit shipped, for as long as the supply position stays below 28 days in both windows. A month in the 21–28 day band on 360 units costs 360 times $0.36.</p>
+        </details>
+        <details>
+          <summary>Does it apply to out-of-stock products?</summary>
+          <p>No units shipped means no fee. The charge applies to the units you do ship while supply is thin, which is why a partial stockout is more expensive per unit than a full one.</p>
+        </details>
+        <details>
+          <summary>Do MCF orders count toward the measurement?</summary>
+          <p>Yes. Units shipped through Multi-Channel Fulfillment count in the shipped-units figure, which lowers days of supply even if Amazon sales did not change.</p>
+        </details>
+        <details>
+          <summary>Does one healthy variation protect the others?</summary>
+          <p>No. Since January 2026 the metric is calculated per seller-FNSKU, so each variation stands or falls on its own supply.</p>
+        </details>
+        <details>
+          <summary>Is a stockout better than paying the fee?</summary>
+          <p>Almost never. Losing the sale and the ranking history costs far more than $0.36 to $0.97 a unit, and the fee stops the moment the supply recovers.</p>
+        </details>
+      </div>
+
+      <div class="article-cta">
+        <div>
+          <h3>Check the margin before the thin month</h3>
+          <p>See what a per-unit surcharge does to your price and profit.</p>
+        </div>
+        <a class="btn btn-primary" href="../index.html#calc-fba">Open the FBA calculator</a>
+      </div>
+
+      <div class="article-foot">
+        <p><strong>Editorial note:</strong> rates and rule details reflect Amazon's published US low-inventory-level fee schedule effective January 2026. Amazon updates rates, exemptions and measurement levels; confirm your own position in the FBA Inventory report. This article is general information, not financial advice.</p>
+        <p>Read next: <a href="amazon-fba-fees-breakdown-2026.html">2026 FBA fees breakdown</a> · <a href="amazon-fba-storage-fees-q4-math.html">Q4 storage and aged inventory</a></p>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="13" width="3.4" height="6" rx="1" fill="#fff" opacity=".85"/><rect x="10.3" y="9" width="3.4" height="10" rx="1" fill="#fff" opacity=".93"/><rect x="16.6" y="5" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+          </span>
+          <span class="brand-name">Fee<span>And</span>Net</span>
+        </a>
+        <p>Free profit calculators and plain-English fee guides for online sellers and freelancers.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Calculators</h4>
+        <a href="../index.html#calc-etsy">Etsy fees</a>
+        <a href="../index.html#calc-fba">FBA vs Shopify</a>
+        <a href="../index.html#calc-reverse">PayPal &amp; Stripe</a>
+        <a href="../index.html#calc-tiktok">TikTok Shop</a>
+        <a href="../index.html#calc-tax">1099 tax</a>
+      </div>
+      <div class="footer-col">
+        <h4>Guides</h4>
+        <a href="etsy-seller-fees-2026.html">Etsy fees 2026</a>
+        <a href="paypal-vs-stripe-fees-freelancers.html">PayPal vs Stripe</a>
+        <a href="amazon-fba-vs-shopify-2026.html">FBA vs Shopify</a>
+        <a href="tiktok-shop-fees-break-even.html">TikTok Shop fees</a>
+        <a href="1099-quarterly-taxes-2026.html">1099 quarterly taxes</a>
+      </div>
+      <div class="footer-col">
+        <h4>Site</h4>
+        <a href="../about.html">About &amp; editorial policy</a>
+        <a href="../contact.html">Contact</a>
+        <a href="../privacy.html">Privacy policy</a>
+        <a href="../terms.html">Terms &amp; disclaimer</a>
+        <a href="index.html">All guides</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 FeeAndNet. Calculators are free and run in your browser.</p>
+      <p>Not affiliated with Etsy, Amazon, Shopify, TikTok, PayPal, Stripe or the IRS.</p>
+    </div>
+    <p class="footer-disclaimer">Figures are estimates provided for planning only and do not constitute financial, tax or legal advice. Platform fees and tax rules change; confirm current rates with the platform or a licensed professional before making business decisions.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/app.js" defer></script>
+</body>
+</html>

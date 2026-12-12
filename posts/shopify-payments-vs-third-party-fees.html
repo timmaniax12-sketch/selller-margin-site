@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M99F76B2J4"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-M99F76B2J4');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify Payments vs Third-Party Gateways: The Penalty Fee</title>
+<meta name="description" content="Using Stripe or another gateway on Shopify adds a 2%, 1% or 0.6% transaction fee on top of the processor&#x27;s own rate. The real cost per order.">
+<link rel="canonical" href="https://feeandnet.com/posts/shopify-payments-vs-third-party-fees.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Shopify Payments vs Third-Party Gateways: The Penalty Fee">
+<meta property="og:description" content="The penalty fee is charged on revenue, not profit, and it stacks on the gateway&#x27;s rate. What it costs at each volume, and when an outside gateway still wins.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Shopify Payments vs Third-Party Gateways: The Penalty Fee",
+  "description": "Shopify third-party transaction fees in 2026: the 2%, 1% and 0.6% rates by plan, how they stack with a gateway's own processing rate, the effective cost per order, and when a third-party provider is still the right choice.",
+  "datePublished": "2026-12-12",
+  "dateModified": "2026-12-12",
+  "author": {
+    "@type": "Organization",
+    "name": "FeeAndNet"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "FeeAndNet"
+  },
+  "mainEntityOfPage": "https://feeandnet.com/posts/shopify-payments-vs-third-party-fees.html"
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="FeeAndNet home">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="13" width="3.4" height="6" rx="1" fill="#fff" opacity=".85"/><rect x="10.3" y="9" width="3.4" height="10" rx="1" fill="#fff" opacity=".93"/><rect x="16.6" y="5" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+      </span>
+      <span class="brand-name">Fee<span>And</span>Net</span>
+    </a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#calculators">Calculators</a>
+      <a href="index.html" class="is-active">Guides</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+      <a class="nav-cta" href="../index.html#calc-etsy">Open calculators</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Guides</a> / Shopify Payments vs third-party gateways</div>
+      <span class="post-tag">Shopify</span>
+      <h1>Shopify Payments vs Third-Party Gateways: Avoiding the 0.6%-2% Penalty Fee</h1>
+      <p class="lead">A Shopify store that takes cards through Stripe pays twice: Stripe&#x27;s rate, then Shopify&#x27;s transaction fee on the same order. Sellers usually know the first number. The second one is charged on revenue rather than profit, and it is the reason a 2.9% processor can cost 5.2%.</p>
+      <p class="meta">Published December 12, 2026 · 8 min read</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <article class="prose">
+<p class="kicker">Shopify's third-party transaction fee is the least understood line in ecommerce pricing, because it does not appear on any processor's rate card and it is not a processing fee at all. It is rent: Shopify charges it for letting an outside provider take the payment through its checkout.</p>
+
+      <div class="toc">
+        <strong>In this guide</strong>
+        <ol>
+          <li><a href="#stack">Two fees on one order</a></li>
+          <li><a href="#cost">What it costs per $100 order</a></li>
+          <li><a href="#volume">The monthly bill at three volumes</a></li>
+          <li><a href="#breakeven">The processor rate you would need</a></li>
+          <li><a href="#wins">When a third-party gateway still wins</a></li>
+          <li><a href="#traps">The hybrid trap and the PayPal exemption</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </div>
+
+      <h2 id="stack">Two fees on one order</h2>
+      <p>Shopify Payments is Shopify's own processor. Use it and you pay one card rate: 2.9% + 30¢ on Basic, 2.7% + 30¢ on Grow, 2.5% + 30¢ on Advanced. Use anyone else and you pay that provider's rate <em>plus</em> a Shopify transaction fee of 2%, 1% or 0.6% depending on your plan.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Setup</th><th>Processor charges</th><th>Shopify charges</th><th>Total on a card order</th></tr></thead>
+          <tbody>
+            <tr><td>Basic + Shopify Payments</td><td>2.9% + 30¢</td><td>None</td><td>2.9% + 30¢</td></tr>
+            <tr><td>Basic + Stripe</td><td>2.9% + 30¢</td><td>2%</td><td>4.9% + 30¢</td></tr>
+            <tr><td>Grow + Shopify Payments</td><td>2.7% + 30¢</td><td>None</td><td>2.7% + 30¢</td></tr>
+            <tr><td>Grow + Stripe</td><td>2.9% + 30¢</td><td>1%</td><td>3.9% + 30¢</td></tr>
+            <tr><td>Advanced + Shopify Payments</td><td>2.5% + 30¢</td><td>None</td><td>2.5% + 30¢</td></tr>
+            <tr><td>Advanced + Stripe</td><td>2.9% + 30¢</td><td>0.6%</td><td>3.5% + 30¢</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Nothing in that table is hidden, and yet the total column is consistently a surprise. The reason is that the two fees are bills from different companies, arriving at different times, described in different language — and only one of them is on the page a seller checks when comparing processors.</p>
+
+      <h2 id="cost">What it costs per $100 order</h2>
+      <p>The fee is charged on the order total, so a bigger basket costs more in absolute terms even though the rate is fixed. At a $100 order:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Setup</th><th>Processor</th><th>Shopify fee</th><th>Total</th><th>Extra vs Shopify Payments</th></tr></thead>
+          <tbody>
+            <tr><td>Basic</td><td>$3.20</td><td>$2.00</td><td>$5.20</td><td>$2.00</td></tr>
+            <tr><td>Grow</td><td>$3.20</td><td>$1.00</td><td>$4.20</td><td>$1.20</td></tr>
+            <tr><td>Advanced</td><td>$3.20</td><td>$0.60</td><td>$3.80</td><td>$1.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Two dollars on a $100 sale is 2% of revenue. On a store with a 20% net margin, that is a tenth of the profit on the order, gone before the parcel is picked. On a 10% margin it is a fifth.</p>
+      <p>Compare that with the subscription gap between plans, which is $66 a month from Basic to Grow. The third-party fee at 500 orders and a $60 average order is $600 a month on Basic — nine times the subscription difference. If you are on a third-party gateway, the plan decision is dominated by this one line.</p>
+
+      <h2 id="volume">The monthly bill at three volumes</h2>
+      <p>At a $60 average order value, the fee costs $1.20, $0.60 or $0.36 per order on Basic, Grow and Advanced:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Orders a month</th><th>Revenue</th><th>Basic (2%)</th><th>Grow (1%)</th><th>Advanced (0.6%)</th></tr></thead>
+          <tbody>
+            <tr><td>250</td><td>$15,000</td><td>$300</td><td>$150</td><td>$90</td></tr>
+            <tr><td>500</td><td>$30,000</td><td>$600</td><td>$300</td><td>$180</td></tr>
+            <tr><td>1,000</td><td>$60,000</td><td>$1,200</td><td>$600</td><td>$360</td></tr>
+            <tr><td>2,500</td><td>$150,000</td><td>$3,000</td><td>$1,500</td><td>$900</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The row to check against the plan prices: at 500 orders, moving from Basic to Grow costs $66 more a month and saves $300 in transaction fees. That is a $234 monthly gain, or $2,808 a year, for a plan change. Most stores on a third-party gateway and Basic are leaving that on the table because the plan page compares card rates, not transaction fees.</p>
+      <div class="callout">
+        <strong>Put both channels side by side.</strong> The <a href="../index.html#calc-fba">FBA vs Shopify calculator</a> spreads the Shopify subscription over your monthly volume and shows per-order profit, so a plan or gateway change can be tested against the marketplace alternative in one pass.
+      </div>
+
+      <h2 id="breakeven">The processor rate you would need</h2>
+      <p>For an outside gateway to be cheaper than Shopify Payments, its all-in rate has to be lower than the Shopify Payments rate minus the transaction fee. On cards, that is a narrow window:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Plan</th><th>Shopify Payments</th><th>Transaction fee</th><th>Required gateway rate to break even</th></tr></thead>
+          <tbody>
+            <tr><td>Basic</td><td>2.9% + 30¢</td><td>2%</td><td>0.9% + 30¢</td></tr>
+            <tr><td>Grow</td><td>2.7% + 30¢</td><td>1%</td><td>1.7% + 30¢</td></tr>
+            <tr><td>Advanced</td><td>2.5% + 30¢</td><td>0.6%</td><td>1.9% + 30¢</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>No published card rate comes close. Card processing costs sit between roughly 1.5% and 3.5% before any provider margin, so a 0.9% all-in rate on Basic is not available to a normal merchant. This is the arithmetic behind the advice: on Shopify, use Shopify Payments unless there is a reason that has nothing to do with price.</p>
+      <p>Two legitimate reasons to accept the fee anyway: Shopify Payments is not available for your business category or country, or you have a negotiated interchange-plus arrangement that also serves your other sales channels and the operational saving exceeds the fee. Both are real. Neither is the same as "Stripe is easier", which costs 2% of revenue.</p>
+
+      <h2 id="wins">When a third-party gateway still wins</h2>
+      <p>A higher headline rate is not always the more expensive option. Three situations where the outside provider can be the right call:</p>
+      <ul>
+        <li><strong>One processor across all channels.</strong> If you also sell on a marketplace, invoice clients, or run a subscription platform, consolidating settlements and dispute handling in one place can be worth more than 2% of Shopify revenue — but only if Shopify is a small share of your sales.</li>
+        <li><strong>Ineligibility.</strong> High-risk categories, some supplements, and merchants in countries where Shopify Payments is unavailable cannot choose. The fee is then a cost of the business model.</li>
+        <li><strong>Enterprise rates.</strong> A merchant with enough volume to negotiate interchange-plus and a dedicated account manager may beat 2.9% + 30¢ by more than the 0.6% Advanced fee. Below roughly $50,000 a month, this is rare.</li>
+      </ul>
+      <p>A test that settles it in ten minutes: take last month's card revenue, multiply by the fee percentage for your plan, then multiply by twelve. If the annual figure is smaller than what the outside provider saves you elsewhere — better FX, one dashboard, a lower rate on another channel — keep it. If not, switch.</p>
+
+      <h2 id="traps">The hybrid trap and the PayPal exemption</h2>
+      <p>The most expensive configuration is the accidental hybrid. If an outside provider handles your card payments and Shopify Payments only runs Shop Pay or local payment methods, Shopify charges the standard card rate <em>plus</em> a 1.25% premium on those transactions. Sellers end up paying both stacks without noticing, because the store looks fine and the orders complete.</p>
+      <p>PayPal is the exception worth knowing. When Shopify Payments is active, PayPal Express Checkout transactions are exempt from the third-party transaction fee, and PayPal Wallet payments are processed by Shopify Payments. The fee applies only if Shopify Payments is not activated, cannot accept payments, or is not the primary provider. In practice that means a healthy Shopify Payments setup can offer PayPal at no Shopify penalty — a genuine free option that sellers often skip, assuming it carries the same 2%.</p>
+      <p>Gift cards and store credit are the other edge: for stores created on or after 12 May 2025, the transaction fee also applies to the portion of an order paid with store credit or a gift card. It is a small line until a promotion issues a lot of credit.</p>
+
+      <h2 id="faq">FAQ</h2>
+      <div class="faq">
+        <details>
+          <summary>Is the third-party fee charged on shipping and tax?</summary>
+          <p>It is charged on the order value processed through the outside provider, which generally includes shipping charged to the customer. Check a settlement line for an order with paid shipping rather than assuming; the amount is small per order and large over a year.</p>
+        </details>
+        <details>
+          <summary>Can I avoid the fee by using PayPal only?</summary>
+          <p>Not by itself. With Shopify Payments active, PayPal Express Checkout and PayPal Wallet transactions are exempt, so offering PayPal costs no Shopify fee. If Shopify Payments is inactive, the fee applies to those orders.</p>
+        </details>
+        <details>
+          <summary>Does the fee apply to in-person sales?</summary>
+          <p>Shopify POS card payments through Shopify Payments are charged the in-person rate and no transaction fee. An outside POS provider integrated with Shopify can trigger the fee, so test one transaction before rolling out a new reader.</p>
+        </details>
+        <details>
+          <summary>Is it cheaper to upgrade the plan or switch processors?</summary>
+          <p>Upgrade the plan. At 500 orders a month and a $60 order, going Basic to Grow saves $300 in fees against a $66 subscription increase. Switching from Stripe to Shopify Payments saves far more at every volume.</p>
+        </details>
+        <details>
+          <summary>Do refunds return the transaction fee?</summary>
+          <p>No. Shopify's transaction fee is not returned when you refund an order, and the processor usually keeps its percentage too. A refunded order therefore carries a permanent fee cost on top of the returned money.</p>
+        </details>
+      </div>
+
+      <div class="article-cta">
+        <div>
+          <h3>Work backwards from the amount you need</h3>
+          <p>See what an invoice has to be for a target payout at each processor rate, including the fixed fee.</p>
+        </div>
+        <a class="btn btn-primary" href="../index.html#calc-reverse">Open the reverse fee calculator</a>
+      </div>
+
+      <div class="article-foot">
+        <p><strong>Editorial note:</strong> Shopify transaction fees and card rates reflect Shopify's US pricing and help pages as published in December 2026. Fees vary by country and plan; confirm in your Shopify admin under Settings, then Payments. This article is general information, not financial advice.</p>
+        <p>Read next: <a href="shopify-plans-pricing-fees-2026.html">Basic vs Grow vs Advanced: when upgrading pays</a> · <a href="shopify-chargeback-fees-prevention.html">Chargeback fees and the real cost per dispute</a></p>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="13" width="3.4" height="6" rx="1" fill="#fff" opacity=".85"/><rect x="10.3" y="9" width="3.4" height="10" rx="1" fill="#fff" opacity=".93"/><rect x="16.6" y="5" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+          </span>
+          <span class="brand-name">Fee<span>And</span>Net</span>
+        </a>
+        <p>Free profit calculators and plain-English fee guides for online sellers and freelancers.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Calculators</h4>
+        <a href="../index.html#calc-etsy">Etsy fees</a>
+        <a href="../index.html#calc-fba">FBA vs Shopify</a>
+        <a href="../index.html#calc-reverse">PayPal &amp; Stripe</a>
+        <a href="../index.html#calc-tiktok">TikTok Shop</a>
+        <a href="../index.html#calc-tax">1099 tax</a>
+      </div>
+      <div class="footer-col">
+        <h4>Guides</h4>
+        <a href="etsy-seller-fees-2026.html">Etsy fees 2026</a>
+        <a href="paypal-vs-stripe-fees-freelancers.html">PayPal vs Stripe</a>
+        <a href="amazon-fba-vs-shopify-2026.html">FBA vs Shopify</a>
+        <a href="tiktok-shop-fees-break-even.html">TikTok Shop fees</a>
+        <a href="1099-quarterly-taxes-2026.html">1099 quarterly taxes</a>
+      </div>
+      <div class="footer-col">
+        <h4>Site</h4>
+        <a href="../about.html">About &amp; editorial policy</a>
+        <a href="../contact.html">Contact</a>
+        <a href="../privacy.html">Privacy policy</a>
+        <a href="../terms.html">Terms &amp; disclaimer</a>
+        <a href="index.html">All guides</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 FeeAndNet. Calculators are free and run in your browser.</p>
+      <p>Not affiliated with Etsy, Amazon, Shopify, TikTok, PayPal, Stripe or the IRS.</p>
+    </div>
+    <p class="footer-disclaimer">Figures are estimates provided for planning only and do not constitute financial, tax or legal advice. Platform fees and tax rules change; confirm current rates with the platform or a licensed professional before making business decisions.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/app.js" defer></script>
+</body>
+</html>

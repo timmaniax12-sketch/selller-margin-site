@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M99F76B2J4"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-M99F76B2J4');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify Chargeback Fees ($15+) and the Real Cost Per Dispute</title>
+<meta name="description" content="The $15 fee is the smallest part of a chargeback. Add the goods, both labels and the processing fee, and a lost dispute costs about $46 on an $80 order.">
+<link rel="canonical" href="https://feeandnet.com/posts/shopify-chargeback-fees-prevention.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Shopify Chargeback Fees ($15+) and the Real Cost Per Dispute">
+<meta property="og:description" content="What a dispute really costs on Shopify, Stripe, Square and PayPal, why friendly fraud wins, and the prevention spend that pays for itself.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Shopify Chargeback Fees ($15+) and the Real Cost Per Dispute",
+  "description": "Chargeback fees in 2026 for Shopify Payments, Stripe, PayPal and Square, the full cost of a lost dispute including goods and postage, dispute-rate maths, and prevention measures for friendly fraud.",
+  "datePublished": "2026-12-12",
+  "dateModified": "2026-12-12",
+  "author": {
+    "@type": "Organization",
+    "name": "FeeAndNet"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "FeeAndNet"
+  },
+  "mainEntityOfPage": "https://feeandnet.com/posts/shopify-chargeback-fees-prevention.html"
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="FeeAndNet home">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="13" width="3.4" height="6" rx="1" fill="#fff" opacity=".85"/><rect x="10.3" y="9" width="3.4" height="10" rx="1" fill="#fff" opacity=".93"/><rect x="16.6" y="5" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+      </span>
+      <span class="brand-name">Fee<span>And</span>Net</span>
+    </a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#calculators">Calculators</a>
+      <a href="index.html" class="is-active">Guides</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+      <a class="nav-cta" href="../index.html#calc-etsy">Open calculators</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Guides</a> / Chargeback fees</div>
+      <span class="post-tag">Shopify</span>
+      <h1>Chargeback Fees ($15+) and Friendly Fraud: The Real Cost Per Dispute</h1>
+      <p class="lead">Sellers treat the chargeback fee as the cost of a dispute. It is the smallest line. The goods, the outbound label, the return label nobody pays for and the processing fee that is never returned add up to roughly three times the fee — and that is before the time spent answering.</p>
+      <p class="meta">Published December 12, 2026 · 8 min read</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <article class="prose">
+<p class="kicker">A chargeback is not a refund with paperwork. The customer's bank removes the money before anyone decides whether the customer is right, charges a fee for the privilege, and usually does not require the goods to come back. Shopify Payments charges $15 in the US and returns it if you win; Stripe charges $15 that is never returned and another $15 to respond. Neither figure is the cost of the dispute.</p>
+
+      <div class="toc">
+        <strong>In this guide</strong>
+        <ol>
+          <li><a href="#fees">The fee by provider</a></li>
+          <li><a href="#truecost">The true cost of an $80 dispute</a></li>
+          <li><a href="#rate">What a dispute rate costs a year</a></li>
+          <li><a href="#friendly">Friendly fraud and why it wins</a></li>
+          <li><a href="#prevent">Prevention that pays for itself</a></li>
+          <li><a href="#fight">When to fight and when to refund</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </div>
+
+      <h2 id="fees">The fee by provider</h2>
+      <p>US fees, as published in late 2026. The differences matter less than the structure of each one — what is returned, and when it is taken.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Provider</th><th>Fee</th><th>Taken</th><th>Returned if you win</th></tr></thead>
+          <tbody>
+            <tr><td>Shopify Payments</td><td>$15</td><td>When the chargeback is filed, with the disputed amount</td><td>Yes</td></tr>
+            <tr><td>Stripe</td><td>$15 received + $15 to counter</td><td>Received fee on the dispute; countered fee when you respond</td><td>Countered fee only</td></tr>
+            <tr><td>Square</td><td>$0</td><td>No chargeback fee</td><td>Not applicable</td></tr>
+            <tr><td>PayPal, PayPal account</td><td>$15 standard dispute fee</td><td>After the decision</td><td>Not charged if you win</td></tr>
+            <tr><td>PayPal, cards processed directly</td><td>$20</td><td>On the chargeback</td><td>No</td></tr>
+            <tr><td>PayPal, high-volume tier</td><td>$30</td><td>At a dispute rate of 1.5% or more with over 100 sales</td><td>No</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Two structural details deserve attention. Shopify Payments takes the fee immediately, so a dispute costs $15 in cash even if you win three weeks later. Stripe charges twice: the first $15 is gone whatever happens, which means responding to a $40 dispute to win it still costs $15 plus your time. At that size, the maths on fighting is not obvious.</p>
+
+      <h2 id="truecost">The true cost of an $80 dispute</h2>
+      <p>An $80 order with $22 of goods, a $6.50 label and $2.62 of processing (2.9% + 30¢). Three outcomes, one per column:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Line</th><th>Refunded before dispute</th><th>Fought and lost</th><th>Fought and won</th></tr></thead>
+          <tbody>
+            <tr><td>Payment received</td><td>$80.00</td><td>$80.00</td><td>$80.00</td></tr>
+            <tr><td>Refund or chargeback</td><td>-80.00</td><td>-80.00</td><td>$0.00</td></tr>
+            <tr><td>Processing fee</td><td>-2.62</td><td>-2.62</td><td>-2.62</td></tr>
+            <tr><td>Chargeback fee</td><td>$0.00</td><td>-15.00</td><td>$0.00</td></tr>
+            <tr><td>Cost of goods</td><td>-22.00</td><td>-22.00</td><td>-22.00</td></tr>
+            <tr><td>Outbound label</td><td>-6.50</td><td>-6.50</td><td>-6.50</td></tr>
+            <tr><td><strong>Net</strong></td><td><strong>-31.12</strong></td><td><strong>-46.12</strong></td><td><strong>+48.88</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The swing between winning and losing is $95.00, not the $80 that was disputed, because the fee and the goods sit on either side of the outcome. Set that against the 20 to 40 minutes it takes to assemble evidence, and fighting is worth it on any order above roughly $40 — provided you have the evidence.</p>
+      <p>Note the refund column. Refunding before a dispute is filed avoids the $15 and keeps the customer relationship, but the processing fee, the goods and the outbound label are already spent. A refund is not free either; it is simply $15 cheaper and much faster than a chargeback.</p>
+
+      <h2 id="rate">What a dispute rate costs a year</h2>
+      <p>Dispute rates look small in percentages and feel large in dollars. At 500 orders a month and an $80 average order, here is the annual cost if every dispute is lost, and if half are won:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Dispute rate</th><th>Disputes a year</th><th>All lost</th><th>Half won</th></tr></thead>
+          <tbody>
+            <tr><td>0.2%</td><td>12</td><td>$553</td><td>$323</td></tr>
+            <tr><td>0.5%</td><td>30</td><td>$1,384</td><td>$808</td></tr>
+            <tr><td>1.0%</td><td>60</td><td>$2,767</td><td>$1,615</td></tr>
+            <tr><td>1.5%</td><td>90</td><td>$4,151</td><td>$2,423</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>At 1% you are spending more on disputes than most stores spend on their email platform, their reviews app and their shipping insurance combined. It is also the level at which card networks start paying attention: a sustained 1% dispute rate on a meaningful volume can put a merchant account into a monitoring program, and PayPal applies a $30 fee once a 1.5% rate is reached.</p>
+
+      <h2 id="friendly">Friendly fraud and why it wins</h2>
+      <p>Most small-seller disputes are not stolen cards. They are customers disputing a charge they recognise: the parcel arrived late, the item did not match the photos, someone else in the household used the card, or the buyer simply chose the bank's dispute button over the seller's returns page.</p>
+      <p>These cases are winnable, which is why the evidence pack matters more than the argument. A winning response typically contains three things: proof of delivery to the billing address with a tracking number, a clear record of the product description the buyer saw, and evidence that the customer was aware of the charge — an order confirmation, a shipping notification, and any message they sent after delivery.</p>
+      <p>The mistakes that lose a winnable dispute are boring. A shipping address edited after the order, a tracking number that shows "label created" only, a product page changed since the sale, no record of the customer's own emails. Evidence has to be captured at the time, because the dispute arrives four to eight weeks later when the order is a line in a spreadsheet.</p>
+
+      <h2 id="prevent">Prevention that pays for itself</h2>
+      <p>Prevention is priced against $46 a dispute. Anything that avoids one dispute a month is worth about $550 a year, so a $20 to $40 a month tool is cheap if it works — and a waste if your problem is actually late delivery.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Measure</th><th>What it stops</th><th>Cost</th></tr></thead>
+          <tbody>
+            <tr><td>AVS and CVV checks</td><td>Some stolen-card orders</td><td>Free, platform setting</td></tr>
+            <tr><td>Recognisable billing descriptor</td><td>"I did not recognise the charge" disputes</td><td>Free</td></tr>
+            <tr><td>Tracking on every order</td><td>"Item not received" claims</td><td>Already paid for postage</td></tr>
+            <tr><td>Clear delivery photos and timestamps</td><td>Claims of non-delivery at the door</td><td>Minutes per order</td></tr>
+            <tr><td>Chargeback alerts</td><td>Disputes that can be refunded before they file</td><td>Per-alert fee</td></tr>
+            <tr><td>Order confirmation and shipping emails</td><td>Receipt confusion</td><td>Free</td></tr>
+            <tr><td>Fraud rules on high-risk orders</td><td>Large first orders to mismatched addresses</td><td>Free to configure</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Start with the free column. A store that adds tracking to every order and puts a recognisable business name on the card statement removes two of the three most common friendly-fraud claims without spending anything. Paid tools come after you know which claim type dominates your disputes.</p>
+      <div class="callout">
+        <strong>Price the dispute into the product.</strong> Use the <a href="../index.html#calc-reverse">reverse fee calculator</a> to see what an invoice must be to net a target amount after processing, then decide what a 0.5% dispute allowance adds to the price of each order.
+      </div>
+
+      <h2 id="fight">When to fight and when to refund</h2>
+      <p>A simple rule that survives contact with real disputes:</p>
+      <ul>
+        <li><strong>Below $25:</strong> refund. The evidence pack costs more in time than the recovery.</li>
+        <li><strong>$25 to $75:</strong> fight if you have tracked delivery and a matching billing address; otherwise refund.</li>
+        <li><strong>Above $75:</strong> fight, and answer every dispute even when the evidence is thin — an unanswered dispute is a guaranteed loss and counts against your rate.</li>
+        <li><strong>Repeat disputers:</strong> refund and block. Winning the case does not remove the customer.</li>
+      </ul>
+      <p>Keep a single folder per order with the confirmation, the tracking, the delivery scan and any customer message. The 20 minutes spent filing it at the time is the difference between a $95 swing in your favor and a $46 loss.</p>
+
+      <h2 id="faq">FAQ</h2>
+      <div class="faq">
+        <details>
+          <summary>Does Shopify Payments refund the $15 fee if I win?</summary>
+          <p>Yes, in the US Shopify's help pages say the $15 is returned if you win, in the next payout after the decision. Stripe's dispute received fee is not returned even when you win; only its $15 countered fee comes back.</p>
+        </details>
+        <details>
+          <summary>Can I avoid chargebacks entirely by using Square?</summary>
+          <p>Square charges no chargeback fee, which removes $15 from the cost but not the dispute. The disputed amount, the goods and the postage still go, and a high dispute rate can still affect your account.</p>
+        </details>
+        <details>
+          <summary>What is a chargeback alert?</summary>
+          <p>A notification from a service that a cardholder has contacted their bank, giving you a short window to refund before a formal dispute is filed. You pay per alert, and refunding avoids the chargeback fee and the hit to your dispute rate.</p>
+        </details>
+        <details>
+          <summary>Do disputes affect my ability to take cards?</summary>
+          <p>Yes. Card networks monitor dispute ratios, and a sustained rate around 1% can trigger monitoring programs, reserves or account review. It is one of the few metrics that can end a merchant account.</p>
+        </details>
+        <details>
+          <summary>Should I require signature on expensive orders?</summary>
+          <p>Consider it above roughly $150. Signature confirmation is strong evidence for a "not received" dispute and costs a few dollars, against a $46 to $100 loss if the claim succeeds.</p>
+        </details>
+      </div>
+
+      <div class="article-cta">
+        <div>
+          <h3>See what the order has to be worth</h3>
+          <p>Enter the amount you need to keep and the processor rate, and the calculator returns the invoice that covers the fee.</p>
+        </div>
+        <a class="btn btn-primary" href="../index.html#calc-reverse">Open the reverse fee calculator</a>
+      </div>
+
+      <div class="article-foot">
+        <p><strong>Editorial note:</strong> chargeback fees reflect the published US fee pages of Shopify, Stripe, PayPal and Square as read in late 2026, and the worked example is illustrative. Fee policies and dispute rules change; confirm on your provider's fee page. This article is general information, not legal or financial advice.</p>
+        <p>Read next: <a href="shopify-payments-vs-third-party-fees.html">Shopify Payments vs third-party gateways</a> · <a href="product-return-rate-hidden-margin-killer.html">Return rates and the margin they hide</a></p>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="13" width="3.4" height="6" rx="1" fill="#fff" opacity=".85"/><rect x="10.3" y="9" width="3.4" height="10" rx="1" fill="#fff" opacity=".93"/><rect x="16.6" y="5" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+          </span>
+          <span class="brand-name">Fee<span>And</span>Net</span>
+        </a>
+        <p>Free profit calculators and plain-English fee guides for online sellers and freelancers.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Calculators</h4>
+        <a href="../index.html#calc-etsy">Etsy fees</a>
+        <a href="../index.html#calc-fba">FBA vs Shopify</a>
+        <a href="../index.html#calc-reverse">PayPal &amp; Stripe</a>
+        <a href="../index.html#calc-tiktok">TikTok Shop</a>
+        <a href="../index.html#calc-tax">1099 tax</a>
+      </div>
+      <div class="footer-col">
+        <h4>Guides</h4>
+        <a href="etsy-seller-fees-2026.html">Etsy fees 2026</a>
+        <a href="paypal-vs-stripe-fees-freelancers.html">PayPal vs Stripe</a>
+        <a href="amazon-fba-vs-shopify-2026.html">FBA vs Shopify</a>
+        <a href="tiktok-shop-fees-break-even.html">TikTok Shop fees</a>
+        <a href="1099-quarterly-taxes-2026.html">1099 quarterly taxes</a>
+      </div>
+      <div class="footer-col">
+        <h4>Site</h4>
+        <a href="../about.html">About &amp; editorial policy</a>
+        <a href="../contact.html">Contact</a>
+        <a href="../privacy.html">Privacy policy</a>
+        <a href="../terms.html">Terms &amp; disclaimer</a>
+        <a href="index.html">All guides</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 FeeAndNet. Calculators are free and run in your browser.</p>
+      <p>Not affiliated with Etsy, Amazon, Shopify, TikTok, PayPal, Stripe or the IRS.</p>
+    </div>
+    <p class="footer-disclaimer">Figures are estimates provided for planning only and do not constitute financial, tax or legal advice. Platform fees and tax rules change; confirm current rates with the platform or a licensed professional before making business decisions.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/app.js" defer></script>
+</body>
+</html>

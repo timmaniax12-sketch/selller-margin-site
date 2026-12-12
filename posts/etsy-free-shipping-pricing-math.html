@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M99F76B2J4"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-M99F76B2J4');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etsy Free Shipping Over $35: The Pricing Math That Keeps Margin</title>
+<meta name="description" content="Rolling shipping into the item price does not change Etsy&#x27;s fees, but it changes discounts, label variance and refunds. A model of both pricing styles.">
+<link rel="canonical" href="https://feeandnet.com/posts/etsy-free-shipping-pricing-math.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Etsy Free Shipping Over $35: The Pricing Math That Keeps Margin">
+<meta property="og:description" content="The fee is identical either way. Here is what actually changes when you build postage into the price, and the buffer your listing needs.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Etsy Free Shipping Over $35: The Pricing Math That Keeps Margin",
+  "description": "How Etsy's $35 free shipping guarantee works and what building shipping into the item price does to fees, coupons, label variance and refunds in 2026.",
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-12",
+  "author": {
+    "@type": "Organization",
+    "name": "FeeAndNet"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "FeeAndNet"
+  },
+  "mainEntityOfPage": "https://feeandnet.com/posts/etsy-free-shipping-pricing-math.html"
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="FeeAndNet home">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="13" width="3.4" height="6" rx="1" fill="#fff" opacity=".85"/><rect x="10.3" y="9" width="3.4" height="10" rx="1" fill="#fff" opacity=".93"/><rect x="16.6" y="5" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+      </span>
+      <span class="brand-name">Fee<span>And</span>Net</span>
+    </a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#calculators">Calculators</a>
+      <a href="index.html" class="is-active">Guides</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+      <a class="nav-cta" href="../index.html#calc-etsy">Open calculators</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Guides</a> / Free shipping</div>
+      <span class="post-tag">Etsy</span>
+      <h1>Etsy &quot;Free Shipping&quot; Over $35: How to Roll Shipping Into Price Without Losing Margin</h1>
+      <p class="lead">The appeal is obvious: Etsy gives priority placement in US search to listings that ship free at $35 or more, and buyers click prices without a shipping line more readily. The fear is that building postage into the price costs you in fees. It does not — but it costs you somewhere else, and that is the part worth modelling.</p>
+      <p class="meta">Published December 8, 2026 · 7 min read</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <article class="prose">
+<p class="kicker">Every few weeks a seller asks whether rolling shipping into the item price makes Etsy take more. The answer is no, and the reason is buried in how the transaction fee is calculated. What does change is discounts, postage variance, refunds and search placement — four effects that decide whether the repricing helps or hurts.</p>
+
+      <div class="toc">
+        <strong>In this guide</strong>
+        <ol>
+          <li><a href="#guarantee">What the $35 guarantee actually does</a></li>
+          <li><a href="#feeneutral">Why the fee is identical either way</a></li>
+          <li><a href="#changes">What rolling it in really changes</a></li>
+          <li><a href="#variance">Postage variance: the buffer maths</a></li>
+          <li><a href="#coupons">Coupons, sales and the hidden discount</a></li>
+          <li><a href="#formula">The repricing formula</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </div>
+
+      <h2 id="guarantee">What the $35 guarantee actually does</h2>
+      <p>The free shipping guarantee is a shop-level setting. Once enabled, Etsy applies free shipping automatically for US buyers on an individual item priced at $35 USD or more, and on orders whose total reaches $35. It applies to sellers outside the US shipping to US buyers as well.</p>
+      <p>It also interacts with a separate search mechanic: US listings whose domestic shipping is under $6 get priority placement over listings at $6 or above. Listings covered by the guarantee effectively ship free, so they clear that bar. Digital items, calculated shipping and international orders sit outside these rules.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Situation</th><th>Search treatment in the US</th></tr></thead>
+          <tbody>
+            <tr><td>Item $35+, guarantee on</td><td>Free shipping, priority placement</td></tr>
+            <tr><td>Item under $35, shipping under $6</td><td>Prioritised on shipping price</td></tr>
+            <tr><td>Item under $35, shipping $6 or more</td><td>Deprioritised versus cheaper shipping</td></tr>
+            <tr><td>Calculated shipping</td><td>Treated separately, not part of this rule</td></tr>
+            <tr><td>Digital download</td><td>Not applicable</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>So the guarantee is a visibility tool first and a pricing tool second. That order matters: if your listings already rank well, the guarantee buys you less than it costs.</p>
+
+      <h2 id="feeneutral">Why the fee is identical either way</h2>
+      <p>Etsy's 6.5% transaction fee applies to the order total — item price plus shipping plus gift wrap. Payment processing applies to the total as well. Move $5 from the shipping line to the item line and the total is unchanged, so every percentage fee is unchanged.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Line</th><th>Separate shipping</th><th>Built into price</th></tr></thead>
+          <tbody>
+            <tr><td>Item price</td><td>$30.00</td><td>$35.00</td></tr>
+            <tr><td>Shipping charged</td><td>$5.00</td><td>$0.00</td></tr>
+            <tr><td>Order total</td><td>$35.00</td><td>$35.00</td></tr>
+            <tr><td>Transaction fee 6.5%</td><td>−$2.28</td><td>−$2.28</td></tr>
+            <tr><td>Payment processing 3% + $0.25</td><td>−$1.30</td><td>−$1.30</td></tr>
+            <tr><td>Listing fee</td><td>−$0.20</td><td>−$0.20</td></tr>
+            <tr><td>Label</td><td>−$4.50</td><td>−$4.50</td></tr>
+            <tr><td>Materials</td><td>−$9.00</td><td>−$9.00</td></tr>
+            <tr><td>Packaging</td><td>−$1.00</td><td>−$1.00</td></tr>
+            <tr><td><strong>Net profit</strong></td><td><strong>$16.72</strong></td><td><strong>$16.72</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Identical to the cent. Anyone who tells you that free shipping costs 6.5% more is describing a different platform's fee base, or a listing where they forgot to raise the price by the full postage amount.</p>
+
+      <h2 id="changes">What rolling it in really changes</h2>
+      <ul>
+        <li><strong>The discount base.</strong> Coupons and sales apply to the item price, not to shipping. A 20% coupon on a $30 item takes $6; on a $35 item it takes $7. You have just made every promotion 17% more expensive.</li>
+        <li><strong>The postage risk.</strong> A flat built-in price means a heavy or distant order is subsidised by a light, near one. Charged shipping passes that variance to the buyer.</li>
+        <li><strong>Refund exposure.</strong> When an order is refunded, you refund the item price — now including postage — and you have already bought the label. The loss per refund grows with the built-in amount.</li>
+        <li><strong>Price perception.</strong> A $35 listing with no shipping line reads as one number. A $30 listing plus $5 shipping reads as two, and some buyers abandon at the second.</li>
+        <li><strong>International orders.</strong> The guarantee is for US buyers. If you build postage into the price globally, you have raised the price for everyone and only bought the search benefit in one market.</li>
+      </ul>
+
+      <h2 id="variance">Postage variance: the buffer maths</h2>
+      <p>This is where repricing quietly loses money. Ground label costs for the same 1 lb parcel vary by zone and by box:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Destination zone</th><th>Label cost</th><th>Profit at $35 built-in</th></tr></thead>
+          <tbody>
+            <tr><td>Local, 1–2</td><td>$4.10</td><td>$17.12</td></tr>
+            <tr><td>Mid, 3–5</td><td>$5.15</td><td>$16.07</td></tr>
+            <tr><td>Far, 6–8</td><td>$6.90</td><td>$14.32</td></tr>
+            <tr><td>Rural or oversized box</td><td>$9.40</td><td>$11.82</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A $35 price built on a $5.00 average label earns 9% less on the furthest order than on the nearest, and the furthest orders are often the ones the free shipping badge attracts. Two fixes:</p>
+      <ul>
+        <li><strong>Price on the 80th percentile label, not the average.</strong> If four in five labels cost $6.40 or less, build in $6.40. The occasional $9.40 order is then a small loss rather than a pattern.</li>
+        <li><strong>Use calculated shipping for bulky items.</strong> Etsy treats calculated shipping separately in search, and it keeps the variance where it belongs.</li>
+      </ul>
+
+      <h2 id="coupons">Coupons, sales and the hidden discount</h2>
+      <p>Suppose you run a 20% off sale for a weekend. Compare the two pricing styles on a $35 order:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Item</th><th>Separate shipping</th><th>Built into price</th></tr></thead>
+          <tbody>
+            <tr><td>Item price</td><td>$30.00</td><td>$35.00</td></tr>
+            <tr><td>20% discount</td><td>−$6.00</td><td>−$7.00</td></tr>
+            <tr><td>Shipping charged</td><td>$5.00</td><td>$0.00</td></tr>
+            <tr><td>Buyer pays</td><td>$29.00</td><td>$28.00</td></tr>
+            <tr><td>Etsy fees (9.5% + $0.45)</td><td>−$3.21</td><td>−$3.11</td></tr>
+            <tr><td>Fees as % of buyer payment</td><td>11.1%</td><td>11.1%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Notice the buyer pays <em>less</em> under built-in pricing ($28 versus $29) because the discount applies to postage you already spent. Your fee falls by 10 cents but your revenue falls by a dollar. If you discount often, built-in shipping is a systematically worse model; if you discount rarely, that cost is negligible and the search benefit may outweigh it.</p>
+
+      <h2 id="formula">The repricing formula</h2>
+      <p>Start from the price that gives you your target profit with charged shipping, then add the postage buffer and re-solve for the fee:</p>
+      <blockquote><p>Free-shipping price = (materials + packaging + buffer label + fixed fees + target profit) ÷ (1 − percentage fees)</p></blockquote>
+      <p>For the $30 mug with $9 materials, $1 packaging, a $6.40 buffer label, $0.45 fixed fees, 9.5% percentage fees and a $14 target profit:</p>
+      <p>(9.00 + 1.00 + 6.40 + 0.45 + 14.00) ÷ 0.905 = <strong>$34.09</strong>. Round to $34.99 and the listing clears the $35 threshold with a cent to spare — which is why so many shops sit at $34.99 rather than $33.</p>
+      <p>Then check the effect on the whole shop, not one listing. Reprice a handful of best sellers first, watch conversion and search position for two weeks, and only then move the catalogue. The <a href="../index.html#calc-etsy">Etsy fee calculator</a> handles the fee side instantly; the conversion side needs your own data.</p>
+
+      <h2 id="faq">FAQ</h2>
+      <div class="faq">
+        <details>
+          <summary>Does Etsy charge the transaction fee on shipping?</summary>
+          <p>Yes. The 6.5% transaction fee applies to the order total including shipping and gift wrap, which is why moving postage into the item price changes nothing.</p>
+        </details>
+        <details>
+          <summary>Does free shipping really improve search placement?</summary>
+          <p>Etsy has said publicly that it gives priority placement in US search to listings that ship free and to shops guaranteeing free shipping to US buyers at $35 or more. Treat it as one factor among many, not a guarantee of ranking.</p>
+        </details>
+        <details>
+          <summary>What if my item costs less than $35?</summary>
+          <p>The guarantee does not cover it, and the separate under-$6 domestic shipping rule still applies. Either keep the shipping price genuinely low or bundle the item with something that clears $35.</p>
+        </details>
+        <details>
+          <summary>Can I offer free shipping only in the US?</summary>
+          <p>Yes. The guarantee applies to US buyers, while other countries keep the shipping prices in your profiles. That is the safest setting for sellers with international revenue.</p>
+        </details>
+        <details>
+          <summary>Do shipping upgrades stay chargeable?</summary>
+          <p>Yes. If a buyer chooses an upgraded service, they are charged for it even when the order qualifies for free standard shipping.</p>
+        </details>
+      </div>
+
+      <div class="article-cta">
+        <div>
+          <h3>Model the repricing before you publish</h3>
+          <p>Enter cost, postage and price, and see the margin after every Etsy fee.</p>
+        </div>
+        <a class="btn btn-primary" href="../index.html#calc-etsy">Open the Etsy calculator</a>
+      </div>
+
+      <div class="article-foot">
+        <p><strong>Editorial note:</strong> describes Etsy's published US shipping tools and fee schedule as of December 2026. Search placement rules and the guarantee's eligibility details can change and can vary by shop; confirm in Shop Manager before repricing a catalogue. This article is general information, not financial advice.</p>
+        <p>Read next: <a href="etsy-seller-fees-2026.html">Etsy seller fees in 2026</a> · <a href="bundle-pricing-strategy-increase-aov.html">Bundle pricing that beats fixed fees</a></p>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="13" width="3.4" height="6" rx="1" fill="#fff" opacity=".85"/><rect x="10.3" y="9" width="3.4" height="10" rx="1" fill="#fff" opacity=".93"/><rect x="16.6" y="5" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+          </span>
+          <span class="brand-name">Fee<span>And</span>Net</span>
+        </a>
+        <p>Free profit calculators and plain-English fee guides for online sellers and freelancers.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Calculators</h4>
+        <a href="../index.html#calc-etsy">Etsy fees</a>
+        <a href="../index.html#calc-fba">FBA vs Shopify</a>
+        <a href="../index.html#calc-reverse">PayPal &amp; Stripe</a>
+        <a href="../index.html#calc-tiktok">TikTok Shop</a>
+        <a href="../index.html#calc-tax">1099 tax</a>
+      </div>
+      <div class="footer-col">
+        <h4>Guides</h4>
+        <a href="etsy-seller-fees-2026.html">Etsy fees 2026</a>
+        <a href="paypal-vs-stripe-fees-freelancers.html">PayPal vs Stripe</a>
+        <a href="amazon-fba-vs-shopify-2026.html">FBA vs Shopify</a>
+        <a href="tiktok-shop-fees-break-even.html">TikTok Shop fees</a>
+        <a href="1099-quarterly-taxes-2026.html">1099 quarterly taxes</a>
+      </div>
+      <div class="footer-col">
+        <h4>Site</h4>
+        <a href="../about.html">About &amp; editorial policy</a>
+        <a href="../contact.html">Contact</a>
+        <a href="../privacy.html">Privacy policy</a>
+        <a href="../terms.html">Terms &amp; disclaimer</a>
+        <a href="index.html">All guides</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 FeeAndNet. Calculators are free and run in your browser.</p>
+      <p>Not affiliated with Etsy, Amazon, Shopify, TikTok, PayPal, Stripe or the IRS.</p>
+    </div>
+    <p class="footer-disclaimer">Figures are estimates provided for planning only and do not constitute financial, tax or legal advice. Platform fees and tax rules change; confirm current rates with the platform or a licensed professional before making business decisions.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/app.js" defer></script>
+</body>
+</html>
