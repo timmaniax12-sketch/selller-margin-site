@@ -29,6 +29,8 @@
 
 * { box-sizing: border-box; }
 
+[hidden] { display: none !important; }
+
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 
 section[id], [id="calculators"], .panel { scroll-margin-top: 82px; }
@@ -441,7 +443,7 @@ input[type="range"] { width: 100%; accent-color: var(--emerald); height: 22px; }
 .post-grid .post-card { padding: 20px; }
 .post-grid .post-card h3 { font-size: 1.02rem; }
 .post-grid .post-card p { font-size: 0.86rem; }
-.post-card[hidden] { display: none !important; }
+.post-grid .post-card .meta { margin-top: auto; }
 
 .guide-empty {
   margin: 6px 0 0; padding: 22px; text-align: center; font-size: 0.94rem; color: var(--slate);
