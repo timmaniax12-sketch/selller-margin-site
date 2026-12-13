@@ -770,7 +770,7 @@ a.tag-chip:focus-visible { outline: 2px solid var(--emerald); outline-offset: 2p
   width: 17px; height: 17px; border-radius: 50%; background: #059669; color: #fff;
   font-size: 0.62rem; font-weight: 800; font-style: normal;
 }
-.section-badge {
+.section-head .section-badge {
   display: inline-flex; align-items: center; gap: 8px; margin-top: 12px;
   background: #064e3b; color: #fff; border-radius: 999px; padding: 7px 14px;
   font-size: 0.84rem; font-weight: 650; line-height: 1.45;
