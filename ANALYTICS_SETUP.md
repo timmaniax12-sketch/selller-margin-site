@@ -37,6 +37,13 @@
 - `range`별 반환 시계열: `1d`=최근 24시간을 1시간 단위 24포인트, `7d`=일별 7포인트, `30d`=일별 30포인트, `6m`=7일 단위 26포인트. 모든 구간 경계는 KST(UTC+9) 기준입니다.
 - 블로그 글 조회는 `pageview` 중 `path LIKE '/posts/%'`, 계산기 사용은 `event_type='calculator'`를 집계합니다. 툴팁에 방문자 수(하루·일주일·한달)도 함께 표시합니다.
 
+## 인기 게시글 TOP 10 제목 표시
+
+- `/admin/stats`의 인기 게시글 표는 첫 줄에 **글 제목**(클릭하면 해당 글), 아래 작은 글씨에 경로를 보여 줍니다.
+- 제목은 ① `/posts/` 허브 글 카드(`a.post-card`의 `h3`)에서 읽은 경로→제목 맵 → ② 기본 페이지 이름(`/` = 홈 · 계산기 5종, `/posts` = 가이드 전체 목록, about/privacy/terms/contact) → ③ 통계에 저장된 `document.title`(사이트 이름 접미사 제거) 순서로 정해집니다.
+- 그래서 **새 가이드를 올리면 허브에 카드만 추가하면** 통계 화면에 제목이 자동으로 나옵니다(별도 파일 갱신 불필요). 허브에 없는 경로는 ③으로 대신합니다.
+- 집계 SQL도 같은 글의 주소 변형(`/posts/x`, `/posts/x.html`, `/posts/x/`, `/posts/index.html`, `/posts` vs `/posts/`)을 한 줄로 묶습니다.
+
 ## Cloudflare 설정
 
 1. **D1**: Workers & Pages > D1 SQL Database > `feeandnet-analytics` 생성 → Console에서 `migrations/0001_analytics.sql` 실행.
