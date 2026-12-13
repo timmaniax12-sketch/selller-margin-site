@@ -158,7 +158,7 @@ function table(rows, cols) {
     '</tr></thead><tbody>' +
     rows.map(r => '<tr>' + cols.map(c => {
       const v = r[c[0]];
-      if (c[2] === 'num') return `<td class="num">${fmt(v)}</td>`;
+      if (c[2] === 'num') { const n = Number(v); return `<td class="num">${v == null || v === '' || !Number.isFinite(n) ? esc(v ?? '') : fmt(n)}</td>`; }
       if (c[0] === 'path') return `<td><a href="${esc(v)}" target="_blank" rel="noopener">${esc(v)}</a></td>`;
       return `<td>${esc(v)}</td>`;
     }).join('') + '</tr>').join('') +
@@ -168,7 +168,10 @@ function table(rows, cols) {
 /* ── 선 그래프 (SVG 직접 렌더, 막대 없음) ───────────────────────────── */
 function niceTop(max) {
   if (max <= 4) return 4;
-  return Math.ceil(max / 4) * 4;
+  let top = Math.ceil(max / 4) * 4;
+  /* 꼭짓점이 윗선에 딱 붙지 않도록 한 칸(4) 여유를 둡니다. */
+  if (top - max < Math.max(1, top * 0.04)) top += 4;
+  return top;
 }
 
 let currentTrend = null;
