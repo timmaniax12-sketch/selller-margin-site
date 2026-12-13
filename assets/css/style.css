@@ -689,3 +689,96 @@ a.tag-chip:focus-visible { outline: 2px solid var(--emerald); outline-offset: 2p
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; scroll-behavior: auto; }
 }
+
+/* ---------- Result insight: meaning, next action, related guides (2026-12-13) ---------- */
+.insight {
+  margin-top: 24px; border: 1px solid var(--line); border-left: 4px solid var(--emerald);
+  border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); overflow: hidden;
+}
+.insight.warn { border-left-color: #d97706; }
+.insight.bad { border-left-color: var(--red); }
+.insight-block { padding: 18px 20px; border-bottom: 1px solid var(--soft-2); }
+.insight-block:last-child { border-bottom: 0; }
+.insight-h {
+  display: flex; align-items: center; gap: 9px; margin: 0 0 9px;
+  font-size: 0.83rem; font-weight: 750; letter-spacing: 0.04em; text-transform: uppercase; color: var(--navy);
+}
+.insight-ic {
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+  width: 22px; height: 22px; border-radius: 50%; background: var(--emerald-soft);
+  color: var(--emerald-dark); font-size: 0.7rem; font-weight: 800; letter-spacing: 0;
+}
+.insight.warn .insight-ic { background: var(--amber-soft); color: var(--amber); }
+.insight.bad .insight-ic { background: #fef2f2; color: var(--red); }
+.insight-mean { margin: 0; font-size: 0.95rem; line-height: 1.72; color: var(--slate); }
+.insight-mean strong, .insight-mean b { color: var(--navy); font-weight: 700; }
+.insight.warn .insight-mean strong, .insight.warn .insight-mean b { color: #92400e; }
+.insight.bad .insight-mean strong, .insight.bad .insight-mean b { color: #991b1b; }
+.insight-acts { margin: 0; padding: 0; list-style: none; display: grid; gap: 9px; }
+.insight-acts li { display: flex; gap: 10px; font-size: 0.92rem; line-height: 1.65; color: var(--slate); }
+.insight-acts li i {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  width: 19px; height: 19px; border-radius: 50%; background: var(--emerald);
+  color: #fff; font-size: 0.68rem; font-weight: 800; font-style: normal; margin-top: 3px;
+}
+.insight-acts li strong, .insight-acts li b { color: var(--navy); font-weight: 700; }
+.insight-posts { display: grid; gap: 9px; }
+.i-post {
+  display: flex; align-items: center; gap: 10px; padding: 11px 13px;
+  border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--soft);
+  color: var(--navy); text-decoration: none;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+.i-post:hover { border-color: var(--emerald-line); background: var(--emerald-soft); transform: translateY(-1px); text-decoration: none; }
+.i-tag {
+  flex: 0 0 auto; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--emerald-dark); background: var(--emerald-soft); border-radius: 999px; padding: 3px 8px; white-space: nowrap;
+}
+.i-title { flex: 1 1 auto; font-size: 0.9rem; font-weight: 600; line-height: 1.45; }
+.i-go { flex: 0 0 auto; font-size: 0.8rem; font-weight: 750; color: var(--emerald-dark); white-space: nowrap; }
+@media (max-width: 700px) {
+  .insight-block { padding: 15px 14px; }
+  .insight-mean, .insight-acts li { font-size: 0.9rem; }
+  .i-post { flex-wrap: wrap; gap: 6px; }
+  .i-title { flex: 1 1 100%; order: 3; }
+  .i-go { margin-left: auto; }
+}
+@media print { .insight { break-inside: avoid; } }
+
+/* ---------- Hero highlight: the interpretation feature (2026-12-13) ---------- */
+.hero-weapon {
+  margin: 0 0 24px; padding: 18px 22px; border-radius: 14px;
+  background: linear-gradient(120deg, #064e3b 0%, #059669 62%, #10b981 100%);
+  border: 1px solid #054d3a; color: #fff;
+  box-shadow: 0 14px 30px rgba(6, 78, 59, 0.22);
+}
+.hw-eyebrow {
+  display: inline-flex; align-items: center; gap: 7px; margin-bottom: 9px;
+  background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 999px; padding: 4px 11px; font-size: 0.7rem; font-weight: 800;
+  letter-spacing: 0.08em; text-transform: uppercase; color: #d1fae5;
+}
+.hw-title { margin: 0 0 12px; font-size: 1.16rem; line-height: 1.5; font-weight: 700; color: #fff; }
+.hw-title b { color: #fef08a; font-weight: 800; }
+.hw-steps { display: flex; flex-wrap: wrap; gap: 8px; }
+.hw-steps span {
+  display: inline-flex; align-items: center; gap: 6px; background: #fff; color: #065f46;
+  border-radius: 999px; padding: 5px 12px; font-size: 0.8rem; font-weight: 750; white-space: nowrap;
+}
+.hw-steps span i {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 17px; height: 17px; border-radius: 50%; background: #059669; color: #fff;
+  font-size: 0.62rem; font-weight: 800; font-style: normal;
+}
+.section-badge {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 12px;
+  background: #064e3b; color: #fff; border-radius: 999px; padding: 7px 14px;
+  font-size: 0.84rem; font-weight: 650; line-height: 1.45;
+}
+.section-badge b { color: #fef08a; font-weight: 800; }
+@media (max-width: 700px) {
+  .hero-weapon { padding: 15px 15px; border-radius: 12px; margin-bottom: 20px; }
+  .hw-title { font-size: 1rem; }
+  .hw-steps span { font-size: 0.74rem; padding: 4px 10px; }
+  .section-badge { display: flex; font-size: 0.78rem; border-radius: 12px; padding: 8px 12px; }
+}

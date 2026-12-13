@@ -35,6 +35,53 @@
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
 
+  /* ---------------- result insight: meaning, next action, guides (2026-12-13) ---------------- */
+
+  var GUIDES = {
+    etsy: [
+      ["etsy-seller-fees-2026", "Etsy fees 2026: 6.5% advertised, 24% with Offsite Ads", "Etsy fees"],
+      ["etsy-offsite-ads-fee-guide-2026", "Etsy Offsite Ads: 15% under $10,000, 12% above", "Offsite Ads"],
+      ["etsy-free-shipping-pricing-math", "Etsy free shipping at $35: the real margin cost", "Pricing"]
+    ],
+    fba: [
+      ["amazon-fba-vs-shopify-2026", "Amazon FBA vs Shopify: which nets more at $29.99", "Channel math"],
+      ["amazon-fba-fees-breakdown-2026", "Amazon FBA fees 2026: the $34.99 unit breakdown", "FBA fees"],
+      ["shopify-plans-pricing-fees-2026", "Shopify Basic vs Grow: $39 vs $105 break-even", "Shopify plan"]
+    ],
+    reverse: [
+      ["paypal-vs-stripe-fees-freelancers", "PayPal vs Stripe for freelancers: 2.9% is never 2.9%", "Processor fees"],
+      ["paypal-goods-and-services-fee-math", "PayPal Goods and Services fee: 2.99% vs 3.49%", "PayPal"],
+      ["stripe-vs-square-fees-2026", "Stripe vs Square 2026: which costs less at $100", "Stripe vs Square"]
+    ],
+    tiktok: [
+      ["tiktok-shop-fees-break-even", "TikTok Shop fees: 6% referral plus 20% affiliate", "Break-even"],
+      ["tiktok-shop-affiliate-commission-tiers", "TikTok Shop affiliate: the 30-day commission lock", "Affiliate"],
+      ["tiktok-shop-referral-fee-2026", "TikTok Shop referral: 6% on shipping and discounts", "Referral fee"]
+    ],
+    tax: [
+      ["1099-quarterly-taxes-2026", "1099 quarterly taxes 2026: 4 dates and the 15.3% rate", "Quarterly taxes"],
+      ["self-employment-tax-15-3-explained", "Self-employment tax: 15.3% of 92.35%, explained", "SE tax"],
+      ["schedule-c-deductions-online-sellers", "Schedule C deductions: what Etsy sellers forget", "Deductions"]
+    ]
+  };
+
+  function guideHTML(o) {
+    var tone = o.tone === "good" ? "good" : (o.tone === "warn" ? "warn" : "bad");
+    var acts = (o.actions || []).filter(Boolean).map(function (a, i) {
+      return '<li><i>' + (i + 1) + '</i><span>' + a + '</span></li>';
+    }).join("");
+    var posts = (o.posts || []).map(function (p) {
+      return '<a class="i-post" href="/posts/' + p[0] + '"><span class="i-tag">' + esc(p[2] || "Guide") +
+        '</span><span class="i-title">' + esc(p[1]) + '</span><span class="i-go">Read &rarr;</span></a>';
+    }).join("");
+    return '<div class="insight ' + tone + '">' +
+      '<div class="insight-block"><div class="insight-h"><span class="insight-ic">1</span>What this means</div><p class="insight-mean">' + o.meaning + '</p></div>' +
+      (acts ? '<div class="insight-block"><div class="insight-h"><span class="insight-ic">2</span>What to do next</div><ol class="insight-acts">' + acts + '</ol></div>' : '') +
+      (posts ? '<div class="insight-block"><div class="insight-h"><span class="insight-ic">3</span>Recommended guides from FeeAndNet</div><div class="insight-posts">' + posts + '</div></div>' : '') +
+      '</div>';
+  }
+
+
   /* ---------------- SVG bar chart ---------------- */
 
   var charts = [];
@@ -153,6 +200,51 @@
       be.innerHTML = "<strong>Break-even sale price: " + usd(r.breakEven) + "</strong> — at that item price, with " +
         usd(r.shipCharged) + " shipping charged and " + usd(r.cogs) + " COGS, you would cover every fee and make exactly $0.";
     }
+
+    var g = $("e-guide");
+    if (g) {
+      var feeShare = r.orderTotal > 0 ? r.totalFees / r.orderTotal * 100 : 0;
+      var costShare = r.orderTotal > 0 ? (r.cogs + r.shipCost) / r.orderTotal * 100 : 0;
+      var tone = r.profit < 0 || r.margin < 8 ? "bad" : (r.margin < 20 ? "warn" : "good");
+      var mean;
+      if (r.profit < 0) {
+        mean = "This order <b>loses " + usd(Math.abs(r.profit)) + "</b> every time it sells. Etsy's fees (" + usd(r.totalFees) +
+          ") plus your product and postage (" + usd(r.totalCosts) + ") come to more than the " + usd(r.orderTotal) +
+          " the buyer pays. At these costs the item price has to be at least <b>" + usd(r.breakEven) +
+          "</b> just to reach $0, and this order is priced at " + usd(r.price) + ".";
+      } else if (r.margin < 8) {
+        mean = "You keep <b>" + usd(r.profit) + "</b> on a " + usd(r.orderTotal) + " order — a <b>" + pct(r.margin) +
+          " margin</b>. That is thin: fees already take " + usd(r.totalFees) + " (" + pct(feeShare) +
+          " of the order), so one return, one Offsite Ad click or a small material price rise wipes out the profit. Profit hits exactly $0 at an item price of " + usd(r.breakEven) + ".";
+      } else if (r.margin < 20) {
+        mean = "You keep <b>" + usd(r.profit) + "</b> — a <b>" + pct(r.margin) + " margin</b> — after " + usd(r.totalFees) +
+          " of fees and " + usd(r.totalCosts) + " of product and postage on a " + usd(r.orderTotal) +
+          " order. That is workable but leaves almost nothing for returns, discounts or ad clicks; most handmade sellers aim for 20–35%.";
+      } else {
+        mean = "You keep <b>" + usd(r.profit) + "</b> on a " + usd(r.orderTotal) + " order — a <b>" + pct(r.margin) +
+          " margin</b>. Fees take " + usd(r.totalFees) + " (" + pct(feeShare) + " of the order) and costs take " + usd(r.totalCosts) +
+          ". A margin this size absorbs a return or a paid ad click without turning the order negative, and the break-even floor is " + usd(r.breakEven) + ".";
+      }
+      var acts = [];
+      if (r.offsiteRate > 0) {
+        acts.push("Offsite Ads takes <b>" + usd(r.offsiteFee) + "</b> on this order (" + pct(r.offsiteRate * 100, 0) +
+          " of the order total) — the largest single lever here. Under $10,000 in the past 365 days you can switch it off; above that the 15% is mandatory on attributed orders and must be built into the price.");
+      }
+      if (r.margin < 20) {
+        acts.push("Price at least <b>" + usd(r.breakEven) + "</b> — the $0 line. A 25% cushion above it is <b>" + usd(r.breakEven * 1.25) +
+          "</b>; the margin pill above updates as you type, so set the price and read the real margin. At a " + pct(r.feeRate * 100, 1) + " fee rate each extra $1 of item price keeps about " + usd(1 - r.feeRate) + ".");
+      }
+      if (costShare > 40) {
+        acts.push("Product and postage are <b>" + pct(costShare, 0) + "</b> of the order. $1 off materials or packaging adds a full $1 of profit, while a $1 price rise adds only " + usd(1 - r.feeRate) + " after fees — so sourcing is the cheaper win.");
+      }
+      if (!acts.length) {
+        acts.push("Never list below <b>" + usd(r.breakEven) + "</b> — that is where this order makes exactly $0. A $1–$2 test rise keeps about " + usd(1 - r.feeRate) + " of every extra dollar.");
+      }
+      if (acts.length < 2) {
+        acts.push("Re-check the fee stack on this listing before you change anything: 6.5% transaction fee on the order total, $0.20 listing fee, and 3% + $0.25 payment processing — all charged before your product and postage.");
+      }
+      g.innerHTML = guideHTML({ tone: tone, meaning: mean, actions: acts, posts: GUIDES.etsy });
+    }
   }
 
   /* ---------------- FBA vs Shopify ---------------- */
@@ -222,6 +314,31 @@
         " price. Over " + r.orders + " orders a month that is " + usd(lead * r.orders, 0) +
         " in difference (" + usd(r.amzMonth, 0) + "/mo vs " + usd(r.shopMonth, 0) + "/mo).";
     }
+
+    var g = $("f-guide");
+    if (g) {
+      var winName = r.diff > 0 ? "Amazon FBA" : "Shopify";
+      var gap = Math.abs(r.diff);
+      var lowMargin = Math.min(r.amzMargin, r.shopMargin);
+      var tone = r.amzProfit < 0 && r.shopProfit < 0 ? "bad" : (lowMargin >= 20 ? "good" : (lowMargin >= 8 ? "warn" : "bad"));
+      var mean = "At a " + usd(r.price) + " price, <b>" + winName + " keeps " + usd(gap) + " more per order</b>: " +
+        usd(r.amzProfit) + " on Amazon FBA (" + pct(r.amzMargin) + " margin) against " + usd(r.shopProfit) +
+        " on Shopify (" + pct(r.shopMargin) + " margin). Amazon takes " + usd(r.amzFees) + " in referral and FBA fees; Shopify takes " +
+        usd(r.shopFee) + " in payment fees plus your " + usd(r.selfShip) + " shipping and " + usd(r.planPerOrder) +
+        " of plan per order. At " + r.orders + " orders a month the gap is <b>" + usd(gap * r.orders, 0) + "</b>.";
+      var acts = [];
+      var flipShip = r.price - r.shopFee - r.cogs - r.planPerOrder - r.amzProfit;
+      if (flipShip > 0) {
+        acts.push("Shipping decides this one: if you can ship this unit for less than <b>" + usd(flipShip) +
+          "</b>, Shopify wins; above that, FBA wins. Your shipping cost is set to " + usd(r.selfShip) + ".");
+      } else {
+        acts.push("FBA stays ahead even with cheap shipping, because the referral plus FBA fee is smaller than Shopify Payments plus your shipping and plan share at this price.");
+      }
+      acts.push("Plan share is <b>" + usd(r.planPerOrder) + " per order</b> at " + r.orders + " orders. Double the volume and it halves to " +
+        usd(r.plan / (r.orders * 2)) + " per order, which moves each side by that much.");
+      acts.push("Before you commit, confirm the FBA fee for the exact packaged size and weight: an oversized or heavy unit can add several dollars and can flip the winner.");
+      g.innerHTML = guideHTML({ tone: tone, meaning: mean, actions: acts, posts: GUIDES.fba });
+    }
   }
 
   /* ---------------- Reverse fee ---------------- */
@@ -284,6 +401,32 @@
         ", invoice <strong>" + usd(r.gross) + "</strong>. The processor keeps " + usd(r.fee) +
         ", which is " + pct(r.effective) + " of the invoice.";
     }
+
+    var g = $("r-guide");
+    if (g) {
+      var paypalGross = (r.target + 0.49) / (1 - 0.0349);
+      var shortBy = r.gross - r.target;
+      var fixedShare = r.gross > 0 ? r.fixed / r.gross * 100 : 0;
+      var tone = r.effective > 4.5 ? "warn" : "good";
+      var effGap = r.effective - r.ratePct;
+      var mean = "To put <b>" + usd(r.target) + "</b> in your account you must invoice <b>" + usd(r.gross) +
+        "</b>. The processor keeps " + usd(r.fee) + " — <b>" + pct(r.effective) + " of the invoice</b>. " +
+        (effGap >= 0.05
+          ? "That is above the " + r.ratePct + "% headline because the " + usd(r.fixed) + " fixed fee is charged on top of the percentage."
+          : "At this invoice size that is close to the " + r.ratePct + "% headline, but the " + usd(r.fixed) + " fixed fee does not shrink with the amount, so smaller invoices carry a higher effective rate.") +
+        " Invoice exactly " + usd(r.target) + " and you would receive only " +
+        usd(r.target - (r.target * r.ratePct / 100 + r.fixed)) + ", short by " + usd(shortBy) + ".";
+      var acts = [
+        "Build the fee into the quote, not into a discount later: when the work is worth <b>" + usd(r.target) +
+        "</b> to you, send an invoice for <b>" + usd(r.gross) + "</b>.",
+        "On this amount PayPal would need an invoice of <b>" + usd(paypalGross) + "</b> — " + usd(paypalGross - r.gross) +
+        " more than " + esc(r.label) + ". Worth knowing before you offer it as a payment option."
+      ];
+      if (fixedShare > 0.5) {
+        acts.push("The " + usd(r.fixed) + " fixed fee is " + pct(fixedShare, 2) + " of this invoice. On small invoices that fixed part dominates, so batching small charges into one invoice can save more than shopping for a lower percentage.");
+      }
+      g.innerHTML = guideHTML({ tone: tone, meaning: mean, actions: acts, posts: GUIDES.reverse });
+    }
   }
 
   /* ---------------- TikTok Shop ---------------- */
@@ -337,6 +480,38 @@
       '<tr><th>Shipping &amp; handling</th><td class="neg">\u2212' + usd(r.ship) + "</td></tr>" +
       (r.fixed > 0 ? '<tr><th>Other per-order fees</th><td class="neg">\u2212' + usd(r.fixed) + "</td></tr>" : "") +
       '<tr class="total"><th>Net profit</th><td class="' + (r.profit < 0 ? "neg" : "") + '">' + usd(r.profit) + "</td></tr>";
+
+    var g = $("t-guide");
+    if (g) {
+      var takeRate = (r.platform + r.affiliate) * 100;
+      var cushion = r.price - r.breakEven;
+      var tone = r.profit < 0 || r.margin < 8 ? "bad" : (r.margin < 20 ? "warn" : "good");
+      var mean;
+      if (r.profit < 0) {
+        mean = "This order <b>loses " + usd(Math.abs(r.profit)) + "</b> at a " + usd(r.price) + " price. Platform commission (" + usd(r.platformFee) +
+          ") plus affiliate commission (" + usd(r.affiliateFee) + ") plus product, shipping and other fees (" + usd(r.investment) +
+          ") come to more than the price. The break-even price is <b>" + usd(r.breakEven) + "</b>.";
+      } else {
+        mean = "You keep <b>" + usd(r.profit) + "</b> per order at a " + usd(r.price) + " price — a <b>" + pct(r.margin) +
+          " margin</b> on the sale and an <b>ROI of " + pct(r.roi) + "</b> on the " + usd(r.investment) + " you put into product, shipping and fees. Platform and affiliate commissions take " + pct(takeRate, 0) +
+          " of the price (" + usd(r.platformFee + r.affiliateFee) + "). Break-even is <b>" + usd(r.breakEven) +
+          "</b>, so the price has a cushion of " + usd(cushion) + " above the loss line.";
+      }
+      var acts = [];
+      if (cushion <= 0) {
+        acts.push("Raise the price to at least <b>" + usd(r.breakEven) + "</b> before running any more affiliate traffic: at the current price every sale is a loss.");
+      } else {
+        acts.push("Keep <b>" + usd(r.breakEven) + "</b> as the floor. Discounts, coupons and free shipping all cut into the " + usd(cushion) + " cushion you have above it.");
+      }
+      acts.push("Affiliate commission is the movable lever: every 5 points of affiliate rate costs <b>" + usd(r.price * 0.05) +
+        "</b> per order here. Agree the tier before a creator promotes, because commission locks for 30 days.");
+      if (r.roi > 0) {
+        acts.push("An ROI of " + pct(r.roi) + " means each $1 you spend on product and shipping returns $1 plus " + usd(r.roi / 100) + " in profit. Below 30% a return or a chargeback can wipe out several orders.");
+      } else {
+        acts.push("ROI is negative: at this price the " + usd(r.investment) + " you put into product, shipping and fees is not recovered. Fix the price or the affiliate rate before you scale traffic.");
+      }
+      g.innerHTML = guideHTML({ tone: tone, meaning: mean, actions: acts, posts: GUIDES.tiktok });
+    }
   }
 
   /* ---------------- 1099 tax ---------------- */
@@ -427,6 +602,28 @@
       $("x-note").innerHTML = "Plan for about <strong>" + usd(r.total, 0) + "</strong> in federal tax on " +
         usd(r.net, 0) + " of self-employment profit — roughly <strong>" + usd(r.quarterly, 0) +
         "</strong> per quarter. After tax you keep about " + usd(r.takeHome, 0) + ".";
+    }
+
+    var g = $("x-guide");
+    if (g) {
+      var tone = r.rate < 20 ? "good" : (r.rate < 32 ? "warn" : "bad");
+      var mean = "On <b>" + usd(r.net, 0) + "</b> of self-employment profit, plan for about <b>" + usd(r.total, 0) +
+        "</b> in tax — an effective <b>" + pct(r.rate) + "</b> of profit. That is " + usd(r.seTax, 0) +
+        " self-employment tax, " + usd(r.fedTax, 0) + " federal income tax" +
+        (r.stateTax > 0 ? " and " + usd(r.stateTax, 0) + " state tax" : "") + ". Set aside <b>" + usd(r.quarterly, 0) +
+        " per quarter</b> and you keep about " + usd(r.takeHome, 0) + ". SE tax is 15.3% of 92.35% of profit and is owed even when your income tax is $0 — that is why the effective rate is more than your bracket.";
+      var acts = [];
+      acts.push("Move <b>" + usd(r.quarterly, 0) + "</b> into a separate account from each payout. Quarterly instalments are due Jan 15, Apr 15, Jun 15 and Sep 15; the next one is Jan 15, 2027, covering the December 2026 quarter.");
+      acts.push("Every $1,000 of a legitimate business deduction (home office, software, supplies, miles) cuts the income-tax part and also saves about $141 of SE tax — so keep receipts as you go, not in April.");
+      if (r.stateTax === 0) {
+        acts.push("State income tax is set to 0% here. Add your state's rate (roughly 3–6% in most states that levy it) to see the full bill; the real number is higher than what is shown.");
+      } else {
+        acts.push("The state figure is a flat " + pct(clamp0(val("x-state", 0))) + " of profit, not a state bracket calculation. Check your state's rules before you rely on it.");
+      }
+      acts.push(r.qbi > 0
+        ? "The estimate already applies the 20% QBI deduction (" + usd(r.qbi, 0) + "). Above the QBI phase-out for your filing status that break shrinks, so federal tax can be higher than shown."
+        : "No QBI deduction is applied here because taxable income is too low for it to help; once profit grows, the 20% deduction starts to lower federal tax.");
+      g.innerHTML = guideHTML({ tone: tone, meaning: mean, actions: acts, posts: GUIDES.tax });
     }
   }
 
