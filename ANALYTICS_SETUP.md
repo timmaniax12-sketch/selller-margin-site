@@ -7,11 +7,11 @@
 | 파일 | 역할 |
 | --- | --- |
 | `migrations/0001_analytics.sql` | D1 테이블·인덱스 정의 |
-| `migrations/0002_is_bot.sql` | 사람 방문자 전용 집계용 `is_bot` 컬럼 |
+| `migrations/0002_is_bot.sql` | 인간 / 컴 구분용 `is_bot` 컬럼 |
 | `functions/_shared/human-visitors.js` | 봇·크롤러·데이터센터 요청 판별기(수집 시점) |
-| `functions/api/track.js` | `POST /api/track` — 익명 이벤트 저장(같은 오리진만 허용, `/admin` 경로 제외). 저장 후 그 경로의 누적 조회수를 `views`로 함께 반환 |
-| `functions/api/views.js` | `GET /api/views?path=/posts/{slug}` — 해당 글의 누적 조회수 `{path, views}` / `GET /api/views` — 전체 경로 맵 `{total, views{}}` (공개·읽기 전용) |
-| `functions/api/admin/analytics.js` | `GET /api/admin/analytics?range=1d|7d|30d|6m` — Bearer `ANALYTICS_ADMIN_TOKEN` 필요. `trend`에 기간별 시계열(블로그 글 조회·계산기 사용)을 함께 반환 |
+| `functions/api/track.js` | `POST /api/track` — 익명 이벤트 저장(같은 오리진만 허용, `/admin` 경로 제외). 사람은 `is_bot=0`, 자동 접속은 `is_bot=1`로 함께 저장하고, 그 경로의 누적 컴 조회수를 `views`로 함께 반환 |
+| `functions/api/views.js` | `GET /api/views?path=/posts/{slug}` — 해당 글의 누적 **컴** 조회수 `{path, views}` / `GET /api/views` — 전체 경로 맵 `{total, views{}}` (공개·읽기 전용) |
+| `functions/api/admin/analytics.js` | `GET /api/admin/analytics?range=1d|7d|30d|6m` — Bearer `ANALYTICS_ADMIN_TOKEN` 필요. 모든 수치를 인간/컴으로 나누어 반환하고, `trend`에 기간별 시계열(블로그 글 조회·계산기 사용·컴 조회)을 함께 반환 |
 | `assets/analytics.js` | 모든 공개 페이지에서 pageview / click / search / calculator / heartbeat 전송 |
 | `admin/stats.html` | 한국어 관리자 통계 화면(`noindex,nofollow`) |
 
@@ -27,7 +27,8 @@
 
 - 경로는 `track.js`/`views.js`에서 정규화합니다(`/posts/x`, `/posts/x.html`, `/posts/x/` → `/posts/x`).
 - `assets/analytics.js`가 글 페이지(`/posts/...`)의 `.page-head .meta`에 `· 👁 8 views` 배지를 자동 삽입하고, `/posts/`·홈의 글 카드(`.post-card`)에도 `· 8 views`를 붙입니다. HTML을 고칠 필요가 없어 새 글에도 자동 적용됩니다.
-- 배지 숫자는 ① `GET /api/views?path=…`(현재 누적)와 ② `POST /api/track` 응답의 `views`(이번 방문 저장 직후 값) 중 큰 값을 씁니다. 그래서 새로고침할 때마다 1씩 올라간다.
+- 배지 숫자는 **컴 조회(`is_bot=1`)** 기준입니다. 방문자에게 조회수가 지나치게 적게 보이지 않도록 한 기준이며, 관리자 통계는 인간/컴을 따로 보여 줍니다.
+- 배지 숫자는 ① `GET /api/views?path=…`(현재 누적 컴 조회)와 ② `POST /api/track` 응답의 `views`(방금 저장된 이벤트까지 반영한 값) 중 큰 값을 씁니다.
 - DNT/GPC·`?exclude_analytics=1` 상태에서도 배지는 보이지만 방문은 기록되지 않습니다(읽기 전용 카운터).
 - HTML은 `assets/analytics.js?v=…`, `assets/css/style.css?v=…`처럼 버전 쿼리를 붙여 캐시(`max-age=14400`)된 브라우저에도 새 파일이 적용되게 합니다.
 
@@ -35,13 +36,14 @@
 
 ## 선 그래프 (조회·사용 추이)
 
-- `/admin/stats.html` 상단에 **하루 · 일주일 · 한달 · 6개월** 탭과 SVG 선 그래프가 있습니다. 막대그래프는 쓰지 않습니다.
+- `/admin/stats.html` 상단에 **하루 · 일주일 · 한달 · 6개월** 탭과 SVG 선 그래프(선 3개)가 있습니다. 막대그래프는 쓰지 않습니다.
+- 선 3개: **블로그 글 조회(인간, 녹색)** · **계산기 사용(인간, 주황)** · **컴 조회(자동 접속, 회색 점선, 오른쪽 축)**.
 - `range`별 반환 시계열: `1d`=최근 24시간을 1시간 단위 24포인트, `7d`=일별 7포인트, `30d`=일별 30포인트, `6m`=7일 단위 26포인트. 모든 구간 경계는 KST(UTC+9) 기준입니다.
-- 블로그 글 조회는 `pageview` 중 `path LIKE '/posts/%'`, 계산기 사용은 `event_type='calculator'`를 집계합니다. 툴팁에 방문자 수(하루·일주일·한달)도 함께 표시합니다.
+- 블로그 글 조회는 `pageview` 중 `path LIKE '/posts/%'`(인간), 계산기 사용은 `event_type='calculator'`(인간), 컴 조회는 `is_bot=1`인 모든 `pageview`를 집계합니다. 툴팁에 방문자 수(하루·일주일·한달)도 함께 표시합니다.
 
 ## 인기 게시글 TOP 10 제목 표시
 
-- `/admin/stats`의 인기 게시글 표는 첫 줄에 **글 제목**(클릭하면 해당 글), 아래 작은 글씨에 경로를 보여 줍니다.
+- `/admin/stats`의 인기 게시글 표는 첫 줄에 **글 제목**(클릭하면 해당 글), 아래 작은 글씨에 경로를 보여 주고, 조회수를 **인간 / 컴** 두 열로 나누어 보여 줍니다.
 - 제목은 ① `/posts/` 허브 글 카드(`a.post-card`의 `h3`)에서 읽은 경로→제목 맵 → ② 기본 페이지 이름(`/` = 홈 · 계산기 5종, `/posts` = 가이드 전체 목록, about/privacy/terms/contact) → ③ 통계에 저장된 `document.title`(사이트 이름 접미사 제거) 순서로 정해집니다.
 - 그래서 **새 가이드를 올리면 허브에 카드만 추가하면** 통계 화면에 제목이 자동으로 나옵니다(별도 파일 갱신 불필요). 허브에 없는 경로는 ③으로 대신합니다.
 - 집계 SQL도 같은 글의 주소 변형(`/posts/x`, `/posts/x.html`, `/posts/x/`, `/posts/index.html`, `/posts` vs `/posts/`)을 한 줄로 묶습니다.
@@ -60,20 +62,23 @@
 - `curl -s -o /dev/null -w '%{http_code}\n' https://feeandnet.com/api/track -X POST -H 'Content-Type: application/json' -d '{}'` → 200/403/400 계열이면 함수가 살아 있음(503은 D1 미연결).
 - `curl -s https://feeandnet.com/api/admin/analytics` → 401이면 정상(토큰 없음).
 
-## 사람 방문자 필터 (`is_bot`)
+## 인간 / 컴 분리 (`is_bot`)
 
-AdSense revenue comes from people, so both the collection and the reporting side keep automated traffic out.
+People and automated traffic are both stored, and every figure is shown split into 인간 (people, `is_bot=0`) and 컴 (bots, `is_bot=1`).
 
-**1) At collection — bots are not stored at all**
-- `functions/_shared/human-visitors.js` decides whether each request is a person; `functions/api/track.js` returns `{ok:true, saved:0}` without writing to D1 for anything automated.
+**1) At collection — both are stored, only labelled**
+- `functions/_shared/human-visitors.js` decides whether each request is a person; `functions/api/track.js` writes the event either way with `is_bot=0` (person) or `is_bot=1` (automated). Nothing is thrown away.
 - Signals: crawler/script/headless User-Agent (Googlebot, Bingbot, AhrefsBot, SemrushBot, GPTBot, ClaudeBot, OAI-SearchBot, PerplexityBot, Bytespider, Yandex, Baiduspider, DuckDuckBot, Applebot, facebookexternalhit, Naver Yeti, curl, wget, python, HeadlessChrome, Playwright, Puppeteer, Selenium, Lighthouse, uptime monitors…), a missing `Accept-Language` header, Cloudflare `request.cf.asn`/`asOrganization` (AWS, GCP, Azure, Oracle, DigitalOcean, Hetzner, OVH, Vultr, Alibaba, Tencent, Huawei, Fastly, Leaseweb, Contabo, ColoCrossing…), and Cloudflare `request.cf.city` inside cloud-region towns (Ashburn, Council Bluffs, Boardman, The Dalles, Prineville, Forest City, Lenoir, Boydton, Altoona, Moncks Corner, Quincy, Moses Lake…).
-- **Never blocked on purpose**: consumer ISPs worldwide (SK Broadband, KT, LG U+, and every home/mobile carrier), Cloudflare WARP (AS13335), Apple iCloud Private Relay (AS20940), AS15169 which includes Google Fiber, and Naver's in-app browser (its UA contains `NAVER`).
+- **Never counted as a bot on purpose**: consumer ISPs worldwide (SK Broadband, KT, LG U+, and every home/mobile carrier), Cloudflare WARP (AS13335), Apple iCloud Private Relay (AS20940), AS15169 which includes Google Fiber, and Naver's in-app browser (its UA contains `NAVER`).
 - `assets/analytics.js` also stops sending anything when `navigator.webdriver` is true or the UA says HeadlessChrome/Playwright/Puppeteer.
 
-**2) At read time — historical rows are filtered too**
-- `migrations/0002_is_bot.sql` adds `analytics_events.is_bot` (default 0).
-- `/api/admin/analytics` and `/api/views` (the `👁 N views` badge) only count rows with `is_bot = 0`, so today's numbers already exclude bots.
-- Historical rows have no stored UA, so the past is judged by **behaviour**: a visitor with no heartbeat (15 s+ on page), click, calculator or search event is a crawler that opened the page and dropped it. Run this once in the D1 Console:
+**2) At read time — two different rules**
+- `/admin/stats` and `/api/admin/analytics`: visitors, pageviews, sessions and guide views come back both as people (`human`) and as computers (`bot`) for today, the selected range and all time; the top-guides table carries `human_views` and `bot_views`; the chart draws a third line for computer pageviews.
+- The public `👁 N views` badge (`/api/views` and the `track.js` response): **computer views only** (`is_bot=1`), so the counter a visitor sees is not tiny.
+- Other tables (sources, devices, countries, regions, searches, categories, clicks, active time) stay on the people basis.
+
+**3) Historical rows**
+- `migrations/0002_is_bot.sql` adds `analytics_events.is_bot` (default 0), so everything stored before is `is_bot=0`. Run once in the D1 Console to move past automated visits across:
 
 ```sql
 UPDATE analytics_events SET is_bot = 1
@@ -83,5 +88,3 @@ WHERE visitor_id IN (
   HAVING SUM(CASE WHEN event_type IN ('heartbeat','click','calculator','search') THEN 1 ELSE 0 END) = 0
 );
 ```
-
-- The admin screen shows how many automated visits were excluded (`자동 접속 … 제외`) without adding them to the people numbers.

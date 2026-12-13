@@ -6,7 +6,7 @@
 <title>방문자 통계 | FeeAndNet</title>
 <meta name="robots" content="noindex,nofollow">
 <style>
-:root{--ink:#0f172a;--green:#059669;--green-dk:#047857;--line:#e2e8e3;--bg:#f6f8f7;--muted:#5f6f68}
+:root{--ink:#0f172a;--green:#059669;--green-dk:#047857;--line:#e2e8e3;--bg:#f6f8f7;--muted:#5f6f68;--bot:#64748b;--bot-dk:#475569}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'Noto Sans KR',sans-serif;line-height:1.5}
 .wrap{max-width:1120px;margin:28px auto 56px;padding:0 16px}
@@ -18,9 +18,15 @@ a{color:#1e6b52}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:760px){.two{grid-template-columns:1fr}}
-.metric{background:#f2faf6;border:1px solid #dff0e7;border-radius:12px;padding:14px}
-.metric small{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
+.metric{background:#f2faf6;border:1px solid #dff0e7;border-radius:12px;padding:12px 14px}
+.metric small{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
 .metric b{font-size:24px;color:var(--green-dk);font-variant-numeric:tabular-nums}
+.metric .mv{display:flex;align-items:baseline;gap:7px}
+.metric .mv em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.02em;color:var(--green-dk);background:#e4f4ec;border-radius:999px;padding:1px 7px;flex:0 0 auto}
+.metric .mv b{font-size:22px}
+.metric .mv.bot{margin-top:5px;padding-top:5px;border-top:1px dashed #dbe6df}
+.metric .mv.bot em{color:var(--bot-dk);background:#eef2f6}
+.metric .mv.bot b{font-size:18px;color:var(--bot-dk)}
 .muted{color:var(--muted);font-size:13px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
 label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--muted)}
@@ -32,6 +38,7 @@ table{width:100%;border-collapse:collapse}
 td,th{text-align:left;padding:8px 9px;border-bottom:1px solid #eef2ef;font-size:14px;vertical-align:top}
 th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+th.num{white-space:nowrap}
 .reco{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:#fbfdfb}
 .reco b{display:block;margin-bottom:4px}
 .pill{display:inline-block;background:#eef6f1;color:var(--green-dk);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600}
@@ -50,30 +57,38 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .legend{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin:14px 0 2px;font-size:13.5px}
 .legend .lg{display:inline-flex;align-items:center;gap:7px;color:#33513f;font-weight:600}
 .legend .lg i{width:22px;height:3px;border-radius:2px;display:inline-block}
+.legend .lg i.dash{background:repeating-linear-gradient(90deg,var(--bot) 0 6px,transparent 6px 11px)}
 .legend .lg b{font-size:17px;color:#0f3d2e;font-variant-numeric:tabular-nums}
+.legend .lg.bot{color:var(--bot-dk)}
+.legend .lg.bot b{color:var(--bot-dk)}
 .chart-wrap{position:relative;margin-top:8px}
 .chart-wrap svg{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
 .chart-wrap .gridline{stroke:#e6ede8;stroke-width:1}
 .chart-wrap .axis{stroke:#cfdcd4;stroke-width:1}
 .chart-wrap .ytext{fill:#6d8175;font-size:11.5px;text-anchor:end}
+.chart-wrap .ytext.r{text-anchor:start;fill:var(--bot)}
 .chart-wrap .xtext{fill:#5f6f65;font-size:11.5px;text-anchor:middle}
+.chart-wrap .side{font-size:11px;font-weight:700;letter-spacing:.04em}
+.chart-wrap .side.human{fill:var(--green-dk);text-anchor:start}
+.chart-wrap .side.bot{fill:var(--bot);text-anchor:end}
 .chart-wrap .guide{stroke:#9db3a7;stroke-width:1;stroke-dasharray:4 4;visibility:hidden}
 .chart-wrap .hl{visibility:hidden;stroke-width:2.5;fill:#fff}
-.tip{position:absolute;transform:translate(-50%,-100%);background:#0f2f22;color:#fff;border-radius:10px;padding:8px 11px;font-size:12.5px;line-height:1.55;box-shadow:0 8px 22px rgba(15,47,34,.28);pointer-events:none;white-space:nowrap;z-index:5;min-width:150px}
+.tip{position:absolute;transform:translate(-50%,-100%);background:#0f2f22;color:#fff;border-radius:10px;padding:8px 11px;font-size:12.5px;line-height:1.55;box-shadow:0 8px 22px rgba(15,47,34,.28);pointer-events:none;white-space:nowrap;z-index:5;min-width:164px}
 .tip b{display:block;font-size:12.5px;margin-bottom:3px;color:#d9f2e5}
 .tip .t-row{display:flex;align-items:center;gap:6px;justify-content:space-between}
 .tip .t-row i{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px;flex:0 0 auto}
+.tip .t-row i.dash{background:var(--bot)}
 .tip .t-row span{display:inline-flex;align-items:center;color:#dcefe4}
 .tip .t-row b{margin:0;color:#fff;font-size:12.5px}
 .empty-note{background:#fbfdfb;border:1px dashed #cfe3d8;border-radius:10px;padding:10px 12px;color:#41604f;font-size:13px;margin:10px 0 0}
-@media(max-width:600px){.wrap{margin:15px auto}.tip{font-size:12px;min-width:132px}.tabs .tab{padding:7px 12px;font-size:13px}}
+@media(max-width:600px){.wrap{margin:15px auto}.tip{font-size:12px;min-width:146px}.tabs .tab{padding:7px 12px;font-size:13px}}
 </style>
 </head>
 <body>
 <main class="wrap">
   <a href="/">← FeeAndNet 홈으로</a>
   <h1>방문자 통계</h1>
-  <p class="muted">FeeAndNet이 직접 수집한 익명 통계입니다. 봇·크롤러·데이터센터 접속은 자동으로 제외하고 <b>사람 방문자</b>만 셉니다.</p>
+  <p class="muted">FeeAndNet이 직접 수집한 익명 통계입니다. 실제 사람 방문은 <b>인간</b>, 봇·크롤러·데이터센터 접속은 <b>컴</b>으로 나누어 함께 보여 줍니다.</p>
   <p class="muted" id="filterNote">검색엔진(구글·Bing)·애드센스 데이터의 전체를 대신하지 않습니다.</p>
 
   <section class="card">
@@ -92,8 +107,8 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
     <section class="card" id="trendCard">
       <div class="trend-head">
         <div>
-          <h2>블로그 글 조회 · 계산기 사용 추이</h2>
-          <p class="muted">두 가지를 한 그래프에서 비교합니다. 그래프 위에 마우스를 올리거나 손가락으로 짚으면 구간별 수치가 나옵니다.</p>
+          <h2>블로그 글 조회 · 계산기 사용 · 컴 조회 추이</h2>
+          <p class="muted">세 가지를 한 그래프에서 비교합니다. 블로그 글 조회와 계산기 사용(인간)은 왼쪽 축, 컴 조회는 오른쪽 축입니다. 그래프 위에 마우스를 올리거나 손가락으로 짚으면 구간별 수치가 나옵니다.</p>
         </div>
         <div class="tabs" role="tablist" aria-label="조회 기간 선택">
           <button class="tab" data-range="1d" role="tab" aria-selected="false">하루</button>
@@ -103,8 +118,9 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
         </div>
       </div>
       <div class="legend">
-        <span class="lg"><i style="background:#059669"></i>블로그 글 조회 <b id="lgBlog">0</b></span>
-        <span class="lg"><i style="background:#d97706"></i>계산기 사용 <b id="lgCalc">0</b></span>
+        <span class="lg"><i style="background:#059669"></i>블로그 글 조회(인간) <b id="lgBlog">0</b></span>
+        <span class="lg"><i style="background:#d97706"></i>계산기 사용(인간) <b id="lgCalc">0</b></span>
+        <span class="lg bot"><i class="dash"></i>컴 조회(자동) <b id="lgBot">0</b></span>
         <span class="lg muted" id="lgRange"></span>
       </div>
       <div class="chart-wrap" id="chartWrap">
@@ -117,28 +133,28 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
     <section class="card"><h2>구간별 상세 <span id="detailRange"></span></h2><div id="detail"></div></section>
 
     <div class="two">
-      <section class="card"><h2>유입 경로</h2><div id="sources"></div></section>
-      <section class="card"><h2>기기별 조회</h2><div id="devices"></div></section>
+      <section class="card"><h2>유입 경로 <span>사람 기준</span></h2><div id="sources"></div></section>
+      <section class="card"><h2>기기별 조회 <span>사람 기준</span></h2><div id="devices"></div></section>
     </div>
 
-    <section class="card"><h2>인기 게시글 TOP 10</h2><div id="top"></div></section>
+    <section class="card"><h2>인기 게시글 TOP 10 <span>조회 인간 / 컴</span></h2><div id="top"></div></section>
 
     <div class="two">
-      <section class="card"><h2>사이트 내부 검색어</h2><div id="searches"></div></section>
+      <section class="card"><h2>사이트 내부 검색어 <span>사람 기준</span></h2><div id="searches"></div></section>
       <section class="card"><h2>계산기 사용 현황 <span>계산기별</span></h2><div id="calculators"></div></section>
     </div>
 
     <div class="two">
-      <section class="card"><h2>카테고리별 조회</h2><div id="categories"></div></section>
-      <section class="card"><h2>많이 클릭된 링크</h2><div id="clicks"></div></section>
+      <section class="card"><h2>카테고리별 조회 <span>사람 기준</span></h2><div id="categories"></div></section>
+      <section class="card"><h2>많이 클릭된 링크 <span>사람 기준</span></h2><div id="clicks"></div></section>
     </div>
 
     <div class="two">
-      <section class="card"><h2>국가별 방문자</h2><div id="countries"></div></section>
-      <section class="card"><h2>지역별 방문자</h2><div id="regions"></div></section>
+      <section class="card"><h2>국가별 방문자 <span>사람 기준</span></h2><div id="countries"></div></section>
+      <section class="card"><h2>지역별 방문자 <span>사람 기준</span></h2><div id="regions"></div></section>
     </div>
 
-    <section class="card"><h2>실제 활성 체류시간</h2><div id="engagement" class="muted"></div></section>
+    <section class="card"><h2>실제 활성 체류시간 <span>사람 기준</span></h2><div id="engagement" class="muted"></div></section>
 
     <section class="card">
       <h2>방문자 행동 기반 콘텐츠 주제 추천</h2>
@@ -153,7 +169,9 @@ const $ = id => document.getElementById(id);
 const fmt = n => Number(n || 0).toLocaleString('ko-KR');
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const state = { token: '', range: '7d' };
-const COLORS = { blog: '#059669', calc: '#d97706' };
+const COLORS = { blog: '#059669', calc: '#d97706', bot: '#64748b' };
+const hOf = o => (o && o.human) || {};
+const bOf = o => (o && o.bot) || {};
 
 /* ── 인기 게시글 제목 표시 ──────────────────────────────────────────────
    가이드 허브(/posts/)의 글 카드(h3)에서 경로→제목 맵을 읽어 옵니다.
@@ -219,12 +237,20 @@ function titleFor(row) {
   if (!found) {
     try { const dec = decodeURIComponent(key); if (has(dec)) found = map[dec]; } catch {}
   }
+  if (!found) {
+    let decoded;
+    try { decoded = decodeURIComponent(key); } catch { decoded = key; }
+    for (const k of Object.keys(map)) {
+      try { if (decodeURIComponent(k) === decoded) { found = map[k]; break; } } catch {}
+    }
+  }
   return found || STATIC_LABELS[key] || cleanTitle(row && row.title) || '';
 }
 
+/* 인기 게시글: 각 글의 조회수를 사람(인간)과 컴 두 수치로 나란히 보여 줍니다. */
 function topTable(rows) {
   if (!rows || !rows.length) return '<p class="muted">아직 데이터가 없습니다.</p>';
-  return '<div style="overflow:auto"><table><thead><tr><th>게시글</th><th>카테고리</th><th class="num">조회</th><th class="num">방문자</th></tr></thead><tbody>' +
+  return '<div style="overflow:auto"><table><thead><tr><th>게시글</th><th>카테고리</th><th class="num">조회·인간</th><th class="num">조회·컴</th><th class="num">방문자·인간</th></tr></thead><tbody>' +
     rows.map(r => {
       const href = r.path || '/';
       const key = pathKey(href);
@@ -233,8 +259,9 @@ function topTable(rows) {
         `<td><a class="page-title" href="${esc(href)}" target="_blank" rel="noopener" title="${esc(key)}">${esc(label || key)}</a>` +
         `<span class="page-path" title="${esc(key)}">${esc(prettyPath(key))}</span></td>` +
         `<td>${esc(r.category || '')}</td>` +
-        `<td class="num">${fmt(r.views)}</td>` +
-        `<td class="num">${fmt(r.visitors)}</td>` +
+        `<td class="num">${fmt(r.human_views)}</td>` +
+        `<td class="num" style="color:${COLORS.bot}">${fmt(r.bot_views)}</td>` +
+        `<td class="num">${fmt(r.human_visitors)}</td>` +
         '</tr>';
     }).join('') + '</tbody></table></div>';
 }
@@ -275,23 +302,25 @@ function renderChart(trend) {
   const pts = trend.points;
   const n = pts.length;
   const W = Math.max(320, Math.round(box.clientWidth || 900));
-  const H = W < 560 ? 250 : 320;
-  const PAD = { l: W < 560 ? 38 : 46, r: 18, t: 16, b: 38 };
+  const H = W < 560 ? 260 : 330;
+  const PAD = { l: W < 560 ? 34 : 44, r: W < 560 ? 34 : 44, t: 30, b: 38 };
   const plotW = W - PAD.l - PAD.r;
   const plotH = H - PAD.t - PAD.b;
-  const max = Math.max(1, ...pts.map(p => Math.max(p.blogViews || 0, p.calculatorUses || 0)));
-  const top = niceTop(max);
+  /* 왼쪽 축: 사람 블로그 조회·계산기 사용 / 오른쪽 축: 컴 조회 */
+  const topHuman = niceTop(Math.max(1, ...pts.map(p => Math.max(Number(p.blogViews) || 0, Number(p.calculatorUses) || 0))));
+  const topBot = niceTop(Math.max(1, ...pts.map(p => Number(p.botViews) || 0)));
   const X = i => n === 1 ? PAD.l + plotW / 2 : PAD.l + plotW * i / (n - 1);
-  const Y = v => PAD.t + plotH - (Number(v || 0) / top) * plotH;
+  const Y = v => PAD.t + plotH - (Number(v || 0) / topHuman) * plotH;
+  const YB = v => PAD.t + plotH - (Number(v || 0) / topBot) * plotH;
 
-  const lineOf = key => pts.map((p, i) => `${i ? 'L' : 'M'}${X(i).toFixed(2)} ${Y(p[key]).toFixed(2)}`).join(' ');
+  const lineOf = (key, yFn = Y) => pts.map((p, i) => `${i ? 'L' : 'M'}${X(i).toFixed(2)} ${yFn(p[key]).toFixed(2)}`).join(' ');
   const NS = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('width', W);
   svg.setAttribute('height', H);
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   svg.setAttribute('role', 'img');
-  svg.setAttribute('aria-label', `블로그 글 조회와 계산기 사용 추이 선 그래프 (${trend.label})`);
+  svg.setAttribute('aria-label', `블로그 글 조회·계산기 사용(인간)과 컴 조회 추이 선 그래프 3개 (${trend.label})`);
 
   const add = (tag, attrs, cls) => {
     const el = document.createElementNS(NS, tag);
@@ -301,26 +330,30 @@ function renderChart(trend) {
     return el;
   };
 
-  /* 가로 눈금 + Y축 값 */
+  /* 가로 눈금 + 왼쪽(인간)·오른쪽(컴) Y축 값 */
   for (let k = 0; k <= 4; k++) {
-    const val = top * k / 4;
-    const y = Y(val);
+    const y = Y(topHuman * k / 4);
     add('line', { x1: PAD.l, x2: W - PAD.r, y1: y, y2: y }, k === 0 ? 'axis' : 'gridline');
-    add('text', { x: PAD.l - 8, y: y + 4 }, 'ytext').textContent = fmt(Math.round(val));
+    add('text', { x: PAD.l - 8, y: y + 4 }, 'ytext').textContent = fmt(Math.round(topHuman * k / 4));
+    add('text', { x: W - PAD.r + 8, y: y + 4 }, 'ytext r').textContent = fmt(Math.round(topBot * k / 4));
   }
+  add('text', { x: PAD.l, y: PAD.t - 12 }, 'side human').textContent = '인간';
+  add('text', { x: W - PAD.r, y: PAD.t - 12 }, 'side bot').textContent = '컴';
 
-  /* 블로그 글 조회 영역(옅은 채움) + 두 개의 선 */
+  /* 블로그 글 조회 영역(옅은 채움) + 세 개의 선 */
   const area = pts.map((p, i) => `${i ? 'L' : 'M'}${X(i).toFixed(2)} ${Y(p.blogViews).toFixed(2)}`).join(' ') +
     ` L${X(n - 1).toFixed(2)} ${(PAD.t + plotH).toFixed(2)} L${X(0).toFixed(2)} ${(PAD.t + plotH).toFixed(2)} Z`;
   add('path', { d: area, fill: COLORS.blog, 'fill-opacity': '0.10', stroke: 'none' });
   add('path', { d: lineOf('blogViews'), fill: 'none', stroke: COLORS.blog, 'stroke-width': '2.6', 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
-  add('path', { d: lineOf('calculatorUses'), fill: 'none', stroke: COLORS.calc, 'stroke-width': '2.6', 'stroke-linejoin': 'round', 'stroke-linecap': 'round', 'stroke-dasharray': '' });
+  add('path', { d: lineOf('calculatorUses'), fill: 'none', stroke: COLORS.calc, 'stroke-width': '2.6', 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
+  add('path', { d: lineOf('botViews', YB), fill: 'none', stroke: COLORS.bot, 'stroke-width': '2.2', 'stroke-dasharray': '7 5', 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
 
   /* 점 */
   const rDot = n > 20 ? 2.6 : 3.4;
   pts.forEach((p, i) => {
     add('circle', { cx: X(i), cy: Y(p.blogViews), r: rDot, fill: '#fff', stroke: COLORS.blog, 'stroke-width': 2 });
     add('circle', { cx: X(i), cy: Y(p.calculatorUses), r: rDot, fill: '#fff', stroke: COLORS.calc, 'stroke-width': 2 });
+    add('circle', { cx: X(i), cy: YB(p.botViews), r: rDot - 0.4, fill: COLORS.bot, stroke: '#fff', 'stroke-width': 1.4 });
   });
 
   /* X축 라벨 */
@@ -336,10 +369,15 @@ function renderChart(trend) {
   const guide = add('line', { x1: 0, x2: 0, y1: PAD.t, y2: PAD.t + plotH }, 'guide');
   const hlBlog = add('circle', { cx: 0, cy: 0, r: 5.5, stroke: COLORS.blog }, 'hl');
   const hlCalc = add('circle', { cx: 0, cy: 0, r: 5.5, stroke: COLORS.calc }, 'hl');
+  const hlBot = add('circle', { cx: 0, cy: 0, r: 5.5, stroke: COLORS.bot }, 'hl');
 
   host.appendChild(svg);
 
-  const hide = () => { tip.hidden = true; guide.style.visibility = 'hidden'; hlBlog.style.visibility = 'hidden'; hlCalc.style.visibility = 'hidden'; };
+  const hide = () => {
+    tip.hidden = true;
+    guide.style.visibility = 'hidden';
+    [hlBlog, hlCalc, hlBot].forEach(el => { el.style.visibility = 'hidden'; });
+  };
   const show = clientX => {
     const rect = svg.getBoundingClientRect();
     if (!rect.width) return;
@@ -351,14 +389,16 @@ function renderChart(trend) {
     guide.style.visibility = 'visible';
     hlBlog.setAttribute('cx', X(i)); hlBlog.setAttribute('cy', Y(p.blogViews)); hlBlog.style.visibility = 'visible';
     hlCalc.setAttribute('cx', X(i)); hlCalc.setAttribute('cy', Y(p.calculatorUses)); hlCalc.style.visibility = 'visible';
+    hlBot.setAttribute('cx', X(i)); hlBot.setAttribute('cy', YB(p.botViews)); hlBot.style.visibility = 'visible';
     tip.innerHTML = `<b>${esc(p.detail || p.label)}</b>` +
-      `<span class="t-row"><span><i style="background:${COLORS.blog}"></i>블로그 글 조회</span><b>${fmt(p.blogViews)}</b></span>` +
-      `<span class="t-row"><span><i style="background:${COLORS.calc}"></i>계산기 사용</span><b>${fmt(p.calculatorUses)}</b></span>` +
-      (p.visitors != null ? `<span class="t-row"><span><i style="background:#94a3b8"></i>방문자</span><b>${fmt(p.visitors)}</b></span>` : '');
+      `<span class="t-row"><span><i style="background:${COLORS.blog}"></i>블로그 글 조회(인간)</span><b>${fmt(p.blogViews)}</b></span>` +
+      `<span class="t-row"><span><i style="background:${COLORS.calc}"></i>계산기 사용(인간)</span><b>${fmt(p.calculatorUses)}</b></span>` +
+      `<span class="t-row"><span><i class="dash"></i>컴 조회(자동)</span><b>${fmt(p.botViews)}</b></span>` +
+      (p.visitors != null ? `<span class="t-row"><span><i style="background:#94a3b8"></i>방문자(인간)</span><b>${fmt(p.visitors)}</b></span>` : '');
     tip.hidden = false;
     const left = X(i) / W * rect.width;
-    const topY = Math.min(Y(p.blogViews), Y(p.calculatorUses)) / H * rect.height;
-    tip.style.left = Math.min(Math.max(left, 86), rect.width - 86) + 'px';
+    const topY = Math.min(Y(p.blogViews), Y(p.calculatorUses), YB(p.botViews)) / H * rect.height;
+    tip.style.left = Math.min(Math.max(left, 92), rect.width - 92) + 'px';
     tip.style.top = Math.max(topY - 10, 4) + 'px';
   };
 
@@ -374,22 +414,35 @@ function renderTrend(trend) {
   const t = trend && trend.totals ? trend.totals : {};
   $('lgBlog').textContent = fmt(t.blogViews);
   $('lgCalc').textContent = fmt(t.calculatorUses);
+  $('lgBot').textContent = fmt(t.botViews);
   $('lgRange').textContent = trend ? `${trend.label} 합계` : '';
   renderChart(trend);
   const unitLabel = trend && trend.unit === 'hour' ? '시간' : '구간';
   $('chartNote').innerHTML = trend
-    ? (Number(t.blogViews || 0) + Number(t.calculatorUses || 0) === 0
-        ? '이 기간에는 아직 블로그 글 조회·계산기 사용 기록이 없습니다. 방문이 쌓이면 선이 나타납니다.'
-        : `${esc(trend.label)} 합계 · 블로그 글 조회 <b>${fmt(t.blogViews)}</b>회 · 계산기 사용 <b>${fmt(t.calculatorUses)}</b>회 · ${unitLabel} 평균 ${fmt(t.averageBlogViews)}회 / ${fmt(t.averageCalculatorUses)}회`)
+    ? (Number(t.blogViews || 0) + Number(t.calculatorUses || 0) + Number(t.botViews || 0) === 0
+        ? '이 기간에는 아직 블로그 글 조회·계산기 사용·컴 조회 기록이 없습니다. 방문이 쌓이면 선이 나타납니다.'
+        : `${esc(trend.label)} 합계 · 블로그 글 조회(인간) <b>${fmt(t.blogViews)}</b>회 · 계산기 사용(인간) <b>${fmt(t.calculatorUses)}</b>회 · 컴 조회 <b>${fmt(t.botViews)}</b>회(오른쪽 축) · 블로그 글 조회는 인간 <b>${fmt(t.blogViews)}</b> / 컴 <b>${fmt(t.blogBotViews)}</b> · ${unitLabel} 평균 인간 ${fmt(t.averageBlogViews)}회 / 계산기 ${fmt(t.averageCalculatorUses)}회`)
     : '';
   $('detailRange').textContent = trend ? trend.label : '';
   $('detail').innerHTML = table((trend ? trend.points : []).slice().reverse().map(p => ({
     period: p.detail || p.label,
-    pageviews: p.pageviews,
-    visitors: p.visitors == null ? '—' : p.visitors,
-    blogViews: p.blogViews,
-    calculatorUses: p.calculatorUses
-  })), [['period', '구간'], ['pageviews', '페이지 조회', 'num'], ['visitors', '방문자', 'num'], ['blogViews', '블로그 글 조회', 'num'], ['calculatorUses', '계산기 사용', 'num']]);
+    pageviewsHuman: p.pageviews,
+    pageviewsBot: p.pageviewsBot,
+    visitorsHuman: p.visitors == null ? '—' : p.visitors,
+    visitorsBot: p.visitorsBot == null ? '—' : p.visitorsBot,
+    blogHuman: p.blogViews,
+    blogBot: p.blogBotViews,
+    calcHuman: p.calculatorUses
+  })), [
+    ['period', '구간'],
+    ['pageviewsHuman', '페이지 조회·인간', 'num'],
+    ['pageviewsBot', '페이지 조회·컴', 'num'],
+    ['visitorsHuman', '방문자·인간', 'num'],
+    ['visitorsBot', '방문자·컴', 'num'],
+    ['blogHuman', '블로그 조회·인간', 'num'],
+    ['blogBot', '블로그 조회·컴', 'num'],
+    ['calcHuman', '계산기 사용·인간', 'num']
+  ]);
 }
 
 /* ── 통계 불러오기 ───────────────────────────────────────────────── */
@@ -400,6 +453,14 @@ function setTabs() {
     b.setAttribute('aria-selected', on ? 'true' : 'false');
   });
 }
+
+/* 요약 카드: 사람(인간)과 컴 수치를 한 카드 안에 나란히 둡니다. */
+const metricBoth = (title, human, bot) =>
+  `<div class="metric"><small>${title}</small>` +
+  `<span class="mv"><em>인간</em><b>${fmt(human)}</b></span>` +
+  `<span class="mv bot"><em>컴</em><b>${fmt(bot)}</b></span></div>`;
+const metricOne = (title, value) =>
+  `<div class="metric"><small>${title}</small><span class="mv"><b>${fmt(value)}</b></span></div>`;
 
 async function load(range) {
   const token = state.token || $('token').value.trim();
@@ -419,19 +480,23 @@ async function load(range) {
 
     $('results').hidden = false;
     const label = d.rangeLabel || '선택 기간';
+    const todayH = hOf(d.today), todayB = bOf(d.today);
+    const ydayH = hOf(d.yesterday), ydayB = bOf(d.yesterday);
+    const rangeH = hOf(d.totals), rangeB = bOf(d.totals);
+    const allH = hOf(d.allTime), allB = bOf(d.allTime);
     $('metrics').innerHTML = [
-      ['오늘 방문자', d.today?.visitors],
-      ['오늘 페이지 조회', d.today?.pageviews],
-      ['어제 방문자', d.yesterday?.visitors],
-      [`최근 ${label} 방문자`, d.totals?.visitors],
-      [`최근 ${label} 페이지 조회`, d.totals?.pageviews],
-      ['전체 누적 방문자', d.allTime?.visitors],
-      ['전체 누적 페이지 조회', d.allTime?.pageviews],
-      ['최근 5분 활동 방문자', d.activeVisitors]
-    ].map(x => `<div class="metric"><small>${x[0]}</small><b>${fmt(x[1])}</b></div>`).join('');
+      metricBoth('오늘 방문자', todayH.visitors, todayB.visitors),
+      metricBoth('오늘 페이지 조회', todayH.pageviews, todayB.pageviews),
+      metricBoth('어제 방문자', ydayH.visitors, ydayB.visitors),
+      metricBoth(`최근 ${label} 방문자`, rangeH.visitors, rangeB.visitors),
+      metricBoth(`최근 ${label} 페이지 조회`, rangeH.pageviews, rangeB.pageviews),
+      metricBoth(`최근 ${label} 세션`, rangeH.sessions, rangeB.sessions),
+      metricBoth('전체 누적 방문자', allH.visitors, allB.visitors),
+      metricBoth('전체 누적 페이지 조회', allH.pageviews, allB.pageviews),
+      metricOne('최근 5분 활동 방문자(인간)', d.activeVisitors)
+    ].join('');
 
-    const bots = d.bots || {};
-    $('filterNote').textContent = `자동 접속(봇·크롤러·데이터센터)은 집계에서 뺐습니다 — 오늘 ${fmt(bots.today?.visitors)}명·${fmt(bots.today?.pageviews)}회, 최근 ${label} ${fmt(bots.range?.visitors)}명·${fmt(bots.range?.pageviews)}회 제외.`;
+    $('filterNote').textContent = `${label} 기준입니다. 인간 = 실제 사람 방문, 컴 = 봇·크롤러·데이터센터 자동 접속입니다. 두 수치를 같은 기간으로 나누어 표시합니다.`;
 
     renderTrend(d.trend);
     await loadTitleMap();

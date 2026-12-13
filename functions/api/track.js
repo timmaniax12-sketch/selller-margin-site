@@ -21,11 +21,10 @@ export async function onRequestPost({ request, env }) {
   const requestOrigin = new URL(request.url).origin;
   if (origin && origin !== requestOrigin) return Response.json({ ok:false }, { status:403 });
 
-  /* Store human visits only. Bots, crawlers and data-center traffic are not
-     written, so they never reach visitors, views, top pages or the view badge. */
-  if (botReason(request)) {
-    return Response.json({ ok:true, saved:0 }, { headers:{'Cache-Control':'no-store'} });
-  }
+  /* People (is_bot=0) and automated traffic (is_bot=1) are both stored. The admin
+     statistics screen shows the two side by side; the public view badge reads the
+     computer count only. */
+  const isBot = botReason(request) ? 1 : 0;
 
   let data;
   try { data = await request.json(); } catch { return Response.json({ ok:false }, { status:400 }); }
@@ -42,24 +41,25 @@ export async function onRequestPost({ request, env }) {
     const duration = Math.max(0, Math.min(60, Number(e.durationSeconds) || 0));
     if (e.type === 'pageview') viewPath = path;
     statements.push(env.DB.prepare(`INSERT INTO analytics_events
-      (event_type,path,title,category,query,target,referrer_host,device,country,region,visitor_id,session_id,duration_seconds)
-      VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)`).bind(
+      (event_type,path,title,category,query,target,referrer_host,device,country,region,visitor_id,session_id,duration_seconds,is_bot)
+      VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).bind(
         e.type, path, clean(e.title,250), clean(e.category,80), clean(e.query,160), clean(e.target,300),
         clean(e.referrerHost,120), e.device === 'mobile' ? 'mobile' : 'desktop',
-        clean(request.cf?.country || 'unknown',8), clean(request.cf?.region || '',80), visitor, session, duration
+        clean(request.cf?.country || 'unknown',8), clean(request.cf?.region || '',80), visitor, session, duration, isBot
       ));
   }
   if (statements.length) await env.DB.batch(statements);
   const response = { ok:true, saved:statements.length };
 
   /* The saved pageview is already in D1, so its cumulative count can go straight back
-     to the article page and the badge shows the number including this visit. */
+     to the article page and the badge shows the number including this visit.
+     The badge counts computer views only (is_bot=1), same as GET /api/views. */
   if (viewPath) {
     try {
       const variants = pathVariants(viewPath);
       const row = await env.DB
         .prepare(`SELECT COUNT(*) AS views FROM analytics_events
-                  WHERE event_type='pageview' AND is_bot=0 AND path IN (${variants.map(() => '?').join(',')})`)
+                  WHERE event_type='pageview' AND is_bot=1 AND path IN (${variants.map(() => '?').join(',')})`)
         .bind(...variants)
         .first();
       response.path = viewPath;

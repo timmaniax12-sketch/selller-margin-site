@@ -1,11 +1,12 @@
 const json = (data, status=200) => Response.json(data, { status, headers:{'Cache-Control':'no-store'} });
+const num = (v) => Number(v || 0);
 
-/* ── 기간 정의 ───────────────────────────────────────────────────────────────
-   1d  : 최근 24시간을 1시간 단위 24포인트
-   7d  : 최근 7일을 하루 단위 7포인트
-   30d : 최근 30일을 하루 단위 30포인트
-   6m  : 최근 26주를 7일 단위 26포인트
-   모든 구간 경계는 한국시간(KST, UTC+9) 기준으로 계산합니다. */
+/* ── Range definitions ───────────────────────────────────────────────────────
+   1d  : last 24 hours, 24 hourly points
+   7d  : last 7 days, 7 daily points
+   30d : last 30 days, 30 daily points
+   6m  : last 26 weeks, 26 weekly points
+   Every boundary is computed in Korea Standard Time (UTC+9). */
 const RANGE_DEFS = {
   '1d':  { days:1,   unit:'hour', count:24, label:'하루' },
   '7d':  { days:7,   unit:'day',  count:7,  label:'일주일' },
@@ -15,7 +16,7 @@ const RANGE_DEFS = {
 
 const KST_MS = 9 * 3600 * 1000;
 const pad2 = (n) => String(n).padStart(2, '0');
-const kst = (ms) => new Date(ms + KST_MS);           // UTC 게터 = KST 값
+const kst = (ms) => new Date(ms + KST_MS);           // UTC getters = KST values
 const kstDay = (ms) => {
   const d = kst(ms);
   return `${d.getUTCFullYear()}-${pad2(d.getUTCMonth() + 1)}-${pad2(d.getUTCDate())}`;
@@ -60,7 +61,7 @@ function buildBuckets(range) {
     return { def, buckets, keyExpr: "strftime('%Y-%m-%d', created_at, '+9 hours')" };
   }
 
-  /* week: 마지막 구간이 오늘까지 이어지도록 26주를 일요일 기준이 아닌 7일 묶음으로 자릅니다. */
+  /* week: cut 26 weeks into 7-day groups so the last group reaches today. */
   const first = todayStart - (def.count * 7 - 1) * 86400000;
   for (let i = 0; i < def.count; i++) {
     const from = first + i * 7 * 86400000;
@@ -89,9 +90,24 @@ function resolveRange(rangeParam, daysParam) {
   return '7d';
 }
 
+/* One row carries both counts, so people (is_bot=0) and computers (is_bot=1)
+   are read in a single pass. */
+const splitRow = (row, { sessions = false } = {}) => ({
+  human: {
+    pageviews: num(row?.h_pageviews),
+    visitors: num(row?.h_visitors),
+    ...(sessions ? { sessions: num(row?.h_sessions) } : {})
+  },
+  bot: {
+    pageviews: num(row?.b_pageviews),
+    visitors: num(row?.b_visitors),
+    ...(sessions ? { sessions: num(row?.b_sessions) } : {})
+  }
+});
+
 export async function onRequestGet({ request, env }) {
-  if (!env.DB) return json({ error:'D1 데이터베이스가 연결되지 않았습니다.' },503);
-  if (!env.ANALYTICS_ADMIN_TOKEN) return json({ error:'ANALYTICS_ADMIN_TOKEN 환경변수가 설정되지 않았습니다.' },503);
+  if (!env.DB) return json({ error:'Analytics database is not configured.' },503);
+  if (!env.ANALYTICS_ADMIN_TOKEN) return json({ error:'ANALYTICS_ADMIN_TOKEN is not set.' },503);
   const token = (request.headers.get('Authorization') || '').replace(/^Bearer\s+/i,'').trim();
   const adminToken = String(env.ANALYTICS_ADMIN_TOKEN).trim();
   if (token.length < 20 || token !== adminToken) {
@@ -104,21 +120,46 @@ export async function onRequestGet({ request, env }) {
   const days = def.days;
   const since = new Date(buckets[0].from).toISOString();
   const nowK = kst(Date.now());
-  const todaySince = new Date(Date.UTC(nowK.getUTCFullYear(), nowK.getUTCMonth(), nowK.getUTCDate()) - KST_MS).toISOString();
   const q = async (sql,...args) => (await env.DB.prepare(sql).bind(...args).all()).results || [];
 
-  const [totals, allTime, daily, topPages, searches, categories, devices, countries, regions, engagement, categoryBehavior, clickTargets, sources, calculatorUsage, trendRows, visitRows, botRange, botToday] = await Promise.all([
-    q(`SELECT COUNT(*) pageviews, COUNT(DISTINCT visitor_id) visitors, COUNT(DISTINCT session_id) sessions FROM analytics_events WHERE event_type='pageview' AND is_bot=0 AND created_at>=?`,since),
-    q(`SELECT COUNT(*) pageviews, COUNT(DISTINCT visitor_id) visitors FROM analytics_events WHERE event_type='pageview' AND is_bot=0`),
-    q(`SELECT strftime('%Y-%m-%d', created_at, '+9 hours') day, COUNT(*) pageviews, COUNT(DISTINCT visitor_id) visitors FROM analytics_events WHERE event_type='pageview' AND is_bot=0 AND created_at>=? GROUP BY day ORDER BY day`,since),
-    /* 인기 게시글: 같은 글의 주소 변형(/posts/x, /posts/x.html, /posts/x/, /posts/index.html)을
-       한 줄로 묶고, 화면에서는 path 열 대신 이벤트에 저장된 title을 씁니다. */
+  /* track.js stores people (is_bot=0) and automated traffic (is_bot=1) alike, so
+     every figure below is aggregated for both and shown side by side. */
+  const [rangeTotals, allTime, daily, topPages, searches, categories, devices, countries, regions, engagement, categoryBehavior, clickTargets, sources, calculatorUsage, trendRows, visitRows, active] = await Promise.all([
+    q(`SELECT
+         SUM(CASE is_bot WHEN 0 THEN 1 ELSE 0 END) h_pageviews,
+         COUNT(DISTINCT CASE WHEN is_bot=0 THEN visitor_id END) h_visitors,
+         COUNT(DISTINCT CASE WHEN is_bot=0 THEN session_id END) h_sessions,
+         SUM(CASE is_bot WHEN 1 THEN 1 ELSE 0 END) b_pageviews,
+         COUNT(DISTINCT CASE WHEN is_bot=1 THEN visitor_id END) b_visitors,
+         COUNT(DISTINCT CASE WHEN is_bot=1 THEN session_id END) b_sessions
+       FROM analytics_events WHERE event_type='pageview' AND created_at>=?`,since),
+    q(`SELECT
+         SUM(CASE is_bot WHEN 0 THEN 1 ELSE 0 END) h_pageviews,
+         COUNT(DISTINCT CASE WHEN is_bot=0 THEN visitor_id END) h_visitors,
+         SUM(CASE is_bot WHEN 1 THEN 1 ELSE 0 END) b_pageviews,
+         COUNT(DISTINCT CASE WHEN is_bot=1 THEN visitor_id END) b_visitors
+       FROM analytics_events WHERE event_type='pageview'`),
+    q(`SELECT strftime('%Y-%m-%d', created_at, '+9 hours') day,
+         SUM(CASE is_bot WHEN 0 THEN 1 ELSE 0 END) h_pageviews,
+         COUNT(DISTINCT CASE WHEN is_bot=0 THEN visitor_id END) h_visitors,
+         SUM(CASE is_bot WHEN 1 THEN 1 ELSE 0 END) b_pageviews,
+         COUNT(DISTINCT CASE WHEN is_bot=1 THEN visitor_id END) b_visitors
+       FROM analytics_events WHERE event_type='pageview' AND created_at>=? GROUP BY day ORDER BY day`,since),
+    /* Top guides: path variants (/posts/x, /posts/x.html, /posts/x/, /posts/x/index.html)
+       collapse into one row. Human and computer views are counted separately. */
     q(`SELECT COALESCE(NULLIF(CASE
          WHEN path IS NULL OR path='' OR path='/' OR path='/index.html' THEN '/'
          WHEN path LIKE '%/index.html' THEN rtrim(substr(path,1,length(path)-11),'/')
          WHEN path LIKE '%.html' THEN rtrim(substr(path,1,length(path)-5),'/')
          ELSE rtrim(path,'/')
-       END,''),'/') path, MAX(title) title, COUNT(*) views, COUNT(DISTINCT visitor_id) visitors, MAX(category) category FROM analytics_events WHERE event_type='pageview' AND is_bot=0 AND created_at>=? GROUP BY 1 ORDER BY views DESC LIMIT 10`,since),
+       END,''),'/') path, MAX(title) title,
+         COUNT(*) views,
+         SUM(CASE is_bot WHEN 0 THEN 1 ELSE 0 END) human_views,
+         SUM(CASE is_bot WHEN 1 THEN 1 ELSE 0 END) bot_views,
+         COUNT(DISTINCT CASE WHEN is_bot=0 THEN visitor_id END) human_visitors,
+         COUNT(DISTINCT CASE WHEN is_bot=1 THEN visitor_id END) bot_visitors,
+         COUNT(DISTINCT visitor_id) visitors, MAX(category) category
+       FROM analytics_events WHERE event_type='pageview' AND created_at>=? GROUP BY 1 ORDER BY views DESC LIMIT 10`,since),
     q(`SELECT query, COUNT(*) searches FROM analytics_events WHERE event_type='search' AND is_bot=0 AND query<>'' AND created_at>=? GROUP BY query ORDER BY searches DESC LIMIT 20`,since),
     q(`SELECT category, COUNT(*) views FROM analytics_events WHERE event_type='pageview' AND is_bot=0 AND category<>'' AND created_at>=? GROUP BY category ORDER BY views DESC`,since),
     q(`SELECT device, COUNT(*) views FROM analytics_events WHERE event_type='pageview' AND is_bot=0 AND created_at>=? GROUP BY device`,since),
@@ -129,24 +170,30 @@ export async function onRequestGet({ request, env }) {
     q(`SELECT target, COUNT(*) clicks, MAX(category) category FROM analytics_events WHERE event_type='click' AND is_bot=0 AND target<>'' AND created_at>=? GROUP BY target ORDER BY clicks DESC LIMIT 20`,since),
     q(`SELECT CASE WHEN referrer_host IS NULL OR referrer_host='' THEN '직접 방문' WHEN lower(referrer_host) LIKE '%google.%' THEN 'Google' WHEN lower(referrer_host) LIKE '%bing.%' THEN 'Bing' WHEN lower(referrer_host) LIKE '%duckduckgo.%' THEN 'DuckDuckGo' WHEN lower(referrer_host) LIKE '%yahoo.%' THEN 'Yahoo' WHEN lower(referrer_host) LIKE '%naver.%' THEN 'Naver' WHEN lower(referrer_host) LIKE '%chatgpt.%' OR lower(referrer_host) LIKE '%openai.%' THEN 'ChatGPT' WHEN lower(referrer_host) LIKE '%perplexity%' THEN 'Perplexity' WHEN lower(referrer_host) LIKE '%pinterest.%' THEN 'Pinterest' WHEN lower(referrer_host) LIKE '%facebook.%' THEN 'Facebook' WHEN lower(referrer_host) LIKE '%reddit.%' THEN 'Reddit' WHEN lower(referrer_host) LIKE '%x.com' OR lower(referrer_host) LIKE '%twitter.%' THEN 'X (Twitter)' ELSE referrer_host END source, COUNT(*) visits FROM analytics_events WHERE event_type='pageview' AND is_bot=0 AND created_at>=? GROUP BY source ORDER BY visits DESC LIMIT 20`,since),
     q(`SELECT target, COUNT(*) uses FROM analytics_events WHERE event_type='calculator' AND is_bot=0 AND created_at>=? GROUP BY target ORDER BY uses DESC LIMIT 15`,since),
+    /* Three chart lines: guide views (people) · calculator uses (people) · computer views (all pages) */
     q(`SELECT ${keyExpr} AS k,
-         SUM(CASE WHEN event_type='pageview' AND path LIKE '/posts/%' THEN 1 ELSE 0 END) blog,
-         SUM(CASE WHEN event_type='calculator' THEN 1 ELSE 0 END) calc
+         SUM(CASE WHEN is_bot=0 AND event_type='pageview' AND path LIKE '/posts/%' THEN 1 ELSE 0 END) blog_human,
+         SUM(CASE WHEN is_bot=1 AND event_type='pageview' AND path LIKE '/posts/%' THEN 1 ELSE 0 END) blog_bot,
+         SUM(CASE WHEN is_bot=0 AND event_type='calculator' THEN 1 ELSE 0 END) calc_human,
+         SUM(CASE WHEN is_bot=1 AND event_type='pageview' THEN 1 ELSE 0 END) bot_pageviews
        FROM analytics_events
-       WHERE is_bot=0 AND created_at>=? AND (event_type='calculator' OR (event_type='pageview' AND path LIKE '/posts/%'))
+       WHERE created_at>=? AND (event_type='calculator' OR event_type='pageview')
        GROUP BY k`,since),
-    q(`SELECT ${keyExpr} AS k, COUNT(*) pageviews, COUNT(DISTINCT visitor_id) visitors
-       FROM analytics_events WHERE event_type='pageview' AND is_bot=0 AND created_at>=? GROUP BY k`,since),
-    /* 화면에 '제외된 자동 접속'을 함께 보여 주기 위한 값 (사람 통계에는 넣지 않음) */
-    q(`SELECT COUNT(*) pageviews, COUNT(DISTINCT visitor_id) visitors FROM analytics_events WHERE event_type='pageview' AND is_bot=1 AND created_at>=?`,since),
-    q(`SELECT COUNT(*) pageviews, COUNT(DISTINCT visitor_id) visitors FROM analytics_events WHERE event_type='pageview' AND is_bot=1 AND created_at>=?`,todaySince)
+    q(`SELECT ${keyExpr} AS k,
+         SUM(CASE is_bot WHEN 0 THEN 1 ELSE 0 END) h_pageviews,
+         COUNT(DISTINCT CASE WHEN is_bot=0 THEN visitor_id END) h_visitors,
+         SUM(CASE is_bot WHEN 1 THEN 1 ELSE 0 END) b_pageviews,
+         COUNT(DISTINCT CASE WHEN is_bot=1 THEN visitor_id END) b_visitors
+       FROM analytics_events WHERE event_type='pageview' AND created_at>=? GROUP BY k`,since),
+    q(`SELECT COUNT(DISTINCT visitor_id) active FROM analytics_events WHERE is_bot=0 AND created_at>=?`,new Date(Date.now()-5*60000).toISOString())
   ]);
 
-  /* ── 선 그래프용 시계열: 버킷을 먼저 만들고 D1 집계값을 채웁니다. ────────── */
+  /* ── Chart time series: build the buckets first, then fill D1 aggregates. ─── */
   const points = buckets.map((b) => ({
     key: b.key, label: b.label, detail: b.detail,
     from: new Date(b.from).toISOString(), to: new Date(b.to).toISOString(),
-    blogViews: 0, calculatorUses: 0, visitors: 0, pageviews: 0
+    blogViews: 0, blogBotViews: 0, calculatorUses: 0, botViews: 0,
+    visitors: 0, visitorsBot: 0, pageviews: 0, pageviewsBot: 0
   }));
   const indexOf = new Map(buckets.map((b, i) => [b.key, i]));
   const bucketIndex = (k) => {
@@ -160,20 +207,27 @@ export async function onRequestGet({ request, env }) {
   for (const row of trendRows) {
     const i = bucketIndex(row.k);
     if (i < 0) continue;
-    points[i].blogViews += Number(row.blog) || 0;
-    points[i].calculatorUses += Number(row.calc) || 0;
+    points[i].blogViews += num(row.blog_human);
+    points[i].blogBotViews += num(row.blog_bot);
+    points[i].calculatorUses += num(row.calc_human);
+    points[i].botViews += num(row.bot_pageviews);
   }
   for (const row of visitRows) {
     const i = bucketIndex(row.k);
     if (i < 0) continue;
-    points[i].pageviews += Number(row.pageviews) || 0;
-    points[i].visitors += Number(row.visitors) || 0;
+    points[i].pageviews += num(row.h_pageviews);
+    points[i].visitors += num(row.h_visitors);
+    points[i].pageviewsBot += num(row.b_pageviews);
+    points[i].visitorsBot += num(row.b_visitors);
   }
-  /* 주별 구간의 방문자 합은 하루 단위 순방문자를 더한 값이라 중복되므로 값만 두고 표시하지 않습니다. */
-  if (def.unit === 'week') points.forEach((p) => { p.visitors = null; });
+  /* Weekly visitor sums would double-count unique visitors, so the tooltip skips them. */
+  if (def.unit === 'week') points.forEach((p) => { p.visitors = null; p.visitorsBot = null; });
 
   const blogViews = points.reduce((s, p) => s + p.blogViews, 0);
+  const blogBotViews = points.reduce((s, p) => s + p.blogBotViews, 0);
   const calculatorUses = points.reduce((s, p) => s + p.calculatorUses, 0);
+  const botPageviews = points.reduce((s, p) => s + p.botViews, 0);
+  const rangeSplit = splitRow(rangeTotals[0], { sessions: true });
   const trend = {
     range,
     label: def.label,
@@ -184,9 +238,13 @@ export async function onRequestGet({ request, env }) {
     points,
     totals: {
       blogViews,
+      blogBotViews,
+      blogViewsBot: blogBotViews,
       calculatorUses,
-      pageviews: Number(totals[0]?.pageviews || 0),
-      visitors: Number(totals[0]?.visitors || 0),
+      botViews: botPageviews,
+      pageviews: rangeSplit.human.pageviews,
+      visitors: rangeSplit.human.visitors,
+      sessions: rangeSplit.human.sessions,
       averageBlogViews: Math.round(blogViews / points.length),
       averageCalculatorUses: Math.round(calculatorUses / points.length)
     }
@@ -194,11 +252,12 @@ export async function onRequestGet({ request, env }) {
 
   const today = kstDay(Date.now());
   const yesterday = kstDay(Date.now() - 86400000);
-  const todayRow = daily.find(x=>x.day===today) || {pageviews:0,visitors:0};
-  const yesterdayRow = daily.find(x=>x.day===yesterday) || {pageviews:0,visitors:0};
-  const active = await q(`SELECT COUNT(DISTINCT visitor_id) active FROM analytics_events WHERE is_bot=0 AND created_at>=?`,new Date(Date.now()-5*60000).toISOString());
-  const recommendations = [];
+  const splitOfDay = (row, day) => ({ day, ...splitRow(row) });
+  const todayRow = splitOfDay(daily.find(x=>x.day===today), today);
+  const yesterdayRow = splitOfDay(daily.find(x=>x.day===yesterday), yesterday);
+
   const fallbackCategory = categoryBehavior.slice().sort((a,b)=>(b.clicks+b.views*0.25+b.active_seconds/60)-(a.clicks+a.views*0.25+a.active_seconds/60))[0]?.category || 'Calculators';
+  const recommendations = [];
   for (const s of searches.slice(0,5)) {
     const related = categoryBehavior.slice().sort((a,b)=>(b.clicks+b.views*0.25+b.active_seconds/60)-(a.clicks+a.views*0.25+a.active_seconds/60))[0];
     recommendations.push({ title:`Readers searching “${s.query}” — a dedicated walkthrough guide`, category:related?.category||fallbackCategory, reason:`사이트 내부 검색 ${s.searches}회. 클릭·활성 체류시간이 높은 ${related?.category||fallbackCategory} 분야와 연결해 단계별 절차·조건·체크리스트를 보완하세요.` });
@@ -208,6 +267,27 @@ export async function onRequestGet({ request, env }) {
     if (!recommendations.some(r=>r.category===c.category)) recommendations.push({ title:`${c.category} — step-by-step comparison and checklist content`, category:c.category, reason:`조회 ${c.views}회, 클릭 ${c.clicks}회, 측정된 활성 체류시간 ${Math.round(c.active_seconds/60)}분(페이지 조회당 약 ${avg}초). 관심이 확인된 주제를 더 깊게 다루는 후속 글을 검토하세요.` });
   }
   const activeSeconds = Number(engagement[0]?.active_seconds||0);
-  const avgActiveSeconds = Number(totals[0]?.pageviews||0) ? Math.round(activeSeconds/Number(totals[0].pageviews)) : 0;
-  return json({ days, range, rangeLabel:def.label, trend, totals:totals[0]||{}, allTime:allTime[0]||{}, bots:{ range:botRange[0]||{pageviews:0,visitors:0}, today:botToday[0]||{pageviews:0,visitors:0} }, sources, avgActiveSeconds, calculatorUsage, today:todayRow, yesterday:yesterdayRow, activeVisitors:active[0]?.active||0, daily, topPages, searches, categories, devices, countries, regions, engagement:engagement[0]||{}, categoryBehavior, clickTargets, recommendations:recommendations.slice(0,8) });
+  const avgActiveSeconds = rangeSplit.human.pageviews ? Math.round(activeSeconds/rangeSplit.human.pageviews) : 0;
+
+  const totals = {
+    ...rangeSplit,
+    human: { ...rangeSplit.human, blogViews },
+    bot: { ...rangeSplit.bot, blogViews: blogBotViews }
+  };
+  const allTimeSplit = splitRow(allTime[0]);
+
+  return json({
+    days, range, rangeLabel:def.label, trend,
+    totals,
+    allTime: allTimeSplit,
+    today: todayRow,
+    yesterday: yesterdayRow,
+    activeVisitors: active[0]?.active||0,
+    daily: daily.map(row => splitOfDay(row, row.day)),
+    topPages,
+    sources, avgActiveSeconds, calculatorUsage,
+    searches, categories, devices, countries, regions,
+    engagement:engagement[0]||{}, categoryBehavior, clickTargets,
+    recommendations:recommendations.slice(0,8)
+  });
 }

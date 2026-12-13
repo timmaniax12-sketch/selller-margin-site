@@ -3,7 +3,11 @@
 
    Cumulative (all-time) pageviews per path, read from the same D1 events table that
    /api/track writes. Paths are normalized so /posts/x, /posts/x.html and /posts/x/
-   are counted as one page. Read-only and public: it exposes only view totals. */
+   are counted as one page. Read-only and public: it exposes only view totals.
+
+   The public badge shows the computer count only (is_bot=1, automated visits and
+   reads). The admin statistics screen shows people (is_bot=0) and computers
+   (is_bot=1) side by side. */
 
 const json = (data, status = 200) =>
   Response.json(data, { status, headers: { 'Cache-Control': 'no-store' } });
@@ -30,7 +34,7 @@ export async function onRequestGet({ request, env }) {
     const row = await env.DB
       .prepare(
         `SELECT COUNT(*) AS views FROM analytics_events
-         WHERE event_type='pageview' AND is_bot=0 AND path IN (${variants.map(() => '?').join(',')})`
+         WHERE event_type='pageview' AND is_bot=1 AND path IN (${variants.map(() => '?').join(',')})`
       )
       .bind(...variants)
       .first();
@@ -40,7 +44,7 @@ export async function onRequestGet({ request, env }) {
   const { results } = await env.DB
     .prepare(
       `SELECT path, COUNT(*) AS views FROM analytics_events
-       WHERE event_type='pageview' AND is_bot=0 GROUP BY path`
+       WHERE event_type='pageview' AND is_bot=1 GROUP BY path`
     )
     .all();
 
