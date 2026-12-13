@@ -30,7 +30,7 @@ export async function onRequestGet({ request, env }) {
     const row = await env.DB
       .prepare(
         `SELECT COUNT(*) AS views FROM analytics_events
-         WHERE event_type='pageview' AND path IN (${variants.map(() => '?').join(',')})`
+         WHERE event_type='pageview' AND is_bot=0 AND path IN (${variants.map(() => '?').join(',')})`
       )
       .bind(...variants)
       .first();
@@ -40,7 +40,7 @@ export async function onRequestGet({ request, env }) {
   const { results } = await env.DB
     .prepare(
       `SELECT path, COUNT(*) AS views FROM analytics_events
-       WHERE event_type='pageview' GROUP BY path`
+       WHERE event_type='pageview' AND is_bot=0 GROUP BY path`
     )
     .all();
 

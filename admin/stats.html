@@ -73,7 +73,8 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 <main class="wrap">
   <a href="/">← FeeAndNet 홈으로</a>
   <h1>방문자 통계</h1>
-  <p class="muted">FeeAndNet이 직접 수집한 익명 통계입니다. 검색엔진(구글·Bing)·애드센스 데이터의 전체를 대신하지 않습니다.</p>
+  <p class="muted">FeeAndNet이 직접 수집한 익명 통계입니다. 봇·크롤러·데이터센터 접속은 자동으로 제외하고 <b>사람 방문자</b>만 셉니다.</p>
+  <p class="muted" id="filterNote">검색엔진(구글·Bing)·애드센스 데이터의 전체를 대신하지 않습니다.</p>
 
   <section class="card">
     <div class="row">
@@ -428,6 +429,9 @@ async function load(range) {
       ['전체 누적 페이지 조회', d.allTime?.pageviews],
       ['최근 5분 활동 방문자', d.activeVisitors]
     ].map(x => `<div class="metric"><small>${x[0]}</small><b>${fmt(x[1])}</b></div>`).join('');
+
+    const bots = d.bots || {};
+    $('filterNote').textContent = `자동 접속(봇·크롤러·데이터센터)은 집계에서 뺐습니다 — 오늘 ${fmt(bots.today?.visitors)}명·${fmt(bots.today?.pageviews)}회, 최근 ${label} ${fmt(bots.range?.visitors)}명·${fmt(bots.range?.pageviews)}회 제외.`;
 
     renderTrend(d.trend);
     await loadTitleMap();

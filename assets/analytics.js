@@ -13,6 +13,18 @@
 
   if (location.pathname.startsWith('/admin')) return;
 
+  /* Automated / headless browsers never take part in the numbers. */
+  const automatedBrowser = (() => {
+    try {
+      if (navigator.webdriver === true) return true;
+      if (/HeadlessChrome|PhantomJS|SlimerJS|Playwright|Puppeteer|Selenium/i.test(navigator.userAgent || '')) return true;
+      if (window.callPhantom || window._phantom || window.__nightmare) return true;
+      if (document.documentElement && document.documentElement.getAttribute('webdriver')) return true;
+    } catch {}
+    return false;
+  })();
+  if (automatedBrowser) return;
+
   /* ---------- cumulative view counter (public, read-only) ----------
      Runs for every reader, including the owner preview and visitors with DNT/GPC on:
      it only reads a total. It never stores anything. */

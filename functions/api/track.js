@@ -1,3 +1,5 @@
+import { botReason } from '../_shared/human-visitors.js';
+
 const allowedTypes = new Set(['pageview','click','search','heartbeat','calculator']);
 const clean = (v, max=300) => String(v ?? '').replace(/[<>]/g, '').slice(0,max);
 
@@ -18,6 +20,13 @@ export async function onRequestPost({ request, env }) {
   const origin = request.headers.get('Origin');
   const requestOrigin = new URL(request.url).origin;
   if (origin && origin !== requestOrigin) return Response.json({ ok:false }, { status:403 });
+
+  /* Store human visits only. Bots, crawlers and data-center traffic are not
+     written, so they never reach visitors, views, top pages or the view badge. */
+  if (botReason(request)) {
+    return Response.json({ ok:true, saved:0 }, { headers:{'Cache-Control':'no-store'} });
+  }
+
   let data;
   try { data = await request.json(); } catch { return Response.json({ ok:false }, { status:400 }); }
   const items = Array.isArray(data.events) ? data.events.slice(0,20) : [data];
@@ -50,7 +59,7 @@ export async function onRequestPost({ request, env }) {
       const variants = pathVariants(viewPath);
       const row = await env.DB
         .prepare(`SELECT COUNT(*) AS views FROM analytics_events
-                  WHERE event_type='pageview' AND path IN (${variants.map(() => '?').join(',')})`)
+                  WHERE event_type='pageview' AND is_bot=0 AND path IN (${variants.map(() => '?').join(',')})`)
         .bind(...variants)
         .first();
       response.path = viewPath;

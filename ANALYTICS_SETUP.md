@@ -7,6 +7,8 @@
 | 파일 | 역할 |
 | --- | --- |
 | `migrations/0001_analytics.sql` | D1 테이블·인덱스 정의 |
+| `migrations/0002_is_bot.sql` | 사람 방문자 전용 집계용 `is_bot` 컬럼 |
+| `functions/_shared/human-visitors.js` | 봇·크롤러·데이터센터 요청 판별기(수집 시점) |
 | `functions/api/track.js` | `POST /api/track` — 익명 이벤트 저장(같은 오리진만 허용, `/admin` 경로 제외). 저장 후 그 경로의 누적 조회수를 `views`로 함께 반환 |
 | `functions/api/views.js` | `GET /api/views?path=/posts/{slug}` — 해당 글의 누적 조회수 `{path, views}` / `GET /api/views` — 전체 경로 맵 `{total, views{}}` (공개·읽기 전용) |
 | `functions/api/admin/analytics.js` | `GET /api/admin/analytics?range=1d|7d|30d|6m` — Bearer `ANALYTICS_ADMIN_TOKEN` 필요. `trend`에 기간별 시계열(블로그 글 조회·계산기 사용)을 함께 반환 |
@@ -46,7 +48,7 @@
 
 ## Cloudflare 설정
 
-1. **D1**: Workers & Pages > D1 SQL Database > `feeandnet-analytics` 생성 → Console에서 `migrations/0001_analytics.sql` 실행.
+1. **D1**: Workers & Pages > D1 SQL Database > `feeandnet-analytics` 생성 → Console에서 `migrations/0001_analytics.sql` → `migrations/0002_is_bot.sql` 순서로 실행.
 2. **Pages 프로젝트**: GitHub `timmaniax12-sketch/selller-margin-site`, 브랜치 `main`, 프레임워크 없음, 빌드 출력 디렉터리 `.`(루트).
 3. **D1 바인딩**: Settings > Functions > D1 database bindings → 변수명 `DB` → `feeandnet-analytics`.
 4. **Secret**: Settings > Variables and Secrets → `ANALYTICS_ADMIN_TOKEN`(32자 이상 임의 값, Secret).
@@ -57,3 +59,29 @@
 
 - `curl -s -o /dev/null -w '%{http_code}\n' https://feeandnet.com/api/track -X POST -H 'Content-Type: application/json' -d '{}'` → 200/403/400 계열이면 함수가 살아 있음(503은 D1 미연결).
 - `curl -s https://feeandnet.com/api/admin/analytics` → 401이면 정상(토큰 없음).
+
+## 사람 방문자 필터 (`is_bot`)
+
+AdSense revenue comes from people, so both the collection and the reporting side keep automated traffic out.
+
+**1) At collection — bots are not stored at all**
+- `functions/_shared/human-visitors.js` decides whether each request is a person; `functions/api/track.js` returns `{ok:true, saved:0}` without writing to D1 for anything automated.
+- Signals: crawler/script/headless User-Agent (Googlebot, Bingbot, AhrefsBot, SemrushBot, GPTBot, ClaudeBot, OAI-SearchBot, PerplexityBot, Bytespider, Yandex, Baiduspider, DuckDuckBot, Applebot, facebookexternalhit, Naver Yeti, curl, wget, python, HeadlessChrome, Playwright, Puppeteer, Selenium, Lighthouse, uptime monitors…), a missing `Accept-Language` header, Cloudflare `request.cf.asn`/`asOrganization` (AWS, GCP, Azure, Oracle, DigitalOcean, Hetzner, OVH, Vultr, Alibaba, Tencent, Huawei, Fastly, Leaseweb, Contabo, ColoCrossing…), and Cloudflare `request.cf.city` inside cloud-region towns (Ashburn, Council Bluffs, Boardman, The Dalles, Prineville, Forest City, Lenoir, Boydton, Altoona, Moncks Corner, Quincy, Moses Lake…).
+- **Never blocked on purpose**: consumer ISPs worldwide (SK Broadband, KT, LG U+, and every home/mobile carrier), Cloudflare WARP (AS13335), Apple iCloud Private Relay (AS20940), AS15169 which includes Google Fiber, and Naver's in-app browser (its UA contains `NAVER`).
+- `assets/analytics.js` also stops sending anything when `navigator.webdriver` is true or the UA says HeadlessChrome/Playwright/Puppeteer.
+
+**2) At read time — historical rows are filtered too**
+- `migrations/0002_is_bot.sql` adds `analytics_events.is_bot` (default 0).
+- `/api/admin/analytics` and `/api/views` (the `👁 N views` badge) only count rows with `is_bot = 0`, so today's numbers already exclude bots.
+- Historical rows have no stored UA, so the past is judged by **behaviour**: a visitor with no heartbeat (15 s+ on page), click, calculator or search event is a crawler that opened the page and dropped it. Run this once in the D1 Console:
+
+```sql
+UPDATE analytics_events SET is_bot = 1
+WHERE visitor_id IN (
+  SELECT visitor_id FROM analytics_events
+  GROUP BY visitor_id
+  HAVING SUM(CASE WHEN event_type IN ('heartbeat','click','calculator','search') THEN 1 ELSE 0 END) = 0
+);
+```
+
+- The admin screen shows how many automated visits were excluded (`자동 접속 … 제외`) without adding them to the people numbers.
