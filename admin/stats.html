@@ -37,7 +37,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .pill{display:inline-block;background:#eef6f1;color:var(--green-dk);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600}
 .page-title{display:block;font-weight:700;color:var(--green-dk);text-decoration:none;line-height:1.4}
 .page-title:hover{text-decoration:underline}
-.page-path{display:block;color:var(--muted);font-size:12px;margin-top:2px;word-break:break-all}
+.page-path{display:block;color:var(--muted);font-size:12px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* 기간 탭 + 선 그래프 */
 .trend-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
@@ -173,6 +173,12 @@ let titleMapReady = false;
 
 const cleanTitle = value => String(value || '').replace(SITE_SUFFIX, '').trim();
 
+/* 주소는 사람이 읽을 수 있게 풀어서 한 줄로 보여 줍니다. */
+const prettyPath = value => {
+  const raw = String(value || '/');
+  try { return decodeURIComponent(raw); } catch { return raw; }
+};
+
 function pathKey(value) {
   let p = String(value || '/').split('#')[0].split('?')[0];
   if (!p.startsWith('/')) p = '/' + p;
@@ -223,8 +229,8 @@ function topTable(rows) {
       const key = pathKey(href);
       const label = titleFor(r);
       return '<tr>' +
-        `<td><a class="page-title" href="${esc(href)}" target="_blank" rel="noopener">${esc(label || key)}</a>` +
-        `<span class="page-path">${esc(key)}</span></td>` +
+        `<td><a class="page-title" href="${esc(href)}" target="_blank" rel="noopener" title="${esc(key)}">${esc(label || key)}</a>` +
+        `<span class="page-path" title="${esc(key)}">${esc(prettyPath(key))}</span></td>` +
         `<td>${esc(r.category || '')}</td>` +
         `<td class="num">${fmt(r.views)}</td>` +
         `<td class="num">${fmt(r.visitors)}</td>` +
