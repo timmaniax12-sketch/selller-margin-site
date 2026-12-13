@@ -392,6 +392,27 @@ input[type="range"] { width: 100%; accent-color: var(--emerald); height: 22px; }
 .post-card p { margin: 0; color: var(--slate); font-size: 0.9rem; }
 .post-card .meta { font-size: 0.78rem; color: var(--slate-400); margin-top: 4px; }
 
+/* Topic tags at the foot of an article */
+.post-tags {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 7px;
+  margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--line);
+  line-height: 1.7; font-size: 0.82rem;
+  overflow-wrap: anywhere; word-break: break-word;
+}
+.post-tags-label {
+  margin-right: 4px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--slate-400);
+}
+.tag-chip {
+  display: inline-block; max-width: 100%; padding: 4px 9px; border-radius: 999px;
+  background: var(--soft-2); color: var(--slate); font-size: 0.78rem; line-height: 1.5;
+  overflow-wrap: anywhere; white-space: normal;
+}
+@media (max-width: 640px) {
+  .post-tags { gap: 6px; font-size: 0.8rem; }
+  .tag-chip { font-size: 0.75rem; padding: 3px 8px; }
+}
+
 /* ---------- Guide hub (posts/index.html) ---------- */
 
 .visually-hidden {
