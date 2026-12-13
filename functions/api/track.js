@@ -1,5 +1,18 @@
 const allowedTypes = new Set(['pageview','click','search','heartbeat','calculator']);
 const clean = (v, max=300) => String(v ?? '').replace(/[<>]/g, '').slice(0,max);
+
+/* Canonical path, so /posts/x, /posts/x.html, /posts/x/ and /posts/x/index.html
+   all land on one key and the cumulative view count cannot split across variants. */
+const normalizePath = (raw) => {
+  let p = String(raw || '/').split('#')[0].split('?')[0];
+  if (!p.startsWith('/')) p = '/' + p;
+  p = p.replace(/\/index\.html?$/i, '/').replace(/\.html?$/i, '');
+  if (p.length > 1) p = p.replace(/\/+$/, '');
+  return p || '/';
+};
+const pathVariants = (p) =>
+  p === '/' ? ['/', '/index.html'] : [p, `${p}.html`, `${p}/`, `${p}/index.html`];
+
 export async function onRequestPost({ request, env }) {
   if (!env.DB) return Response.json({ ok:false, error:'Analytics database is not configured.' }, { status:503 });
   const origin = request.headers.get('Origin');
@@ -9,14 +22,16 @@ export async function onRequestPost({ request, env }) {
   try { data = await request.json(); } catch { return Response.json({ ok:false }, { status:400 }); }
   const items = Array.isArray(data.events) ? data.events.slice(0,20) : [data];
   const statements = [];
+  let viewPath = null;
   for (const e of items) {
     if (!allowedTypes.has(e.type)) continue;
-    const path = clean(e.path || '/', 500);
+    const path = normalizePath(clean(e.path || '/', 500));
     if (!path.startsWith('/') || path.startsWith('/admin')) continue;
     const visitor = clean(e.visitorId, 80);
     const session = clean(e.sessionId, 80);
     if (!/^[a-zA-Z0-9_-]{12,80}$/.test(visitor) || !/^[a-zA-Z0-9_-]{12,80}$/.test(session)) continue;
     const duration = Math.max(0, Math.min(60, Number(e.durationSeconds) || 0));
+    if (e.type === 'pageview') viewPath = path;
     statements.push(env.DB.prepare(`INSERT INTO analytics_events
       (event_type,path,title,category,query,target,referrer_host,device,country,region,visitor_id,session_id,duration_seconds)
       VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)`).bind(
@@ -26,5 +41,21 @@ export async function onRequestPost({ request, env }) {
       ));
   }
   if (statements.length) await env.DB.batch(statements);
-  return Response.json({ ok:true, saved:statements.length }, { headers:{'Cache-Control':'no-store'} });
+  const response = { ok:true, saved:statements.length };
+
+  /* The saved pageview is already in D1, so its cumulative count can go straight back
+     to the article page and the badge shows the number including this visit. */
+  if (viewPath) {
+    try {
+      const variants = pathVariants(viewPath);
+      const row = await env.DB
+        .prepare(`SELECT COUNT(*) AS views FROM analytics_events
+                  WHERE event_type='pageview' AND path IN (${variants.map(() => '?').join(',')})`)
+        .bind(...variants)
+        .first();
+      response.path = viewPath;
+      response.views = Number(row?.views) || 0;
+    } catch {}
+  }
+  return Response.json(response, { headers:{'Cache-Control':'no-store'} });
 }

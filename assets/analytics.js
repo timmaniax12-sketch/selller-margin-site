@@ -13,6 +13,76 @@
 
   if (location.pathname.startsWith('/admin')) return;
 
+  /* ---------- cumulative view counter (public, read-only) ----------
+     Runs for every reader, including the owner preview and visitors with DNT/GPC on:
+     it only reads a total. It never stores anything. */
+  const normalizePath = (raw) => {
+    let p = String(raw || '/').split('#')[0].split('?')[0];
+    if (!p.startsWith('/')) p = '/' + p;
+    p = p.replace(/\/index\.html?$/i, '/').replace(/\.html?$/i, '');
+    if (p.length > 1) p = p.replace(/\/+$/, '');
+    return p || '/';
+  };
+  const pagePath = normalizePath(location.pathname);
+  const isArticle = /^\/posts\/[^/]+$/.test(pagePath);
+  const viewLabel = (n) => `${Number(n).toLocaleString('en-US')} ${Number(n) === 1 ? 'view' : 'views'}`;
+  const EYE_ICON = '<svg class="view-count-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+  let viewsSeen = -1;
+  let applyViews = null;
+
+  const mountArticleViews = () => {
+    const meta = document.querySelector('.page-head .meta');
+    if (!meta || meta.querySelector('.view-count')) return;
+    const badge = document.createElement('span');
+    badge.className = 'view-count';
+    badge.innerHTML = `${EYE_ICON}<span class="view-count-num">–</span>`;
+    meta.appendChild(document.createTextNode(' · '));
+    meta.appendChild(badge);
+    const num = badge.querySelector('.view-count-num');
+    applyViews = (value) => {
+      const n = Number(value);
+      if (!Number.isFinite(n) || n < 0 || n < viewsSeen) return;
+      viewsSeen = n;
+      num.textContent = viewLabel(n);
+      badge.title = `${viewLabel(n)} on this guide`;
+    };
+  };
+
+  const mountCardViews = () => {
+    const cards = document.querySelectorAll('a.post-card[href]');
+    if (!cards.length) return;
+    fetch('/api/views', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        const map = data && data.views;
+        if (!map) return;
+        cards.forEach((card) => {
+          let key;
+          try { key = normalizePath(new URL(card.getAttribute('href'), location.origin).pathname); } catch { return; }
+          const n = Number(map[key]);
+          if (!Number.isFinite(n) || n <= 0) return;
+          const meta = card.querySelector('.meta');
+          if (!meta || meta.querySelector('.view-count')) return;
+          const badge = document.createElement('span');
+          badge.className = 'view-count';
+          badge.innerHTML = `${EYE_ICON}<span class="view-count-num">${viewLabel(n)}</span>`;
+          meta.appendChild(document.createTextNode(' · '));
+          meta.appendChild(badge);
+        });
+      })
+      .catch(() => {});
+  };
+
+  if (isArticle) {
+    mountArticleViews();
+    fetch(`/api/views?path=${encodeURIComponent(pagePath)}`, { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => { if (data && typeof data.views === 'number') applyViews?.(data.views); })
+      .catch(() => {});
+  } else {
+    mountCardViews();
+  }
+
   const excluded = (() => {
     try { return localStorage.getItem(EXCLUDE_KEY) === 'yes'; } catch { return false; }
   })();
@@ -62,17 +132,21 @@
       referrerHost
     });
     if (beacon && navigator.sendBeacon) {
-      try { navigator.sendBeacon('/api/track', new Blob([body], { type: 'application/json' })); return; } catch {}
+      try { navigator.sendBeacon('/api/track', new Blob([body], { type: 'application/json' })); return Promise.resolve(null); } catch {}
     }
-    fetch('/api/track', {
+    return fetch('/api/track', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body,
       keepalive: true
-    }).catch(() => {});
+    }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   };
 
-  send({ type: 'pageview' });
+  /* The pageview response carries the cumulative count of this path, written after this
+     visit was stored, so the badge shows the number including the reader's own view. */
+  send({ type: 'pageview' }).then((res) => {
+    if (res && typeof res.views === 'number') applyViews?.(res.views);
+  }).catch(() => {});
 
   const tick = () => {
     const now = Date.now();
