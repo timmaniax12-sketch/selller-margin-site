@@ -35,6 +35,9 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .reco{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:#fbfdfb}
 .reco b{display:block;margin-bottom:4px}
 .pill{display:inline-block;background:#eef6f1;color:var(--green-dk);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600}
+.page-title{display:block;font-weight:700;color:var(--green-dk);text-decoration:none;line-height:1.4}
+.page-title:hover{text-decoration:underline}
+.page-path{display:block;color:var(--muted);font-size:12px;margin-top:2px;word-break:break-all}
 
 /* 기간 탭 + 선 그래프 */
 .trend-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
@@ -150,6 +153,84 @@ const fmt = n => Number(n || 0).toLocaleString('ko-KR');
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const state = { token: '', range: '7d' };
 const COLORS = { blog: '#059669', calc: '#d97706' };
+
+/* ── 인기 게시글 제목 표시 ──────────────────────────────────────────────
+   가이드 허브(/posts/)의 글 카드(h3)에서 경로→제목 맵을 읽어 옵니다.
+   글을 새로 올리면 허브에 카드를 함께 추가하므로, 따로 손대지 않아도
+   새 글까지 URL 대신 글 제목으로 보입니다. 맵에 없는 경로는 통계에 저장된
+   document.title로 대신합니다. */
+const SITE_SUFFIX = /\s*[|·—–-]\s*FeeAndNet\s*$/i;
+const STATIC_LABELS = {
+  '/': '홈 · 계산기 5종',
+  '/posts': '가이드 전체 목록',
+  '/about': '사이트 소개',
+  '/privacy': '개인정보처리방침',
+  '/terms': '이용약관',
+  '/contact': '문의하기'
+};
+let titleMap = {};
+let titleMapReady = false;
+
+const cleanTitle = value => String(value || '').replace(SITE_SUFFIX, '').trim();
+
+function pathKey(value) {
+  let p = String(value || '/').split('#')[0].split('?')[0];
+  if (!p.startsWith('/')) p = '/' + p;
+  p = p.replace(/\/index\.html?$/i, '/').replace(/\.html?$/i, '');
+  if (p.length > 1) p = p.replace(/\/+$/, '');
+  return p || '/';
+}
+
+function loadTitleMap() {
+  if (titleMapReady) return Promise.resolve(titleMap);
+  titleMapReady = true;
+  return fetch('/posts/', { cache: 'no-store' })
+    .then(r => (r.ok ? r.text() : ''))
+    .then(html => {
+      if (!html) return titleMap;
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const map = {};
+      doc.querySelectorAll('a.post-card[href]').forEach(card => {
+        const href = card.getAttribute('href') || '';
+        if (!/^\/posts\/[^/?#]+$/.test(href)) return;
+        const title = ((card.querySelector('h3') || {}).textContent || '').trim();
+        if (title) map[pathKey(href)] = title;
+      });
+      if (Object.keys(map).length) titleMap = map;
+      return titleMap;
+    })
+    .catch(() => titleMap);
+}
+
+/* 경로 → 글 제목. ①가이드 허브 카드 ②기본 페이지 이름 ③통계에 저장된 제목 ④경로 순서로 고릅니다. */
+function titleFor(row) {
+  const key = pathKey(row && row.path);
+  const map = titleMap || {};
+  const has = k => Object.prototype.hasOwnProperty.call(map, k);
+  let found = '';
+  if (has(key)) found = map[key];
+  if (!found) {
+    try { const dec = decodeURIComponent(key); if (has(dec)) found = map[dec]; } catch {}
+  }
+  return found || STATIC_LABELS[key] || cleanTitle(row && row.title) || '';
+}
+
+function topTable(rows) {
+  if (!rows || !rows.length) return '<p class="muted">아직 데이터가 없습니다.</p>';
+  return '<div style="overflow:auto"><table><thead><tr><th>게시글</th><th>카테고리</th><th class="num">조회</th><th class="num">방문자</th></tr></thead><tbody>' +
+    rows.map(r => {
+      const href = r.path || '/';
+      const key = pathKey(href);
+      const label = titleFor(r);
+      return '<tr>' +
+        `<td><a class="page-title" href="${esc(href)}" target="_blank" rel="noopener">${esc(label || key)}</a>` +
+        `<span class="page-path">${esc(key)}</span></td>` +
+        `<td>${esc(r.category || '')}</td>` +
+        `<td class="num">${fmt(r.views)}</td>` +
+        `<td class="num">${fmt(r.visitors)}</td>` +
+        '</tr>';
+    }).join('') + '</tbody></table></div>';
+}
 
 function table(rows, cols) {
   if (!rows || !rows.length) return '<p class="muted">아직 데이터가 없습니다.</p>';
@@ -343,9 +424,10 @@ async function load(range) {
     ].map(x => `<div class="metric"><small>${x[0]}</small><b>${fmt(x[1])}</b></div>`).join('');
 
     renderTrend(d.trend);
+    await loadTitleMap();
     $('sources').innerHTML = table(d.sources, [['source', '유입 경로'], ['visits', '방문', 'num']]);
     $('devices').innerHTML = table(d.devices, [['device', '기기'], ['views', '조회', 'num']]);
-    $('top').innerHTML = table(d.topPages, [['path', '게시글'], ['category', '카테고리'], ['views', '조회', 'num'], ['visitors', '방문자', 'num']]);
+    $('top').innerHTML = topTable(d.topPages);
     $('searches').innerHTML = table(d.searches, [['query', '검색어'], ['searches', '검색 횟수', 'num']]);
     $('calculators').innerHTML = table(d.calculatorUsage, [['target', '계산기'], ['uses', '사용 횟수', 'num']]);
     $('categories').innerHTML = table(d.categories, [['category', '카테고리'], ['views', '조회', 'num']]);

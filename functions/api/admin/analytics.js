@@ -109,7 +109,14 @@ export async function onRequestGet({ request, env }) {
     q(`SELECT COUNT(*) pageviews, COUNT(DISTINCT visitor_id) visitors, COUNT(DISTINCT session_id) sessions FROM analytics_events WHERE event_type='pageview' AND created_at>=?`,since),
     q(`SELECT COUNT(*) pageviews, COUNT(DISTINCT visitor_id) visitors FROM analytics_events WHERE event_type='pageview'`),
     q(`SELECT strftime('%Y-%m-%d', created_at, '+9 hours') day, COUNT(*) pageviews, COUNT(DISTINCT visitor_id) visitors FROM analytics_events WHERE event_type='pageview' AND created_at>=? GROUP BY day ORDER BY day`,since),
-    q(`SELECT path, MAX(title) title, COUNT(*) views, COUNT(DISTINCT visitor_id) visitors, MAX(category) category FROM analytics_events WHERE event_type='pageview' AND created_at>=? GROUP BY path ORDER BY views DESC LIMIT 10`,since),
+    /* 인기 게시글: 같은 글의 주소 변형(/posts/x, /posts/x.html, /posts/x/, /posts/index.html)을
+       한 줄로 묶고, 화면에서는 path 열 대신 이벤트에 저장된 title을 씁니다. */
+    q(`SELECT COALESCE(NULLIF(CASE
+         WHEN path IS NULL OR path='' OR path='/' OR path='/index.html' THEN '/'
+         WHEN path LIKE '%/index.html' THEN rtrim(substr(path,1,length(path)-11),'/')
+         WHEN path LIKE '%.html' THEN rtrim(substr(path,1,length(path)-5),'/')
+         ELSE rtrim(path,'/')
+       END,''),'/') path, MAX(title) title, COUNT(*) views, COUNT(DISTINCT visitor_id) visitors, MAX(category) category FROM analytics_events WHERE event_type='pageview' AND created_at>=? GROUP BY 1 ORDER BY views DESC LIMIT 10`,since),
     q(`SELECT query, COUNT(*) searches FROM analytics_events WHERE event_type='search' AND query<>'' AND created_at>=? GROUP BY query ORDER BY searches DESC LIMIT 20`,since),
     q(`SELECT category, COUNT(*) views FROM analytics_events WHERE event_type='pageview' AND category<>'' AND created_at>=? GROUP BY category ORDER BY views DESC`,since),
     q(`SELECT device, COUNT(*) views FROM analytics_events WHERE event_type='pageview' AND created_at>=? GROUP BY device`,since),
