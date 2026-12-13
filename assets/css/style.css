@@ -408,6 +408,14 @@ input[type="range"] { width: 100%; accent-color: var(--emerald); height: 22px; }
   background: var(--soft-2); color: var(--slate); font-size: 0.78rem; line-height: 1.5;
   overflow-wrap: anywhere; white-space: normal;
 }
+a.tag-chip {
+  border: 1px solid var(--line); color: var(--slate-600, var(--slate));
+  text-decoration: none; transition: border-color .15s, color .15s, background .15s;
+}
+a.tag-chip:hover, a.tag-chip:focus-visible {
+  border-color: var(--emerald); color: var(--emerald-dark); background: #fff; text-decoration: none;
+}
+a.tag-chip:focus-visible { outline: 2px solid var(--emerald); outline-offset: 2px; }
 @media (max-width: 640px) {
   .post-tags { gap: 6px; font-size: 0.8rem; }
   .tag-chip { font-size: 0.75rem; padding: 3px 8px; }
