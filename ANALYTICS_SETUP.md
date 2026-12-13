@@ -7,7 +7,8 @@
 | 파일 | 역할 |
 | --- | --- |
 | `migrations/0001_analytics.sql` | D1 테이블·인덱스 정의 |
-| `functions/api/track.js` | `POST /api/track` — 익명 이벤트 저장(같은 오리진만 허용, `/admin` 경로 제외) |
+| `functions/api/track.js` | `POST /api/track` — 익명 이벤트 저장(같은 오리진만 허용, `/admin` 경로 제외). 저장 후 그 경로의 누적 조회수를 `views`로 함께 반환 |
+| `functions/api/views.js` | `GET /api/views?path=/posts/{slug}` — 해당 글의 누적 조회수 `{path, views}` / `GET /api/views` — 전체 경로 맵 `{total, views{}}` (공개·읽기 전용) |
 | `functions/api/admin/analytics.js` | `GET /api/admin/analytics?days=30` — Bearer `ANALYTICS_ADMIN_TOKEN` 필요 |
 | `assets/analytics.js` | 모든 공개 페이지에서 pageview / click / search / calculator / heartbeat 전송 |
 | `admin/stats.html` | 한국어 관리자 통계 화면(`noindex,nofollow`) |
@@ -19,6 +20,14 @@
 - `search`: `/posts/` 가이드 검색창에 입력을 멈춘 뒤 1.2초 후, 2자 이상일 때 1회
 - `click`: 링크·버튼 클릭 대상
 - `heartbeat`: 탭이 보이고 포커스가 있을 때만 계산한 활성 체류시간(15초 단위, 최대 60초)
+
+## 글 누적 조회수 표시
+
+- 경로는 `track.js`/`views.js`에서 정규화합니다(`/posts/x`, `/posts/x.html`, `/posts/x/` → `/posts/x`).
+- `assets/analytics.js`가 글 페이지(`/posts/...`)의 `.page-head .meta`에 `· 👁 8 views` 배지를 자동 삽입하고, `/posts/`·홈의 글 카드(`.post-card`)에도 `· 8 views`를 붙입니다. HTML을 고칠 필요가 없어 새 글에도 자동 적용됩니다.
+- 배지 숫자는 ① `GET /api/views?path=…`(현재 누적)와 ② `POST /api/track` 응답의 `views`(이번 방문 저장 직후 값) 중 큰 값을 씁니다. 그래서 새로고침할 때마다 1씩 올라간다.
+- DNT/GPC·`?exclude_analytics=1` 상태에서도 배지는 보이지만 방문은 기록되지 않습니다(읽기 전용 카운터).
+- HTML은 `assets/analytics.js?v=…`, `assets/css/style.css?v=…`처럼 버전 쿼리를 붙여 캐시(`max-age=14400`)된 브라우저에도 새 파일이 적용되게 합니다.
 
 쿠키를 쓰지 않고 localStorage의 익명 방문자 ID와 sessionStorage의 세션 ID만 사용합니다. Global Privacy Control / Do Not Track이 켜져 있으면 아무것도 보내지 않으며, 운영자는 `?exclude_analytics=1`로 자기 브라우저를 제외할 수 있습니다(`?exclude_analytics=0`으로 해제).
 
