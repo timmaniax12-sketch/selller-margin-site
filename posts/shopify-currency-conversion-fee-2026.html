@@ -167,7 +167,7 @@ gtag('config', 'G-M99F76B2J4');
       <div class="callout">
         <strong>Check the direction of your multiplier.</strong> The correction has to make the local price <em>higher</em>: divide by 0.985, which is 1.0152, not multiply by 0.985, which is a 1.5% discount. I have seen the markdown version copied out of a forum thread and applied to a whole market, which is a 3% swing against the seller once the fee is taken. If your manual rate field sets local currency per unit of base currency, the number goes up. Write the formula down next to the field before you touch a market.
       </div>
-      <p>Rounding matters at low prices. Automatic rates round to your rounding settings, and a 1.5% markup on a $19.99 item is 30 cents. Round the local price down and you eat the fee; round up to the next .99 and you took 3.5% instead of 1.5%, which is fine, as long as you know you did it. The customers who care about the difference between €18.99 and €19.49 are not the ones who abandon a cart over it.</p>
+      <p>Rounding matters at low prices. Automatic rates round to your rounding settings, and a 1.5% markup on a $19.99 item is 30 cents. Round the local price down and you eat the fee; round up to the next .99 and you took 5% instead of 1.5%, which is fine, as long as you know you did it. The customers who care about the difference between €18.99 and €19.49 are not the ones who abandon a cart over it.</p>
 
       <h2 id="stack">The whole stack on one international order</h2>
       <p>Now put the conversion fee next to everything else that only shows up because the buyer is abroad. A $150 order at a US store on Basic, paid by a foreign card in a foreign currency, with duties calculated at checkout:</p>
@@ -186,7 +186,7 @@ gtag('config', 'G-M99F76B2J4');
           </tbody>
         </table>
       </div>
-      <p>Two things fall out of that table. An international order costs three points of revenue more than a domestic one before you have paid a cent more for the label, and the conversion fee is $2.25 of the $9.15 — a quarter of the incremental cost. The 1% international card fee is easier to miss than the conversion fee and is worth half as much again per order in this example only because the order is $150; on a $40 order the card fee and the conversion fee are the same 60 cents.</p>
+      <p>Two things fall out of that table. An international order costs three points of revenue more than a domestic one before you have paid a cent more for the label, and the conversion fee is $2.25 of the $9.15 — a quarter of the whole fee bill. The 1% international card fee is easier to miss and always two-thirds the size of the conversion fee: $1.50 against $2.25 here, and 40 cents against 60 cents on a $40 order, which is why it vanishes into rounding when sellers price a market.</p>
       <p>The third column is optional and it is not a rip-off, which is worth saying plainly. Managed Markets, the service Shopify used to call Markets Pro, takes 3.5% on Basic, Grow and Advanced and 3.25% on Plus, and in exchange it becomes the merchant of record, registers and remits the tax, and guarantees the duties you collect. It has no monthly fee and no commitment. But by default it raises your international prices to cover the fee, so the buyer pays that 3.5% rather than you — which changes conversion rate, not just margin, and is the reason the same product costs more in Dublin than in Denver. Shopify's own worked example on a $158.97 order shows the shape of it: $6.50 processing, $5.56 Managed Markets, $2.38 conversion fee.</p>
 
       <h2 id="tax">Why you pay 1.5% on tax you do not keep</h2>
@@ -197,7 +197,7 @@ gtag('config', 'G-M99F76B2J4');
           <tbody>
             <tr><td>Revenue you keep before fees</td><td>$125.00</td></tr>
             <tr><td>Tax you only pass on</td><td>$25.00</td></tr>
-            <tr><td>Processing 2.9% + 30¢ on the tax</td><td>-1.03</td></tr>
+            <tr><td>Processing 2.9% + 30¢ on the tax, including the fixed 30¢</td><td>-1.03</td></tr>
             <tr><td>Conversion 1.5% on the tax</td><td>-0.38</td></tr>
             <tr><td>Total cost of collecting tax you remit</td><td>-1.41, or 5.6% of the tax</td></tr>
           </tbody>
