@@ -188,7 +188,7 @@ function renderChart(trend) {
   const n = pts.length;
   const W = Math.max(320, Math.round(box.clientWidth || 900));
   const H = W < 560 ? 250 : 320;
-  const PAD = { l: W < 560 ? 38 : 46, r: 14, t: 16, b: 38 };
+  const PAD = { l: W < 560 ? 38 : 46, r: 18, t: 16, b: 38 };
   const plotW = W - PAD.l - PAD.r;
   const plotH = H - PAD.t - PAD.b;
   const max = Math.max(1, ...pts.map(p => Math.max(p.blogViews || 0, p.calculatorUses || 0)));
@@ -239,7 +239,9 @@ function renderChart(trend) {
   const step = Math.max(1, Math.ceil((n - 1) / (W < 560 ? 4 : 7)));
   pts.forEach((p, i) => {
     if (i % step !== 0 && i !== n - 1) return;
-    add('text', { x: X(i), y: H - 14 }, 'xtext').textContent = p.label;
+    const label = add('text', { x: X(i), y: H - 14 }, 'xtext');
+    if (i === n - 1 && n > 1) label.setAttribute('text-anchor', 'end');
+    label.textContent = p.label;
   });
 
   /* 툴팁용 안내선·강조점 */
