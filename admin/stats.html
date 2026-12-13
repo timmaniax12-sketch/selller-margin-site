@@ -10,9 +10,10 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'Noto Sans KR',sans-serif;line-height:1.5}
 .wrap{max-width:1120px;margin:28px auto 56px;padding:0 16px}
-h1{font-size:26px;margin:14px 0 6px}
+h1{font-size:26px;margin:14px 0 6px;color:var(--ink)}
 h2{font-size:16px;margin:0 0 10px;color:var(--ink)}
 h2 span{font-weight:400;font-size:12px;color:var(--muted);margin-left:6px}
+a{color:#1e6b52}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -21,22 +22,48 @@ h2 span{font-weight:400;font-size:12px;color:var(--muted);margin-left:6px}
 .metric small{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
 .metric b{font-size:24px;color:var(--green-dk);font-variant-numeric:tabular-nums}
 .muted{color:var(--muted);font-size:13px}
-a{color:var(--green-dk)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--muted)}
 input,select,button{font:inherit;padding:9px 11px;border:1px solid #d5e0d8;border-radius:9px;background:#fff}
-input#token{min-width:260px}
+input#token{min-width:250px}
 button{background:var(--green);color:#fff;border:0;font-weight:600;cursor:pointer}
 button:hover{background:var(--green-dk)}
 table{width:100%;border-collapse:collapse}
 td,th{text-align:left;padding:8px 9px;border-bottom:1px solid #eef2ef;font-size:14px;vertical-align:top}
 th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
-.bar{height:8px;background:linear-gradient(90deg,#10b981,#059669);border-radius:6px;min-width:2px}
-.bar-cell{width:38%}
 .reco{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:#fbfdfb}
 .reco b{display:block;margin-bottom:4px}
 .pill{display:inline-block;background:#eef6f1;color:var(--green-dk);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
-label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--muted)}
+
+/* 기간 탭 + 선 그래프 */
+.trend-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.trend-head h2{margin-bottom:4px}
+.trend-head .muted{margin:0;max-width:560px}
+.tabs{display:inline-flex;background:#eef4f0;border:1px solid #dbe6df;border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap}
+.tabs .tab{border:0;background:transparent;color:#41604f;font-weight:700;font-size:13.5px;padding:7px 15px;border-radius:9px;cursor:pointer}
+.tabs .tab:hover{background:#e2eee7;color:var(--green-dk)}
+.tabs .tab.is-active{background:var(--green);color:#fff;box-shadow:0 4px 10px rgba(15,123,76,.22)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin:14px 0 2px;font-size:13.5px}
+.legend .lg{display:inline-flex;align-items:center;gap:7px;color:#33513f;font-weight:600}
+.legend .lg i{width:22px;height:3px;border-radius:2px;display:inline-block}
+.legend .lg b{font-size:17px;color:#0f3d2e;font-variant-numeric:tabular-nums}
+.chart-wrap{position:relative;margin-top:8px}
+.chart-wrap svg{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
+.chart-wrap .gridline{stroke:#e6ede8;stroke-width:1}
+.chart-wrap .axis{stroke:#cfdcd4;stroke-width:1}
+.chart-wrap .ytext{fill:#6d8175;font-size:11.5px;text-anchor:end}
+.chart-wrap .xtext{fill:#5f6f65;font-size:11.5px;text-anchor:middle}
+.chart-wrap .guide{stroke:#9db3a7;stroke-width:1;stroke-dasharray:4 4;visibility:hidden}
+.chart-wrap .hl{visibility:hidden;stroke-width:2.5;fill:#fff}
+.tip{position:absolute;transform:translate(-50%,-100%);background:#0f2f22;color:#fff;border-radius:10px;padding:8px 11px;font-size:12.5px;line-height:1.55;box-shadow:0 8px 22px rgba(15,47,34,.28);pointer-events:none;white-space:nowrap;z-index:5;min-width:150px}
+.tip b{display:block;font-size:12.5px;margin-bottom:3px;color:#d9f2e5}
+.tip .t-row{display:flex;align-items:center;gap:6px;justify-content:space-between}
+.tip .t-row i{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px;flex:0 0 auto}
+.tip .t-row span{display:inline-flex;align-items:center;color:#dcefe4}
+.tip .t-row b{margin:0;color:#fff;font-size:12.5px}
+.empty-note{background:#fbfdfb;border:1px dashed #cfe3d8;border-radius:10px;padding:10px 12px;color:#41604f;font-size:13px;margin:10px 0 0}
+@media(max-width:600px){.wrap{margin:15px auto}.tip{font-size:12px;min-width:132px}.tabs .tab{padding:7px 12px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -47,36 +74,54 @@ label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--mute
 
   <section class="card">
     <div class="row">
-      <label>관리자 키
-        <input id="token" type="password" autocomplete="current-password" placeholder="Cloudflare ANALYTICS_ADMIN_TOKEN 값">
-      </label>
-      <label>기간
-        <select id="days">
-          <option value="7">최근 7일</option>
-          <option value="30" selected>최근 30일</option>
-          <option value="90">최근 90일</option>
-        </select>
+      <label>관리자 통계 비밀번호
+        <input id="token" type="password" autocomplete="current-password" placeholder="Cloudflare 환경변수 값">
       </label>
       <button id="load">통계 불러오기</button>
     </div>
-    <p id="status" class="muted">관리자 키를 입력하고 통계를 불러오세요. 키는 Cloudflare Pages 프로젝트의 환경변수 ANALYTICS_ADMIN_TOKEN 값입니다.</p>
+    <p id="status" class="muted">통계를 보려면 먼저 D1 데이터베이스와 관리자 비밀번호를 설정해야 합니다.</p>
   </section>
 
   <div id="results" hidden>
     <div class="grid" id="metrics"></div>
 
-    <section class="card"><h2>일별 방문 추이 <span>방문자 기준 막대</span></h2><div id="daily"></div></section>
+    <section class="card" id="trendCard">
+      <div class="trend-head">
+        <div>
+          <h2>블로그 글 조회 · 계산기 사용 추이</h2>
+          <p class="muted">두 가지를 한 그래프에서 비교합니다. 그래프 위에 마우스를 올리거나 손가락으로 짚으면 구간별 수치가 나옵니다.</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="조회 기간 선택">
+          <button class="tab" data-range="1d" role="tab" aria-selected="false">하루</button>
+          <button class="tab is-active" data-range="7d" role="tab" aria-selected="true">일주일</button>
+          <button class="tab" data-range="30d" role="tab" aria-selected="false">한달</button>
+          <button class="tab" data-range="6m" role="tab" aria-selected="false">6개월</button>
+        </div>
+      </div>
+      <div class="legend">
+        <span class="lg"><i style="background:#059669"></i>블로그 글 조회 <b id="lgBlog">0</b></span>
+        <span class="lg"><i style="background:#d97706"></i>계산기 사용 <b id="lgCalc">0</b></span>
+        <span class="lg muted" id="lgRange"></span>
+      </div>
+      <div class="chart-wrap" id="chartWrap">
+        <div id="chart"></div>
+        <div class="tip" id="tip" hidden></div>
+      </div>
+      <p class="muted" id="chartNote"></p>
+    </section>
+
+    <section class="card"><h2>구간별 상세 <span id="detailRange"></span></h2><div id="detail"></div></section>
 
     <div class="two">
       <section class="card"><h2>유입 경로</h2><div id="sources"></div></section>
       <section class="card"><h2>기기별 조회</h2><div id="devices"></div></section>
     </div>
 
-    <section class="card"><h2>인기 페이지 TOP 10</h2><div id="top"></div></section>
+    <section class="card"><h2>인기 게시글 TOP 10</h2><div id="top"></div></section>
 
     <div class="two">
-      <section class="card"><h2>사이트 내부 검색어 <span>가이드 검색창</span></h2><div id="searches"></div></section>
-      <section class="card"><h2>계산기 사용 현황 <span>탭 클릭 기준</span></h2><div id="calculators"></div></section>
+      <section class="card"><h2>사이트 내부 검색어</h2><div id="searches"></div></section>
+      <section class="card"><h2>계산기 사용 현황 <span>계산기별</span></h2><div id="calculators"></div></section>
     </div>
 
     <div class="two">
@@ -93,7 +138,7 @@ label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--mute
 
     <section class="card">
       <h2>방문자 행동 기반 콘텐츠 주제 추천</h2>
-      <p class="muted">내부 검색어, 클릭, 카테고리별 조회, 활성 체류시간을 함께 참고한 추천입니다.</p>
+      <p class="muted">검색어, 클릭, 카테고리별 조회 및 활성 체류시간을 함께 참고한 추천입니다.</p>
       <div id="recommendations"></div>
     </section>
   </div>
@@ -103,6 +148,8 @@ label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--mute
 const $ = id => document.getElementById(id);
 const fmt = n => Number(n || 0).toLocaleString('ko-KR');
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const state = { token: '', range: '7d' };
+const COLORS = { blog: '#059669', calc: '#d97706' };
 
 function table(rows, cols) {
   if (!rows || !rows.length) return '<p class="muted">아직 데이터가 없습니다.</p>';
@@ -118,46 +165,186 @@ function table(rows, cols) {
     '</tbody></table></div>';
 }
 
-function dailyTable(rows) {
-  if (!rows || !rows.length) return '<p class="muted">아직 데이터가 없습니다.</p>';
-  const max = Math.max(...rows.map(r => Number(r.visitors) || 0), 1);
-  return '<div style="overflow:auto"><table><thead><tr><th>날짜</th><th class="num">방문자</th><th class="num">페이지 조회</th><th class="bar-cell">추이</th></tr></thead><tbody>' +
-    rows.map(r => `<tr><td>${esc(r.day)}</td><td class="num">${fmt(r.visitors)}</td><td class="num">${fmt(r.pageviews)}</td><td class="bar-cell"><div class="bar" style="width:${Math.max(2, Math.round((Number(r.visitors) / max) * 100))}%"></div></td></tr>`).join('') +
-    '</tbody></table></div>';
+/* ── 선 그래프 (SVG 직접 렌더, 막대 없음) ───────────────────────────── */
+function niceTop(max) {
+  if (max <= 4) return 4;
+  return Math.ceil(max / 4) * 4;
 }
 
-$('load').onclick = async () => {
-  const token = $('token').value.trim();
-  if (!token) { $('status').textContent = '관리자 키를 입력하세요.'; return; }
+let currentTrend = null;
+
+function renderChart(trend) {
+  const box = $('chartWrap'), host = $('chart'), tip = $('tip');
+  host.innerHTML = '';
+  tip.hidden = true;
+  if (!trend || !trend.points || !trend.points.length) {
+    host.innerHTML = '<p class="muted">표시할 데이터가 없습니다.</p>';
+    return;
+  }
+  const pts = trend.points;
+  const n = pts.length;
+  const W = Math.max(320, Math.round(box.clientWidth || 900));
+  const H = W < 560 ? 250 : 320;
+  const PAD = { l: W < 560 ? 38 : 46, r: 14, t: 16, b: 38 };
+  const plotW = W - PAD.l - PAD.r;
+  const plotH = H - PAD.t - PAD.b;
+  const max = Math.max(1, ...pts.map(p => Math.max(p.blogViews || 0, p.calculatorUses || 0)));
+  const top = niceTop(max);
+  const X = i => n === 1 ? PAD.l + plotW / 2 : PAD.l + plotW * i / (n - 1);
+  const Y = v => PAD.t + plotH - (Number(v || 0) / top) * plotH;
+
+  const lineOf = key => pts.map((p, i) => `${i ? 'L' : 'M'}${X(i).toFixed(2)} ${Y(p[key]).toFixed(2)}`).join(' ');
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('width', W);
+  svg.setAttribute('height', H);
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', `블로그 글 조회와 계산기 사용 추이 선 그래프 (${trend.label})`);
+
+  const add = (tag, attrs, cls) => {
+    const el = document.createElementNS(NS, tag);
+    for (const k in attrs) el.setAttribute(k, attrs[k]);
+    if (cls) el.setAttribute('class', cls);
+    svg.appendChild(el);
+    return el;
+  };
+
+  /* 가로 눈금 + Y축 값 */
+  for (let k = 0; k <= 4; k++) {
+    const val = top * k / 4;
+    const y = Y(val);
+    add('line', { x1: PAD.l, x2: W - PAD.r, y1: y, y2: y }, k === 0 ? 'axis' : 'gridline');
+    add('text', { x: PAD.l - 8, y: y + 4 }, 'ytext').textContent = fmt(Math.round(val));
+  }
+
+  /* 블로그 글 조회 영역(옅은 채움) + 두 개의 선 */
+  const area = pts.map((p, i) => `${i ? 'L' : 'M'}${X(i).toFixed(2)} ${Y(p.blogViews).toFixed(2)}`).join(' ') +
+    ` L${X(n - 1).toFixed(2)} ${(PAD.t + plotH).toFixed(2)} L${X(0).toFixed(2)} ${(PAD.t + plotH).toFixed(2)} Z`;
+  add('path', { d: area, fill: COLORS.blog, 'fill-opacity': '0.10', stroke: 'none' });
+  add('path', { d: lineOf('blogViews'), fill: 'none', stroke: COLORS.blog, 'stroke-width': '2.6', 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
+  add('path', { d: lineOf('calculatorUses'), fill: 'none', stroke: COLORS.calc, 'stroke-width': '2.6', 'stroke-linejoin': 'round', 'stroke-linecap': 'round', 'stroke-dasharray': '' });
+
+  /* 점 */
+  const rDot = n > 20 ? 2.6 : 3.4;
+  pts.forEach((p, i) => {
+    add('circle', { cx: X(i), cy: Y(p.blogViews), r: rDot, fill: '#fff', stroke: COLORS.blog, 'stroke-width': 2 });
+    add('circle', { cx: X(i), cy: Y(p.calculatorUses), r: rDot, fill: '#fff', stroke: COLORS.calc, 'stroke-width': 2 });
+  });
+
+  /* X축 라벨 */
+  const step = Math.max(1, Math.ceil((n - 1) / (W < 560 ? 4 : 7)));
+  pts.forEach((p, i) => {
+    if (i % step !== 0 && i !== n - 1) return;
+    add('text', { x: X(i), y: H - 14 }, 'xtext').textContent = p.label;
+  });
+
+  /* 툴팁용 안내선·강조점 */
+  const guide = add('line', { x1: 0, x2: 0, y1: PAD.t, y2: PAD.t + plotH }, 'guide');
+  const hlBlog = add('circle', { cx: 0, cy: 0, r: 5.5, stroke: COLORS.blog }, 'hl');
+  const hlCalc = add('circle', { cx: 0, cy: 0, r: 5.5, stroke: COLORS.calc }, 'hl');
+
+  host.appendChild(svg);
+
+  const hide = () => { tip.hidden = true; guide.style.visibility = 'hidden'; hlBlog.style.visibility = 'hidden'; hlCalc.style.visibility = 'hidden'; };
+  const show = clientX => {
+    const rect = svg.getBoundingClientRect();
+    if (!rect.width) return;
+    const rel = ((clientX - rect.left) / rect.width * W - PAD.l) / plotW;
+    let i = Math.round(rel * (n - 1));
+    i = Math.max(0, Math.min(n - 1, i));
+    const p = pts[i];
+    guide.setAttribute('x1', X(i)); guide.setAttribute('x2', X(i));
+    guide.style.visibility = 'visible';
+    hlBlog.setAttribute('cx', X(i)); hlBlog.setAttribute('cy', Y(p.blogViews)); hlBlog.style.visibility = 'visible';
+    hlCalc.setAttribute('cx', X(i)); hlCalc.setAttribute('cy', Y(p.calculatorUses)); hlCalc.style.visibility = 'visible';
+    tip.innerHTML = `<b>${esc(p.detail || p.label)}</b>` +
+      `<span class="t-row"><span><i style="background:${COLORS.blog}"></i>블로그 글 조회</span><b>${fmt(p.blogViews)}</b></span>` +
+      `<span class="t-row"><span><i style="background:${COLORS.calc}"></i>계산기 사용</span><b>${fmt(p.calculatorUses)}</b></span>` +
+      (p.visitors != null ? `<span class="t-row"><span><i style="background:#94a3b8"></i>방문자</span><b>${fmt(p.visitors)}</b></span>` : '');
+    tip.hidden = false;
+    const left = X(i) / W * rect.width;
+    const topY = Math.min(Y(p.blogViews), Y(p.calculatorUses)) / H * rect.height;
+    tip.style.left = Math.min(Math.max(left, 86), rect.width - 86) + 'px';
+    tip.style.top = Math.max(topY - 10, 4) + 'px';
+  };
+
+  svg.addEventListener('pointermove', e => { if (e.pointerType !== 'touch') show(e.clientX); });
+  svg.addEventListener('pointerleave', hide);
+  svg.addEventListener('touchstart', e => { if (e.touches[0]) show(e.touches[0].clientX); }, { passive: true });
+  svg.addEventListener('touchmove', e => { if (e.touches[0]) show(e.touches[0].clientX); }, { passive: true });
+  svg.addEventListener('touchend', hide);
+}
+
+function renderTrend(trend) {
+  currentTrend = trend;
+  const t = trend && trend.totals ? trend.totals : {};
+  $('lgBlog').textContent = fmt(t.blogViews);
+  $('lgCalc').textContent = fmt(t.calculatorUses);
+  $('lgRange').textContent = trend ? `${trend.label} 합계` : '';
+  renderChart(trend);
+  const unitLabel = trend && trend.unit === 'hour' ? '시간' : '구간';
+  $('chartNote').innerHTML = trend
+    ? (Number(t.blogViews || 0) + Number(t.calculatorUses || 0) === 0
+        ? '이 기간에는 아직 블로그 글 조회·계산기 사용 기록이 없습니다. 방문이 쌓이면 선이 나타납니다.'
+        : `${esc(trend.label)} 합계 · 블로그 글 조회 <b>${fmt(t.blogViews)}</b>회 · 계산기 사용 <b>${fmt(t.calculatorUses)}</b>회 · ${unitLabel} 평균 ${fmt(t.averageBlogViews)}회 / ${fmt(t.averageCalculatorUses)}회`)
+    : '';
+  $('detailRange').textContent = trend ? trend.label : '';
+  $('detail').innerHTML = table((trend ? trend.points : []).slice().reverse().map(p => ({
+    period: p.detail || p.label,
+    pageviews: p.pageviews,
+    visitors: p.visitors == null ? '—' : p.visitors,
+    blogViews: p.blogViews,
+    calculatorUses: p.calculatorUses
+  })), [['period', '구간'], ['pageviews', '페이지 조회', 'num'], ['visitors', '방문자', 'num'], ['blogViews', '블로그 글 조회', 'num'], ['calculatorUses', '계산기 사용', 'num']]);
+}
+
+/* ── 통계 불러오기 ───────────────────────────────────────────────── */
+function setTabs() {
+  document.querySelectorAll('.tabs .tab').forEach(b => {
+    const on = b.dataset.range === state.range;
+    b.classList.toggle('is-active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+}
+
+async function load(range) {
+  const token = state.token || $('token').value.trim();
+  if (!token) { $('status').textContent = '관리자 비밀번호를 입력하세요.'; $('token').focus(); return; }
+  state.token = token;
+  if (range) state.range = range;
+  setTabs();
   $('status').textContent = '불러오는 중...';
   try {
-    const r = await fetch(`/api/admin/analytics?days=${encodeURIComponent($('days').value)}`, {
+    const r = await fetch(`/api/admin/analytics?range=${encodeURIComponent(state.range)}`, {
       headers: { Authorization: `Bearer ${token}` },
       cache: 'no-store'
     });
     const d = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(d.error || `통계 조회 실패 (HTTP ${r.status})`);
+    if (d.range && !range) { state.range = d.range; setTabs(); }
 
     $('results').hidden = false;
+    const label = d.rangeLabel || '선택 기간';
     $('metrics').innerHTML = [
       ['오늘 방문자', d.today?.visitors],
       ['오늘 페이지 조회', d.today?.pageviews],
       ['어제 방문자', d.yesterday?.visitors],
-      [`최근 ${d.days}일 방문자`, d.totals?.visitors],
-      [`최근 ${d.days}일 페이지 조회`, d.totals?.pageviews],
+      [`최근 ${label} 방문자`, d.totals?.visitors],
+      [`최근 ${label} 페이지 조회`, d.totals?.pageviews],
       ['전체 누적 방문자', d.allTime?.visitors],
       ['전체 누적 페이지 조회', d.allTime?.pageviews],
       ['최근 5분 활동 방문자', d.activeVisitors]
     ].map(x => `<div class="metric"><small>${x[0]}</small><b>${fmt(x[1])}</b></div>`).join('');
 
-    $('daily').innerHTML = dailyTable(d.daily);
+    renderTrend(d.trend);
     $('sources').innerHTML = table(d.sources, [['source', '유입 경로'], ['visits', '방문', 'num']]);
     $('devices').innerHTML = table(d.devices, [['device', '기기'], ['views', '조회', 'num']]);
-    $('top').innerHTML = table(d.topPages, [['path', '페이지'], ['category', '카테고리'], ['views', '조회', 'num'], ['visitors', '방문자', 'num']]);
+    $('top').innerHTML = table(d.topPages, [['path', '게시글'], ['category', '카테고리'], ['views', '조회', 'num'], ['visitors', '방문자', 'num']]);
     $('searches').innerHTML = table(d.searches, [['query', '검색어'], ['searches', '검색 횟수', 'num']]);
     $('calculators').innerHTML = table(d.calculatorUsage, [['target', '계산기'], ['uses', '사용 횟수', 'num']]);
     $('categories').innerHTML = table(d.categories, [['category', '카테고리'], ['views', '조회', 'num']]);
-    $('clicks').innerHTML = table((d.clickTargets || []).slice(0, 10), [['target', '링크'], ['category', '페이지 카테고리'], ['clicks', '클릭', 'num']]);
+    $('clicks').innerHTML = table((d.clickTargets || []).slice(0, 10), [['target', '링크'], ['category', '페이지'], ['clicks', '클릭', 'num']]);
     $('countries').innerHTML = table(d.countries, [['country', '국가 코드'], ['visitors', '방문자', 'num']]);
     $('regions').innerHTML = table(d.regions, [['country', '국가'], ['region', '지역'], ['visitors', '방문자', 'num']]);
 
@@ -168,12 +355,21 @@ $('load').onclick = async () => {
       ? d.recommendations.map((x, i) => `<article class="reco"><b>${i + 1}. ${esc(x.title)}</b><p class="muted" style="margin:2px 0 6px"><span class="pill">${esc(x.category)}</span></p><p style="margin:0">${esc(x.reason)}</p></article>`).join('')
       : '<p class="muted">데이터가 쌓이면 방문자 행동을 바탕으로 주제를 추천합니다.</p>';
 
-    $('status').textContent = `통계를 불러왔습니다 (${d.days}일 기준).`;
+    $('status').textContent = `${label} 기준 통계를 불러왔습니다.`;
   } catch (e) {
     $('status').textContent = e.message;
   }
-};
-$('token').addEventListener('keydown', e => { if (e.key === 'Enter') $('load').click(); });
+}
+
+$('load').onclick = () => load();
+$('token').addEventListener('keydown', e => { if (e.key === 'Enter') load(); });
+document.querySelectorAll('.tabs .tab').forEach(b => b.addEventListener('click', () => load(b.dataset.range)));
+
+let resizeTimer = null;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => { if (currentTrend) renderChart(currentTrend); }, 180);
+});
 </script>
 </body>
 </html>

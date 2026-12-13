@@ -195,13 +195,28 @@
     return null;
   };
 
+  const calcSeen = new Set();
+  const trackCalc = (name) => {
+    const t = String(name || '').trim();
+    if (!t || calcSeen.has(t)) return;
+    calcSeen.add(t);
+    send({ type: 'calculator', target: t.slice(0, 100) });
+  };
+
   document.addEventListener('click', (e) => {
     const el = e.target.closest ? e.target.closest('a,button') : null;
     if (!el) return;
     const target = el.getAttribute('href') || (el.textContent || '').trim().slice(0, 120);
     if (target) send({ type: 'click', target: String(target).slice(0, 300) });
     const calc = calcName(el);
-    if (calc) send({ type: 'calculator', target: String(calc).slice(0, 100) });
+    if (calc) trackCalc(calc);
+  });
+
+  /* 탭을 누르지 않고 바로 입력만 해도 계산기 사용으로 한 번 기록 */
+  document.addEventListener('input', (e) => {
+    if (!e.target.closest || !e.target.closest('#calculators')) return;
+    const tab = document.querySelector('#calculators .tab.is-active[data-tab]');
+    trackCalc(calcName(tab) || 'Calculator');
   });
 
   /* internal search (live filter on /posts/) */
