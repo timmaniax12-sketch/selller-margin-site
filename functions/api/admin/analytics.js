@@ -170,7 +170,7 @@ export async function onRequestGet({ request, env }) {
     q(`SELECT target, COUNT(*) clicks, MAX(category) category FROM analytics_events WHERE event_type='click' AND is_bot=0 AND target<>'' AND created_at>=? GROUP BY target ORDER BY clicks DESC LIMIT 20`,since),
     q(`SELECT CASE WHEN referrer_host IS NULL OR referrer_host='' THEN '직접 방문' WHEN lower(referrer_host) LIKE '%google.%' THEN 'Google' WHEN lower(referrer_host) LIKE '%bing.%' THEN 'Bing' WHEN lower(referrer_host) LIKE '%duckduckgo.%' THEN 'DuckDuckGo' WHEN lower(referrer_host) LIKE '%yahoo.%' THEN 'Yahoo' WHEN lower(referrer_host) LIKE '%naver.%' THEN 'Naver' WHEN lower(referrer_host) LIKE '%chatgpt.%' OR lower(referrer_host) LIKE '%openai.%' THEN 'ChatGPT' WHEN lower(referrer_host) LIKE '%perplexity%' THEN 'Perplexity' WHEN lower(referrer_host) LIKE '%pinterest.%' THEN 'Pinterest' WHEN lower(referrer_host) LIKE '%facebook.%' THEN 'Facebook' WHEN lower(referrer_host) LIKE '%reddit.%' THEN 'Reddit' WHEN lower(referrer_host) LIKE '%x.com' OR lower(referrer_host) LIKE '%twitter.%' THEN 'X (Twitter)' ELSE referrer_host END source, COUNT(*) visits FROM analytics_events WHERE event_type='pageview' AND is_bot=0 AND created_at>=? GROUP BY source ORDER BY visits DESC LIMIT 20`,since),
     q(`SELECT target, COUNT(*) uses FROM analytics_events WHERE event_type='calculator' AND is_bot=0 AND created_at>=? GROUP BY target ORDER BY uses DESC LIMIT 15`,since),
-    /* Three chart lines: guide views (people) · calculator uses (people) · computer views (all pages) */
+    /* Four chart lines: guide views (people) · calculator uses (people) · visitors (people) · computer views (all pages) */
     q(`SELECT ${keyExpr} AS k,
          SUM(CASE WHEN is_bot=0 AND event_type='pageview' AND path LIKE '/posts/%' THEN 1 ELSE 0 END) blog_human,
          SUM(CASE WHEN is_bot=1 AND event_type='pageview' AND path LIKE '/posts/%' THEN 1 ELSE 0 END) blog_bot,
@@ -187,6 +187,19 @@ export async function onRequestGet({ request, env }) {
        FROM analytics_events WHERE event_type='pageview' AND created_at>=? GROUP BY k`,since),
     q(`SELECT COUNT(DISTINCT visitor_id) active FROM analytics_events WHERE is_bot=0 AND created_at>=?`,new Date(Date.now()-5*60000).toISOString())
   ]);
+
+  /* ── Weekly visitors for the 6m range ────────────────────────────────────
+     Adding seven daily unique counts would count the same person twice, so each
+     week bucket counts unique visitors directly in SQLite. 1d/7d/30d stay as-is. */
+  const weekBase = Math.floor(buckets[0].from / 1000);
+  const weekVisitors = def.unit === 'week'
+    ? await q(`SELECT CAST((strftime('%s', created_at) - ?) / 604800 AS INTEGER) wb,
+         COUNT(DISTINCT CASE WHEN is_bot=0 THEN visitor_id END) h_visitors,
+         COUNT(DISTINCT CASE WHEN is_bot=1 THEN visitor_id END) b_visitors
+       FROM analytics_events
+       WHERE event_type='pageview' AND created_at>=? AND is_bot IN (0,1)
+       GROUP BY wb`, weekBase, since)
+    : [];
 
   /* ── Chart time series: build the buckets first, then fill D1 aggregates. ─── */
   const points = buckets.map((b) => ({
@@ -220,8 +233,13 @@ export async function onRequestGet({ request, env }) {
     points[i].pageviewsBot += num(row.b_pageviews);
     points[i].visitorsBot += num(row.b_visitors);
   }
-  /* Weekly visitor sums would double-count unique visitors, so the tooltip skips them. */
-  if (def.unit === 'week') points.forEach((p) => { p.visitors = null; p.visitorsBot = null; });
+  /* Weekly totals add daily uniques, so overwrite them with true per-week uniques. */
+  for (const row of weekVisitors) {
+    const i = Number(row.wb);
+    if (!Number.isInteger(i) || i < 0 || i >= points.length) continue;
+    points[i].visitors = num(row.h_visitors);
+    points[i].visitorsBot = num(row.b_visitors);
+  }
 
   const blogViews = points.reduce((s, p) => s + p.blogViews, 0);
   const blogBotViews = points.reduce((s, p) => s + p.blogBotViews, 0);

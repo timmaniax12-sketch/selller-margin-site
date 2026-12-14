@@ -107,8 +107,8 @@ th.num{white-space:nowrap}
     <section class="card" id="trendCard">
       <div class="trend-head">
         <div>
-          <h2>블로그 글 조회 · 계산기 사용 · 컴 조회 추이</h2>
-          <p class="muted">세 가지를 한 그래프에서 비교합니다. 블로그 글 조회와 계산기 사용(인간)은 왼쪽 축, 컴 조회는 오른쪽 축입니다. 그래프 위에 마우스를 올리거나 손가락으로 짚으면 구간별 수치가 나옵니다.</p>
+          <h2>블로그 글 조회 · 계산기 사용 · 방문자 수 · 컴 조회 추이</h2>
+          <p class="muted">네 가지를 한 그래프에서 비교합니다. 블로그 글 조회·계산기 사용·방문자 수(인간)는 왼쪽 축, 컴 조회는 오른쪽 축입니다. 그래프 위에 마우스를 올리거나 손가락으로 짚으면 구간별 수치가 나옵니다.</p>
         </div>
         <div class="tabs" role="tablist" aria-label="조회 기간 선택">
           <button class="tab" data-range="1d" role="tab" aria-selected="false">하루</button>
@@ -120,6 +120,7 @@ th.num{white-space:nowrap}
       <div class="legend">
         <span class="lg"><i style="background:#059669"></i>블로그 글 조회(인간) <b id="lgBlog">0</b></span>
         <span class="lg"><i style="background:#d97706"></i>계산기 사용(인간) <b id="lgCalc">0</b></span>
+        <span class="lg visitors"><i style="background:#2563eb"></i>방문자 수(인간) <b id="lgVisitors">0</b></span>
         <span class="lg bot"><i class="dash"></i>컴 조회(자동) <b id="lgBot">0</b></span>
         <span class="lg muted" id="lgRange"></span>
       </div>
@@ -169,7 +170,7 @@ const $ = id => document.getElementById(id);
 const fmt = n => Number(n || 0).toLocaleString('ko-KR');
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const state = { token: '', range: '7d' };
-const COLORS = { blog: '#059669', calc: '#d97706', bot: '#64748b' };
+const COLORS = { blog: '#059669', calc: '#d97706', visitors: '#2563eb', bot: '#64748b' };
 const hOf = o => (o && o.human) || {};
 const bOf = o => (o && o.bot) || {};
 
@@ -306,21 +307,37 @@ function renderChart(trend) {
   const PAD = { l: W < 560 ? 34 : 44, r: W < 560 ? 34 : 44, t: 30, b: 38 };
   const plotW = W - PAD.l - PAD.r;
   const plotH = H - PAD.t - PAD.b;
-  /* 왼쪽 축: 사람 블로그 조회·계산기 사용 / 오른쪽 축: 컴 조회 */
-  const topHuman = niceTop(Math.max(1, ...pts.map(p => Math.max(Number(p.blogViews) || 0, Number(p.calculatorUses) || 0))));
+  /* 왼쪽 축: 사람 블로그 조회·계산기 사용·방문자 수 / 오른쪽 축: 컴 조회 */
+  const topHuman = niceTop(Math.max(1, ...pts.map(p => Math.max(Number(p.blogViews) || 0, Number(p.calculatorUses) || 0, Number(p.visitors) || 0))));
   const topBot = niceTop(Math.max(1, ...pts.map(p => Number(p.botViews) || 0)));
   const X = i => n === 1 ? PAD.l + plotW / 2 : PAD.l + plotW * i / (n - 1);
   const Y = v => PAD.t + plotH - (Number(v || 0) / topHuman) * plotH;
   const YB = v => PAD.t + plotH - (Number(v || 0) / topBot) * plotH;
 
   const lineOf = (key, yFn = Y) => pts.map((p, i) => `${i ? 'L' : 'M'}${X(i).toFixed(2)} ${yFn(p[key]).toFixed(2)}`).join(' ');
+  /* 방문자 수는 값이 없는 구간(null)에서 선을 끊어 이어 그리지 않습니다. */
+  const lineOfGaps = (key, yFn = Y) => {
+    const segs = [];
+    let cur = [];
+    pts.forEach((p, i) => {
+      const v = p[key];
+      if (v == null || !Number.isFinite(Number(v))) {
+        if (cur.length > 1) segs.push(cur.join(' '));
+        cur = [];
+        return;
+      }
+      cur.push(`${cur.length ? 'L' : 'M'}${X(i).toFixed(2)} ${yFn(v).toFixed(2)}`);
+    });
+    if (cur.length > 1) segs.push(cur.join(' '));
+    return segs.join(' ');
+  };
   const NS = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('width', W);
   svg.setAttribute('height', H);
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   svg.setAttribute('role', 'img');
-  svg.setAttribute('aria-label', `블로그 글 조회·계산기 사용(인간)과 컴 조회 추이 선 그래프 3개 (${trend.label})`);
+  svg.setAttribute('aria-label', `블로그 글 조회·계산기 사용·방문자 수(인간)와 컴 조회 추이 선 그래프 4개 (${trend.label})`);
 
   const add = (tag, attrs, cls) => {
     const el = document.createElementNS(NS, tag);
@@ -346,6 +363,8 @@ function renderChart(trend) {
   add('path', { d: area, fill: COLORS.blog, 'fill-opacity': '0.10', stroke: 'none' });
   add('path', { d: lineOf('blogViews'), fill: 'none', stroke: COLORS.blog, 'stroke-width': '2.6', 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
   add('path', { d: lineOf('calculatorUses'), fill: 'none', stroke: COLORS.calc, 'stroke-width': '2.6', 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
+  const visitorsPath = lineOfGaps('visitors');
+  if (visitorsPath) add('path', { d: visitorsPath, fill: 'none', stroke: COLORS.visitors, 'stroke-width': '2.6', 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
   add('path', { d: lineOf('botViews', YB), fill: 'none', stroke: COLORS.bot, 'stroke-width': '2.2', 'stroke-dasharray': '7 5', 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
 
   /* 점 */
@@ -353,6 +372,7 @@ function renderChart(trend) {
   pts.forEach((p, i) => {
     add('circle', { cx: X(i), cy: Y(p.blogViews), r: rDot, fill: '#fff', stroke: COLORS.blog, 'stroke-width': 2 });
     add('circle', { cx: X(i), cy: Y(p.calculatorUses), r: rDot, fill: '#fff', stroke: COLORS.calc, 'stroke-width': 2 });
+    if (p.visitors != null) add('circle', { cx: X(i), cy: Y(p.visitors), r: rDot, fill: '#fff', stroke: COLORS.visitors, 'stroke-width': 2 });
     add('circle', { cx: X(i), cy: YB(p.botViews), r: rDot - 0.4, fill: COLORS.bot, stroke: '#fff', 'stroke-width': 1.4 });
   });
 
@@ -369,6 +389,7 @@ function renderChart(trend) {
   const guide = add('line', { x1: 0, x2: 0, y1: PAD.t, y2: PAD.t + plotH }, 'guide');
   const hlBlog = add('circle', { cx: 0, cy: 0, r: 5.5, stroke: COLORS.blog }, 'hl');
   const hlCalc = add('circle', { cx: 0, cy: 0, r: 5.5, stroke: COLORS.calc }, 'hl');
+  const hlVisitors = add('circle', { cx: 0, cy: 0, r: 5.5, stroke: COLORS.visitors }, 'hl');
   const hlBot = add('circle', { cx: 0, cy: 0, r: 5.5, stroke: COLORS.bot }, 'hl');
 
   host.appendChild(svg);
@@ -376,7 +397,7 @@ function renderChart(trend) {
   const hide = () => {
     tip.hidden = true;
     guide.style.visibility = 'hidden';
-    [hlBlog, hlCalc, hlBot].forEach(el => { el.style.visibility = 'hidden'; });
+    [hlBlog, hlCalc, hlVisitors, hlBot].forEach(el => { el.style.visibility = 'hidden'; });
   };
   const show = clientX => {
     const rect = svg.getBoundingClientRect();
@@ -389,15 +410,19 @@ function renderChart(trend) {
     guide.style.visibility = 'visible';
     hlBlog.setAttribute('cx', X(i)); hlBlog.setAttribute('cy', Y(p.blogViews)); hlBlog.style.visibility = 'visible';
     hlCalc.setAttribute('cx', X(i)); hlCalc.setAttribute('cy', Y(p.calculatorUses)); hlCalc.style.visibility = 'visible';
+    if (p.visitors != null) { hlVisitors.setAttribute('cx', X(i)); hlVisitors.setAttribute('cy', Y(p.visitors)); hlVisitors.style.visibility = 'visible'; }
+    else { hlVisitors.style.visibility = 'hidden'; }
     hlBot.setAttribute('cx', X(i)); hlBot.setAttribute('cy', YB(p.botViews)); hlBot.style.visibility = 'visible';
     tip.innerHTML = `<b>${esc(p.detail || p.label)}</b>` +
       `<span class="t-row"><span><i style="background:${COLORS.blog}"></i>블로그 글 조회(인간)</span><b>${fmt(p.blogViews)}</b></span>` +
       `<span class="t-row"><span><i style="background:${COLORS.calc}"></i>계산기 사용(인간)</span><b>${fmt(p.calculatorUses)}</b></span>` +
-      `<span class="t-row"><span><i class="dash"></i>컴 조회(자동)</span><b>${fmt(p.botViews)}</b></span>` +
-      (p.visitors != null ? `<span class="t-row"><span><i style="background:#94a3b8"></i>방문자(인간)</span><b>${fmt(p.visitors)}</b></span>` : '');
+      `<span class="t-row"><span><i style="background:${COLORS.visitors}"></i>방문자 수(인간)</span><b>${p.visitors == null ? '—' : fmt(p.visitors)}</b></span>` +
+      `<span class="t-row"><span><i class="dash"></i>컴 조회(자동)</span><b>${fmt(p.botViews)}</b></span>`;
     tip.hidden = false;
     const left = X(i) / W * rect.width;
-    const topY = Math.min(Y(p.blogViews), Y(p.calculatorUses), YB(p.botViews)) / H * rect.height;
+    const ys = [Y(p.blogViews), Y(p.calculatorUses), YB(p.botViews)];
+    if (p.visitors != null) ys.push(Y(p.visitors));
+    const topY = Math.min(...ys) / H * rect.height;
     tip.style.left = Math.min(Math.max(left, 92), rect.width - 92) + 'px';
     tip.style.top = Math.max(topY - 10, 4) + 'px';
   };
@@ -414,14 +439,15 @@ function renderTrend(trend) {
   const t = trend && trend.totals ? trend.totals : {};
   $('lgBlog').textContent = fmt(t.blogViews);
   $('lgCalc').textContent = fmt(t.calculatorUses);
+  $('lgVisitors').textContent = fmt(t.visitors);
   $('lgBot').textContent = fmt(t.botViews);
   $('lgRange').textContent = trend ? `${trend.label} 합계` : '';
   renderChart(trend);
   const unitLabel = trend && trend.unit === 'hour' ? '시간' : '구간';
   $('chartNote').innerHTML = trend
-    ? (Number(t.blogViews || 0) + Number(t.calculatorUses || 0) + Number(t.botViews || 0) === 0
-        ? '이 기간에는 아직 블로그 글 조회·계산기 사용·컴 조회 기록이 없습니다. 방문이 쌓이면 선이 나타납니다.'
-        : `${esc(trend.label)} 합계 · 블로그 글 조회(인간) <b>${fmt(t.blogViews)}</b>회 · 계산기 사용(인간) <b>${fmt(t.calculatorUses)}</b>회 · 컴 조회 <b>${fmt(t.botViews)}</b>회(오른쪽 축) · 블로그 글 조회는 인간 <b>${fmt(t.blogViews)}</b> / 컴 <b>${fmt(t.blogBotViews)}</b> · ${unitLabel} 평균 인간 ${fmt(t.averageBlogViews)}회 / 계산기 ${fmt(t.averageCalculatorUses)}회`)
+    ? (Number(t.blogViews || 0) + Number(t.calculatorUses || 0) + Number(t.visitors || 0) + Number(t.botViews || 0) === 0
+        ? '이 기간에는 아직 방문자·블로그 글 조회·계산기 사용·컴 조회 기록이 없습니다. 방문이 쌓이면 선이 나타납니다.'
+        : `${esc(trend.label)} 기준 · 방문자 수(인간) <b>${fmt(t.visitors)}</b>명 · 블로그 글 조회(인간) <b>${fmt(t.blogViews)}</b>회 · 계산기 사용(인간) <b>${fmt(t.calculatorUses)}</b>회 · 컴 조회 <b>${fmt(t.botViews)}</b>회(오른쪽 축) · 블로그 글 조회는 인간 <b>${fmt(t.blogViews)}</b> / 컴 <b>${fmt(t.blogBotViews)}</b> · ${unitLabel} 평균 인간 ${fmt(t.averageBlogViews)}회 / 계산기 ${fmt(t.averageCalculatorUses)}회`)
     : '';
   $('detailRange').textContent = trend ? trend.label : '';
   $('detail').innerHTML = table((trend ? trend.points : []).slice().reverse().map(p => ({
