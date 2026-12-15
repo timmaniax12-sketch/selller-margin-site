@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M99F76B2J4"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-M99F76B2J4');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stripe Dispute Fees 2026: A Lost Fight Costs $30</title>
+<meta name="description" content="A Stripe dispute charges $15 when it opens and $15 more when you counter it by hand, and only the second one returns on a win. The four prices, the 30% alternative and the 1.5% that buys 30 minutes.">
+<link rel="canonical" href="https://feeandnet.com/posts/stripe-dispute-fees-2026">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Stripe Dispute Fees 2026: A Lost Fight Costs $30">
+<meta property="og:description" content="You cannot avoid the $15 received fee once a cardholder disputes a charge. You can avoid a second $15, and the choice between fighting by hand, letting Smart Disputes answer, and refunding early is a straight arithmetic decision on order size.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261213">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Stripe Dispute Fees 2026: A Lost Fight Costs $30",
+  "description": "How Stripe's dispute fees work for a US account in 2026: the $15 dispute received fee that is charged when a card issuer opens a chargeback and is not returned even when the seller wins, the $15 dispute countered fee that is charged when evidence is submitted by hand and returned on a won or partially won case, the Smart Disputes fee of 30% of the disputed amount that is billed only on wins, the nonrefundable appeal fee and the card network arbitration fees that can exceed $600 per appeal, the four cases where the countered fee is not charged, what a $60 order costs across six outcomes, the win rate at which fighting beats accepting, the disputed amount at which Smart Disputes becomes cheaper than a manual response, the $15 Visa resolution and Compelling Evidence 3.0 block and the $29 Mastercard resolution that replace the $15 fee and keep the chargeback off the rate, the Visa Acquirer Monitoring Program lines at 0.5% and 1.5% with a 1,500 count floor, the Mastercard excessive chargeback thresholds at 100 to 299 chargebacks and 1.5% to 2.99% with fines starting at $1,000 in month two, the 120 day filing window, the 7 to 21 day response window and the 60 to 75 day issuer review, and the 1.5% Instant Payout fee with a 50 cent minimum that turns a $1,000 payout into the price of one dispute.",
+  "articleSection": "Payments",
+  "keywords": [
+    "Stripe Dispute Fees",
+    "Stripe Chargeback Fee",
+    "Dispute Countered Fee",
+    "Smart Disputes",
+    "Stripe Dispute Prevention",
+    "Instant Payouts",
+    "Dispute Rate",
+    "Visa Acquirer Monitoring Program",
+    "Stripe Fee Calculator",
+    "Net Payout Calculator"
+  ],
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
+  "author": {
+    "@type": "Organization",
+    "name": "FeeAndNet"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "FeeAndNet"
+  },
+  "mainEntityOfPage": "https://feeandnet.com/posts/stripe-dispute-fees-2026"
+}
+</script>
+</head>
+<body data-analytics-category="Payments">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="FeeAndNet home">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="13" width="3.4" height="6" rx="1" fill="#fff" opacity=".85"/><rect x="10.3" y="9" width="3.4" height="10" rx="1" fill="#fff" opacity=".93"/><rect x="16.6" y="5" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+      </span>
+      <span class="brand-name">Fee<span>And</span>Net</span>
+    </a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    <nav class="nav" aria-label="Main">
+      <a href="/#calculators">Calculators</a>
+      <a href="/" class="is-active">Guides</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a class="nav-cta" href="/#calculators">Open calculators</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <div class="breadcrumb"><a href="/">Home</a> / <a href="/">Guides</a> / Stripe dispute fees</div>
+      <span class="post-tag">Payments</span>
+      <h1>Stripe Dispute Fees 2026: A Lost Fight Costs $30</h1>
+      <p class="lead">Two disputes landed in the same week on the same store. One was an $18 template, one a $60 jacket. The template hurt more, because a flat fee does not care what you sold. Stripe charges one fee when the case opens, a second when you answer it by hand, and only the second one comes back when you win.</p>
+      <p class="meta">Published December 15, 2026 · 16 min read</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <article class="prose">
+      <p class="kicker">The $18 template was the one that stuck with me. A buyer in Ohio claimed the download never arrived, which is a hard claim to make about a link that was clicked four times from her own IP address. I sent the access log, the login timestamps and the receipt. I won. Stripe kept $15 of an $18 sale, and the $0.82 of processing on the original charge never came back either. Net position on the order: about $2 in from a $18 sale, minus twenty minutes of my evening. The $60 jacket dispute, lost, cost me $15 plus the jacket. Same platform. The small order was the expensive one in percentage terms: 83% of the sale against 25%.</p>
+      <p>Stripe's dispute pricing has two flat fees stacked on top of each other, and the second one only became standard in 2025. That change is why streaming advice from 2023 is now wrong, and why so many sellers believe the whole fee is refundable when only part of it is. Everything below is read from Stripe's own pricing page and dispute documentation on 15 December 2026, checked against the US fee schedule and the help centre articles that explain when each fee is actually charged.</p>
+      <p>The reason this matters beyond the $30 itself is the ratio. Dispute fees are flat, dispute rates are ratios, and the networks price you on the ratio while your statement shows the flat fee. Both numbers have to be watched, and they move on different clocks.</p>
+
+      <div class="toc">
+        <strong>In this guide</strong>
+        <ol>
+          <li><a href="#fourfees">One dispute, four prices</a></li>
+          <li><a href="#received">The $15 you never get back</a></li>
+          <li><a href="#countered">The $15 that does come back</a></li>
+          <li><a href="#sixty">What one $60 order costs across six outcomes</a></li>
+          <li><a href="#smart">Smart Disputes: 30% that is billed only on a win</a></li>
+          <li><a href="#prevention">The $29 that buys back a Visa sale</a></li>
+          <li><a href="#rate">The ratio that prices next month</a></li>
+          <li><a href="#clock">The three-month clock</a></li>
+          <li><a href="#instant">Instant Payouts: 1.5% for 30 minutes</a></li>
+          <li><a href="#buffer">The buffer to add to every price</a></li>
+          <li><a href="#changes">Six things I changed after reading this</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </div>
+
+      <div class="callout">
+        <strong>Five numbers worth memorising.</strong> $15 is the dispute received fee, charged when the card issuer opens the case and kept even when you win. $15 is also the dispute countered fee, charged when you submit evidence by hand and returned if the case goes your way, which makes a lost fight a $30 fee before you count the money the buyer took back. 30% is what Smart Disputes charges on a won case instead of the countered fee, and nothing on a lost one. 1.5% with a 1,500 dispute floor is where Visa starts calling an account excessive. And 1.5% with a 50 cent minimum is the price of an Instant Payout, which turns a $1,000 payout into the exact cost of one dispute.
+      </div>
+
+      <h2 id="fourfees">One dispute, four prices</h2>
+      <p>Stripe separates the fee for receiving a dispute from the fee for answering it, and it lists both on the same pricing page as separate line items. The received fee is charged when the card issuer opens the case, in the same balance transaction as the reversed payment. The countered fee is charged separately, as its own balance transfer, only when evidence is submitted by hand. That second detail is not cosmetic: it means the countered fee does not appear inside the balance transactions of the dispute object in the API, which is why so many bookkeeping integrations miss it entirely.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Fee</th><th>US price</th><th>When it is charged</th><th>Returned?</th></tr></thead>
+          <tbody>
+            <tr><td>Dispute received fee</td><td>$15.00 per dispute</td><td>When the issuer opens the chargeback</td><td>No, outside Mexico and unless your contract says otherwise</td></tr>
+            <tr><td>Dispute countered fee</td><td>$15.00 per dispute</td><td>When you submit evidence by hand</td><td>Yes, on a won or partly won case</td></tr>
+            <tr><td>Smart Disputes fee</td><td>30% of the disputed amount</td><td>Only on a case you win</td><td>Not charged at all when you lose</td></tr>
+            <tr><td>Appeal fee</td><td>Nonrefundable, set in your contract</td><td>When you appeal a decision</td><td>No, whatever the outcome</td></tr>
+            <tr><td>Network arbitration fees</td><td>Can exceed $600 per appeal</td><td>Final network review, usually billed to the loser</td><td>No</td></tr>
+            <tr><td>Technical violation fees</td><td>Can exceed $250 each</td><td>Missed deadline or invalid evidence</td><td>No, even when you win</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Two regional exceptions are worth knowing because they explain the fee differences in forums. Businesses in Mexico and Japan are not charged the countered fee, and in Mexico the received fee can be returned on a win or when the customer withdraws. Businesses in the Single Euro Payments Area pay no received fee on card payments processed on the Cartes Bancaires network. If you sell into Europe from a US entity, none of that applies to you: you are on the US schedule above.</p>
+      <p>The comparison that makes the stacking obvious is with the platforms this site already covers. PayPal charges one flat fee per case, $15 or $20 or $30 depending on the payment route and your claim rate, and Square charges nothing for dispute management at all. Stripe is the one that charges twice, which is not necessarily worse on a small order: a lost Stripe fight on a $20 sale costs $30, the same as a PayPal chargeback on a $20 card sale and $15 more than a PayPal dispute on a $20 wallet sale. Where it bites is the middle of the range, because the second fee is always $15 no matter how much is at stake.</p>
+      <p>The one thing genuinely missing from the table is the appeal fee amount. Stripe's documentation says plainly that an appeal carries a nonrefundable fee that applies regardless of outcome, and points to pricing and to your contract for the number, and the dashboard shows it in the confirmation dialog when you enable appeals. The pricing page I read does not publish a figure for it, so I am not going to invent one. Treat it as a fee you will meet in the dashboard, and treat the network side as the bigger number, because a filing or ruling fee alone can pass $600.</p>
+
+      <h2 id="received">The $15 you never get back</h2>
+      <p>The received fee is the one that cannot be dodged, and Stripe is unusually blunt about it in the help centre: once a cardholder initiates a dispute, the fee cannot be avoided. Refunding after the case opens does not help, because the dispute already exists and the fee came with it. Refunding before it opens can help, but Stripe notes that a refund does not guarantee a dispute will not appear, since the buyer's bank may raise it before noticing the refund, or without checking.</p>
+      <p>What a refund before the case does buy you is the difference between an inquiry and a dispute. An inquiry is the issuer asking for information, common with American Express and Discover, and Stripe says an explanation or a full refund can resolve it without triggering the received fee. A partial refund does not stop an inquiry escalating. That is the whole reason to answer the first message fast rather than waiting for something official to arrive: the window between an inquiry and a dispute is the last free moment in the process.</p>
+      <p>Stripe gives one concrete rule for the early fraud warnings that arrive before any formal case. Its own guidance is that a proactive refund offers the most value when the payment amount is at or below the dispute fee. In US terms that means a flagged charge of $15 or less. The logic is simple: refunding a $12 charge costs you $12 and no fee, while waiting can cost the $12, the $15 fee, and the $15 countered fee if you decide to fight and lose. Once the payment is bigger than the fee, the refund becomes a real loss rather than a cheap insurance premium, and the decision turns into a probability question which I run through in the next sections.</p>
+      <p>Two things do not come back no matter how the case ends. The processing fee on the original charge stays spent: Stripe's pricing FAQ states that refunds carry no cost on cards but the processing and currency conversion costs from the original transaction are not returned. And the received fee is nonrefundable outside Mexico. On the $18 template, that combination is the whole story: $0.82 of processing plus $15 of fee against a $18 sale.</p>
+
+      <h2 id="countered">The $15 that does come back</h2>
+      <p>The countered fee arrived in a June 2025 pricing update, and third-party trackers date the version that matters to disputes filed after 17 June 2025. Stripe's own pages describe the fee without dating it, so the date is worth checking against your own statement rather than trusting a blog, this one included. What the documentation states clearly is the treatment: the fee is charged when you counter, and it is returned if you win. A partial win also returns it, in part, which is the detail most sellers get wrong when they read a payout summary and see the fee gone but the money only partly back.</p>
+      <p>There are four situations where the countered fee is not charged at all. It is not charged on an inquiry, on a dispute on a non-card payment method, on the third or later dispute for the same payment, or when Stripe submits evidence for you through Smart Disputes. One situation that surprises people: if you upload evidence and let Stripe auto-submit it before the deadline, the fee is still charged. Auto-submission saves the deadline, not the fee.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Response</th><th>Countered fee charged?</th><th>Received fee</th></tr></thead>
+          <tbody>
+            <tr><td>Inquiry, answered with an explanation or full refund</td><td>No</td><td>Only if it escalates to a dispute</td></tr>
+            <tr><td>Dispute accepted, no evidence sent</td><td>No</td><td>Yes</td></tr>
+            <tr><td>Evidence submitted by hand, won</td><td>Yes, then returned</td><td>Yes</td></tr>
+            <tr><td>Evidence submitted by hand, lost</td><td>Yes, kept</td><td>Yes</td></tr>
+            <tr><td>Evidence uploaded, auto-submitted by Stripe</td><td>Yes</td><td>Yes</td></tr>
+            <tr><td>Answered with Smart Disputes</td><td>No, 30% of the win instead</td><td>Yes</td></tr>
+            <tr><td>Third or later dispute on the same payment</td><td>No</td><td>Yes</td></tr>
+            <tr><td>Dispute on a non-card payment method</td><td>No</td><td>Per method</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Accepting a dispute has one underrated property: the case closes without an evidence review, immediately, and there is no second fee. If you know the case is bad, accepting is not a surrender, it is the cheapest exit. Most sellers lose money by reflexively fighting everything, which is exactly the behaviour the countered fee is designed to price.</p>
+
+      <h2 id="sixty">What one $60 order costs across six outcomes</h2>
+      <p>Take a $60 physical order with $18 of goods, a $9.95 label and $1.20 of packaging, which leaves $28.81 of contribution after Stripe's 2.9% plus 30 cents on the original charge. That is the number the dispute is fighting over, and none of the six outcomes below touch it in the same way.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Outcome</th><th>Fees</th><th>Principal</th><th>Net on the order</th></tr></thead>
+          <tbody>
+            <tr><td>No dispute</td><td>Processing $2.04</td><td>Kept</td><td>+$28.81</td></tr>
+            <tr><td>Accepted</td><td>Processing $2.04 + $15 received</td><td>Reversed $60</td><td>-$46.19</td></tr>
+            <tr><td>Fought by hand, won</td><td>Processing $2.04 + $15 received</td><td>Restored $60</td><td>+$13.81</td></tr>
+            <tr><td>Fought by hand, lost</td><td>Processing $2.04 + $15 + $15</td><td>Reversed $60</td><td>-$61.19</td></tr>
+            <tr><td>Smart Disputes, won</td><td>Processing $2.04 + $15 + $18 (30%)</td><td>Restored $60</td><td>-$4.19</td></tr>
+            <tr><td>Smart Disputes, lost</td><td>Processing $2.04 + $15</td><td>Reversed $60</td><td>-$46.19</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Read down the third column and the structure of the decision appears. Fighting by hand moves $60 of outcome either way: a win is worth $60 against accepting, and a loss costs $15 more than accepting. So the break-even win rate is $15 divided by $75, or 20%. At a 50% win rate, fighting is worth $22.50 in expectation on this order, and at a 20% rate it is a coin flip against sitting still.</p>
+      <p>The fee as a share of the sale is where small tickets get punished. At $60 the received fee is 25% of the order, and the swing from a clean sale to a lost fight is $90, which is 150% of the sale.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Order value</th><th>Win rate needed for fighting to beat accepting</th><th>Both fees as a share of the sale</th></tr></thead>
+          <tbody>
+            <tr><td>$10</td><td>60.0%</td><td>300%</td></tr>
+            <tr><td>$20</td><td>42.9%</td><td>150%</td></tr>
+            <tr><td>$30</td><td>33.3%</td><td>100%</td></tr>
+            <tr><td>$50</td><td>23.1%</td><td>60%</td></tr>
+            <tr><td>$60</td><td>20.0%</td><td>50%</td></tr>
+            <tr><td>$100</td><td>13.0%</td><td>30%</td></tr>
+            <tr><td>$200</td><td>7.0%</td><td>15%</td></tr>
+            <tr><td>$500</td><td>2.9%</td><td>6%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Below about $100, fighting only makes sense when you actually have evidence that wins, because the fee ladder demands a high hit rate. Above $200 the arithmetic flips and almost any defensible case is worth answering, which is why the same seller can rationally have two policies: fight everything over $100, settle everything under $30, and read the middle band case by case.</p>
+
+      <h2 id="smart">Smart Disputes: 30% that is billed only on a win</h2>
+      <p>Smart Disputes assembles the evidence packet with Stripe's AI and, if auto-respond is on, submits it at the deadline. The pricing is the interesting part: 30% of the disputed amount, and only if you win. On a lost case there is no Smart fee at all, and the manual countered fee is not charged either. That makes its downside identical to accepting the dispute, which is a structural advantage most sellers miss: with Smart Disputes there is no such thing as paying a penalty for losing a fight you should not have picked.</p>
+      <p>The trade-off is on the win. A manual win costs the $15 received fee plus whatever the countered fee nets to after it is returned, so effectively $15. A Smart win costs $15 plus 30% of the amount recovered. On a $60 dispute that is $18 of extra fee, and it is only sensible when your odds of winning by hand were poor.</p>
+      <p>The line where Smart becomes the cheaper of the two responses is a function of the disputed amount and your win probability. Solve the two expected costs against each other and the answer is that Smart wins when your chance of winning falls below 15 divided by 30% of the amount plus 15.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Disputed amount</th><th>Manual response is cheaper if you win more than</th><th>Smart fee on a win</th></tr></thead>
+          <tbody>
+            <tr><td>$20</td><td>71.4%</td><td>$6.00</td></tr>
+            <tr><td>$50</td><td>50.0%</td><td>$15.00</td></tr>
+            <tr><td>$60</td><td>45.5%</td><td>$18.00</td></tr>
+            <tr><td>$100</td><td>33.3%</td><td>$30.00</td></tr>
+            <tr><td>$200</td><td>20.0%</td><td>$60.00</td></tr>
+            <tr><td>$500</td><td>9.1%</td><td>$150.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Practically, that produces three zones. On small tickets Smart is usually the right default, because the alternative is a $15 manual gamble on a case you are not sure about and the Smart fee is a few dollars. In the middle, around $60 to $150, the decision depends on evidence: a tracking number and a delivery scan push you above the line into the manual route, while a vague "not as described" claim on a handmade item sits below it. On a $500 chargeback, Smart only wins if you would lose four times out of five, and by then the question is not the fee but whether the case is worth answering at all.</p>
+      <p>One limit belongs in this section rather than a footnote. Eligibility for Smart Disputes is decided by Stripe using the reason code, the payment method, the available evidence, whether that evidence is relevant, and cost. It is not a switch you can throw on every case, and Stripe does not guarantee a win because the issuer decides. What is guaranteed is the billing rule.</p>
+      <p>Then there is the appeal, which sits above both routes and costs money on both. Stripe charges a nonrefundable appeal fee, and the card network charges its own arbitration fees after Stripe is invoiced. Stripe's documentation is refreshingly direct about the size: filing and ruling fees can exceed $600 per appeal and technical violation fees can exceed $250 each, and the technical ones can apply even when you win the arbitration. On a $60 order that is a ten-fold loss, so an appeal is a decision about precedent or principle, never about the money.</p>
+
+      <h2 id="prevention">The $29 that buys back a Visa sale</h2>
+      <p>Dispute prevention is the third price and the one that is genuinely new to most sellers. Stripe sells it as three line items on the pricing page, listed under dispute deflection lookups: $15.00 per Visa resolution, $15.00 per Visa Compelling Evidence 3.0 block, and $29.00 per Mastercard resolution. The names matter because they buy different things, and one of them is dramatically better value than the other two.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Tool</th><th>US price</th><th>What you keep</th><th>Against accepting the case</th></tr></thead>
+          <tbody>
+            <tr><td>Visa resolution</td><td>$15.00</td><td>Nothing on the disputed sale, but no $15 received fee and no dispute on your rate</td><td>Fee-neutral, and keeps the rate clean</td></tr>
+            <tr><td>Visa Compelling Evidence 3.0 block</td><td>$15.00</td><td>The whole sale, because the dispute is blocked</td><td>Far better on any sale worth more than zero</td></tr>
+            <tr><td>Mastercard resolution</td><td>$29.00</td><td>Nothing on the disputed sale, but no $15 received fee and no dispute on your rate</td><td>$14 more expensive, and keeps the rate clean</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>The arithmetic that makes this table useful is that a resolved or blocked dispute does not count toward your dispute rate and does not incur the received fee, as Stripe's documentation on prevention says explicitly. Compare that to accepting a chargeback, which costs the sale plus $15 plus a mark on the rate. On Visa, paying $15 to resolve is fee-neutral against accepting and strictly better on the ratio. On Visa, paying $15 to block an eligible case is a straight $15 that saves the entire sale, which is the single best price in this article.</p>
+      <p>The Mastercard line is the one to think about twice. At $29 it is $14 more expensive than simply accepting a $15-fee dispute, so it only pays if the count on your rate is worth more than $14 to you. For most sellers it is not, until the month they are sitting near a program threshold, at which point it becomes the cheapest tool on the page. I would not leave it enabled by default; I would know it exists for the quarter when the ratio drifts.</p>
+      <p>There is also a free version of the same idea, which is the resolution rules you write yourself in Radar. Disputes caught and refunded by your own rules do not count toward the rate and do not incur the received fee, per the same page. The catch is the same as any refund: you lose the sale, and you have to be honest about which reason codes you are willing to auto-refund. For a digital seller, auto-refunding any "product not received" claim under $20 is nearly free insurance against a fee that would cost more than the item.</p>
+
+      <h2 id="rate">The ratio that prices next month</h2>
+      <p>Fees are what you see. Programs are what you fear. Visa retired its old dispute and fraud monitoring programs and replaced both with the Visa Acquirer Monitoring Program, which also adds early fraud warnings into the same ratio. Stripe's documentation gives the current lines: an account is non-compliant at a 0.5% VAMP ratio with a count of 5, and excessive at 1.5% with a count of 1,500, outside Central Europe, the Middle East and Africa, where the lines are 2.2% and 150 with a $75,000 volume floor.</p>
+      <p>The 1,500 count floor is the part small sellers should read twice, because it is the only reason a modest store can survive a bad month. To reach 1,500 disputes at a 1.5% ratio you need 100,000 captured payments in the month. At a $60 average order that is $6,000,000 of monthly volume. Below that, the count floor keeps you out of the excessive category, but it does not keep you out of your acquirer's portfolio ratio, where the line is 0.5%, and it does not stop your acquirer writing a stricter threshold into your agreement.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Monthly orders at a $60 average</th><th>Monthly volume</th><th>Disputes at 0.5%</th><th>Disputes at 1.5%</th></tr></thead>
+          <tbody>
+            <tr><td>500</td><td>$30,000</td><td>2.5</td><td>7.5</td></tr>
+            <tr><td>2,000</td><td>$120,000</td><td>10</td><td>30</td></tr>
+            <tr><td>10,000</td><td>$600,000</td><td>50</td><td>150</td></tr>
+            <tr><td>100,000</td><td>$6,000,000</td><td>500</td><td>1,500</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Mastercard's program is structured differently and punishes the mid-size merchant harder, because its threshold is a count of 100 with a rate between 1.5% and 2.99% for the Excessive Chargeback Merchant level, and 300 or more at 3% for the high level. There is no 1,500 floor to hide behind. The fines escalate in a way that makes the first month free and then expensive: $0 in month one, $1,000 in months two and three, $5,000 in months four to six, then $25,000, $50,000 and $100,000 at the longer durations, plus an issuer recovery assessment of $5 per chargeback above 300. An account leaves only after three consecutive months below the line.</p>
+      <p>Two calculation details decide whether you are measured fairly. Mastercard uses this month's chargebacks against last month's payments, so a seasonal dip in sales raises your rate even if your dispute count is flat. And Mastercard counts a chargeback regardless of whether it was hidden by a refund, regardless of liability shift, and regardless of the outcome, which means the refund that saves you a $15 fee does not necessarily save you the count. Visa, by contrast, uses the same month for both sides of the ratio, and excludes disputes resolved through pre-dispute products and fraud reports that qualify under Compelling Evidence 3.0.</p>
+
+      <h2 id="clock">The three-month clock</h2>
+      <p>The timing explains why dispute costs feel disconnected from the sale. A buyer usually has 120 days from the payment to file, longer for a future service or event, where the clock generally starts on the event date. You get 7 to 21 days to respond, depending on the network, and the issuer then takes 60 to 75 days to review. From open to decision is routinely two to three months, so a dispute on a December sale can land on your statement in April.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Stage</th><th>Window</th><th>What happens if you miss it</th></tr></thead>
+          <tbody>
+            <tr><td>Buyer files a chargeback</td><td>Usually within 120 days of payment</td><td>Nothing yet, the case does not exist</td></tr>
+            <tr><td>You respond</td><td>7 to 21 days, shown on the case</td><td>Case decided without your evidence</td></tr>
+            <tr><td>Issuer reviews</td><td>60 to 75 days</td><td>No way to speed it up</td></tr>
+            <tr><td>Pre-arbitration, non-fraud</td><td>20 days for a final evidence package</td><td>You accept liability by default</td></tr>
+            <tr><td>Pre-arbitration, Visa fraud</td><td>7 days to appeal to arbitration</td><td>You accept liability by default</td></tr>
+            <tr><td>Issuer elevates to arbitration</td><td>10 days Visa, 15 days Mastercard</td><td>Issuer accepts liability instead</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Two habits fall out of that table. The first is to treat the deadline in the dashboard as the real deadline, not the network's range, because Stripe shows the date the network gave. The second is to note that a partial win still returns the countered fee, so a case with a weak "item not as described" argument and a strong delivery record is still worth answering: partial recovery plus a returned fee is a better outcome than the $30 full loss.</p>
+
+      <h2 id="instant">Instant Payouts: 1.5% for 30 minutes</h2>
+      <p>This is not a dispute fee, but it belongs in the same article because it is the other place where Stripe's flat pricing meets a cash-flow problem. Instant Payouts costs 1.5% of the amount paid out with a 50 cent minimum for US accounts, and it moves card-funded money to an eligible debit card or bank account in minutes, any day and any hour. Standard payouts on your schedule are free.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Payout</th><th>Fee at 1.5%</th><th>Effective rate</th></tr></thead>
+          <tbody>
+            <tr><td>$10</td><td>$0.50 minimum</td><td>5.0%</td></tr>
+            <tr><td>$20</td><td>$0.50 minimum</td><td>2.5%</td></tr>
+            <tr><td>$33.33</td><td>$0.50</td><td>1.5%</td></tr>
+            <tr><td>$100</td><td>$1.50</td><td>1.5%</td></tr>
+            <tr><td>$250</td><td>$3.75</td><td>1.5%</td></tr>
+            <tr><td>$1,000</td><td>$15.00</td><td>1.5%</td></tr>
+            <tr><td>$9,999</td><td>$149.99</td><td>1.5%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>The minimum is the trap. Below $33.33, the 50 cent floor pushes the effective rate above 1.5%, and at $10 it is 5%, which is more than the whole processing fee on the sale. The habit is the bigger trap: taking $4,000 a week instantly costs $60 a week, or $3,120 a year, for money that would have arrived free two business days later. For context, $1,000 pulled instantly costs exactly one dispute fee. A seller who does it twice a month pays for 24 disputes a year they never had.</p>
+      <p>The limits matter if you ever plan around it. Each payout must be between $0.50 and $9,999 for a US account, with a maximum of 10 instant payouts per day and a daily dollar cap shown in your dashboard, reset at midnight Central Time. Only card funds are instantly available: ACH and other bank debits have to settle first, and the instant balance only counts funds that would become available within roughly six business days. New accounts are not eligible at all, so nobody should build a payroll plan on it in month one.</p>
+      <p>The one legitimate use is a bridge. If the choice is between a $15 instant payout on $1,000 and a $40 late fee or a supplier who stops shipping, the fee is cheap. If the choice is between instant and waiting a day, it is one of the most expensive conveniences in payments, and the net payout calculator on the home page is a faster way to see the difference than reading a statement.</p>
+
+      <h2 id="buffer">The buffer to add to every price</h2>
+      <p>The way to stop a flat fee eating a small sale is to spread the expected cost across orders instead of absorbing it in one. Take your dispute count for the last twelve months, multiply it by the fee you expect per case, and divide by the number of orders. That number is your dispute cost per order, and it goes in the price.</p>
+      <p>Some worked examples. Twelve cases a year at $15 is $180, which is 15 cents an order at 100 orders a month and 1.5 cents at 1,000. Twelve cases a year where half get fought and lost is $270, which is 22.5 cents an order at 100 orders. Add the $15 received fee to every case you did not refund in time and the buffer barely moves at volume: the flat fee punishes the individual order, not the business. That is the entire argument for pricing the buffer at business level rather than per item, and it is also why the same seller can be relaxed about a $500 dispute and anxious about a $20 one.</p>
+      <p>For the small-ticket side, the arithmetic has a floor worth knowing. On a $20 digital sale, the received fee is 75% of the price, and moving from a clean sale to a lost fight swings $50, which is 250% of the order. No margin survives that, which is why a digital seller with a high volume of small orders should be running resolution rules and answering inquiries fast rather than building a war chest.</p>
+
+      <h2 id="changes">Six things I changed after reading this</h2>
+      <ul>
+        <li><strong>I stopped countering everything.</strong> Under $30, accepting is cheaper than a lost fight, and my evidence for a $19 item is rarely strong enough to clear the 43% win rate the fee ladder demands.</li>
+        <li><strong>I set the manual response at $100 and up.</strong> Above that the required win rate falls to 13%, which is inside the range my delivery records actually deliver.</li>
+        <li><strong>I turned on auto-respond for Smart Disputes on eligible cases.</strong> Since the fee only applies to wins and losing costs the same as accepting, the downside is capped and the deadline stops being a risk.</li>
+        <li><strong>I answer inquiries the day they appear.</strong> The received fee is attached to the dispute, not the inquiry, and a full refund at the inquiry stage is the last free exit.</li>
+        <li><strong>I check the VAMP ratio monthly, not the fee.</strong> The fee tells me about one order. The ratio tells me whether the next quarter is priced at 1.5% or at 15 cents a case, and it moves a month behind my actions.</li>
+        <li><strong>I keep Instant Payouts for real emergencies.</strong> At $1,000 the fee equals one dispute, and my cash flow does not deserve a $3,000 annual convenience charge.</li>
+      </ul>
+
+      <h2 id="faq">FAQ</h2>
+      <div class="faq">
+        <details>
+          <summary>How much is a Stripe dispute fee in the US?</summary>
+          <p>$15 per dispute when it is received, and $15 more when you counter it by hand, so a dispute you fight and lose costs $30 in fees before the buyer's money is returned. The received fee is not returned even when you win. Smart Disputes charges 30% of the disputed amount instead of the countered fee, and only on a win.</p>
+        </details>
+        <details>
+          <summary>Do I get the dispute fee back if I win?</summary>
+          <p>Only the countered fee. Stripe returns the $15 countered fee when you win, in full or in part, and also when a lost case is later overturned. The $15 received fee is generally nonrefundable outside Mexico unless your contract says otherwise.</p>
+        </details>
+        <details>
+          <summary>Can I avoid the fee by refunding the buyer?</summary>
+          <p>Not once the dispute exists. Stripe states plainly that the received fee cannot be avoided after a cardholder initiates a dispute. A refund before the case opens can stop an inquiry becoming a dispute, and resolution rules that refund automatically do not count toward your dispute rate or incur the received fee.</p>
+        </details>
+        <details>
+          <summary>What is the dispute countered fee and when was it added?</summary>
+          <p>It is a $15 fee charged when you submit evidence by hand, separate from the received fee, and it is returned on a win. Stripe introduced it in a June 2025 pricing update; third-party trackers date it to disputes filed after 17 June 2025, which Stripe's own pages do not confirm, so check a recent statement.</p>
+        </details>
+        <details>
+          <summary>Is Smart Disputes cheaper than answering by hand?</summary>
+          <p>On a win it always costs more, because 30% of the amount is charged on top of the received fee while a manual win keeps everything but the received fee. It is cheaper in expectation when your chance of winning by hand is low: below 45.5% on a $60 dispute, below 20% on a $200 dispute, and below 9.1% on a $500 dispute. On a loss it costs nothing extra, which makes it no worse than accepting.</p>
+        </details>
+        <details>
+          <summary>What is the $29 Mastercard resolution for?</summary>
+          <p>It is one of the dispute prevention line items: $15 per Visa resolution, $15 per Visa Compelling Evidence 3.0 block and $29 per Mastercard resolution. A resolved dispute does not count toward your rate and does not incur the received fee, so the Mastercard option costs $14 more than accepting a normal dispute but keeps your ratio clean. The Visa block is the standout, because it blocks the dispute and you keep the sale for $15.</p>
+        </details>
+        <details>
+          <summary>How long do I have to respond to a Stripe dispute?</summary>
+          <p>The dashboard shows the network deadline, which is typically 7 to 21 days after the case opens. The issuer then takes 60 to 75 days to review, so a decision usually arrives two to three months after the dispute opened. Missing the response deadline means the case is decided without your evidence.</p>
+        </details>
+        <details>
+          <summary>How many disputes put me in a monitoring program?</summary>
+          <p>For Visa, the excessive line is a 1.5% VAMP ratio with at least 1,500 disputes, which requires 100,000 payments in a month, so most small sellers are protected by the count floor rather than the ratio. Mastercard is stricter: an Excessive Chargeback Merchant level starts at 100 chargebacks with a 1.5% to 2.99% rate, and fines begin at $1,000 in the second month.</p>
+        </details>
+        <details>
+          <summary>Does an appeal cost anything?</summary>
+          <p>Yes. Stripe charges a nonrefundable appeal fee regardless of outcome, and you are responsible for the card network's arbitration fees, which Stripe says can exceed $600 in filing and ruling fees per appeal plus more than $250 per technical violation. Technical violation fees can apply even if you win. On an order under $100 an appeal is never about the money.</p>
+        </details>
+        <details>
+          <summary>How much does an Instant Payout cost?</summary>
+          <p>1.5% of the amount with a 50 cent minimum for US accounts. That is 1.5% from $33.33 upward, 2.5% on a $20 payout and 5% on a $10 payout because of the minimum. Each payout must be between $0.50 and $9,999, with a maximum of 10 per day and a daily cap shown in your dashboard.</p>
+        </details>
+      </div>
+
+      <div class="article-foot">
+        <p><strong>Editorial note:</strong> figures reflect Stripe's own pages read on 15 December 2026: the US payments pricing page (dispute received fee $15.00 per dispute, dispute countered fee $15.00 per manual response with the fee returned for won disputes, Smart Disputes at 30% of the disputed amount with the received fee still applying and charged only on wins, dispute deflection lookups at $15.00 per Visa resolution, $15.00 per Visa Compelling Evidence 3.0 block and $29.00 per Mastercard resolution, cards at 2.9% plus $0.30 with 1.5% for international cards and 1% when currency conversion is required, no refund charge on cards but no return of the original processing or conversion cost, Instant Payouts at 1.5% of volume with a 50 cent minimum, and Radar from $0.05 per screened transaction or from $10.00 a month); the documentation pages on how disputes work (the received fee deducted with the disputed amount in a single balance transaction, the countered fee as a separate transaction, nonrefundable outside Mexico and not charged in Mexico or Japan, no received fee on Cartes Bancaires card payments in SEPA, accepted disputes closing without an evidence review, the 120 day filing window, the 7 to 21 day response window, the 60 to 75 day review window, and the nonrefundable appeal fee with additional network fees), on pre-arbitration and arbitration (20 days for a final evidence package on Visa non-fraud and Mastercard cases, 7 days for Visa fraud appeals, 10 and 15 day issuer elevation windows, filing and ruling fees that can exceed $600 per appeal, and technical violation fees that can exceed $250 each), on Smart Disputes (eligibility decided by Stripe, no manual countered fee, the fee billed only on wins, no guarantee of outcome), on dispute prevention (resolved disputes not counting toward the dispute rate and not incurring the received fee, deflection through Verifi Order Insights for Visa and Ethoca Consumer Clarity for Mastercard, and Compelling Evidence 3.0 blocking eligible disputes), and on dispute and fraud monitoring programs (Visa's non-compliant line at a 0.5% ratio and 5 count and excessive line at 1.5% with 1,500 disputes outside CEMEA where the lines are 2.2% and 150 with a $75,000 volume floor, early fraud warnings included in the VAMP ratio, pre-dispute resolutions and Compelling Evidence 3.0 excluded, Mastercard's ECM level at 100 to 299 chargebacks and 1.5% to 2.99% with HECM at 300 or more and 3% or higher, the escalating fines at $0, $1,000, $5,000, $25,000, $50,000 and $100,000, the $5 issuer recovery assessment per chargeback above 300, three consecutive months to exit, Mastercard counting chargebacks hidden by a refund and regardless of liability shift or outcome, and Visa using the same month for both sides of its ratio while Mastercard uses the previous month's payments); the help centre articles on dispute fees (the received fee unavoidable once a cardholder initiates a dispute, a refund before a dispute not guaranteeing that none is opened, and the fee possibly still applying after a full refund) and on calculating dispute countered fees (not charged on inquiries, non-card disputes or the third or later dispute on a payment, not charged for Smart Disputes responses, still charged on evidence auto-submitted by Stripe, returned on won disputes and on lost cases later overturned, and applied as a balance transfer outside the dispute object's balance transactions); and the documentation on Instant Payouts (the 1.5% fee pre-deducted from the instant balance, the $0.50 minimum and $9,999 maximum per US payout, 10 payouts per day plus a daily dollar cap, card funds available immediately while ACH funds must settle, funds within roughly six business days, settlement within about 30 minutes, the midnight Central Time reset, debit card or supported bank accounts, and new accounts not eligible). Stripe's own guidance that a proactive refund of an early fraud warning offers the most value when the payment is at or below the dispute fee is from the how disputes work page. The $60 order with $18 of goods, a $9.95 label and $1.20 of packaging, the $20 digital sale, the $4,000 weekly instant payout and the win rates in the tables are illustrative assumptions calculated by hand and checked twice, not published figures. PayPal's dispute and chargeback fees and Square's zero dispute fee appear here only for context and are covered in their own guides on this site. This article is general information, not financial, tax or legal advice.</p>
+        <p>Read next: <a href="/posts/paypal-chargeback-fees-2026">PayPal chargeback fees: why winning still costs $20</a> · <a href="/posts/stripe-vs-square-fees-2026">Stripe vs Square at $100</a> · <a href="/posts/shopify-chargeback-fees-prevention">The real cost of a Shopify chargeback</a> · <a href="/posts/paypal-vs-stripe-fees-freelancers">PayPal vs Stripe for freelancers</a></p>
+      </div>
+      <nav class="post-tags" aria-label="Related topics">
+        <span class="post-tags-label">Topics</span>
+        <a class="tag-chip" href="/posts/?q=Stripe+Dispute+Fees">Stripe Dispute Fees</a>
+        <a class="tag-chip" href="/posts/?q=Stripe+Chargeback+Fee">Stripe Chargeback Fee</a>
+        <a class="tag-chip" href="/posts/?q=Dispute+Countered+Fee">Dispute Countered Fee</a>
+        <a class="tag-chip" href="/posts/?q=Smart+Disputes">Smart Disputes</a>
+        <a class="tag-chip" href="/posts/?q=Stripe+Dispute+Prevention">Stripe Dispute Prevention</a>
+        <a class="tag-chip" href="/posts/?q=Instant+Payouts">Instant Payouts</a>
+        <a class="tag-chip" href="/posts/?q=Dispute+Rate">Dispute Rate</a>
+        <a class="tag-chip" href="/posts/?q=Visa+Acquirer+Monitoring+Program">Visa Acquirer Monitoring Program</a>
+        <a class="tag-chip" href="/posts/?q=Stripe+Fee+Calculator">Stripe Fee Calculator</a>
+        <a class="tag-chip" href="/posts/?q=Net+Payout+Calculator">Net Payout Calculator</a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="FeeAndNet home">
+          <span class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="13" width="3.4" height="6" rx="1" fill="#fff" opacity=".85"/><rect x="10.3" y="9" width="3.4" height="10" rx="1" fill="#fff" opacity=".93"/><rect x="16.6" y="5" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+          </span>
+          <span class="brand-name">Fee<span>And</span>Net</span>
+        </a>
+        <p>Free profit calculators and plain-English fee guides for online sellers and freelancers.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Calculators</h4>
+        <a href="/#calc-etsy">Etsy fees</a>
+        <a href="/#calc-fba">FBA vs Shopify</a>
+        <a href="/#calc-reverse">PayPal &amp; Stripe</a>
+        <a href="/#calc-tiktok">TikTok Shop</a>
+        <a href="/#calc-tax">1099 tax</a>
+      </div>
+      <div class="footer-col">
+        <h4>Guides</h4>
+        <a href="/posts/etsy-seller-fees-2026">Etsy fees 2026</a>
+        <a href="/posts/paypal-vs-stripe-fees-freelancers">PayPal vs Stripe</a>
+        <a href="/posts/amazon-fba-vs-shopify-2026">FBA vs Shopify</a>
+        <a href="/posts/tiktok-shop-fees-break-even">TikTok Shop fees</a>
+        <a href="/posts/1099-quarterly-taxes-2026">1099 quarterly taxes</a>
+      </div>
+      <div class="footer-col">
+        <h4>Site</h4>
+        <a href="/about">About &amp; editorial policy</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy">Privacy policy</a>
+        <a href="/terms">Terms &amp; disclaimer</a>
+        <a href="/">All guides</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 FeeAndNet. Calculators are free and run in your browser.</p>
+      <p>Not affiliated with Etsy, Amazon, Shopify, TikTok, PayPal, Stripe, Meta, StockX, eBay or the IRS.</p>
+    </div>
+    <p class="footer-disclaimer">Figures are estimates provided for planning only and do not constitute financial, tax or legal advice. Platform fees and tax rules change; confirm current rates with the platform or a licensed professional before making business decisions.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/app.js" defer></script>
+<script defer src="/assets/analytics.js?v=20261213"></script>
+</body>
+</html>
