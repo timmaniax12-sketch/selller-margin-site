@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M99F76B2J4"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-M99F76B2J4');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PayPal Chargeback Fees 2026: Why Winning Still Costs $20</title>
+<meta name="description" content="A PayPal dispute costs $15, $20 or $30 depending on how the buyer paid and your 3-month claim rate. The $20 never comes back, even when you win.">
+<link rel="canonical" href="https://feeandnet.com/posts/paypal-chargeback-fees-2026">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PayPal Chargeback Fees 2026: Why Winning Still Costs $20">
+<meta property="og:description" content="The $20 chargeback fee is charged whether or not the card issuer sides with the buyer. The $15 dispute fee vanishes on a win, and the $30 high-volume version does not. One case, three prices, and the math for each.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261213">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "PayPal Chargeback Fees 2026: Why Winning Still Costs $20",
+  "description": "How PayPal's dispute and chargeback fees work for a US seller in 2026: the $15 Standard Dispute Fee on a claim, card chargeback or bank reversal for payments made through a PayPal account or Guest Checkout, the $20 Chargeback Fee on card payments processed outside those routes that PayPal keeps even when the buyer loses, and the $30 High Volume Dispute Fee that applies once the dispute ratio reaches 1.5% and the account had more than 100 sales transactions in the previous three full calendar months. The six cases where the standard fee is not charged and the three where the high-volume fee still is, the $30 claim value under which the standard fee never applies because of the twice-the-fee exemption, why that exemption disappears at the high-volume rate so a $24.99 claim can cost $30, the dispute ratio calculated on item-not-received and significantly-not-as-described claims over the previous three calendar months with a one-month lag, exempt claims that still count in the ratio, what a disputed $129.95 order costs across six outcomes from winning to refunding, the win rate each route needs before fighting beats refunding, the 180-day and 30-day filing windows, the 20-day escalation window, funds held while a case is open, the 10-day response window cut to 3 days at the high-volume rate, the chargeback fee in six currencies, the paid Chargeback Protection tools at 0.40% and 0.60% per transaction and the one-chargeback-per-$5,000 card volume where they break even, why Square charges no dispute fee at all, and the per-order buffer that pays for the cases you cannot avoid.",
+  "articleSection": "Payments",
+  "keywords": [
+    "PayPal Chargeback Fee",
+    "PayPal Dispute Fee",
+    "High Volume Dispute Fee",
+    "PayPal Seller Protection",
+    "Chargeback Protection",
+    "Dispute Rate",
+    "PayPal Fees 2026",
+    "Payment Processing Fee",
+    "PayPal Fee Calculator",
+    "Net Payout Calculator"
+  ],
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
+  "author": {
+    "@type": "Organization",
+    "name": "FeeAndNet"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "FeeAndNet"
+  },
+  "mainEntityOfPage": "https://feeandnet.com/posts/paypal-chargeback-fees-2026"
+}
+</script>
+</head>
+<body data-analytics-category="Payments">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="FeeAndNet home">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="13" width="3.4" height="6" rx="1" fill="#fff" opacity=".85"/><rect x="10.3" y="9" width="3.4" height="10" rx="1" fill="#fff" opacity=".93"/><rect x="16.6" y="5" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+      </span>
+      <span class="brand-name">Fee<span>And</span>Net</span>
+    </a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    <nav class="nav" aria-label="Main">
+      <a href="/#calculators">Calculators</a>
+      <a href="/" class="is-active">Guides</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a class="nav-cta" href="/#calculators">Open calculators</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <div class="breadcrumb"><a href="/">Home</a> / <a href="/">Guides</a> / PayPal dispute fees</div>
+      <span class="post-tag">Payments</span>
+      <h1>PayPal Chargeback Fees 2026: Why Winning Still Costs $20</h1>
+      <p class="lead">A disputed PayPal payment carries one of three flat fees, and the amount tells you two things at once: how the buyer paid, and what your last three months of claims looked like. The $20 never comes back. The $15 does, if the case goes your way. The $30 is charged either way.</p>
+      <p class="meta">Published December 15, 2026 · 17 min read</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <article class="prose">
+      <p class="kicker">A buyer opened a case on a $129.95 order in October, three weeks after delivery, claiming the jacket arrived with a broken zip. I had a photo of the zip intact in the dispatch shot and a tracking number that said delivered. I won. PayPal still took nothing for the case itself, because the $15 Standard Dispute Fee is not charged when the decision goes in the seller's favour. Two months earlier, on a different order paid with a card through my own card fields, I also won, and it cost me $20 for the privilege. Same platform, same outcome, different price. The difference is not the case. It is the route the payment took.</p>
+      <p>PayPal does not publish one chargeback fee. It publishes two families of them, plus a penalty tier, and they are described in three different documents that most sellers never read together: the <a href="https://www.paypal.com/us/webapps/mpp/merchant-fees">merchant fee schedule</a>, the <a href="https://www.paypal.com/us/legalhub/paypal/useragreement-full">US User Agreement</a>, and the <a href="https://www.paypal.com/us/legalhub/paypal/seller-protection">Seller Protection program</a>. Read separately they look like small print. Read together they describe a system with a switch in it, and the switch is worth about $1,000 a year to a seller doing five cases a month.</p>
+      <p>Everything below uses the US fee schedule last updated 4 November 2026 and the US User Agreement of the same date. I ran every number through a spreadsheet twice, and where PayPal's own documents disagree or stay silent I say so rather than filling the gap.</p>
+
+      <div class="toc">
+        <strong>In this guide</strong>
+        <ol>
+          <li><a href="#threeprices">One case, three prices</a></li>
+          <li><a href="#twenty">The $20 that never comes back</a></li>
+          <li><a href="#fifteen">The $15 that does come back</a></li>
+          <li><a href="#thirty">The $30 tier: two tests and a month of lag</a></li>
+          <li><a href="#smallclaims">The $30 test that only exists at $15</a></li>
+          <li><a href="#whatitcosts">What one case costs on a $129.95 order</a></li>
+          <li><a href="#clock">The clock the buyer is on</a></li>
+          <li><a href="#currency">The same case in six currencies</a></li>
+          <li><a href="#square">Why Square's number is zero</a></li>
+          <li><a href="#buffer">The buffer to put in every price</a></li>
+          <li><a href="#changes">Five things I changed after reading this</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </div>
+
+      <div class="callout">
+        <strong>Five numbers worth memorising.</strong> $15 is the Standard Dispute Fee on a payment made through a PayPal account or Guest Checkout. $20 is the Chargeback Fee on a card payment processed outside those routes, and it is charged whether or not the buyer wins. $30 is the High Volume Dispute Fee, and it is also charged whether or not you win. 1.5% is the dispute ratio that switches the $15 to the $30, provided you also had more than 100 sales transactions in the previous three full calendar months. $30 is the claim value below which the standard fee is never charged, because of the twice-the-fee exemption that the high-volume tier does not have.
+      </div>
+
+      <h2 id="threeprices">One case, three prices</h2>
+      <p>The User Agreement splits disputed payments by payment route, not by case type. If the buyer paid through their PayPal account or through PayPal Guest Checkout, the case is a dispute, and the fee table that applies is the dispute table: $15 standard, $30 high volume. It does not matter whether the buyer files a claim in the Resolution Center, calls their card issuer, or has their bank reverse an ACH payment. All three land on the same fee.</p>
+      <p>If the buyer's card was entered somewhere other than a PayPal wallet, which PayPal calls an unbranded transaction, the case is a chargeback, and the fee is the Chargeback Fee: $20. That route covers the card fields you host through Advanced Credit and Debit Card Payments, the Virtual Terminal, and card present sales. It exists because PayPal is settling with the card network on your behalf rather than carrying the dispute itself.</p>
+      <p>The useful side effect is that the fee on your statement is a receipt for information you otherwise cannot see. PayPal's pages do not tell you how to look up a payment's route in advance, and once a case is open the transaction view is more confusing than helpful. The amount does the job: $20 means direct card, $15 or $30 means a PayPal account or Guest Checkout.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>How the buyer paid</th><th>What the buyer does next</th><th>US fee</th><th>Charged if you win?</th></tr></thead>
+          <tbody>
+            <tr><td>PayPal balance, linked bank or card inside a PayPal account</td><td>Claim with PayPal, chargeback with the issuer, or a bank reversal</td><td>$15 standard, $30 high volume</td><td>No at $15, yes at $30</td></tr>
+            <tr><td>Guest Checkout, no account created</td><td>Claim with PayPal, chargeback with the issuer, or a bank reversal</td><td>$15 standard, $30 high volume</td><td>No at $15, yes at $30</td></tr>
+            <tr><td>Card entered on your own site, Virtual Terminal or reader</td><td>Chargeback with the card issuer</td><td>$20</td><td>Yes</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Both families are flat amounts per case, not percentages, and both are charged in the currency you picked for the original listing. If that currency is not in the table, the fee is taken in your primary holding currency instead. Neither is refunded by a later goodwill refund, and neither is reduced by a small order. That last point is where most of the damage sits, and it is the subject of the next section.</p>
+
+      <h2 id="twenty">The $20 that never comes back</h2>
+      <p>The User Agreement sentence on this fee is short enough to quote in full, typo included: "This fee with apply regardless of whether the buyer is successful in pursuing the chargeback with the card issuer." There is no condition attached. A card chargeback on a payment processed outside a PayPal wallet costs $20 when you lose, and it costs $20 when you win, and the payment is restored to you in the second case but the fee is not.</p>
+      <p>That is a different bargain from the dispute fee, which is effectively a fee for losing. On the card route you are paying for the settlement process itself. On a $50 order the $20 is 40% of the sale before you count the reversal, the label or the goods. On a $25 order it is 80%.</p>
+      <p>The natural question is whether Seller Protection picks up that $20, since it is the program that is supposed to make card-funded losses disappear. The answer in PayPal's own documents is narrower than most blog posts suggest. The Seller Protection terms, last updated 26 January 2026, cover an item-not-received claim unless it "results from buyers filing chargeback claims with their issuers for card-funded transactions", which are explicitly not eligible. They can cover a chargeback when the buyer says the card was used without their authority, as long as the payment is marked eligible in the transaction details and you can show shipment within two days of PayPal's notice. So on the direct card route, the fraud chargeback is the covered one and the "it never arrived" chargeback is the uncovered one, which is the reverse of what most sellers assume.</p>
+      <p>Neither document I read lists Seller Protection as a reason the $20 is waived. The fee schedule points to PayPal's Online Payment Services Agreement for "Chargeback Protection Services", which are the paid tools in the next paragraph. I would treat the $20 as unavoidable on that route and plan around it rather than plan on a waiver.</p>
+
+      <h3>The paid version, and where it breaks even</h3>
+      <p>PayPal sells two chargeback tools for Advanced Credit and Debit Card Payments: the Chargeback Protection Tool at 0.40% per transaction and the Effortless Chargeback Protection Tool at 0.60% per transaction. Both are percentages of transaction volume, billed whether or not a case ever appears, which makes them a straightforward break-even against the $20.</p>
+      <p>At 0.40%, every $5,000 of card volume costs $20 in tool fees, which is exactly one chargeback fee. At 0.60% the line is one chargeback per $3,333. On $50,000 a month of card volume the choice is $200 a month against ten $20 fees, or $300 a month against fifteen. Below those case counts the fee you are trying to avoid is cheaper than the insurance; above them, the tool is.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Monthly card volume</th><th>Cost at 0.40%</th><th>Chargebacks that cost the same</th><th>Cost at 0.60%</th><th>Chargebacks that cost the same</th></tr></thead>
+          <tbody>
+            <tr><td>$10,000</td><td>$40</td><td>2</td><td>$60</td><td>3</td></tr>
+            <tr><td>$25,000</td><td>$100</td><td>5</td><td>$150</td><td>7.5</td></tr>
+            <tr><td>$50,000</td><td>$200</td><td>10</td><td>$300</td><td>15</td></tr>
+            <tr><td>$100,000</td><td>$400</td><td>20</td><td>$600</td><td>30</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>That comparison counts fees only. A lost chargeback also returns the payment, which is usually worth several times the fee, so if the tool actually covers the reversal the real break-even is far below one case per $5,000. The fee schedule only tells you what the tool costs. What it pays out is in the Online Payment Services Agreement, and it is worth reading before you buy it rather than after.</p>
+
+      <h2 id="fifteen">The $15 that does come back</h2>
+      <p>The Standard Dispute Fee is the one most sellers meet, because most payments arrive through a PayPal account or Guest Checkout. It is $15, it is charged in the currency of the original transaction, and the agreement says the amount is determined when the case is created and deducted "after the claim is decided". That timing matters: you do not see the $15 on the day the buyer opens the case. You see it on the day it closes.</p>
+      <p>Then come the exemptions, and there are six of them. The fee is not charged when the case is an inquiry that never escalates to a claim, when you resolve it directly with the buyer before escalation, when the buyer files an unauthorized transaction claim directly with PayPal, when PayPal decides the transaction met all the requirements of Seller Protection, when the claim value is less than twice the fee, or when the case is decided in your favour.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Case</th><th>Standard $15 charged?</th><th>High volume $30 charged?</th></tr></thead>
+          <tbody>
+            <tr><td>Inquiry in the Resolution Center, never escalated</td><td>No</td><td>No</td></tr>
+            <tr><td>Settled with the buyer before escalation</td><td>No</td><td>No</td></tr>
+            <tr><td>Unauthorized transaction claim filed with PayPal</td><td>No</td><td>No</td></tr>
+            <tr><td>PayPal decides Seller Protection requirements were met</td><td>No</td><td>Yes</td></tr>
+            <tr><td>Claim value under $30</td><td>No</td><td>Yes</td></tr>
+            <tr><td>Decided in your favour</td><td>No</td><td>Yes</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Two things follow. The first is that a case you settle before it escalates costs nothing in fees, on either tier, which is why answering the first message in the Resolution Center is worth more than winning. The second is that winning reimburses more than the fee. PayPal's help centre says that if you appeal and win, the disputed amount and the Standard Dispute Fee are both reimbursed. Combined with the "decided in your favour" exemption, a won standard case should net to zero in fees, whichever way the accounting runs.</p>
+      <p>What a win does not refund is the processing fee on the original sale. PayPal's fee schedule is explicit that refunds of commercial transactions carry no refund charge but also return none of the fees you originally paid. On the $129.95 order in the opening, that is $5.03 you never see again, won or lost.</p>
+
+      <h2 id="thirty">The $30 tier: two tests and a month of lag</h2>
+      <p>The High Volume Dispute Fee is $30 and it is not a different kind of case. It is the same case, priced for a seller PayPal considers a claims risk. The trigger needs both of two things: a dispute ratio of 1.5% or more, and more than 100 sales transactions in the previous three full calendar months. Exactly 100 transactions does not meet the test. Neither does 500 transactions with a 1.2% ratio.</p>
+      <p>The ratio is not a count of cases against a count of orders. It is the total amount of item-not-received and significantly-not-as-described claims divided by the total amount of your sales, both over the previous three calendar months, and unauthorized transaction claims are left out of the numerator entirely. The agreement then adds the part that catches people: the ratio is calculated a month behind. September's ratio sets the fee for every claim filed in October.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Monthly sales</th><th>Quarterly sales</th><th>Claims value that reaches 1.5%</th><th>At a $120 average order</th></tr></thead>
+          <tbody>
+            <tr><td>$5,000</td><td>$15,000</td><td>$225</td><td>1.9 orders</td></tr>
+            <tr><td>$10,000</td><td>$30,000</td><td>$450</td><td>3.8 orders</td></tr>
+            <tr><td>$20,000</td><td>$60,000</td><td>$900</td><td>7.5 orders</td></tr>
+            <tr><td>$40,000</td><td>$120,000</td><td>$1,800</td><td>15 orders</td></tr>
+            <tr><td>$60,000</td><td>$180,000</td><td>$2,700</td><td>22.5 orders</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Divide the claims value by the order value and a cleaner rule appears. Because both sides of the ratio scale with the average order, 1.5% of sales value is roughly 1.5% of orders: one claim for every 67 orders, at any price point. The 100-transaction condition is the part that keeps small sellers out. At 33 orders a month you would need two claims in the quarter to cross 1.5%, but you also need more than 100 transactions in that quarter, and at 33 a month you have 99. A seller at that volume pays $15 on a $400 claim even if a third of their orders end in one.</p>
+      <p>Crossing the line rarely happens all at once. It happens because a bad month of deliveries rolls into a quarter, and the cost lands in the following month on every case, not just the one that tipped the ratio. On $120,000 of quarterly sales, moving from $1,740 of claims to $1,800 is $60 of extra disputed value. If the next month brings six claims, the fee goes from $90 to $180, and the $60 has bought $90 of cost in the first month alone.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Claims in a month</th><th>Fees at $15</th><th>Fees at $30</th><th>Extra over a year</th></tr></thead>
+          <tbody>
+            <tr><td>2</td><td>$30</td><td>$60</td><td>$360</td></tr>
+            <tr><td>4</td><td>$60</td><td>$120</td><td>$720</td></tr>
+            <tr><td>6</td><td>$90</td><td>$180</td><td>$1,080</td></tr>
+            <tr><td>10</td><td>$150</td><td>$300</td><td>$1,800</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>The fee is not the only thing that changes. PayPal's help article on the dispute rate says that while the high-volume fee applies, you may lose Seller Protection eligibility, you may have to respond to cases within 3 days instead of the standard 10, and you may be charged a dispute fee for every claim and chargeback that is not amicably resolved, regardless of the outcome. The agreement adds that you may be asked for a remediation plan explaining the cause of the rate, the actions taken and the timelines, and that if PayPal classifies your activity as restricted it may apply the $30 fee to all current and future disputes no matter what your ratio is.</p>
+      <p>There is a grace note. Sellers in the high-volume tier get a 90-day grace period after a User Agreement change on dispute fees takes effect in their region, so there is time to work the ratio down before the higher rate applies. PayPal also says it notifies sellers of their dispute rate by email, in merchant reports and in the Resolution Center, and that the rate and tier are visible in the Resolution Center. That is the number to check monthly, not once a quarter.</p>
+
+      <h2 id="smallclaims">The $30 test that only exists at $15</h2>
+      <p>Here is the asymmetry that matters more than any other detail in this article. The standard tier exempts claims whose transaction value is less than twice the fee, which at $15 means every claim under $30. The high-volume tier has no such exemption. Its list stops at inquiries, settled cases and unauthorized claims. Under $30 per case, a claim of any size costs $30.</p>
+      <p>So the worst case in PayPal's fee schedule is a small claim from a high-volume seller. A $24.99 claim costs nothing at the standard rate and $30 at the high-volume rate, which is 120% of the item. A $9.99 claim costs 300% of the item. The fee stops being a cost of the order and becomes larger than the order.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Claim value</th><th>Standard fee</th><th>Share of claim</th><th>High volume fee</th><th>Share of claim</th></tr></thead>
+          <tbody>
+            <tr><td>$19.99</td><td>$0</td><td>0%</td><td>$30</td><td>150.1%</td></tr>
+            <tr><td>$24.99</td><td>$0</td><td>0%</td><td>$30</td><td>120.0%</td></tr>
+            <tr><td>$29.99</td><td>$0</td><td>0%</td><td>$30</td><td>100.0%</td></tr>
+            <tr><td>$30.00</td><td>$15</td><td>50.0%</td><td>$30</td><td>100.0%</td></tr>
+            <tr><td>$60.00</td><td>$15</td><td>25.0%</td><td>$30</td><td>50.0%</td></tr>
+            <tr><td>$120.00</td><td>$15</td><td>12.5%</td><td>$30</td><td>25.0%</td></tr>
+            <tr><td>$250.00</td><td>$15</td><td>6.0%</td><td>$30</td><td>12.0%</td></tr>
+            <tr><td>$500.00</td><td>$15</td><td>3.0%</td><td>$30</td><td>6.0%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>The exemption creates a strange incentive at the standard rate: for a claim under $30 you can answer it badly, lose it, and still pay no fee, so the decision is purely about the item and your time. At the high-volume rate the same decision changes, because $30 is now on the table whatever you do. Refunding a $25 claim before it escalates costs you the item. Letting it become a claim costs the item plus $30 if you lose and $30 if you win.</p>
+      <p>One more piece of the agreement is worth keeping in mind before you decide that small claims do not matter. Disputes that are excluded from the fee "may still be included in the overall calculation of your dispute ratio". A dozen $24.99 claims in a year cost you $0 in fees at the standard rate and $299.88 in claims, and all twelve sit in the numerator that decides whether the next case costs $15 or $30. The free claims are the ones that move you into the expensive tier.</p>
+
+      <h2 id="whatitcosts">What one case costs on a $129.95 order</h2>
+      <p>Fees in isolation are easy to shrug at. Fees on top of a reversal are not. Take the order from the opening: $120 for the jacket, $9.95 for shipping, $129.95 charged, paid through PayPal Checkout at 3.49% plus $0.49, so $5.03 of processing and $124.92 in your account. The goods cost $52 including the box and the label was $9.95. Undisturbed, the sale earns $62.97.</p>
+      <p>Now the buyer claims the zip was broken. There are six ways this ends, and only one of them leaves the profit intact.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Outcome</th><th>Cash after the case</th><th>Fees charged</th><th>Profit on this sale</th></tr></thead>
+          <tbody>
+            <tr><td>No case</td><td>$124.92</td><td>$5.03</td><td>$62.97</td></tr>
+            <tr><td>You refund before a claim is filed, item comes back</td><td>-$5.03</td><td>$5.03</td><td>-$14.98</td></tr>
+            <tr><td>Standard case, decided in your favour</td><td>$124.92</td><td>$5.03</td><td>$62.97</td></tr>
+            <tr><td>Standard case, you lose</td><td>-$20.03</td><td>$20.03</td><td>-$81.98</td></tr>
+            <tr><td>High volume case, you win</td><td>$94.92</td><td>$35.03</td><td>$32.97</td></tr>
+            <tr><td>High volume case, you lose</td><td>-$35.03</td><td>$50.03</td><td>-$96.98</td></tr>
+            <tr><td>Card chargeback, you win</td><td>$105.57</td><td>$24.38</td><td>$43.62</td></tr>
+            <tr><td>Card chargeback, you lose</td><td>-$24.38</td><td>$29.38</td><td>-$86.33</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Read the bottom four rows against the second. Refunding the buyer and getting the jacket back costs $14.98: the processing fee you do not get back and the label. Losing a standard case costs $81.98, because the jacket is gone as well as the money. Winning a high-volume case costs $32.97, which is a perfectly good margin destroyed by $30 of fee. The total cash that leaves on a lost standard case is $149.98, or 15.4% more than the order was worth; at the high-volume rate it is $164.98, or 26.9% more; on the card route it is $154.33.</p>
+      <p>That is the right frame for the fight-or-refund decision, and the maths of it is simple enough to do on the back of an invoice. Fighting beats refunding when the expected value of the two outcomes exceeds the $14.98 you lose by refunding, and the threshold is a win rate you can compare against your own history.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Route</th><th>Win is worth</th><th>Loss costs</th><th>Win rate needed to beat refunding</th></tr></thead>
+          <tbody>
+            <tr><td>Standard dispute, $15</td><td>+$62.97</td><td>-$81.98</td><td>46.2%</td></tr>
+            <tr><td>High volume dispute, $30</td><td>+$32.97</td><td>-$96.98</td><td>63.1%</td></tr>
+            <tr><td>Card chargeback, $20</td><td>+$43.62</td><td>-$86.33</td><td>54.9%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>The denominator in all three is the gross order, $129.95, because that is the amount that moves either way. The fee only shifts the bar. A seller who wins half of their significantly-not-as-described cases should fight at the standard rate and refund at the high-volume rate, which is a decision the fee tier makes for them. A seller who wins two in three should fight on all three routes. And a seller who wins one in three is paying for the pleasure of losing twice: once on the refund and once on the fee.</p>
+      <p>Note what the table assumes: that you have a shipment record and photographs good enough to win at all, and that the buyer's claim is the kind you can answer. If the claim is "not as described" and the listing photographs were taken in your kitchen, the win rate is closer to a coin toss than to 63%.</p>
+
+      <h2 id="clock">The clock the buyer is on</h2>
+      <p>The fee is settled when the case closes, but the deadlines that decide how it closes are set much earlier, and they are spread across three documents. The buyer's window comes from Purchase Protection, last updated 26 January 2026: an item-not-received dispute must be opened within 180 days of the payment, and a significantly-not-as-described dispute within 30 days of delivery or 180 days of payment, whichever comes first. That second clause is why a case can arrive six months after a sale and still be in time.</p>
+      <p>Then the case moves in steps. The buyer opens a dispute, which starts a conversation and puts a hold on the funds for that transaction while it is open. The dispute has to be escalated to a claim within 20 days or it closes automatically, and PayPal may ask the buyer to wait at least 7 days from the transaction date before escalating. Once it is a claim, PayPal can ask either side for documents, and for a not-as-described claim it can require the buyer to ship the item back at their expense with proof of delivery.</p>
+      <p>The seller's side of that clock is the one that costs money. The standard response window is 10 days, and the high-volume tier cuts it to 3. With a 3-day window the failure mode is not a bad argument, it is a missed one, and a case you never answered is a case you lose. Two of the six fee exemptions depend on you acting before escalation, which makes the first message in the Resolution Center the most valuable minute of the whole process.</p>
+
+      <h2 id="currency">The same case in six currencies</h2>
+      <p>Both fees are set in local currency and neither is adjusted for exchange rates, so the same case costs different amounts depending on the currency you list in. Comparing the dollar values is misleading, because a fee quoted in yen looks tiny until you convert it. The cleaner comparison is the fee as a share of a 100-unit order in the same currency.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Listing currency</th><th>Standard dispute</th><th>High volume</th><th>Chargeback</th><th>Standard as % of a 100-unit order</th></tr></thead>
+          <tbody>
+            <tr><td>US dollar</td><td>$15</td><td>$30</td><td>$20</td><td>15.0%</td></tr>
+            <tr><td>Euro</td><td>€14</td><td>€28</td><td>€16</td><td>14.0%</td></tr>
+            <tr><td>Pound sterling</td><td>£12</td><td>£24</td><td>£14</td><td>12.0%</td></tr>
+            <tr><td>Canadian dollar</td><td>C$20</td><td>C$40</td><td>C$20</td><td>20.0%</td></tr>
+            <tr><td>Australian dollar</td><td>A$25</td><td>A$50</td><td>A$22</td><td>25.0%</td></tr>
+            <tr><td>Japanese yen</td><td>¥1,630</td><td>¥3,260</td><td>¥1,875</td><td>16.3%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Sterling is the cheapest place to have a dispute and the Australian dollar is the most expensive, at more than double the British share. Whether that is worth acting on depends on where your buyers are: listing in one currency and paying out in another adds a conversion spread of 3% or 4%, which on a $129.95 order is $3.90 to $5.20, and that is bigger than the gap between the fee currencies. Fix the fee problem inside the currency you already use rather than switching currencies to chase it.</p>
+
+      <h2 id="square">Why Square's number is zero</h2>
+      <p>PayPal's fee is easy to accept until you see what the competition charges for the same work. Square's support centre lists chargebacks and dispute management among the things it does not charge for, and its disputes walkthrough says plainly that there are no fees for dispute management and that Square covers the fee for every dispute it works with you to challenge. A lost Square dispute returns the payment and keeps the processing fee. There is no $15, no $20 and no penalty tier.</p>
+      <p>That is a difference in business model rather than generosity. Square prices the risk into its processing rate and handles disputes in house, while PayPal separates the dispute process and puts a price on it, then adds a tier for sellers whose claim rate it dislikes. If you process a lot of card volume and answer a lot of disputes, the processor choice can be worth more than any pricing trick in this article. It is the same arithmetic that makes a merchant switch from one checkout to another over a few tenths of a percent.</p>
+      <p>For comparison inside the same family, our guide to <a href="/posts/shopify-chargeback-fees-prevention">Shopify chargebacks</a> shows how a $15 platform fee becomes a $46 event once the gateway and the lost processing are counted, and the <a href="/posts/paypal-goods-and-services-fee-math">Goods and Services fee</a> guide covers the 2.99% against 3.49% split that decides how much of the order is left to dispute over. Both are the same lesson from different angles: the headline fee is never the whole cost.</p>
+
+      <h2 id="buffer">The buffer to put in every price</h2>
+      <p>You cannot price a single order to cover its own dispute, because most orders never have one. What you can do is price the average, and the average is small enough that it is worth doing once rather than per listing.</p>
+      <p>The expected fee cost per order is your claim rate multiplied by the fee. At a 0.5% claim rate that is $0.075 an order at $15 and $0.15 at $30. At 1% it is $0.15 and $0.30. At 2% it is $0.30 and $0.60. On 1,000 orders a month the bill is $75 at the low end and $600 at the high end, which is the real reason the fee tier matters more than the fee itself.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Claim rate</th><th>Per order at $15</th><th>Per order at $30</th><th>Monthly on 1,000 orders</th></tr></thead>
+          <tbody>
+            <tr><td>0.5%</td><td>$0.075</td><td>$0.15</td><td>$75 to $150</td></tr>
+            <tr><td>1.0%</td><td>$0.15</td><td>$0.30</td><td>$150 to $300</td></tr>
+            <tr><td>2.0%</td><td>$0.30</td><td>$0.60</td><td>$300 to $600</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Adding eight cents to every price covers the standard-rate bill at a 0.5% claim rate on any order size, and it is invisible next to the shipping line. What it does not cover is the reversal, which is why the higher-leverage move is the claim rate itself: a size chart that stops the "too small" claim, a photograph of the actual item rather than the stock shot, and a dispatch photo taken at the counter before the box is taped. Those cost nothing per order and they move the rate in the direction that keeps you out of the $30 tier, which is worth $1,080 a year at six claims a month.</p>
+      <p>If you want the net payout on a specific order rather than a rule of thumb, the calculators on the <a href="https://feeandnet.com/">FeeAndNet home page</a> take a processing rate, a fixed fee, a dispute cost and a target, and return the net payout and the price you need to charge to hit it. The reverse calculator does the same job from the other end, which is what you want when a buyer makes an offer and you need to know whether the number survives a case.</p>
+
+      <h2 id="changes">Five things I changed after reading this</h2>
+      <ul>
+        <li><strong>I answer every case inside the window, even the ones I expect to lose.</strong> At the standard rate the fee is only charged when the decision goes against you, so answering costs nothing and one win pays for a lot of reading. The case I ignore is the case where I pay twice.</li>
+        <li><strong>I settle inquiries before they escalate.</strong> A case resolved directly with the buyer never reaches the fee table on either tier. That makes the first message in the Resolution Center worth more than any argument later.</li>
+        <li><strong>I check the dispute rate monthly in the Resolution Center, not the fee.</strong> The rate and the tier are both shown there, and the ratio runs a month behind, so the number I see today is the number that prices next month's cases.</li>
+        <li><strong>I keep the shipment record to PayPal's standard, not mine.</strong> Tracking that matches the address on the transaction details, a delivery status, and for an unauthorized claim, proof of shipment within two days of the notice. A card "item not received" chargeback is not covered by Seller Protection at all, so on that route the record is the only defence.</li>
+        <li><strong>I treat the paid protection as a volume decision.</strong> At 0.40% the tool costs $20 per $5,000 of card volume, so it is worth pricing once against last quarter's chargeback count rather than signing up on a bad month.</li>
+      </ul>
+
+      <h2 id="faq">FAQ</h2>
+      <div class="faq">
+        <details>
+          <summary>How much is a PayPal chargeback fee?</summary>
+          <p>It depends on how the buyer paid. A card chargeback on a payment processed outside a PayPal account or Guest Checkout costs a $20 Chargeback Fee. The same kind of reversal on a payment made through a PayPal account or Guest Checkout is a dispute, and costs a $15 Standard Dispute Fee, or $30 once the high-volume tier applies. All three are flat amounts per case, charged in the currency of the original transaction.</p>
+        </details>
+        <details>
+          <summary>Do I get the fee back if I win?</summary>
+          <p>The $15 Standard Dispute Fee is not charged at all when PayPal or the card issuer decides in your favour, and PayPal's help centre says the fee and the disputed amount are both reimbursed if you appeal and win. The $20 Chargeback Fee is charged regardless of whether the buyer is successful, and the $30 High Volume Dispute Fee is not reimbursed even when you win.</p>
+        </details>
+        <details>
+          <summary>What counts toward the 1.5% dispute rate?</summary>
+          <p>Item-not-received and significantly-not-as-described claims, whether they were escalated to PayPal or filed with the buyer's card issuer or bank, divided by the total amount of your sales over the previous three calendar months. Unauthorized transaction claims are excluded from the numerator. Claims that were exempt from the fee can still be counted in the ratio.</p>
+        </details>
+        <details>
+          <summary>Do I need the 1.5% ratio and the 100 transactions, or either one?</summary>
+          <p>Both. The agreement applies the high-volume rate only when the dispute ratio was 1.5% or more and the account had more than 100 sales transactions in the previous three full calendar months. Exactly 100 transactions does not qualify, so a seller who averages about 33 orders a month never reaches the high-volume tier however many claims they get.</p>
+        </details>
+        <details>
+          <summary>Is a $25 dispute free?</summary>
+          <p>At the standard rate, yes. The fee is not charged on claims whose transaction value is less than twice the Standard Dispute Fee, which at $15 means anything under $30. At the high-volume rate there is no such exemption, so a $24.99 claim costs $30, or 120% of the item.</p>
+        </details>
+        <details>
+          <summary>Does Seller Protection cover chargebacks?</summary>
+          <p>Partly. It can cover a card chargeback when the buyer says the payment was not authorized, provided the payment is marked eligible in the transaction details and you can prove shipment within two days of PayPal's notice. It explicitly does not cover item-not-received claims that come from a buyer filing a chargeback with their card issuer on a card-funded payment.</p>
+        </details>
+        <details>
+          <summary>How long do I have to respond to a case?</summary>
+          <p>The due date is shown on the case in the Resolution Center. The standard window is 10 days, and PayPal says sellers in the high-volume tier may have to respond within 3 days instead. A case that is never answered is decided without your evidence.</p>
+        </details>
+        <details>
+          <summary>How long does a buyer have to file?</summary>
+          <p>An item-not-received dispute must be opened within 180 days of the payment. A significantly-not-as-described dispute must be opened within 30 days of delivery or 180 days of payment, whichever comes first. The dispute then has to be escalated to a claim within 20 days or it closes automatically.</p>
+        </details>
+        <details>
+          <summary>Does refunding the buyer cost less than the fee?</summary>
+          <p>Refunding has no fee of its own, but PayPal does not return the processing fee you paid on the original payment, so a $129.95 order refunded costs $5.03 plus whatever the label cost. Whether that beats fighting depends on your win rate: at the standard rate you need to win about 46% of cases for fighting to beat refunding, at the high-volume rate about 63%, and on the card route about 55%.</p>
+        </details>
+        <details>
+          <summary>Is the fee charged per item or per order?</summary>
+          <p>Per case. A dispute or chargeback opens against a transaction, and the fee is charged once for it, not once per item shipped and not as a percentage of the value. That is why small orders carry a much higher effective fee: a $20 fee on a $25 order is 80% of the sale.</p>
+        </details>
+      </div>
+
+      <div class="article-foot">
+        <p><strong>Editorial note:</strong> figures reflect PayPal's own documents read on 15 December 2026: the US merchant fee schedule last updated 4 November 2026 (Standard Dispute Fees at $15.00 USD with $14.00 EUR, £12.00 and C$20.00 equivalents, High Volume Dispute Fees at $30.00 USD, Chargeback Fees at $20.00 USD with $16.00 EUR and £14.00, dispute fees applied in the currency of the original transaction, the Chargeback Protection Tool at 0.40% and the Effortless Chargeback Protection Tool at 0.60% per transaction for Advanced Credit and Debit Card Payments, PayPal Checkout at 3.49% plus $0.49 and standard card payments at 2.99% plus $0.49 with a US$0.49 fixed fee, no refund charge but no return of the original processing fee, and the 4% and 3% currency conversion spreads); the US User Agreement published 4 November 2026 (the dispute fee applying to payments through a buyer's PayPal account or PayPal Guest Checkout for a claim, card chargeback or bank reversal, the fee determined when the case is created and deducted after the claim is decided, the ratio of item-not-received and significantly-not-as-described claims to sales over the previous three calendar months with September setting October's fee, the 1.5% and 100-transaction tests, the six standard exemptions and the three high-volume exemptions, the remediation plan, excluded disputes still counting in the ratio, the high-volume fee applying to all disputes under restricted activity, and the chargeback fee applying "regardless of whether the buyer is successful in pursuing the chargeback with the card issuer", quoted with PayPal's typographical error); PayPal's help article on when the dispute rate is applied and how it is calculated (the 3-day response window, possible loss of Seller Protection eligibility, fees on all non-amicably resolved claims at the high-volume rate, the 90-day grace period, the rate and tier shown in the Resolution Center, the Standard Dispute Fee reimbursed with the disputed amount on a successful appeal, and no dispute fee on unbranded transactions); the Seller Protection program terms updated 26 January 2026 (item-not-received claims from card-funded issuer chargebacks not eligible, unauthorized card chargebacks covered with the payment marked eligible and shipment within two days of notice, the shipping, 7-day dispatch and proof-of-delivery requirements); and the Purchase Protection program terms updated 26 January 2026 (the 180-day item-not-received window, the 30-day or 180-day not-as-described window, the funds hold, the 20-day escalation window and the 7-day wait before escalation). Square's zero dispute fee is from Square's own support pages on fees and payment disputes, read the same day. All calculations were run by hand and re-checked; the $129.95 order, the $52 cost basis, the $9.95 label, the 50% win rate and the exchange-rate-neutral currency comparison are illustrative assumptions rather than published figures. This article is general information, not financial, tax or legal advice.</p>
+        <p>Read next: <a href="/posts/paypal-goods-and-services-fee-math">PayPal Goods and Services fee math</a> · <a href="/posts/shopify-chargeback-fees-prevention">The real cost of a Shopify chargeback</a> · <a href="/posts/paypal-vs-stripe-fees-freelancers">PayPal vs Stripe for freelancers</a> · <a href="/posts/product-return-rate-hidden-margin-killer">The return rate that eats your margin</a></p>
+      </div>
+      <nav class="post-tags" aria-label="Related topics">
+        <span class="post-tags-label">Topics</span>
+        <a class="tag-chip" href="/posts/?q=PayPal+Chargeback+Fee">PayPal Chargeback Fee</a>
+        <a class="tag-chip" href="/posts/?q=PayPal+Dispute+Fee">PayPal Dispute Fee</a>
+        <a class="tag-chip" href="/posts/?q=High+Volume+Dispute+Fee">High Volume Dispute Fee</a>
+        <a class="tag-chip" href="/posts/?q=PayPal+Seller+Protection">PayPal Seller Protection</a>
+        <a class="tag-chip" href="/posts/?q=Chargeback+Protection">Chargeback Protection</a>
+        <a class="tag-chip" href="/posts/?q=Dispute+Rate">Dispute Rate</a>
+        <a class="tag-chip" href="/posts/?q=PayPal+Fees+2026">PayPal Fees 2026</a>
+        <a class="tag-chip" href="/posts/?q=Payment+Processing+Fee">Payment Processing Fee</a>
+        <a class="tag-chip" href="/posts/?q=PayPal+Fee+Calculator">PayPal Fee Calculator</a>
+        <a class="tag-chip" href="/posts/?q=Net+Payout+Calculator">Net Payout Calculator</a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="FeeAndNet home">
+          <span class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="13" width="3.4" height="6" rx="1" fill="#fff" opacity=".85"/><rect x="10.3" y="9" width="3.4" height="10" rx="1" fill="#fff" opacity=".93"/><rect x="16.6" y="5" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+          </span>
+          <span class="brand-name">Fee<span>And</span>Net</span>
+        </a>
+        <p>Free profit calculators and plain-English fee guides for online sellers and freelancers.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Calculators</h4>
+        <a href="/#calc-etsy">Etsy fees</a>
+        <a href="/#calc-fba">FBA vs Shopify</a>
+        <a href="/#calc-reverse">PayPal &amp; Stripe</a>
+        <a href="/#calc-tiktok">TikTok Shop</a>
+        <a href="/#calc-tax">1099 tax</a>
+      </div>
+      <div class="footer-col">
+        <h4>Guides</h4>
+        <a href="/posts/etsy-seller-fees-2026">Etsy fees 2026</a>
+        <a href="/posts/paypal-vs-stripe-fees-freelancers">PayPal vs Stripe</a>
+        <a href="/posts/amazon-fba-vs-shopify-2026">FBA vs Shopify</a>
+        <a href="/posts/tiktok-shop-fees-break-even">TikTok Shop fees</a>
+        <a href="/posts/1099-quarterly-taxes-2026">1099 quarterly taxes</a>
+      </div>
+      <div class="footer-col">
+        <h4>Site</h4>
+        <a href="/about">About &amp; editorial policy</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy">Privacy policy</a>
+        <a href="/terms">Terms &amp; disclaimer</a>
+        <a href="/">All guides</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 FeeAndNet. Calculators are free and run in your browser.</p>
+      <p>Not affiliated with Etsy, Amazon, Shopify, TikTok, PayPal, Stripe, Meta, StockX, eBay or the IRS.</p>
+    </div>
+    <p class="footer-disclaimer">Figures are estimates provided for planning only and do not constitute financial, tax or legal advice. Platform fees and tax rules change; confirm current rates with the platform or a licensed professional before making business decisions.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/app.js" defer></script>
+<script defer src="/assets/analytics.js?v=20261213"></script>
+</body>
+</html>
