@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M99F76B2J4"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-M99F76B2J4');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify Payments Reserve 2026: Why Payouts Get Held</title>
+<meta name="description" content="A 10% reserve for 120 days does not hold 10% of your money. It holds 10% of four months of sales, and a 30% one can hold more than a month of revenue. The clock, the shapes and the buffer.">
+<link rel="canonical" href="https://feeandnet.com/posts/shopify-payments-reserve-payout-holds-2026">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Shopify Payments Reserve 2026: Why Payouts Get Held">
+<meta property="og:description" content="Shopify does not publish the triggers, but it does publish the mechanics: fixed or percentage reserves, a 120-day window, a review at expiry, and 90% of each payout still arriving. Here is what the held balance actually builds to.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261213">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Shopify Payments Reserve 2026: Why Payouts Get Held",
+  "description": "How a Shopify Payments reserve works in 2026 for a US store: a fixed amount reserve such as $1,000 for 120 days or a percentage based reserve such as 10% of every transaction for 120 days, placed after a manual review or automatically through a network dispute program, with the Pending and Reserve split on the Payouts page, the 90% of each payout that still arrives, why a 10% reserve for 120 days builds to 40% of one month of revenue and a 30% reserve builds to 120% of it, the 3 business day minimum settlement time with weekend charges consolidated into one payout, the 1 to 3 business days a bank adds, the daily weekly and monthly payout schedule options, the 4 calendar day pause after a bank account change that hits every currency under Multi-Currency Payouts, the custom payout schedule of 5 to 20 business days for higher risk accounts, the five risk indicators Shopify lists, the review and extension at expiry, the appeal route for a manually placed reserve against the requirements route for an automatic one, the cost of the trapped balance at a 24% cost of capital, and the liquid buffer a store should hold before a reserve email arrives.",
+  "articleSection": "Shopify",
+  "keywords": [
+    "Shopify Payments Reserve",
+    "Shopify Payout Hold",
+    "Rolling Reserve",
+    "Payout Schedule",
+    "Settlement Time",
+    "Chargeback Rate",
+    "Cash Flow Buffer",
+    "Shopify Payments Fees",
+    "Profit Margin Calculator",
+    "Net Payout Calculator"
+  ],
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
+  "author": {
+    "@type": "Organization",
+    "name": "FeeAndNet"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "FeeAndNet"
+  },
+  "mainEntityOfPage": "https://feeandnet.com/posts/shopify-payments-reserve-payout-holds-2026"
+}
+</script>
+</head>
+<body data-analytics-category="Shopify">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="FeeAndNet home">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="13" width="3.4" height="6" rx="1" fill="#fff" opacity=".85"/><rect x="10.3" y="9" width="3.4" height="10" rx="1" fill="#fff" opacity=".93"/><rect x="16.6" y="5" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+      </span>
+      <span class="brand-name">Fee<span>And</span>Net</span>
+    </a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    <nav class="nav" aria-label="Main">
+      <a href="/#calculators">Calculators</a>
+      <a href="/" class="is-active">Guides</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a class="nav-cta" href="/#calculators">Open calculators</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <div class="breadcrumb"><a href="/">Home</a> / <a href="/">Guides</a> / Shopify payout holds</div>
+      <span class="post-tag">Shopify</span>
+      <h1>Shopify Payments Reserve 2026: Why Payouts Get Held</h1>
+      <p class="lead">The email said 10% for 120 days, which sounds like a rounding error. It was 40% of a month of revenue, because ten percent taken from every payout for four months adds up across the window, not inside one payout. This is the arithmetic nobody does before the email arrives.</p>
+      <p class="meta">Published December 15, 2026 · 17 min read</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <article class="prose">
+      <p class="kicker">The first reserve I ever read about was a 30% one, described by a seller who had $18,000 held. My first reaction was that the number did not match: 30% of a payout on his volume should have been a few thousand dollars. Then I understood the mistake in my own reasoning, and it was the same mistake he had made when he read the email. A percentage reserve is not a slice of one payout. It is a slice of every payout for the whole window, and the balance keeps climbing until the window closes. On his volume, 30% for 120 days is four months of thirty percent, which is $18,000 if he was doing about $15,000 a month. The email was accurate. His expectation was the thing that was wrong.</p>
+      <p>Shopify does not publish the dispute rate that triggers a reserve or the percentage it applies. That gap in the documentation is why the seller forums are full of guesses. What it does publish, in detail, is the machinery: the two shapes a reserve takes, how it is placed, where it shows up in your admin, how long the money sits, how a review at the end can extend it, and what still arrives while it is active. Everything below comes from those pages, read on 15 December 2026, plus the payout timing and scheduling articles that decide how long your money takes to move even when nothing is wrong.</p>
+      <p>The point of doing this in December rather than in January is timing. A reserve placed in the middle of Q4 sits across the two months a small store needs cash most, and the review date lands in the spring buying season. If you know the shape of the number in advance, you can decide today whether you are holding a buffer or whether you are about to finance your own reserve at 24%.</p>
+
+      <div class="toc">
+        <strong>In this guide</strong>
+        <ol>
+          <li><a href="#what">What a reserve is, in Shopify's own words</a></li>
+          <li><a href="#shapes">Two shapes: a fixed amount or a percentage</a></li>
+          <li><a href="#peak">Why 10% for 120 days holds 40% of a month</a></li>
+          <li><a href="#clock">The clock: three business days, then the bank</a></li>
+          <li><a href="#holds">Holds that are not reserves</a></li>
+          <li><a href="#cost">What the trapped money would have done</a></li>
+          <li><a href="#why">Why it lands on your account</a></li>
+          <li><a href="#appeal">Reading the email and answering it</a></li>
+          <li><a href="#traps">Three moves that make it worse</a></li>
+          <li><a href="#buffer">The cash flow buffer to hold</a></li>
+          <li><a href="#changes">Six things I changed after reading this</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </div>
+
+      <div class="callout">
+        <strong>Five numbers worth memorising.</strong> A 10% reserve for 120 days builds to 40% of one month of revenue, because four months of ten percent is forty percent. A 30% reserve for the same window builds to 120% of a month, which is more cash than a month of sales generates. US settlement has a 3 business day minimum, and the bank adds 1 to 3 more, so the normal cycle is about a week before the first dollar of a reserve even starts. Changing your bank account pauses payouts for 4 calendar days, and under Multi-Currency Payouts it pauses every currency, not just the one you touched. And a higher-risk account can be moved onto a custom payout schedule of 5 to 20 business days, which at 20 business days means 28 calendar days of sales sitting in transit.
+      </div>
+
+      <h2 id="what">What a reserve is, in Shopify's own words</h2>
+      <p>Shopify defines a reserve as a temporary hold on a portion, in some cases the full amount, of transactions processed through Shopify Payments for a specified period. The reason given is to protect against losses from disputes and refunds: unfulfilled orders, damaged goods, a refund request that was never processed. If a customer disputes a charge with their bank, the payment amount and the dispute fees come out of your account, and the reserve is the cushion that keeps that from turning into a negative balance.</p>
+      <p>Three practical details sit inside that definition and each one changes how you plan.</p>
+      <p>First, a reserve generally does not stop you accepting payments. That is the difference between a reserve and a suspension, and it is the difference between a bad month and a dead store. Unless Shopify tells you otherwise in writing, cards keep working and orders keep coming in.</p>
+      <p>Second, the terms live in an email, not on a dashboard page. The Payouts page may show the reason and the date your funds are held until, and for a percentage reserve it also shows the percentage, but the full terms including any requirement to remove the reserve are in the email. If you only ever look at the admin, you will know you are in a reserve and not why or what would end it.</p>
+      <p>Third, the balance is split in a way that confuses people into thinking they have more money than they do. The Payouts page shows Pending and Reserve as two lines. Pending means funds captured but not yet added to a scheduled payout, and it does not include reserved funds. Reserve means money held until the period ends. Shopify's own example: Pending $2,000 plus Reserve $8,000 is a total balance of $10,000, of which only $2,000 is available for the next payout. A seller who reads the total and orders inventory against it is reading a number that is 20% cash and 80% held.</p>
+      <p>What still arrives is the important part. A 10% reserve means 90% of each payout lands on schedule. On a $42,000 month that is $37,800 in, $4,200 withheld, and that withheld slice is the thing that compounds across the window. A 30% reserve still pays out 70%, which is $29,400 on the same month. Most stores can survive a 10% reserve on cash flow alone. Very few survive a 30% one without a buffer, and the reason is not the percentage, it is the build-up covered in a moment.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>What you see</th><th>What it means</th><th>What it does not mean</th></tr></thead>
+          <tbody>
+            <tr><td>Reserve, 10% for 120 days</td><td>10% of each payout withheld until the reserve period ends</td><td>10% of your money. The balance builds across the whole window</td></tr>
+            <tr><td>Reserve, fixed $1,000</td><td>A set sum withheld until $1,000 is reached, then held for the stated period</td><td>A cap on the hold. It is the target amount, not a ceiling for the year</td></tr>
+            <tr><td>Pending on the Payouts page</td><td>Captured funds waiting for the next scheduled payout</td><td>Money in reserve. Reserved funds are excluded from this line</td></tr>
+            <tr><td>Payout hold</td><td>Payouts paused during an account review</td><td>A reserve. A hold stops the transfer, a reserve only withholds part of it</td></tr>
+            <tr><td>Custom payout schedule</td><td>Settlement and payout timing extended to 5 to 20 business days for higher risk</td><td>Something support can shorten for you on request</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="shapes">Two shapes: a fixed amount or a percentage</h2>
+      <p>Shopify splits reserves into fixed amount and percentage based, and gives one example of each. A fixed amount reserve might put $1,000 aside for 120 days to cover chargebacks after a spike in sales. A percentage based reserve might withhold 10% of each transaction for 120 days and disburse the other 90% on the normal schedule.</p>
+      <p>The percentage version is what merchants call a rolling reserve, and the help page does not use that phrase. Its wording is that 10% of each transaction is held in reserve for the subsequent 120 days from the reserve's establishment, with the remaining 90% paid out during those same 120 days. That sentence carries the entire build-up effect. Ten percent of every transaction, for 120 days, means the balance is a function of your volume over the window, not of one payout. I go through the numbers in the next section because this is where nearly every seller underestimates the hit.</p>
+      <p>The fixed version behaves differently and is friendlier on cash flow. Once $1,000 is withheld, the withholding stops until the period ends, so a store doing $4,000 a month loses a quarter of a month, not four months of a percentage. The trade is that $1,000 is $1,000 whether you sell $4,000 or $40,000, so on a small account it can be proportionally worse and on a large one it is almost painless. When your email arrives, the first thing to check is which shape you got, because the difference at $40,000 a month is between $1,000 and $16,000 of trapped cash.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Shape</th><th>How it builds</th><th>Peak on $20,000/month</th><th>Peak on $42,000/month</th></tr></thead>
+          <tbody>
+            <tr><td>Fixed $1,000 for 120 days</td><td>Withheld until the target is reached, then flat</td><td>$1,000 (5% of a month)</td><td>$1,000 (2.4% of a month)</td></tr>
+            <tr><td>Fixed $5,000 for 120 days</td><td>Same, with a bigger target</td><td>$5,000 (25% of a month)</td><td>$5,000 (12% of a month)</td></tr>
+            <tr><td>Percentage 10% for 120 days</td><td>10% of every payout for four months</td><td>$8,000 (40% of a month)</td><td>$16,800 (40% of a month)</td></tr>
+            <tr><td>Percentage 30% for 120 days</td><td>30% of every payout for four months</td><td>$24,000 (120% of a month)</td><td>$50,400 (120% of a month)</td></tr>
+            <tr><td>Percentage 10% for 90 days</td><td>Three months instead of four</td><td>$6,000 (30% of a month)</td><td>$12,600 (30% of a month)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>The pattern in that table is the one to internalise, because the percentage column is flat across volumes: a percentage reserve for a given window always costs the same share of a month of revenue, no matter how large or small the store. A 10% reserve for 120 days is always 40% of a month. A 30% reserve for 120 days is always 120% of a month. The store size changes the dollars, not the damage.</p>
+
+      <h2 id="peak">Why 10% for 120 days holds 40% of a month</h2>
+      <p>Here is the whole idea in one line: if you withhold a share of every payout for four months, the withheld balance at the end of the window is that share of four months of sales. Ten percent of four months of sales is 40% of one month of sales. Nothing about the percentage is small when you multiply it by the window.</p>
+      <p>Run a store at $42,000 a month, an average order of $70, so 600 orders. Daily sales of roughly $1,400. Shopify Payments on the Basic plan takes 2.9% plus 30 cents, which is $1,218 plus $180, or $1,398 a month, about 3.3% of revenue.</p>
+      <p>Now the reserve. Ten percent withheld from 120 days of sales: 120 days is about $168,000 of volume, ten percent of which is $16,800 at the peak. That peak is 12 times the entire monthly processing fee. It is also 40% of a month of revenue, and if your net margin is 15% on $42,000, which is $6,300 of profit a month, the held balance is 2.7 months of profit. At 30%, the peak becomes $50,400, which is 36 times the monthly processing fee, 120% of a month of revenue, and eight months of profit at the same margin.</p>
+      <p>Per order it is easier to picture but easier to underestimate. On a $70 sale, a 10% reserve withholds $7.00 for 120 days, which sounds like nothing next to the $2.33 of processing on the same order. But the $16,800 peak is the cumulative $7 slice of 2,400 orders, or four months of your order count. The per-order view hides the window. The window is the whole cost.</p>
+
+      <div class="callout">
+        <strong>The formula, if you want to plan before an email arrives.</strong> Peak held balance is roughly your monthly Shopify Payments volume multiplied by the reserve percentage multiplied by the window in months. Ten percent at four months is 0.4 months of revenue. Thirty percent at four months is 1.2 months of revenue. If your reserve is fixed rather than a percentage, the peak is simply the fixed amount, and the only question is how long it takes to reach it.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Monthly volume</th><th>10% for 90 days</th><th>10% for 120 days</th><th>30% for 120 days</th><th>30% as months of revenue</th></tr></thead>
+          <tbody>
+            <tr><td>$15,000</td><td>$4,500</td><td>$6,000</td><td>$18,000</td><td>1.2</td></tr>
+            <tr><td>$30,000</td><td>$9,000</td><td>$12,000</td><td>$36,000</td><td>1.2</td></tr>
+            <tr><td>$50,000</td><td>$15,000</td><td>$20,000</td><td>$60,000</td><td>1.2</td></tr>
+            <tr><td>$100,000</td><td>$30,000</td><td>$40,000</td><td>$120,000</td><td>1.2</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>There is a check available that does not depend on my reading of that one sentence. Sellers who posted their reserve terms in Shopify community threads this year described 30% reserves with balances around $18,000 and around $14,000, both with a release condition tied to keeping the chargeback rate under 1% for thirty consecutive days. Work backwards: $18,000 at 30% across four months implies monthly volume near $15,000, and $14,000 implies about $11,700. Both are ordinary small-store numbers. If the reserve had been capped at one payout's slice, the same sellers would have reported a few hundred dollars, not five figures. Whatever the phrase means in isolation, the balances merchants describe behave like a build-up across the window, so plan for the build-up.</p>
+
+      <h2 id="clock">The clock: three business days, then the bank</h2>
+      <p>A reserve does not work alone on your cash. It stacks on top of a normal payment cycle that already takes about a week, and the stacking is what turns a 120-day reserve into a March problem in December.</p>
+      <p>Start at the card. Settlement time is the gap between capturing a customer's payment and having those funds available to send to your bank. In the United States the minimum is 3 business days, and Shopify says payouts typically arrive in your bank account 3 to 5 business days after capture. New accounts start longer and shorten as you reliably fulfil orders. Payments captured on Friday, Saturday and Sunday are consolidated into a single payout, which is why a Friday evening order is not three days behind a Monday one by accident.</p>
+      <p>Then the payout schedule. You choose daily, weekly or monthly, and switching between them costs nothing. Payout schedules use business days only, so a Friday charge on a 3 business day settlement processes on Wednesday: Friday is day zero, the weekend does not count, Monday is day one, Tuesday two, Wednesday three. Weekend charges are treated as day zero of the same cycle, so they also land on Wednesday.</p>
+      <p>Then the bank. After the payout is sent, the funds can take another 1 to 3 business days to display, which Shopify says is the bank's processing time and out of its control. Add it up and a Monday order is cash in your account somewhere between Thursday and the following Wednesday. Call the normal cycle a week, and note that the reserve clock starts after all of that, not before it.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Stage</th><th>US timing</th><th>What can change it</th></tr></thead>
+          <tbody>
+            <tr><td>Capture to settleable</td><td>3 business days minimum, 3 to 5 to reach your bank typically</td><td>Account age, fulfilment record, risk level, payment method</td></tr>
+            <tr><td>Payout schedule</td><td>Daily, weekly or monthly</td><td>Pending payouts move to the next date on a newly chosen schedule</td></tr>
+            <tr><td>Bank posting</td><td>1 to 3 business days</td><td>Your bank, weekends, holidays</td></tr>
+            <tr><td>ACH direct debit payments</td><td>Up to 4 business days to settle</td><td>Then paid on your normal schedule</td></tr>
+            <tr><td>Shopify Balance as payout account</td><td>Within 1 business day, up to 5 for new merchants</td><td>Arrives up to 7 days earlier than a bank</td></tr>
+            <tr><td>Custom payout schedule for higher risk</td><td>5 to 20 business days</td><td>Set automatically, not shortened on request</td></tr>
+            <tr><td>Reserve</td><td>Stated window, commonly 120 days</td><td>Review at expiry can extend, reduce or lift it</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>The US has no minimum payout amount, so a slow Tuesday still pays out. Other countries do have thresholds, and a payout below the threshold stays pending until enough accumulates, which is a separate small delay some sellers never notice. Japan cannot run a daily schedule at all, and monthly schedules set for a date beyond the end of a month are processed on the last day of that month, which is the kind of detail that only matters when you are counting days.</p>
+      <p>The custom payout schedule deserves its own paragraph because it is the quiet one. Shopify lists it as an account action for elevated risk, with payouts taking 5 to 20 business days and settlement times reviewed automatically. Twenty business days is four weeks, which is 28 calendar days, which on $42,000 a month is $39,200 of sales in transit at any moment. At a 60% cost of goods, $23,520 of that is supplier money you have already spent. Compare with the normal 3 business days, where the same calculation is $4,200 of sales and $2,520 of supplier money. The custom schedule can be a bigger cash event than a small percentage reserve, and it arrives without an email that says the word reserve.</p>
+
+      <h2 id="holds">Holds that are not reserves</h2>
+      <p>Because every delay gets called a hold in seller language, the first job when money does not arrive is working out which of six things is happening. The remedies are different, and two of the six get worse if you react the obvious way.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>What is happening</th><th>Typical cause</th><th>How long</th><th>What ends it</th></tr></thead>
+          <tbody>
+            <tr><td>Account review hold</td><td>Chargebacks, compliance checks, customer complaints, high-risk orders, fulfilment issues, onboarding documentation</td><td>Until the review closes</td><td>Answering requests quickly and completely</td></tr>
+            <tr><td>Documentation request</td><td>Tax identification or business details that need verification</td><td>Until provided</td><td>Supplying the documents in the admin or reply email</td></tr>
+            <tr><td>Payout destination change</td><td>New or changed bank account</td><td>4 calendar days</td><td>Waiting it out</td></tr>
+            <tr><td>Failed payout</td><td>Wrong account details or a currency mismatch</td><td>Until fixed</td><td>Correcting the account and following the failed payout instructions</td></tr>
+            <tr><td>Custom payout schedule</td><td>Higher risk assessment</td><td>5 to 20 business days</td><td>Automatic review, not support requests</td></tr>
+            <tr><td>Reserve</td><td>Disputes, refunds, delivery timelines, volume surges, billing cycles</td><td>The window in your email</td><td>Meeting the terms listed, or the appeal route, or expiry with a clean review</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>The bank change pause is the one that catches people mid-crisis. When you add or change a payout bank account, payouts pause for 4 calendar days while Shopify verifies the new account. The exception is the first bank account added within 24 hours of creating your Shopify Payments account, which is why nobody remembers this rule from setup. Four days at $1,400 a day is $5,600 of sales sitting still, exactly when a seller with a cash problem is most likely to be fiddling with bank details.</p>
+      <p>Under Multi-Currency Payouts the pause is worse than that: adding or replacing a bank account for one currency can pause payouts to all of your payout accounts, not only the one you touched. If you run USD and EUR accounts and you update the EUR account on the 20th of the month, the USD payout can stop too. The pause applies to a switch to Shopify Balance only in the sense that switching to Balance itself is exempt, while other reviews and security holds still apply.</p>
+      <p>The other trap is that a failed payout can stop future payouts entirely until you resolve it. A currency mismatch between your store and your bank account, or an account type the region does not accept, produces a failure that looks like a hold and never clears on its own. Check the failed payout message before you open a support ticket, because the fix is usually in your own bank details.</p>
+
+      <h2 id="cost">What the trapped money would have done</h2>
+      <p>A reserve is a loan you make to your own risk department at zero interest. The honest way to price it is to ask what it would have cost to borrow the same money, because that is the number you are effectively paying.</p>
+      <p>Take the $42,000 store with a 10% reserve for 120 days. If the balance builds through the window and releases at the end, the average balance across the 120 days is roughly half of the $16,800 peak, so about $8,400. Financed at 24% annual cost of capital, which is an ordinary credit card or short-term line for a small business, that average balance costs $663 over four months. At 12%, it costs $331. Neither number is catastrophic, which is why a 10% reserve is survivable. At 30%, the average balance is $25,200 and the four-month cost at 24% is $1,988, and that is the version that shows up in a tax return as interest expense you did not plan.</p>
+      <p>The bigger cost is usually not interest, it is inventory. Money in a reserve is money that is not in stock. At a 60% cost of goods, $16,800 of cash funds $28,000 of sales, which is 0.67 months of revenue at this store's pace. A 30% reserve funds $84,000 of sales, two full months. If your reorder cycle is three weeks and your supplier wants payment on dispatch, a reserve that removes two months of buying capacity does not just cost interest, it costs the sales you could not stock. That is where the second-order damage lives, and it is invisible in the fee line that most sellers watch.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Cost of a 10% reserve, $42,000/month</th><th>Amount</th><th>How to read it</th></tr></thead>
+          <tbody>
+            <tr><td>Peak balance held</td><td>$16,800</td><td>40% of one month of revenue</td></tr>
+            <tr><td>Average balance over 120 days</td><td>$8,400</td><td>Half the peak if it builds then releases</td></tr>
+            <tr><td>Financing cost at 24% APR</td><td>$663</td><td>What the same money costs on a card or line</td></tr>
+            <tr><td>Financing cost at 12% APR</td><td>$331</td><td>A cheap bank line, for comparison</td></tr>
+            <tr><td>Sales the peak could have funded at 60% COGS</td><td>$28,000</td><td>0.67 months of revenue you cannot stock</td></tr>
+            <tr><td>Equivalent months of profit at 15% net</td><td>2.7</td><td>Nearly three months of profit sitting idle</td></tr>
+            <tr><td>Monthly processing fee it exceeds</td><td>$1,398 × 12</td><td>The reserve peak is 12 times the monthly fee</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Seen against the fee stack, the reserve dwarfs the thing sellers normally optimise. At $42,000 a month, processing is $1,398, and the whole reason people read fee guides is to shave a tenth of a percent off it, worth $42 a month. A reserve at the same store holds twelve months of that saving, at once, for four months. The net payout calculator and the profit margin calculator on the home page are where this belongs in your planning, because both start from what actually reaches your bank rather than what the order was worth.</p>
+      <p>The framing I find most useful is that a reserve is a change in when you get paid, not in what you get paid. Shopify returns the remaining reserve funds that are no longer needed at the end of the period, in full, and the withheld 90% kept arriving the whole time. That is genuinely different from a fee. But every business that runs on inventory dies of timing before it dies of margin, which is why a timing change of four months is the more dangerous of the two.</p>
+
+      <h2 id="why">Why it lands on your account</h2>
+      <p>Shopify lists five indicators that can lead to a reserve, and each one has a practical implication for a normal store.</p>
+      <p><strong>Extended billing cycles.</strong> Annual subscriptions are called out by name because a customer who pays once and then changes their mind has a long window to dispute. If you sell an annual prepaid plan, you are in the riskiest shape Shopify describes, even with a clean record.</p>
+      <p><strong>Elevated chargeback activity.</strong> Disputes from unrecognised transactions, late delivery or dissatisfaction. The dispute rate is the signal most sellers already track, so this one is at least visible in advance. What is not visible is the threshold, because Shopify does not publish one.</p>
+      <p><strong>Increased refund rate.</strong> A high refund rate is read as a fulfilment or product quality problem: damaged goods, sizing that does not match the listing. A store with a 9% return rate and a 3% refund rate is not in the same conversation as one at 20%.</p>
+      <p><strong>Extended delivery timelines.</strong> Pre-orders, custom orders and event products are named. If your listing says ships in 6 weeks, your risk profile says the same thing.</p>
+      <p><strong>Significant volume surges.</strong> A sudden jump is read as possible fraud or as demand you cannot serve. This one hurts the honest store most, because a successful launch is exactly the event that produces a surge. Ramps beat spikes: three weeks of 20% growth is a different signal from one day at 10x.</p>
+      <p>On the threshold question, Shopify is explicit that it holds stores to a higher standard than the card networks, for reasons it explains: risk signals beyond chargebacks, early action before network limits, and platform-wide trust. So a store can be actioned while its chargeback rate is clean by Visa's published numbers. The network lines still matter as a floor: our guide to <a href="/posts/stripe-dispute-fees-2026">Stripe dispute fees</a> walks through Visa's monitoring lines and Mastercard's excessive chargeback levels, and the PayPal guide covers how a 1.5% dispute rate changes the fee you pay. On Shopify, the community pattern reported repeatedly this year is a 30% reserve following a chargeback rate above 1.5%, with release tied to staying under 1% for thirty days. Treat that as what merchants report, not as a published rule. Your own email has your number.</p>
+      <p>How a reserve is placed decides what you can do about it, and there are only two routes. A reserve placed after a manual review can be appealed by replying to the email within the stated window, asking questions or requesting that it be removed, shortened or lowered, though Shopify says changes are not guaranteed. A reserve placed automatically as part of an account action, for example because you were enrolled in a network dispute resolution program after a high chargeback rate, may not be appealable by reply at all. If your email lists specific requirements to remove the reserve instead of inviting you to appeal, that is the automatic kind, and the only route out is meeting the requirements.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Placed by</th><th>Can you appeal?</th><th>How it ends</th><th>What to send</th></tr></thead>
+          <tbody>
+            <tr><td>Manual review</td><td>Yes, by replying to the email in the window</td><td>Appeal decision, or expiry after review</td><td>A specific ask, your dispute and refund trend, delivery evidence, and what changed</td></tr>
+            <tr><td>Automatic account action</td><td>Usually not by reply</td><td>Meeting the listed requirements, then automatic removal</td><td>Nothing. Track the requirement and document the days you met it</td></tr>
+            <tr><td>Expiry review</td><td>Not as an appeal</td><td>Lift, maintain, reduce or increase, then release</td><td>A clean record for the weeks before the review date</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="appeal">Reading the email and answering it</h2>
+      <p>The first hour after the email decides most of the next four months, and the work is reading rather than arguing. Five things are in that email and all five change the plan: the shape, so fixed or percentage; the number, so $1,000 or 10%; the window, so 90 or 120 days or something else; the date the funds are held until; and either an appeal window or a list of requirements. Copy all five into a note with the date you received it, and keep the email. You will need the terms again in three months when the review happens and nobody remembers what was promised.</p>
+      <p>Then check the Payouts page. Go to Finance, Payouts, and click Reserve to see the reserve transactions. There are two kinds: negative reserve funds that reduce each payout, and positive released funds that come back when the period ends. Both appear inside the Reserved funds line of a payout breakdown, which is exactly why a store can look like it had a good week in the bank and a flat month in the accounting. If you want the annual view, the same page exports every reserve transaction to CSV, and after a release you can still find them by filtering transactions by the Reserved Funds type.</p>
+      <p>The expiry is not an automatic refund. Each reserve has an expiry date, and before it arrives your account is reviewed to decide whether the reserve is lifted, maintained, reduced or increased. If no extension is needed, the reserve amount is included in upcoming payouts, and processing can take several business days on top. Two consequences follow. Do not book the release money against a supplier payment on the exact expiry date. And do not assume that a clean last week is enough: the review looks at the risks the reserve was placed for, so the whole window is the evidence.</p>
+      <p>Early release exists and it is worth understanding because it looks wrong in the books. If a reserve is released early you may see a bulk positive reserve transaction, and when the original expiration date arrives you get the original positive transactions paid out alongside equal negative transactions to offset the early release. Net effect zero, gross effect confusing. If your bookkeeper reconciles payouts against orders, they will ask you about a negative reserve line three months after a happy email.</p>
+      <p>One case the reserves page does not describe is what happens when the account is closed. Sellers in community threads this year reported holds stretching to a year after a store review ended with the Shopify Payments account being deactivated, and the reserves page says nothing about that scenario. If an email ever mentions a 365-day window, ask support directly whether the account is being closed, because the answer changes what the window means.</p>
+
+      <h2 id="traps">Three moves that make it worse</h2>
+      <p><strong>Switching your payout schedule to keep more back.</strong> The instinct when cash is tight is to move from daily to weekly or monthly so that fewer, bigger payouts arrive and the fees feel lower. Pending payouts are delayed until the next applicable payout date on the new schedule, so a store that switches from daily to monthly on the 1st can wait nearly a month for money that was five days away. On $42,000 a month that is up to $42,000 of sales held back at the exact moment you were trying to speed things up. Switching costs nothing in fees, and it can still be the most expensive click in the admin.</p>
+      <p><strong>Changing your bank account to a different bank.</strong> Covered above, but it belongs in this list: four calendar days of pause, and under Multi-Currency Payouts it can pause every currency. If a reserve is already active and you are changing banks for unrelated reasons, do it on a Monday after your biggest payout has landed, not on a Friday before rent.</p>
+      <p><strong>Refunding everything to lower the rate.</strong> Refunds reduce dispute exposure but not the reserve, and they cost the sale plus the processing you already paid, since Shopify Payments does not return the original processing fee on a refund. A refund is the right call when a customer is unhappy and the item is not worth fighting over. It is a bad tool for clearing a reserve, because the reserve was placed against a pattern and the pattern includes your refund rate. Cutting refunds by refusing them is worse: it converts refunds into chargebacks, and a chargeback also carries its own cost on most stores.</p>
+      <p>The move that actually works is boring. Ship on time, keep the listing honest, answer disputes inside the deadline, and keep the rate below whatever line your email names for the number of days it names. On a 30% reserve with a thirty-day condition, that means thirty consecutive clean days are the release clause, and every dispute in that stretch resets nothing but does extend the evidence you need. Track it weekly in a spreadsheet with the date and the count, so the appeal or the review gets a table instead of an opinion. Our guide to <a href="/posts/shopify-chargeback-fees-prevention">the real cost of a Shopify chargeback</a> covers the evidence side, and the <a href="/posts/paypal-chargeback-fees-2026">PayPal chargeback guide</a> explains why winning a case still costs money.</p>
+
+      <h2 id="buffer">The cash flow buffer to hold</h2>
+      <p>Most reserves are placed during a risk review, which means they arrive without warning and are decided with the information the reviewer already has. You cannot appeal your way out of a decision that was made from your own data. So the only real preparation is a buffer, held before anything happens.</p>
+      <p>The formula I use is three parts: the worst plausible peak your reserve could reach, the normal transit your sales already sit in, and six weeks of fixed costs. For the $42,000 store, the peak at 10% for 120 days is $16,800, the transit at 3 business days is $4,200, and six weeks of $6,000 a month in fixed costs is $9,000. Total $30,000, which is 71% of a month of revenue. That is the number to have liquid, and it is unglamorous, which is why almost nobody has it until a reserve teaches them.</p>
+      <p>If your volume makes 30% plausible, the same formula produces a buffer larger than a month of revenue, and at that point the correct answer is not a bigger pile of cash, it is lower risk. Fix the refund rate, tighten delivery promises, and stop selling annual prepaid plans on a young account until the record supports them. A store that cannot fund a 30% reserve should not be running the risk profile that attracts one.</p>
+      <p>Do not count on Shopify Balance to solve it. Balance pays out faster, within 1 business day for most merchants and up to 7 days earlier than a bank, and it is a genuinely good tool for the normal cycle. But a reserve is withheld from the payout before it reaches any destination, so routing payouts to Balance moves the money faster and does not move it past the reserve. The thing that shortens the normal cycle and the thing that frees reserved funds are different mechanisms, and only one of them is under your control.</p>
+      <p>Two smaller items belong in the buffer plan as well. Keep a second processor documented and tested before you need it, so that a suspension is a bad week rather than a closed store. And check that the finance role in your admin reaches more than one person, because a payout hold is notified in the admin and by email to the store owner, and a one-person inbox on holiday is a five-day delay nobody planned.</p>
+
+      <h2 id="changes">Six things I changed after reading this</h2>
+      <ul>
+        <li><strong>I stopped reading the total balance.</strong> Pending and Reserve are the two numbers that matter, and the total is a sum that includes money I cannot spend. Shopify's own $2,000 plus $8,000 example is the trap in one line.</li>
+        <li><strong>I computed my peak before it happened.</strong> Monthly volume times percentage times four months. My number at 10% for 120 days is 0.4 months of revenue, and knowing that is what turned the email from a shock into an expected line item.</li>
+        <li><strong>I moved my buffer target to 71% of a month.</strong> Peak reserve plus three days of transit plus six weeks of fixed costs. It sits in a separate account so that I cannot spend it on a good deal in October.</li>
+        <li><strong>I never switch payout schedules in a squeeze.</strong> Pending payouts move to the next date on the new schedule, so the switch can add weeks of delay at the worst moment. If I want more money sooner, the answer is fewer days of inventory, not a slower payout cadence.</li>
+        <li><strong>I read the reserve email for the shape first.</strong> Fixed or percentage changes the answer by a factor of sixteen at my volume, and only the percentage version builds across the window.</li>
+        <li><strong>I keep the email.</strong> The terms, the window and the requirement are in it, the admin shows only a summary, and the review at expiry is decided against the same terms.</li>
+      </ul>
+
+      <h2 id="faq">FAQ</h2>
+      <div class="faq">
+        <details>
+          <summary>How long does a Shopify Payments reserve last?</summary>
+          <p>The window is stated in the email you receive. Shopify's own examples use 120 days for both the fixed and percentage shapes, and that is the length most merchants describe. At the expiry date the account is reviewed to decide whether the reserve is lifted, maintained, reduced or increased, so a 120-day reserve can run longer if the review finds the risk still there. Funds released at expiry can take several business days to process.</p>
+        </details>
+        <details>
+          <summary>How much money can Shopify hold in a reserve?</summary>
+          <p>For a percentage reserve, the peak balance is roughly your monthly volume times the percentage times the window in months. Ten percent for 120 days peaks at 40% of one month of revenue, and 30% for 120 days peaks at 120% of it. On a $42,000 a month store those are $16,800 and $50,400. For a fixed reserve the peak is simply the fixed amount, such as $1,000.</p>
+        </details>
+        <details>
+          <summary>Is a reserve the same as a payout hold?</summary>
+          <p>No. A reserve withholds a portion, or in rare cases all, of each transaction for a set period while the rest pays out normally, and it generally does not stop you accepting payments. A payout hold pauses payouts while the account is under review, for example over compliance, documentation, high-risk orders or fulfilment problems. The admin wording and the email tell you which one you have, and the remedies are different.</p>
+        </details>
+        <details>
+          <summary>Do I still get paid while a reserve is active?</summary>
+          <p>Yes. With a 10% reserve, 90% of each payout arrives on schedule. On a $42,000 month that is $37,800 paid out and $4,200 withheld. With a 30% reserve, 70% arrives. The reserve amount is returned in full at the end of the period, minus anything consumed by disputes or refunds.</p>
+        </details>
+        <details>
+          <summary>Can I appeal a Shopify Payments reserve?</summary>
+          <p>It depends how it was placed. A reserve placed after a manual review can be appealed by replying to the email within the stated timeframe and asking for it to be removed, shortened or lowered, though Shopify does not guarantee a change. A reserve placed automatically as part of an account action, such as entry into a network dispute resolution program, usually cannot be appealed by reply: the email lists requirements instead, and the reserve is removed automatically once you meet them.</p>
+        </details>
+        <details>
+          <summary>What chargeback rate triggers a reserve?</summary>
+          <p>Shopify does not publish the trigger. It states that stores are evaluated against a higher standard than the card networks publish, and that a store can be actioned before reaching network limits. Merchants who posted their terms this year described 30% reserves after a chargeback rate above 1.5%, with release tied to staying under 1% for thirty consecutive days. Treat that as a reported pattern rather than a rule, and read your own email for the number that applies to you.</p>
+        </details>
+        <details>
+          <summary>Does changing my bank account make payouts slower?</summary>
+          <p>Yes, for 4 calendar days while the new account is verified. The exception is the first bank account added within 24 hours of creating your Shopify Payments account. Under Multi-Currency Payouts, adding or replacing an account for one currency can pause payouts to all of your payout accounts, so the delay can affect currencies you did not touch.</p>
+        </details>
+        <details>
+          <summary>How long do payouts take without a reserve?</summary>
+          <p>In the US the minimum settlement time is 3 business days and payouts typically reach your bank 3 to 5 business days after capture, with the bank adding 1 to 3 business days to post. Weekend charges are consolidated into one payout. Higher-risk accounts can be moved to a custom payout schedule of 5 to 20 business days, and support cannot shorten a settlement time on request.</p>
+        </details>
+        <details>
+          <summary>Does using Shopify Balance avoid a reserve?</summary>
+          <p>No. Balance speeds up the normal cycle: payouts can arrive within 1 business day, up to 7 days earlier than a bank, and up to 5 business days for new merchants. But a reserve is withheld from the payout before it is sent anywhere, so a faster destination does not free reserved funds.</p>
+        </details>
+        <details>
+          <summary>What happens to the reserve if my account is closed?</summary>
+          <p>Shopify's reserves page does not describe that case. Sellers in community threads this year reported windows stretching to a year after a store review ended in the Shopify Payments account being deactivated. If an email mentions a 365-day window, ask support directly whether the account is being closed, because a reserve on a trading account and a hold after termination are different situations with different release dates.</p>
+        </details>
+      </div>
+
+      <div class="article-foot">
+        <p><strong>Editorial note:</strong> figures reflect Shopify's own help centre pages read on 15 December 2026: Reserves in Shopify Payments (the definition of a reserve as a temporary hold on a portion or in some cases the full amount of transactions, the email carrying the terms, reserves generally not stopping payment acceptance, the five risk indicators of extended billing cycles, elevated chargeback activity, increased refund rate, extended delivery timelines and significant volume surges, the fixed amount example of $1,000 for 120 days, the percentage example of 10% for 120 days with the other 90% disbursed during the period, placement after manual review or automatically through an account action such as a network dispute resolution program, the Pending and Reserve split with the $2,000 plus $8,000 example, the reserve and released funds transaction types inside the Reserved funds line, the CSV export and the Reserved Funds filter, the reserve message on the Payouts page showing reason, date and percentage, the appeal by email reply for a manually placed reserve and the requirements route for an automatic one, the review at expiry deciding whether to lift, maintain, reduce or increase, several business days to release, and the bulk positive transaction with matching negative transactions at the original expiry after an early release); How Shopify Payments payout timing works (settlement time measured from capture in UTC, Friday Saturday and Sunday payments consolidated into one payout, the additional 1 to 3 days for a bank to display funds, daily weekly and monthly schedules, business day counting with the Friday to Wednesday example, the 3 business day US minimum, no minimum payout amount in the US, 2 business days in Australia, 3 in Canada and the UK, 5 in Japan, 7 in Mexico, the minimum payout thresholds by country, ACH direct debit taking up to 4 business days, Shopify Balance payouts within 1 business day and up to 7 days earlier with up to 5 business days for new merchants, account review holds and the factors behind them, the 4 calendar day pause after a payout destination change with the first-account exception and the Multi-Currency Payouts all-currency effect, failed payouts stopping future payouts until resolved, tax detail issues, and the custom payout schedule of 5 to 20 business days for higher risk accounts with settlement times reviewed automatically and not shortened on request); Scheduling Shopify Payments payouts (daily, weekly or monthly at no extra charge, Japan without a daily option, monthly dates beyond month end processed on the last day of the month, bank processing of 1 to 3 business days, and pending payouts delayed to the next applicable date on a newly chosen schedule); Payouts with Shopify Payments in the United States (payouts arriving 3 to 5 business days after capture, banks needing 24 to 72 hours, no minimum payout amount, the 3 business day minimum settlement time shortening with a reliable fulfilment record, and the multi-currency payout fee applying to non-USD accounts while USD payouts carry none); and Acceptable business practices and risk evaluation for Shopify Payments (stores held to a higher standard than published network thresholds, continuous risk monitoring, the review criteria across account and compliance information, business practices and customer experience, business credibility and transaction patterns, the account actions of a custom payout schedule of 5 to 20 business days, reserves, holds on payouts or charges, documentation requests, review and termination, and suspension, plus the best practices list of accurate descriptions, realistic delivery expectations, clear subscription terms, prompt dispute responses and verifiable claims). Card processing rates used in the worked example are the US plans and pricing page rates read on 15 December 2026: 2.9% plus 30 cents online on Basic, 2.7% plus 30 cents on Grow, 2.5% plus 30 cents on Advanced, and 3.5% plus 30 cents for premium cards. The reserve windows of 90 and 120 days, the 30% figure, the 1.5% chargeback trigger and the under-1%-for-thirty-days release condition are what merchants reported in Shopify community threads during 2026, quoted here as reported patterns and not as Shopify policy, which the company does not publish. The $42,000 monthly volume, $70 average order, 60% cost of goods, 15% net margin, 24% cost of capital and $6,000 of monthly fixed costs are illustrative assumptions calculated by hand and checked twice. Visa and Mastercard thresholds appear here only for context and are covered in the dispute fee guides on this site. This article is general information, not financial, tax or legal advice.</p>
+        <p>Read next: <a href="/posts/shopify-plans-pricing-fees-2026">Shopify plans priced at $30 an order</a> · <a href="/posts/shopify-payments-vs-third-party-fees">Shopify Payments vs a third-party gateway</a> · <a href="/posts/shopify-chargeback-fees-prevention">The real cost of a Shopify chargeback</a> · <a href="/posts/shopify-currency-conversion-fee-2026">What Shopify's 1.5% currency fee costs</a></p>
+      </div>
+      <nav class="post-tags" aria-label="Related topics">
+        <span class="post-tags-label">Topics</span>
+        <a class="tag-chip" href="/posts/?q=Shopify+Payments+Reserve">Shopify Payments Reserve</a>
+        <a class="tag-chip" href="/posts/?q=Shopify+Payout+Hold">Shopify Payout Hold</a>
+        <a class="tag-chip" href="/posts/?q=Rolling+Reserve">Rolling Reserve</a>
+        <a class="tag-chip" href="/posts/?q=Payout+Schedule">Payout Schedule</a>
+        <a class="tag-chip" href="/posts/?q=Settlement+Time">Settlement Time</a>
+        <a class="tag-chip" href="/posts/?q=Chargeback+Rate">Chargeback Rate</a>
+        <a class="tag-chip" href="/posts/?q=Cash+Flow+Buffer">Cash Flow Buffer</a>
+        <a class="tag-chip" href="/posts/?q=Shopify+Payments+Fees">Shopify Payments Fees</a>
+        <a class="tag-chip" href="/posts/?q=Profit+Margin+Calculator">Profit Margin Calculator</a>
+        <a class="tag-chip" href="/posts/?q=Net+Payout+Calculator">Net Payout Calculator</a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="FeeAndNet home">
+          <span class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="13" width="3.4" height="6" rx="1" fill="#fff" opacity=".85"/><rect x="10.3" y="9" width="3.4" height="10" rx="1" fill="#fff" opacity=".93"/><rect x="16.6" y="5" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+          </span>
+          <span class="brand-name">Fee<span>And</span>Net</span>
+        </a>
+        <p>Free profit calculators and plain-English fee guides for online sellers and freelancers.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Calculators</h4>
+        <a href="/#calc-etsy">Etsy fees</a>
+        <a href="/#calc-fba">FBA vs Shopify</a>
+        <a href="/#calc-reverse">PayPal &amp; Stripe</a>
+        <a href="/#calc-tiktok">TikTok Shop</a>
+        <a href="/#calc-tax">1099 tax</a>
+      </div>
+      <div class="footer-col">
+        <h4>Guides</h4>
+        <a href="/posts/etsy-seller-fees-2026">Etsy fees 2026</a>
+        <a href="/posts/paypal-vs-stripe-fees-freelancers">PayPal vs Stripe</a>
+        <a href="/posts/amazon-fba-vs-shopify-2026">FBA vs Shopify</a>
+        <a href="/posts/tiktok-shop-fees-break-even">TikTok Shop fees</a>
+        <a href="/posts/1099-quarterly-taxes-2026">1099 quarterly taxes</a>
+      </div>
+      <div class="footer-col">
+        <h4>Site</h4>
+        <a href="/about">About &amp; editorial policy</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy">Privacy policy</a>
+        <a href="/terms">Terms &amp; disclaimer</a>
+        <a href="/">All guides</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 FeeAndNet. Calculators are free and run in your browser.</p>
+      <p>Not affiliated with Etsy, Amazon, Shopify, TikTok, PayPal, Stripe, Meta, StockX, eBay or the IRS.</p>
+    </div>
+    <p class="footer-disclaimer">Figures are estimates provided for planning only and do not constitute financial, tax or legal advice. Platform fees and tax rules change; confirm current rates with the platform or a licensed professional before making business decisions.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/app.js" defer></script>
+<script defer src="/assets/analytics.js?v=20261213"></script>
+</body>
+</html>
