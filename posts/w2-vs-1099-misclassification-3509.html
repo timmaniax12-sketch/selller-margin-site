@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M99F76B2J4"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-M99F76B2J4');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W-2 vs 1099 Misclassification: The 1.5% Withholding Rule</title>
+<meta name="description" content="When a 1099 worker is an employee, IRC section 3509 replaces full withholding with 1.5% of wages and 20% of employee FICA, or 3% and 40% if no 1099 was filed.">
+<link rel="canonical" href="https://feeandnet.com/posts/w2-vs-1099-misclassification-3509">
+<meta property="og:type" content="article">
+<meta property="og:title" content="W-2 vs 1099 Misclassification: The 1.5% Withholding Rule">
+<meta property="og:description" content="A packer who works your hours, on your schedule, with your tape gun is an employee no matter what the invoice calls her. When the IRS agrees, IRC section 3509 does not charge the full withholding she never had: it substitutes 1.5% of wages for income tax withholding and 20% of the employee social security and Medicare tax, or 3% and 40% if no Form 1099-NEC was filed. This guide works through the common-law control test that Form SS-8 asks about, the section 3509 rates in Publication 15 (2027), a $40,000 worker priced four different ways ($4,272 with a 1099-NEC, $5,484 without, $8,740 for intentional disregard, $3,102 on payroll), the 2026 $2,000 1099-NEC threshold twist for a $1,500 worker, the penalty and 8% interest stack, section 530 relief, Form SS-8 and Form 8919 from the worker&#x27;s side, the Voluntary Classification Settlement Program at 10%, and California&#x27;s ABC test.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261213">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "W-2 vs 1099 Misclassification: The 1.5% Withholding Rule",
+  "description": "A guide to worker misclassification under IRC section 3509. The section 3509(a) rates substitute 1.5% of wages for income tax withholding and 20% of the employee social security and Medicare tax, with 3% and 40% under section 3509(b) when the required information returns were not filed. Covers the common-law control test (behavioral, financial and relationship factors), the Form SS-8 questions, a $40,000 worker priced on payroll, under section 3509(a), under section 3509(b) and under intentional disregard, the 2026 $2,000 Form 1099-NEC threshold, FUTA and information return penalties for 2027, failure to deposit penalties, Rev. Rul. 2026-25 interest at 8%, section 530 relief, Form 8919 reason codes, the Voluntary Classification Settlement Program, and California Labor Code section 2775.",
+  "articleSection": "Taxes",
+  "keywords": [
+    "W-2 vs 1099 Misclassification",
+    "Independent Contractor vs Employee",
+    "IRS Section 3509",
+    "Section 530 Relief",
+    "Form SS-8 Determination",
+    "IRS Form 8919",
+    "Voluntary Classification Settlement",
+    "Common Law Rules",
+    "Self-Employment Tax Calculator",
+    "1099 Tax Calculator"
+  ],
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "author": {
+    "@type": "Organization",
+    "name": "FeeAndNet"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "FeeAndNet"
+  },
+  "mainEntityOfPage": "https://feeandnet.com/posts/w2-vs-1099-misclassification-3509"
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7259628573380057" crossorigin="anonymous"></script>
+</head>
+<body data-analytics-category="Taxes">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="FeeAndNet home">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="13" width="3.4" height="6" rx="1" fill="#fff" opacity=".85"/><rect x="10.3" y="9" width="3.4" height="10" rx="1" fill="#fff" opacity=".93"/><rect x="16.6" y="5" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+      </span>
+      <span class="brand-name">Fee<span>And</span>Net</span>
+    </a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    <nav class="nav" aria-label="Main">
+      <a href="/#calculators">Calculators</a>
+      <a href="/posts/" class="is-active">Guides</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <div class="breadcrumb"><a href="/">Home</a> / <a href="/posts/">Guides</a> / W-2 vs 1099 Misclassification</div>
+      <span class="post-tag">Taxes</span>
+      <h1>W-2 vs 1099 Misclassification: The 1.5% Withholding Rule</h1>
+      <p class="lead">A packer who works your hours, on your schedule, with your tape gun is an employee no matter what the invoice calls her. When the IRS agrees, section 3509 does not charge you the withholding she never had: it substitutes 1.5% of wages for income tax and 20% of her social security and Medicare tax, or 3% and 40% if you never filed a 1099-NEC. On a $40,000 worker the gap between those two numbers is $1,212.</p>
+      <p class="meta">Published December 18, 2026 · 21 min read</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <article class="prose">
+      <p class="kicker">The first year I paid a "contractor" an hourly wage for a fixed shift, I thought I had found a loophole. No payroll, no withholding, a Form 1099-NEC in January. Then a worker I had let go filed a Form SS-8, and I learned that the label on the invoice settles nothing at all. The IRS decides who is an employee by asking who controls the work, and when the answer is the employer, section 3509 of the Internal Revenue Code sets a measured bill for the taxes that were never withheld: 1.5% of wages in place of the income tax, and 20% of the employee's social security and Medicare tax in place of all of it. Skip the 1099-NEC and those rates become 3% and 40%. Disregard the rule on purpose and section 3509 disappears, leaving the full bill. This guide is the arithmetic of all four outcomes.</p>
+      <p>Everything below was read on 18 December 2026 from primary documents: the text of Internal Revenue Code section 3509, Publication 15 (Circular E, 2027), Publication 15-A (2027), Publication 1976 on section 530 relief, Form SS-8 and its instructions, the 2026 Form 8919, the November 2026 Instructions for Form 8952, the IRS page "Independent contractor (self-employed) or employee?" (updated 9 December 2026), the IRS information return penalties page (updated 3 December 2026), the social security wage base published by the Social Security Administration, Rev. Rul. 2026-25 on interest rates, and California Labor Code section 2775. No rate in this guide comes from a payroll vendor's marketing page or a blog.</p>
+
+      <div class="toc">
+        <strong>In this guide</strong>
+        <ol>
+          <li><a href="#control">The test is the right to control, not the contract</a></li>
+          <li><a href="#categories">Behavioral, financial, relationship: the three boxes the IRS checks</a></li>
+          <li><a href="#ss8checklist">The Form SS-8 self-audit: twelve questions</a></li>
+          <li><a href="#sellers">Where e-commerce stores get it wrong</a></li>
+          <li><a href="#normalrule">What misclassification costs when section 3509 does not apply</a></li>
+          <li><a href="#rates">The section 3509 rates: 1.5% and 20%, or 3% and 40%</a></li>
+          <li><a href="#worked">One $40,000 packer, four different bills</a></li>
+          <li><a href="#threshold">The 2026 $2,000 twist: the $1,500 worker</a></li>
+          <li><a href="#penaltystack">Penalties, FUTA and 8% interest stacked on top</a></li>
+          <li><a href="#sec530">Section 530 relief: the three-test escape hatch</a></li>
+          <li><a href="#worker">When the worker files Form SS-8 and Form 8919 first</a></li>
+          <li><a href="#vcsp">VCSP: settle last year for 10% of the section 3509(a) bill</a></li>
+          <li><a href="#states">States, the ABC test and workers' comp</a></li>
+          <li><a href="#playbook">What I would do before the next payday</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </div>
+
+      <div class="callout">
+        <strong>Eight numbers that decide the bill.</strong> $40,000 is the packer's wage in the worked example. 10.68% is the section 3509(a) total on those wages: 1.5% for income tax withholding, 7.44% for social security (the 6.2% employer rate plus 20% of the employee's 6.2%), and 1.74% for Medicare (1.45% plus 20% of 1.45%). 13.71% is the section 3509(b) total when no 1099-NEC was filed: 3.0%, 8.68% and 2.03%. 7.65% is the employee share the worker still owes on the same wages, reported on Form 8919. $2,000 is the 2026 threshold above which a 1099-NEC is required, which is what decides which of those two sets of rates applies. 10% is what the Voluntary Classification Settlement Program charges for the most recent year, or $427.20 on this worker. $8,782 is what the same year costs if the IRS finds intentional disregard and section 3509 is taken away.</div>
+
+      <h2 id="control">The test is the right to control, not the contract</h2>
+      <p>Start with the sentence that decides almost every case, and which Publication 15-A repeats under Common-Law Employees: "Under common-law rules, anyone who performs services for you is generally your employee if you have the right to control what will be done and how it will be done. This is so even when you give the employee freedom of action. What matters is that you have the right to control the details of how the services are performed."</p>
+      <p>Three consequences follow from that one sentence, and each of them kills a common belief about 1099 work.</p>
+      <p><strong>It is the right to control, not whether you exercised it.</strong> You may never tell a packer which hand to use with the tape gun. If the arrangement makes her your worker and you could give that instruction, the right itself is evidence of an employment relationship. The IRS page on independent contractor or employee status says the same thing about remote work: "An individual working remotely, for example, performing services for you from a location other than an office operated by you, is your employee under the common-law rules, if you can control what will be done and how it will be done. This is so even if the worker can choose to work remotely. What matters is that you have the right to control the details of how the services are performed."</p>
+      <p><strong>The label is irrelevant.</strong> Publication 15-A is blunt about it: "If you have an employer-employee relationship, it makes no difference how it is labeled. The substance of the relationship, not the label, governs the worker's status." A signed independent contractor agreement, a W-9, and the words "contract labor" on the invoice are facts the IRS reads as the parties' intent, which is one factor among many, not the verdict. The same paragraph adds that full-time or part-time does not matter either.</p>
+      <p><strong>No single factor decides it.</strong> The IRS page says there is "no 'magic' or set number of factors that 'makes' the worker an employee or an independent contractor and no one factor stands alone in making this determination." A worker who has her own tools but a fixed shift, or a worker paid per job who is required to follow your script and work on your premises, is a mixed case. When it is genuinely mixed, the instruction is to weigh the whole relationship and to "document each of the factors used in coming up with the determination."</p>
+      <p>The other side of the line is the independent contractor, and the definition is older than payroll software: a person whose work you have the right to control or direct only as to the <em>result</em>, not the means and methods of accomplishing it. A photographer with a studio, a price list, other clients and her own lighting is not working inside your control. A photographer you require to shoot on Tuesdays across the street from your warehouse, using your light stands and your shot list, is.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>What people think decides it</th><th>What the IRS actually asks</th><th>Why</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>A signed independent contractor agreement</td><td>What the relationship looks like in practice</td><td>Substance over label, per Pub. 15-A</td></tr>
+            <tr><td>A W-9 on file</td><td>Do you control the details of the work?</td><td>A W-9 is a TIN form, not a status test</td></tr>
+            <tr><td>Paying a flat rate or commission</td><td>How the pay is structured, as one fact</td><td>Hourly or weekly pay leans employee; flat fee leans contractor, but hourly pay exists in some professions</td></tr>
+            <tr><td>Calling the worker an LLC</td><td>The same control test</td><td>An entity label does not change who controls the work</td></tr>
+            <tr><td>Part-time or short season</td><td>Permanency as one fact</td><td>Part-time is still employment</td></tr>
+            <tr><td>No benefits offered</td><td>Benefits as one fact</td><td>Not offering benefits does not make a worker a contractor</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="categories">Behavioral, financial, relationship: the three boxes the IRS checks</h2>
+      <p>Publication 15-A sorts the evidence into three categories, and Form SS-8 is built around the same three headings. If you only remember one page of IRS guidance, make it this one.</p>
+      <p><strong>Behavioral control</strong> is about instructions and training. The publication lists the kinds of instructions that point to employment: when and where to do the work, what tools or equipment to use, what workers to hire or to assist with the work, where to purchase supplies and services, what work must be performed by a specified individual, and what order or sequence to follow. The amount of instruction varies with the job, and a business may lack the knowledge to instruct a specialist. The key question is whether you kept the right to control the details or gave it up.</p>
+      <p><strong>Financial control</strong> is about the money. The facts the publication lists are the extent to which the worker has unreimbursed business expenses; the extent of the worker's investment in the facilities or tools used; the extent to which the worker makes her services available to the relevant market (advertising, a visible business location); how the business pays the worker; and the extent to which the worker can realize a profit or a loss. On pay, the publication says an employee is generally guaranteed a regular wage for an hourly, weekly or other period, which usually indicates an employee even when a commission is added, while an independent contractor is often paid a flat fee or on a time and materials basis. It notes that hourly pay is still common for some professions such as law.</p>
+      <p><strong>Type of relationship</strong> is about the shape of the arrangement: written contracts describing what the parties intended; whether the business provides employee-type benefits such as insurance, a pension, vacation or sick pay; the permanency of the relationship (an indefinite engagement leans employee); and whether the worker's services are a key aspect of the regular business. The publication's example is a law firm hiring an attorney, and the example translates directly: a store hiring someone to pack the orders that are the business.</p>
+      <p>When the worker is a salesperson or provides service directly to your customers, Form SS-8 adds a fifth part: who finds the customers, whether leads are provided, whether the worker must report on contacts, who sets the sale terms, who approves orders, who assigns the territory, and whether the worker pays for the route. That part matters for reader-facing businesses: a person who answers your customers under your name, using your leads and your refund policy, leans strongly toward employee.</p>
+
+      <h2 id="ss8checklist">The Form SS-8 self-audit: twelve questions</h2>
+      <p>Form SS-8, Determination of Worker Status for Purposes of Federal Employment Taxes and Income Tax Withholding, is the form a worker or a firm files with the IRS to get an official determination. It is also the best free checklist for testing a relationship yourself, because every question in it is a fact the examiner will weigh. Here are twelve of them, with the answer that leans employee and the answer that leans independent contractor.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Question from Form SS-8</th><th>Answer that leans employee</th><th>Answer that leans contractor</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Who gives the work assignments, and how?</td><td>The firm schedules work by phone, text or email</td><td>The worker takes work as available or bids on jobs</td></tr>
+            <tr><td>Who determines the methods and the order of the work?</td><td>The firm sets the method, sequence or script</td><td>The worker uses her own methods</td></tr>
+            <tr><td>What training or instruction is given?</td><td>The firm trains the worker</td><td>No training; the worker brings the skill</td></tr>
+            <tr><td>Are reports, timesheets or meetings required?</td><td>Yes, with penalties for missing them</td><td>None</td></tr>
+            <tr><td>Where is the work performed?</td><td>On the firm's premises</td><td>At the worker's own shop or the worker's other clients</td></tr>
+            <tr><td>Must the worker do the work personally, and who hires substitutes?</td><td>Personal service required; the firm approves and pays helpers</td><td>The worker hires, pays and directs her own substitutes</td></tr>
+            <tr><td>Who provides supplies, equipment and materials?</td><td>The firm provides the tools</td><td>The worker invests in the tools and leases her space</td></tr>
+            <tr><td>Who bears the expenses?</td><td>The firm reimburses expenses</td><td>The worker absorbs the expenses</td></tr>
+            <tr><td>How is the worker paid?</td><td>Hourly or salary, with advances available</td><td>Lump sum or per job; profit or loss is possible</td></tr>
+            <tr><td>Does the firm carry workers' compensation insurance on the worker?</td><td>Yes</td><td>No</td></tr>
+            <tr><td>Can the relationship end without penalty, and for how long did it run?</td><td>Indefinite, ongoing relationship</td><td>One project or fixed contract with an end date</td></tr>
+            <tr><td>Does the worker sell under the firm's name and get introduced to the firm's customers?</td><td>Yes, as a representative or employee</td><td>Under the worker's own business name, with her own advertising</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Read your own arrangement against those rows and count. It is not a scorecard: the IRS says no set number of factors makes the decision, and mixed answers are normal. What the table does is show you where you would lose if a worker filed Form SS-8 and an examiner read the answers, because that examiner will ask your firm the same twelve questions.</p>
+
+      <h2 id="sellers">Where e-commerce stores get it wrong</h2>
+      <p>Online stores run on a handful of roles that sit close to the line, and the mistake is almost always the same one: a role that started as a genuine freelance job grew into a job. Here is how the common ones look through the three boxes.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Role</th><th>Typical arrangement</th><th>What it looks like</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Warehouse packer</td><td>$18 an hour, set shifts at your shelf, your tape and your label printer, daily count sheet</td><td>Employee on every factor that matters</td></tr>
+            <tr><td>Customer service VA</td><td>Fixed hours, your help desk, your saved replies, weekly reports, no other clients allowed</td><td>Employee-leaning; the script, the hours and the reports are hard to explain away</td></tr>
+            <tr><td>Long-term "marketing assistant"</td><td>Daily check-ins, set hours, your software accounts, approved tasks</td><td>Mixed to employee; the longer it runs, the more it leans employee</td></tr>
+            <tr><td>Freelance photographer</td><td>Own studio and lights, other clients, one price per shoot</td><td>Contractor</td></tr>
+            <tr><td>Bookkeeper</td><td>Own practice, monthly fee, her own software, other clients; you hand over invoices and statements</td><td>Contractor, unless she keeps your hours in your office on your system</td></tr>
+            <tr><td>Ads freelancer</td><td>Retainer, own tools, other clients, reports on results; you give budgets and goals but not the clicks</td><td>Contractor; set hours, exclusivity and your in-house process push it toward mixed</td></tr>
+            <tr><td>3PL warehouse or freight service</td><td>Company to company under a service agreement, its own staff and storage</td><td>Business-to-business; not a pricing decision for section 3509 at all</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Two edge categories are written into the law itself and are worth knowing so you do not over-correct. <strong>Statutory employees</strong> are people who may be independent contractors under the common-law rules but are treated as employees by statute for social security and Medicare purposes: certain drivers who distribute beverage or bakery products or pick up laundry, full-time life insurance sales agents, home workers on materials you supply and must get back, and full-time traveling or city salespeople. They get a Form W-2 with the statutory employee box checked, and section 3509 is not available for reclassifying them. <strong>Statutory nonemployees</strong> are the opposite: direct sellers, licensed real estate agents, and companion sitters are treated as self-employed for federal tax purposes if substantially all their pay is tied to sales or output rather than hours, and their contract says they are not employees. An online store hiring a packer or a VA will rarely touch either category.</p>
+      <p>The most expensive case in the table is the long-term hourly VA, because it feels the least like a job. She works from home, after all. But the remote worker paragraph above is explicit: the question is whether you can control what will be done and how, not where the desk is. If you set her hours, require her to use your help desk and your macros, give her a list of tasks each morning and forbid her from working for competitors, you are describing a job with no payroll, and the IRS page's own words are that the worker is your employee under the common-law rules.</p>
+
+      <h2 id="normalrule">What misclassification costs when section 3509 does not apply</h2>
+      <p>The baseline rule is simple. An employer withholds income tax under chapter 24 and the employee's social security and Medicare tax under subchapter A of chapter 21, pays the matching employer share, and pays federal unemployment tax. A payer of an independent contractor withholds none of that. When the employer has treated an employee as a nonemployee, Publication 15 says: "You'll generally be liable for social security and Medicare taxes and withheld income tax if you don't deduct and withhold these taxes because you treated an employee as a nonemployee. You may be able to figure your liability using special section 3509 rates for the employee share of social security and Medicare taxes and federal income tax withholding."</p>
+      <p>That "may be able to" is doing real work. Section 3509 is a relief provision: instead of the full liability that would otherwise apply, it lets the employer compute a smaller amount. The full liability is what the statute calls it in section 3509(a), and it is worth knowing what that full bill looks like, because it is the number you face if section 3509 is unavailable.</p>
+      <p>Without section 3509, the employer owes its own full share of FICA (6.2% social security on wages up to the wage base, 1.45% Medicare on all of it), the employee's full share that it failed to withhold (another 6.2% and 1.45%), and the income tax that should have been withheld under section 3402, figured from the worker's Form W-4 and the percentage method tables. It also owes FUTA. On a $40,000 worker, that is $3,060 employer FICA + $3,060 employee FICA + about $2,620 of income tax withholding, or $8,740 before FUTA.</p>
+      <p>Section 3509 is taken away in three situations that Publication 15 spells out. It is not available if the employer "intentionally disregard[s] the requirement to withhold taxes from the employee"; it is not available "if you withheld income taxes but not social security or Medicare tax" (section 3509(d)(2)); and it is not available "for reclassifying statutory employees" (section 3509(d)(3)). In any of those cases, the full liability above is the opening number.</p>
+
+      <h2 id="rates">The section 3509 rates: 1.5% and 20%, or 3% and 40%</h2>
+      <p>Section 3509(a) reads in full: where an employer fails to deduct and withhold tax "by reason of treating such employee as not being an employee", the employer's liability is determined as if the income tax required to be withheld were 1.5% of the wages paid, and as if the employee's social security and Medicare tax (the tax under subchapter A of chapter 21) were 20% of the amount that would otherwise be imposed. That is where the two headline numbers come from: 1.5% of wages for income tax withholding, and 20% of the employee's FICA share.</p>
+      <p>Section 3509(b) raises both numbers when the employer "fails to meet the applicable requirements of section 6041(a), 6041A, or 6051 with respect to any employee, unless such failure is due to reasonable cause and not willful neglect." Those three sections are the information reporting rules: 6041(a) is the general information return rule whose threshold is now the figure that governs 1099-NEC reporting, 6041A is the nonemployee compensation return, and 6051 is the Form W-2 requirement. When the failure applies, 3% replaces 1.5% and 40% replaces 20%. The subsection also defines "applicable requirements" as the requirements that would apply "consistent with the employer's treatment of the employee as not being an employee", which matters for a 1099 worker who fell below the filing threshold, as the next section shows.</p>
+      <p>Publication 15 reduces all of this to a table, and adds the employer share back in so you can see the total rate on wages. Here it is, side by side with a compliant payroll.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Tax on the worker's wages</th><th>On payroll</th><th>Section 3509(a): required information returns filed</th><th>Section 3509(b): not filed</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Social security (employer plus employee)</td><td>12.4% (6.2% + 6.2%)</td><td>7.44% (6.2% + 20% of 6.2%)</td><td>8.68% (6.2% + 40% of 6.2%)</td></tr>
+            <tr><td>Medicare</td><td>2.9% (1.45% + 1.45%)</td><td>1.74% (1.45% + 20% of 1.45%)</td><td>2.03% (1.45% + 40% of 1.45%)</td></tr>
+            <tr><td>Additional Medicare Tax (wages over $200,000)</td><td>0.9%</td><td>0.18% (20% of 0.9%)</td><td>0.36% (40% of 0.9%)</td></tr>
+            <tr><td>Federal income tax withholding</td><td>Actual withholding from Form W-4</td><td>1.5% of wages</td><td>3.0% of wages</td></tr>
+            <tr><td>Total excluding income tax</td><td>15.3%</td><td>9.18%</td><td>10.71%</td></tr>
+            <tr><td>Total as the employer pays it</td><td>7.65% employer share, plus the employee's 7.65% withheld from pay</td><td><strong>10.68%</strong> (9.18% + 1.5%)</td><td><strong>13.71%</strong> (10.71% + 3.0%)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Four rules travel with those rates, and they are the ones people get wrong when they try to negotiate their way out of a finding.</p>
+      <p><strong>You cannot recover it from the worker.</strong> Section 3509(d)(1)(B): if the liability is determined under section 3509, "the employer shall not be entitled to recover from the employee any tax so determined." You cannot take the difference out of a final paycheck or ask her to reimburse you.</p>
+      <p><strong>Her own liability is untouched.</strong> Section 3509(d)(1)(A): "the employee's liability for tax shall not be affected by the assessment or collection of the tax so determined." She still owes her share of social security and Medicare (which she can report on Form 8919, below) and her income tax. Publication 15 adds that the employer continues to owe the full employer share of social security and Medicare taxes.</p>
+      <p><strong>The 1.5% is owed even if she paid her income tax.</strong> Section 3509(d)(1)(C) switches off section 3402(d) and section 6521, which is the relief an employer normally gets when the employee has already paid the tax that should have been withheld. Under section 3509 the employer's 1.5% or 3% is a fixed substitute. Publication 15 is explicit: "You're liable for the income tax withholding regardless of whether the employee paid income tax on the wages."</p>
+      <p><strong>Corrections go on the employment tax return.</strong> Publication 15 points to the Instructions for Form 941-X, Form 943-X or Form 944-X, the corrected quarterly or annual returns. You do not send a letter; you amend the quarters and pay the difference.</p>
+
+      <h2 id="worked">One $40,000 packer, four different bills</h2>
+      <p>Take one worker, one calendar year, $40,000 of wages in 2026. She is below the social security wage base of $184,500 for 2026, and below the $200,000 where Additional Medicare Tax starts, so the rates are the plain ones. She had no benefits. The question is only how the employer's liability is computed.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>What the employer owes on $40,000</th><th>On payroll</th><th>Section 3509(a), 1099-NEC filed</th><th>Section 3509(b), no 1099-NEC</th><th>Intentional disregard</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Social security</td><td>$2,480 employer share</td><td>$2,976 (7.44%)</td><td>$3,472 (8.68%)</td><td>$4,960 (both shares, 12.4%)</td></tr>
+            <tr><td>Medicare</td><td>$580 employer share</td><td>$696 (1.74%)</td><td>$812 (2.03%)</td><td>$1,160 (both shares, 2.9%)</td></tr>
+            <tr><td>Federal income tax</td><td>Withheld from her pay, not an employer cost</td><td>$600 (1.5%)</td><td>$1,200 (3.0%)</td><td>About $2,620 (what would have been withheld)</td></tr>
+            <tr><td>Federal total</td><td>$3,060</td><td>$4,272</td><td>$5,484</td><td>$8,740</td></tr>
+            <tr><td>FUTA (0.6% of first $7,000)</td><td>$42</td><td>$42</td><td>$42</td><td>$42</td></tr>
+            <tr><td><strong>Total</strong></td><td><strong>$3,102</strong></td><td><strong>$4,314</strong></td><td><strong>$5,526</strong></td><td><strong>$8,782</strong></td></tr>
+            <tr><td>As a share of wages</td><td>7.76%</td><td>10.79%</td><td>13.82%</td><td>21.96%</td></tr>
+            <tr><td>Extra compared with payroll</td><td>$0</td><td>$1,212</td><td>$2,424</td><td>$5,680</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Read the table across rather than down, because each column is a different story about the same $40,000.</p>
+      <p><strong>On payroll</strong> is the honest baseline: 7.65% of wages in employer FICA ($3,060) plus $42 of FUTA once the 5.4% state credit is taken, $3,102 in all. Her own 7.65% ($3,060) and her income tax come out of her pay, not your pocket.</p>
+      <p><strong>Section 3509(a)</strong> is the bill when you treated her as a contractor and filed the Form 1099-NEC that a $40,000 payment required. The income tax substitute is 1.5% ($600), social security is 7.44% ($2,976) and Medicare is 1.74% ($696), for $4,272. Add FUTA and the year costs $4,314, which is $1,212 more than if she had been on payroll from the first check, or 39% more than the honest employer share. In the language of the rates, $106.80 per $1,000 of wages instead of $76.50.</p>
+      <p><strong>Section 3509(b)</strong> is the same year with no Form 1099-NEC on file. Because $40,000 was well over the reporting threshold, the 1099-NEC was required, and not filing it moves the rates to 3% ($1,200), 8.68% ($3,472) and 2.03% ($812): $5,484, or $5,526 with FUTA. That is $2,424 more than payroll and $1,212 more than the 1099-filed version. Most people who treat a worker as a contractor do file the 1099, so the 1099-filed column is the common case; skipping the form is the more expensive of the two mistakes, which is exactly backwards from what you would expect.</p>
+      <p><strong>Intentional disregard</strong> is the column nobody plans for. If the IRS finds the employer knew the rule and ignored it, section 3509 does not apply at all (section 3509(c)), and the employer faces the full employer share ($3,060), the full employee share it failed to withhold ($3,060), and the income tax that would have been withheld on her wages. The $2,620 in the table is what a single filer claiming the standard deduction ($16,100 for 2026) would have had withheld on $40,000: taxable income of $23,900, taxed at 10% on the first $12,400 and 12% on the rest. That is $8,740, or $8,782 with FUTA, and $5,680 more than payroll. The exact withholding figure depends on the W-4 she would have filed, and the illustration assumes she has not paid the tax herself, since section 3402(d) relief is available only outside section 3509.</p>
+      <p>None of this includes penalties or interest, which the next sections add.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Scale check</th><th>Section 3509(a)</th><th>Section 3509(b)</th><th>Intentional disregard</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Per $1,000 of wages</td><td>$106.80</td><td>$137.10</td><td>$218.50</td></tr>
+            <tr><td>One year at $40,000</td><td>$4,272</td><td>$5,484</td><td>$8,740</td></tr>
+            <tr><td>Three years at $40,000</td><td>$12,816</td><td>$16,452</td><td>$26,220</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Three years is worth seeing because a classification is rarely wrong for one year only. If the same worker was paid the same way in 2024, 2025 and 2026, the rates apply to each year's wages, and the gap between filing the 1099s and not filing them becomes $3,636 over the three years, before penalties.</p>
+      <p>Wages above the social security base add one more wrinkle, because the 7.44% and 8.68% social security rates stop at the wage base while the Medicare and income tax rates do not. Here is a $250,000 worker in 2026, where the base is $184,500 and Additional Medicare Tax begins at $200,000 of wages.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>$250,000 worker in 2026</th><th>Section 3509(a)</th><th>Section 3509(b)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Income tax (1.5% / 3.0% of $250,000)</td><td>$3,750</td><td>$7,500</td></tr>
+            <tr><td>Social security (7.44% / 8.68% of $184,500)</td><td>$13,726.80</td><td>$16,014.60</td></tr>
+            <tr><td>Medicare (1.74% / 2.03% of $250,000)</td><td>$4,350</td><td>$5,075</td></tr>
+            <tr><td>Additional Medicare (0.18% / 0.36% of $50,000)</td><td>$90</td><td>$180</td></tr>
+            <tr><td><strong>Total</strong></td><td><strong>$21,916.80</strong> (8.77%)</td><td><strong>$28,769.60</strong> (11.51%)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>The 2027 wage base is $192,300, which raises the social security ceiling by $7,800 for next year's misclassification bills. If you are weighing whether a worker should be on payroll, the honest comparison is the employer share on the same wages: 7.65% in FICA and 0.6% of the first $7,000 in FUTA, with no income tax burden on the employer at all.</p>
+
+      <h2 id="threshold">The 2026 $2,000 twist: the $1,500 worker</h2>
+      <p>Something changed this year that almost nobody has connected to worker classification. The 1099-NEC threshold for payments made in 2026 rose from $600 to $2,000, and it rises to $2,100 for 2027. The details of that change are in our guide to <a href="/posts/1099-nec-vs-1099-k-2000-threshold">1099-NEC vs 1099-K and the $2,000 threshold</a>; here is the part that matters for misclassification.</p>
+      <p>Section 3509(b) only raises the rates to 3% and 40% when the employer "fails to meet the applicable requirements" of section 6041(a), 6041A or 6051, and it defines those requirements as the ones that would apply "consistent with the employer's treatment of the employee as not being an employee". A payer who treated a worker as a contractor in 2026 and paid her $1,500 had no 1099-NEC obligation at all, because the reporting requirement starts at $2,000. If no return was required, there was no failure to meet a requirement, and a plain reading of section 3509(b) says the escalation to 3% and 40% should not apply. The section 3509(a) rates would.</p>
+      <p>This is my reading of the statutory text, not an IRS position published anywhere I can find, so treat it as an argument rather than a promise. But the numbers are small enough that you can see the shape of it: on $1,500 paid in 2026, section 3509(a) comes to $160.20 and the section 3509(b) rates would come to $205.65, a $45.45 difference on one worker.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>2026 worker paid $1,500 (below the $2,000 1099-NEC line)</th><th>Section 3509(a)</th><th>Section 3509(b) rates</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Income tax (1.5% / 3.0%)</td><td>$22.50</td><td>$45.00</td></tr>
+            <tr><td>Social security (7.44% / 8.68%)</td><td>$111.60</td><td>$130.20</td></tr>
+            <tr><td>Medicare (1.74% / 2.03%)</td><td>$26.10</td><td>$30.45</td></tr>
+            <tr><td><strong>Total</strong></td><td><strong>$160.20</strong></td><td><strong>$205.65</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>FUTA on $1,500 at the 0.6% net rate would be $9, and the $1,500-in-a-calendar-quarter test can put you on Form 940 for the following year even at that size. For the worker, the same arithmetic runs through Form 8919: her share is 7.65% of $1,500, or $114.75, against $211.94 of self-employment tax if she reports the same payment on Schedule C, a difference of $97.19.</p>
+      <p>The threshold change does not change the status test at all. A packer paid $1,500 in 2026 is exactly as much an employee under the common-law rules as one paid $40,000, and a state wage claim or a Form SS-8 does not care about the federal reporting threshold. But it does quietly move a class of small misclassified workers from the 13.71% bracket to the 10.68% bracket, and in 2027 the line they have to fall under moves to $2,100.</p>
+
+      <h2 id="penaltystack">Penalties, FUTA and 8% interest stacked on top</h2>
+      <p>The section 3509 computation tells you the tax. The penalties and interest are a separate bill, and they are charged on top of whichever column you landed in.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Extra charge</th><th>Rate</th><th>On the $40,000 example</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Federal unemployment tax (FUTA)</td><td>6.0% of the first $7,000, less up to a 5.4% state credit, so 0.6% net</td><td>$42 a year per worker</td></tr>
+            <tr><td>Form W-2 or W-3 not filed or not furnished</td><td>$60 if up to 30 days late, $130 if later but by August 1, $340 after August 1 or never filed, per return and again per statement; $690 for intentional disregard</td><td>$120 to $680 per worker per year; $360 to $2,040 for three years</td></tr>
+            <tr><td>Failure to deposit the employment tax</td><td>2% for 1 to 5 days late, 5% for 6 to 15 days, 10% for more than 15 days, 15% more than 10 days after the first notice</td><td>$85 to $641 on $4,272</td></tr>
+            <tr><td>Failure to pay</td><td>0.5% of the unpaid tax per month, up to 25%</td><td>$21.36 a month on $4,272</td></tr>
+            <tr><td>Interest</td><td>8% a year, compounded daily, for the quarter beginning January 1, 2027</td><td>Runs from each due date until paid</td></tr>
+            <tr><td>State unemployment tax and state withholding</td><td>Varies by state</td><td>Separate from the federal bill</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>The W-2 penalty is the one that surprises people who already know the 1099 rules, because it runs on the same schedule and the same doubling. The IRS information return penalties page, updated 3 December 2026, sets the amounts for returns and statements due in 2027 at $60, $130, $340 and $690 per return or statement, with small-business annual caps of $244,500, $698,500 and $1,397,000. A Form W-2 is both a return filed with the Social Security Administration and a statement furnished to the employee, so one missing W-2 is two penalties, and three years of missing W-2s for one worker is six. Filing electronically becomes mandatory at 10 or more information returns, and that count includes Forms W-2 filed with the SSA, which is one more reason a small store that suddenly needs payroll should use a payroll service rather than printing W-2s at home.</p>
+      <p>Interest is now expensive. Revenue Ruling 2026-25 set the underpayment rate for the calendar quarter beginning January 1, 2027 at 8% a year, compounded daily, up from the rates of recent years. Interest runs from the date the tax should have been deposited, not from the date of the audit, so a three-year-old classification has three years of interest behind it before the first penalty is assessed.</p>
+      <p>Put the stack together on the ugliest realistic version of the $40,000 example, the section 3509(b) column with no 1099-NEC, three past years, W-2s never filed and deposits more than 15 days late: $16,452 of tax, $2,040 of W-2 penalties at the $340 tier and $1,645 of failure-to-deposit penalties, or about $20,137 before interest. The section 3509(a) version of the same three years is $12,816 of tax and $360 of penalties at the $60 tier. A payroll service for that worker costs a few hundred dollars a year.</p>
+
+      <h2 id="sec530">Section 530 relief: the three-test escape hatch</h2>
+      <p>There is one way to pay nothing at all even after a worker is found to be an employee, and it is not a tax provision: section 530 of the Revenue Act of 1978. Publication 1976 (revised December 2025), titled "Do you qualify for relief under Section 530?", lays out three requirements, and you must meet all three.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Requirement</th><th>What it asks</th><th>What breaks it</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Reporting consistency</td><td>You filed all required federal tax returns, including information returns, consistently with treating the worker as not an employee. If you paid a worker at or above the reporting threshold, you must have filed a Form 1099-NEC.</td><td>No 1099-NEC for a worker paid $2,000 or more in 2026. "Relief is not available for any year and for any workers for whom you did not file the required information returns."</td></tr>
+            <tr><td>Substantive consistency</td><td>You, and any predecessor business, treated the worker and any similar workers as independent contractors.</td><td>Ever having had a similarly situated worker on payroll, for any period beginning after 1977.</td></tr>
+            <tr><td>Reasonable basis</td><td>One of: a court case or IRS ruling you relied on; a prior IRS audit that examined the same kind of worker and did not reclassify; a known industry practice, substantiated, that a significant segment of your industry treated similar workers as contractors; or another reasonable basis such as advice of a lawyer or accountant who knew the facts of your business.</td><td>No documented basis, or advice from someone who did not know the facts.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Three limits matter as much as the three tests. First, section 530 only rescues you if the worker would otherwise be an employee; if you lose on the common-law test and pass all three of these, the employment tax liability for that worker goes away.</p>
+      <p>Second, there is an industry carve-out for technical service specialists. Publication 15-A says the relief does not apply to a technical service specialist "you provide to another business under an arrangement between you and the other business", and defines the group as an engineer, designer, drafter, computer programmer, systems analyst or other similarly skilled worker. If you directly contract with the specialist for your own business, the relief is still available. A store that farms out its web developers through an agency should read that paragraph twice.</p>
+      <p>Third, and most important for anyone reading this as a way to keep the 1099 arrangement: relief does not decide that the worker is an independent contractor. The IRS page says it "provides relief from employment tax liabilities for the service recipient, regardless of the proper classification of the workers", and the worker "can still be determined to be an employee through some other means (for example, SS-8 determination)". Section 530 settles your federal employment tax bill, not the relationship, not the worker's benefits, and not the state agencies in the next section. It is a shield against an assessment, not a license.</p>
+
+      <h2 id="worker">When the worker files Form SS-8 and Form 8919 first</h2>
+      <p>Most misclassification cases do not start with an IRS auditor deciding to look at your store. They start with a worker who files Form SS-8, because a worker who believes she was an employee has her own money at stake: as a contractor she pays both halves of social security and Medicare, and as an employee she pays one.</p>
+      <p>Either the firm or the worker can file Form SS-8. There is no fee. The IRS acknowledges receipt, and because there are usually two parties who could be affected, it attempts to get information from all of them by sending blank Forms SS-8 to the other side. The form itself warns that the information provided may be disclosed to the firm, worker or payer named on it. A technician then reviews the facts, applies the law and issues a decision. The determination goes to the firm, with a copy to the worker, and it is binding on the IRS if the facts and law do not change.</p>
+      <p>The IRS page says it "may take at least six months to receive a determination on your filing". The instructions add that neither the SS-8 determination process nor the review of records in connection with it is an examination of a tax return, so the usual audit appeal rights do not apply; if you disagree, you submit facts you believe were not fully considered and ask for reconsideration. And the SS-8 unit does not take every question: its instructions exclude proposed transactions, hypothetical situations, cases already in classification litigation, state and local government workers covered by a section 218 agreement, and business-to-business transactions.</p>
+      <p>The worker's other tool is <strong>Form 8919, Uncollected Social Security and Medicare Tax on Wages</strong>. She attaches it to her Form 1040, puts the wages on line 1g as wages rather than Schedule C income, and pays only the employee share: 6.2% of social security wages up to $184,500 for 2026, plus 1.45% of Medicare wages. The 2026 form lists four reason codes.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Code</th><th>When it applies</th><th>What she files</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>A</td><td>She filed Form SS-8 and received a determination letter stating she is an employee of the firm</td><td>Form 8919 with the determination date</td></tr>
+            <tr><td>C</td><td>She received other correspondence from the IRS stating she is an employee</td><td>Form 8919 with the correspondence date</td></tr>
+            <tr><td>G</td><td>She filed Form SS-8 and has not received a reply</td><td>Form 8919; Form SS-8 must be filed on or before the date she files her return</td></tr>
+            <tr><td>H</td><td>She received both a Form W-2 and a Form 1099-MISC or 1099-NEC from the same firm for 2026, and the 1099 amount should have been wages on the W-2</td><td>Form 8919; do not file Form SS-8 for this reason code</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>The gap between the two ways of reporting the same $40,000 is the employer's half, and it is worth putting a number on, because it explains why workers file. Under Form 8919 she pays $2,480 of social security and $580 of Medicare, $3,060 in all. As a Schedule C contractor, net earnings of 92.35% of $40,000 ($36,940) attract 15.3% self-employment tax of $5,651.82, of which $2,825.91 is deductible on the return. The tax difference is $2,591.82, which is the 7.65% share an employer would have paid. The contractor route does get to deduct business expenses and may claim the 20% qualified business income deduction on the profit, so the income tax side can narrow the gap; the payroll tax side does not move.</p>
+      <p>For a store owner, the practical point is that the worker's choice of forms is not a private matter. A Form 8919 with code G means a Form SS-8 is already in the system, and an examiner reading her code A determination is reading a finding about your business. That is the moment to have your records in order, not the moment to start putting them together.</p>
+
+      <h2 id="vcsp">VCSP: settle last year for 10% of the section 3509(a) bill</h2>
+      <p>If you have decided that a worker is an employee going forward and you want to close the past without waiting for an audit, the Voluntary Classification Settlement Program is the IRS's designed exit. It is optional, it is applied for on Form 8952 (the current instructions are dated November 2026), and it ends with a closing agreement.</p>
+      <p>The deal is this. You agree to prospectively treat the class of workers as employees. In exchange, you pay 10% of the employment tax liability that would have been due on compensation paid to those workers for the most recently completed tax year, determined under the section 3509(a) reduced rates; you are not liable for any interest or penalties on that amount; and you are not subject to an employment tax audit for the worker classification of those workers for prior years.</p>
+      <p>Eligibility is where most small stores fall out. You must be currently treating the workers as nonemployees and must have done so consistently. You must have filed all required Forms 1099 for each of the workers for the three preceding calendar years (or for the period they worked for you, if shorter). You must have no current dispute with the IRS about the classification, must not be under employment tax examination by the IRS, must not be under examination by the Department of Labor or a state agency about the classification, and must have complied with the results of any prior examination. And the timing is real: apply at least 120 days before the date you want to start treating the workers as employees.</p>
+      <p>The payment is computed on Form 8952 Part IV and it is easier than the statute sounds. On a $40,000 worker:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Form 8952 line</th><th>Rate</th><th>$40,000 worker</th><th>$100,000 worker</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Line 18: compensation in the most recent year</td><td></td><td>$40,000</td><td>$100,000</td></tr>
+            <tr><td>Line 19: income tax and Medicare</td><td>3.24% (1.5% + 1.74%)</td><td>$1,296</td><td>$3,240</td></tr>
+            <tr><td>Line 20: compensation above the social security wage base</td><td></td><td>$0</td><td>$0</td></tr>
+            <tr><td>Line 22: social security</td><td>7.44%</td><td>$2,976</td><td>$7,440</td></tr>
+            <tr><td>Line 23: total section 3509(a) liability</td><td></td><td>$4,272</td><td>$10,680</td></tr>
+            <tr><td>Line 24: the VCSP payment</td><td>10% of line 23</td><td><strong>$427.20</strong></td><td><strong>$1,068</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>The line 20 adjustment uses the social security wage base employee by employee: $176,100 for 2025, $184,500 for 2026 and $192,300 for 2027, as the instructions set out. A filing made in December 2026 looks at 2025 compensation as the most recent completed year, which is how the instructions' own example is framed.</p>
+      <p>Compare the $427.20 with the numbers in the worked example: $4,272 for one year under section 3509(a), $5,484 under section 3509(b), and $16,452 for three years under section 3509(b). The VCSP payment is 10% of the first number and about 8% of the second. The program is generous on purpose, and that is what explains the eligibility rule: the IRS wants you to come in voluntarily, and it asks for proof that you filed the paperwork you were supposed to file. A payer who never filed a required 1099-NEC cannot use the program at all, and is also the payer who faces section 3509(b) rates. Filing the 1099s every year is, in effect, the price of admission to the cheapest exit.</p>
+      <p>Two things the VCSP does not cover: state unemployment and state withholding liabilities, and the workers' compensation and wage claims a reclassified worker might bring. It settles federal employment taxes for the years before the agreement; it does not make the earlier years disappear elsewhere.</p>
+
+      <h2 id="states">States, the ABC test and workers' comp</h2>
+      <p>Everything above is federal. The worker classification question is asked separately by state unemployment insurance agencies, state withholding authorities, workers' compensation carriers and federal and state labor departments, and they do not have to accept the IRS's answer.</p>
+      <p>California is the best known example because its test is written into the Labor Code. Section 2775 provides that a person providing labor or services for remuneration "shall be considered an employee rather than an independent contractor unless the hiring entity demonstrates that all of the following conditions are satisfied": that the person is free from the control and direction of the hiring entity in connection with the performance of the work, both under the contract and in fact; that the person performs work that is outside the usual course of the hiring entity's business; and that the person is customarily engaged in an independently established trade, occupation, or business of the same nature as the work performed.</p>
+      <p>The second prong is the one that unsettles e-commerce. A packer who packs the goods your store sells is doing work inside the usual course of your business, so the test is failed on that element no matter how independent she is in practice. A freelance photographer shooting your product catalog is closer to the outside of the usual course; a long-term customer service representative answering your customers is not. Section 2775 also has exceptions in its second paragraph and a fallback to the older Borello test if a court rules the three-part test cannot be applied in a particular context, so it is not a single formula for every business.</p>
+      <p>Other states use other formulations, and state agencies do not wait for an SS-8 determination. A worker who files an unemployment claim after a slow season can trigger a state review of the same relationship, and the state review is usually faster than the IRS's six months. Workers' compensation insurance, wage and hour rules on overtime, and state withholding all follow from the state's answer, not the federal one.</p>
+
+      <h2 id="playbook">What I would do before the next payday</h2>
+      <p><strong>This week: score every current 1099 against the twelve questions.</strong> One line per worker, the answers to the questions in the third section, and a note of the facts you relied on. The IRS page asks businesses to "document each of the factors used in coming up with the determination", which is a useful habit even when you conclude the worker is a contractor.</p>
+      <p><strong>This week: stop the version of the arrangement that cannot survive.</strong> If the answer is employee, the cheapest fix is payroll going forward, not a cleverer contract. If a worker is hourly, on your schedule, using your tools and reporting to you, no paragraph about independent contractor status will change the answer, and a contract written to look like one after the fact is worse than no contract. Do not change a relationship's facts to fit the label; change the label to fit the facts.</p>
+      <p><strong>Look at the honest number before you decide.</strong> For a $40,000 worker, payroll costs the employer 7.65% of wages in FICA ($3,060) plus $42 of FUTA, $3,102 a year, and a payroll service will handle withholding, deposits, Forms 941 and W-2s for a few hundred dollars more. Every section 3509 outcome in this guide is more expensive than that baseline, and the ones that reach an auditor are much more expensive.</p>
+      <p><strong>If you already have a year or two behind you, get the 1099s in order first.</strong> File the 1099-NEC for every year the worker was paid $2,000 or more (the 2026 threshold, rising to $2,100 in 2027), because the reporting consistency test for section 530 relief and the eligibility test for the VCSP both turn on it, and because the $1,212 difference between section 3509(a) and (b) on a $40,000 worker is the price of one missing form. Then talk to a CPA about whether to enter the VCSP, to reclassify without it, or to do nothing if the facts genuinely support contractor status.</p>
+      <p><strong>If a Form SS-8 arrives in the mail, take it seriously.</strong> The IRS will send you a blank SS-8 and ask for your side. Your answers, and the records behind them, are the case. A missed response deadline does not make the determination go away; it makes it one-sided.</p>
+      <p><strong>Run your own side of the return while you are at it.</strong> If you are also on the receiving end of 1099s, the 1099 tax calculator on the <a href="https://feeandnet.com/#calc-tax">FeeAndNet home page</a> will estimate self-employment tax and the quarterly set-aside on a given profit, which is the number a worker gives up when she stops being a contractor and becomes an employee. The guides linked below cover the rest of the chain, from the $2,000 1099-NEC threshold to the 15.3% self-employment tax and the deductions that survive a reclassification.</p>
+
+      <h2 id="faq">FAQ</h2>
+      <div class="faq">
+        <details>
+          <summary>Is it illegal to pay a worker on a 1099 if she is really an employee?</summary>
+          <p>It is not a crime in most cases, but it is a liability. The employer is liable for the employment taxes it did not withhold or pay, and the IRS can compute that liability under section 3509, or in full if it finds intentional disregard. Misclassification can also unwind a worker's eligibility for benefits and expose the business to state unemployment, workers' compensation and wage claims. The question is not whether the paperwork is illegal; it is whether the facts of the relationship can survive a review.</p>
+        </details>
+        <details>
+          <summary>Does a signed independent contractor contract settle the question?</summary>
+          <p>No. Publication 15-A says that if you have an employer-employee relationship "it makes no difference how it is labeled. The substance of the relationship, not the label, governs the worker's status." A written contract is one fact the IRS weighs under the type-of-relationship heading, alongside benefits, permanency and whether the work is a key aspect of your business. A contract that contradicts the way you actually run the relationship hurts more than it helps.</p>
+        </details>
+        <details>
+          <summary>What are the section 3509 rates in plain English?</summary>
+          <p>For an employee you treated as a contractor, section 3509(a) substitutes 1.5% of wages for the income tax withholding that should have happened, and 20% of the employee's social security and Medicare tax instead of all of it. You still owe the full employer share of FICA. If you failed to file the information returns that applied to your treatment of the worker, section 3509(b) raises those to 3% and 40%. Publication 15 puts the total at 10.68% of wages with the returns filed and 13.71% without, including the employer share.</p>
+        </details>
+        <details>
+          <summary>How much does misclassifying one worker cost?</summary>
+          <p>On a $40,000 worker in 2026: $4,272 under section 3509(a) when the 1099-NEC was filed, $5,484 under section 3509(b) when it was not, and $8,740 if the IRS finds intentional disregard and section 3509 is unavailable. Add FUTA of $42 a year, penalties for missing W-2s of $120 to $680 per year, failure-to-deposit penalties of 2% to 15% of the tax, and interest at 8% a year for the first quarter of 2027.</p>
+        </details>
+        <details>
+          <summary>My worker was paid under $2,000 in 2026, so no 1099-NEC was needed. Does that mean she is not an employee?</summary>
+          <p>No. The reporting threshold decides whether a 1099-NEC has to be filed; it has nothing to do with whether the worker is an employee under the common-law rules. What it does change is which section 3509 rate applies: section 3509(b) raises the rates when the employer failed to meet the reporting requirements that applied to its treatment of the worker, and a payer who was not required to file a 1099-NEC for a $1,500 payment did not fail at anything. My reading of the statute is that the 1.5% and 20% rates still apply, which comes to $160.20 on $1,500. That reading is not an IRS-published position.</p>
+        </details>
+        <details>
+          <summary>What is section 530 relief?</summary>
+          <p>Section 530 of the Revenue Act of 1978 relieves a business of federal employment taxes for a worker if it meets three tests: reporting consistency (all required returns, including 1099s, filed consistently with treating the worker as a contractor), substantive consistency (it never treated similar workers as employees after 1977), and a reasonable basis for the contractor treatment, such as a court case, a prior audit, a known industry practice, or advice from a lawyer or accountant who knew the facts. It provides relief from tax liability, not a ruling that the worker is a contractor.</p>
+        </details>
+        <details>
+          <summary>If a worker files Form SS-8, will I find out?</summary>
+          <p>Yes. The form says the information provided may be disclosed to the firm, worker or payer named on it, and the IRS attempts to get information from all parties by sending them blank Forms SS-8. There is no fee to file, and the IRS page warns that a determination may take at least six months. The SS-8 process is not an audit of your return and the usual audit appeal rights do not apply; if you disagree with a determination, you can submit facts you believe were not fully considered and ask for reconsideration.</p>
+        </details>
+        <details>
+          <summary>What is Form 8919?</summary>
+          <p>It is the form a worker attaches to her Form 1040 to report wages from a firm that treated her as an independent contractor and did not withhold her share of social security and Medicare tax. She needs one of four reason codes: an SS-8 determination that she is an employee (A), other IRS correspondence (C), an SS-8 she filed with no reply yet (G, in which case the SS-8 must be filed by the return due date), or both a W-2 and a 1099 from the same firm for the same wages (H). On $40,000 it comes to $3,060 of employee FICA, against $5,651.82 of self-employment tax on the same amount.</p>
+        </details>
+        <details>
+          <summary>What is the Voluntary Classification Settlement Program and who qualifies?</summary>
+          <p>An optional IRS program that lets a business reclassify workers as employees for future periods and pay 10% of one most recent year's liability computed under the section 3509(a) rates, with no interest or penalties on that amount and no employment tax audit of the classification for prior years. To qualify you must currently treat the workers as nonemployees, have done so consistently, have filed all required Forms 1099 for the three preceding years, and not be under an IRS, Department of Labor or state examination about the classification. Form 8952 should be filed at least 120 days before the date you want the employees to start. On a $40,000 worker the payment is $427.20.</p>
+        </details>
+        <details>
+          <summary>Does the worker still owe tax after the employer pays section 3509?</summary>
+          <p>Yes. Section 3509(d)(1)(A) says the employee's liability is not affected. She still owes her share of social security and Medicare tax (reportable on Form 8919) and her income tax. What changes for the employer is that it cannot recover any of the section 3509 amount from the worker, and that the 1.5% or 3% income tax substitute is owed even if she paid her income tax herself.</p>
+        </details>
+        <details>
+          <summary>Does an LLC or a state test change the answer?</summary>
+          <p>An LLC is a label like a contract; the common-law control test looks at the relationship, not the entity name. States run their own tests for unemployment insurance, workers' compensation and wage orders. California's Labor Code section 2775, for example, treats a worker as an employee unless the hiring entity proves all three parts of the ABC test, including that the worker performs work outside the usual course of the hiring entity's business. A packer who packs your store's own orders is unlikely to clear that prong.</p>
+        </details>
+      </div>
+
+      <div class="article-foot">
+        <p><strong>Editorial note:</strong> rules and figures are as read on 18 December 2026 from the Internal Revenue Code text of section 3509; Publication 15 (Circular E, 2027); Publication 15-A (2027), Employer's Supplemental Tax Guide; Publication 1976 (revised December 2025), Do you qualify for relief under Section 530?; Form SS-8 (revised December 2023) and its instructions (revised January 2024); Form 8919 (2026); Instructions for Form 8952 (revised November 2026); the IRS page "Independent contractor (self-employed) or employee?" (updated 9 December 2026), Topic 762 and IRS Tax Tip 2022-117; the IRS information return penalties page (updated 3 December 2026), failure to deposit and failure to pay penalty pages, and Rev. Proc. 2025-32 section 4.14 (2026 standard deduction); the Social Security Administration contribution and benefit base ($184,500 for 2026 and $192,300 for 2027); Rev. Rul. 2026-25 (8% underpayment interest for the quarter beginning January 1, 2027); and California Labor Code section 2775. Calculations are my own and use the numbers stated in each example. Seven limits are stated rather than hidden: (1) the section 3509(b)(2) reading in the $1,500 example is a plain-language reading of the statute, not an IRS-published position, and the IRS has not ruled on the point; (2) the intentional disregard column assumes the worker has not paid the income tax herself, since section 3402(d) relief is switched off only when section 3509 applies, and the $2,620 withholding figure is what a single filer claiming the 2026 standard deduction would have had withheld, not a figure taken from a specific Form W-4; (3) all examples assume one employer, no state income tax or state unemployment tax, no Additional Medicare Tax below $200,000 of wages, and a maximum 5.4% state credit against FUTA; (4) the worker's comparison of Form 8919 with Schedule C ignores business expense deductions and the 20% qualified business income deduction, both of which narrow the income tax side of the gap but not the payroll tax side; (5) the three-year figures are a lookback, not a statement that every examination covers three years; (6) state tests, workers' compensation and wage and hour rules are mentioned only at a high level because they vary by state, and California's ABC test is used as the best-documented example; (7) the penalty amounts are the 2027 figures per return or statement, and the failure-to-deposit and failure-to-pay rates depend on the dates, which the examples state. Penalties, rates and thresholds change, and a classification decision is a much larger matter than the arithmetic shown here. This article is general information, not tax or legal advice.</p>
+        <p>Read next: <a href="/posts/1099-nec-vs-1099-k-2000-threshold">1099-NEC vs 1099-K: the $2,000 threshold</a> · <a href="/posts/self-employment-tax-15-3-explained">Self-employment tax: 15.3% of 92.35%</a> · <a href="/posts/llc-vs-sole-proprietor-tax-math">LLC vs S-corp: the 15.3% break</a> · <a href="/posts/schedule-c-deductions-online-sellers">Schedule C deductions sellers forget</a> · <a href="/posts/1099-quarterly-taxes-2026">1099 quarterly taxes: 4 dates and 15.3%</a></p>
+      </div>
+      <nav class="post-tags" aria-label="Related topics">
+        <span class="post-tags-label">Topics</span>
+        <a class="tag-chip" href="/posts/?q=W-2+vs+1099+Misclassification">W-2 vs 1099 Misclassification</a>
+        <a class="tag-chip" href="/posts/?q=Independent+Contractor+vs+Employee">Independent Contractor vs Employee</a>
+        <a class="tag-chip" href="/posts/?q=IRS+Section+3509">IRS Section 3509</a>
+        <a class="tag-chip" href="/posts/?q=Section+530+Relief">Section 530 Relief</a>
+        <a class="tag-chip" href="/posts/?q=Form+SS-8+Determination">Form SS-8 Determination</a>
+        <a class="tag-chip" href="/posts/?q=IRS+Form+8919">IRS Form 8919</a>
+        <a class="tag-chip" href="/posts/?q=Voluntary+Classification+Settlement">Voluntary Classification Settlement</a>
+        <a class="tag-chip" href="/posts/?q=Common+Law+Rules">Common Law Rules</a>
+        <a class="tag-chip" href="/posts/?q=Self-Employment+Tax+Calculator">Self-Employment Tax Calculator</a>
+        <a class="tag-chip" href="/posts/?q=1099+Tax+Calculator">1099 Tax Calculator</a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="FeeAndNet home">
+          <span class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="13" width="3.4" height="6" rx="1" fill="#fff" opacity=".85"/><rect x="10.3" y="9" width="3.4" height="10" rx="1" fill="#fff" opacity=".93"/><rect x="16.6" y="5" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+          </span>
+          <span class="brand-name">Fee<span>And</span>Net</span>
+        </a>
+        <p>Free profit calculators and plain-English fee guides for online sellers and freelancers.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Calculators</h4>
+        <a href="/#calc-etsy">Etsy fees</a>
+        <a href="/#calc-fba">FBA vs Shopify</a>
+        <a href="/#calc-reverse">PayPal &amp; Stripe</a>
+        <a href="/#calc-tiktok">TikTok Shop</a>
+        <a href="/#calc-tax">1099 tax</a>
+      </div>
+      <div class="footer-col">
+        <h4>Guides</h4>
+        <a href="/posts/paypal-vs-stripe-fees-freelancers">PayPal vs Stripe</a>
+        <a href="/posts/patreon-vs-substack-fees-2026">Patreon vs Substack</a>
+        <a href="/posts/etsy-digital-products-profit-margin">Digital product margins</a>
+        <a href="/posts/1099-quarterly-taxes-2026">1099 quarterly taxes</a>
+        <a href="/posts/">All guides</a>
+      </div>
+      <div class="footer-col">
+        <h4>Site</h4>
+        <a href="/about">About &amp; editorial policy</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy">Privacy policy</a>
+        <a href="/terms">Terms &amp; disclaimer</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 FeeAndNet. Calculators are free and run in your browser.</p>
+      <p>Not affiliated with Etsy, Amazon, Shopify, TikTok, PayPal, Stripe, Gumroad, Paddle or the IRS.</p>
+    </div>
+    <p class="footer-disclaimer">Figures are estimates provided for planning only and do not constitute financial, tax or legal advice. Platform fees and tax rules change; confirm current rates with the platform or a licensed professional before making business decisions.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/app.js" defer></script>
+<script defer src="/assets/analytics.js?v=20261213"></script>
+</body>
+</html>
