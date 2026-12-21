@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M99F76B2J4"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-M99F76B2J4');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify Managed Markets Fees 2026: Duties &amp; Refund Traps</title>
+<meta name="description" content="Shopify folds its 3.5% Managed Markets fee into the buyer's price. After delivery the math reverses: duties, the fee and conversion are not refunded on returns.">
+<link rel="canonical" href="https://feeandnet.com/posts/shopify-managed-markets-fees-2026">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Shopify Managed Markets Fees 2026: Duties &amp; Refund Traps">
+<meta property="og:description" content="Managed Markets puts the 3.5% fee, the 1.5% currency conversion fee and the duty into the buyer&#x27;s price, so your payout stays at your domestic price. The catch starts after delivery. With a supported label, duties, customs and VAT are not refunded after fulfillment, and the Managed Markets fee, conversion fee and processing fee are never returned. On Shopify&#x27;s own $150 example the buyer pays $173.69, the fees are 5.00% of that total and 5.79% of your $150 base, and switching duties-inclusive pricing off cuts the payout from $143.85 to $135.00 per order. On the official $180 UK shirt, a refund after fulfillment loses $78.57 against $20.89 before fulfillment. Since 24 August 2026 Managed Markets ships DDP everywhere DDP is supported, so that duty exposure is now on the seller. One unsupported label voids the duty guarantee. This guide covers the fee stack, the pricing switch, the refund rules, the return-rate math, the label rules, shipping services and the 2026 peak surcharge, the August DDP change, holds, eligibility, a diagnosis table, a checklist and a 17-question FAQ.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261213">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Shopify Managed Markets Fees 2026: Duties & Refund Traps",
+  "description": "A guide to Shopify Managed Markets fees, duties and refunds, read on 21 December 2026 from Shopify's help pages (How Managed Markets works; Managed Markets with Shopify Payments; Fulfilling and managing Managed Markets orders; International pricing for Managed Markets; Shipping services with Managed Markets; Requirements and considerations for using Managed Markets; Deactivating Managed Markets; Collecting international duties and import taxes at checkout), Shopify's international pricing page, and Shopify Changelog entries of 3 March, 15 July, 11 August and 24 October 2026. The guide covers the fee card (3.5% transaction fee, 3.25% on Plus; 1.5% currency conversion fee for US stores; 3.9% blended Shopify Payments processing; no additional fee for duties and import tax at checkout); what the 3.5% buys with Global-e as merchant of record; the official $150 example showing the 3.5% and 1.5% fees charged on the grossed-up $173.69 total ($6.08 and $2.61, 5.00% of the total and 5.79% of the base); the official $180 UK shirt example with $57.68 duty and the $9.04 processing figure that does not match the stated 3.9% + $0.30 rate; the duties rate grid and base-price grid; the Plus 3.25% comparison; the Include duties and taxes in prices dynamically by region switch and its effect on payout ($143.85 versus $135.00 on a $150 base with 10% duty); fixed prices, rounding up to 2.5%, and tax on the Managed Markets fee; a worked $150 hoodie order comparing domestic, pricing on and pricing off contribution ($94.35, $81.15, $72.30) and the conversion tolerance against the self-serve duties calculation route (1.75% relative at 0.5%, 2.48% at 0.85%); the official €150 non-inclusive example ($158.97 buyer payment, $14.44 fee stack, $128.63 payout, $112.73 net of shipping); Managed Markets refunds before and after fulfillment (duties refunded on the following payout only if refunded before fulfillment, not refunded after fulfillment with a supported label; Managed Markets fee, conversion fee and processing never returned; US sales tax reversal rules; LVG sales tax; 30-day exchange rate lock; exchanges pay duty twice; EU right of withdrawal); the unrecovered duty grid by duty rate and return rate and expected contribution by return rate; the shipping label rules (only Managed Markets labels keep the guarantee, compatible fulfillment services, unsupported label consequences, double duty for unvoided labels, order lock after a label, $25,000 declared value ceiling, custom packages, DDU label limits); the six shipping services with transit times, DDP support and the 2026 peak season surcharge waiver (late September 2026 to early February 2027; waived on DHL Express Worldwide and FedEx International Connect Plus, added on DHL eCommerce and UPS, waived for Canada and UK stores); the 24 October 2026 guaranteed flat-rate shipping feature; the 24 August 2026 end of DDU support; the 5-minute screening hold, address correction and 7-day first-order hold; Managed Markets versus Shopify Markets including the 3.5% against 0.5% (0.85% regular) comparison; eligibility requirements for the US, Canada and the UK; unsupported features such as subscriptions, B2B, free orders and custom line items; a diagnosis table; a 12-point checklist; and a 17-question FAQ.",
+  "articleSection": "Shopify",
+  "keywords": [
+    "Shopify Managed Markets fees",
+    "Shopify Managed Markets 2026",
+    "Shopify Managed Markets fee",
+    "Managed Markets refunds",
+    "Shopify duties and import taxes",
+    "Shopify DDP shipping",
+    "Shopify Managed Markets labels",
+    "Shopify international fees",
+    "Shopify fee calculator",
+    "Shopify profit calculator"
+  ],
+  "datePublished": "2026-12-21",
+  "dateModified": "2026-12-21",
+  "author": {
+    "@type": "Organization",
+    "name": "FeeAndNet"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "FeeAndNet"
+  },
+  "mainEntityOfPage": "https://feeandnet.com/posts/shopify-managed-markets-fees-2026"
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7259628573380057" crossorigin="anonymous"></script>
+</head>
+<body data-analytics-category="Shopify">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="FeeAndNet home">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="13" width="3.4" height="6" rx="1" fill="#fff" opacity=".85"/><rect x="10.3" y="9" width="3.4" height="10" rx="1" fill="#fff" opacity=".93"/><rect x="16.6" y="5" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+      </span>
+      <span class="brand-name">Fee<span>And</span>Net</span>
+    </a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    <nav class="nav" aria-label="Main">
+      <a href="/#calculators">Calculators</a>
+      <a href="/posts/" class="is-active">Guides</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <div class="breadcrumb"><a href="/">Home</a> / <a href="/posts/">Guides</a> / Shopify Managed Markets fees</div>
+      <span class="post-tag">Shopify</span>
+      <h1>Shopify Managed Markets Fees 2026: Duties &amp; Refund Traps</h1>
+      <p class="lead">Managed Markets builds the 3.5% fee, the 1.5% conversion fee and the duty into the buyer's price, so your payout looks domestic. Then the parcel comes back. After fulfillment, duties, the fee and conversion are not refunded, one unsupported label voids the duty guarantee, and since 24 August 2026 DDP is the rule everywhere. Here is the fee stack, the switch, the refund math and the label rules.</p>
+      <p class="meta">Published December 21, 2026 · 30 min read</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <article class="prose">
+<p class="kicker">The first time a Managed Markets order turned into a real loss, it was not a fee. It was a returned $180 shirt, delivered and then sent back, and the duty I had never touched on the way out was suddenly gone for good. I had priced the international order, watched the buyer pay $173.69 on a $150 hoodie, seen my payout land at $150, and decided the 3.5% was somebody else's problem. It is, until the parcel comes back. That is the whole story of Shopify Managed Markets 2026: a fee that looks free because the buyer pays it, and a refund rule that quietly hands the bill back to you after delivery.</p>
+
+<p>Managed Markets, the service Shopify used to call Markets Pro, is now Shopify's default way to sell across borders. Global-e becomes the merchant of record, registers and remits tax in the destination country, assigns HS codes, guarantees the duty amount, and ships most parcels delivered duty paid with a discounted Shopify label. Since 15 July 2026 it is open to certain stores in Canada and the United Kingdom as well as the continental United States. The published price is 3.5% of the order (3.25% on Plus) plus the 1.5% currency conversion fee, on top of standard Shopify Payments processing. By default both fees, and the duties and import taxes, are built into the price your international buyer sees, which is why your payout looks exactly like a domestic one.</p>
+
+<p>This guide goes through the Shopify Managed Markets fees 2026 line by line, using Shopify's own worked examples, the Help Center pages on fulfillment, pricing, shipping services and deactivation, and the 2026 changelog entries for adaptive pricing (3 March), the Canada and UK launch (15 July), the DDU sunset (24 August) and guaranteed flat-rate shipping (24 October). Every figure is read on 21 December 2026, and every calculation was recomputed in Python to the cent. Along the way I ran the numbers on the parts that actually cost people money: what the 3.5% really is when it is grossed up into the buyer's price, what the "include duties and taxes in prices" switch does to your payout, what comes back (and does not) on Managed Markets refunds before and after delivery, when an unsupported shipping label voids the duty guarantee, and how the August DDU change moved the return risk onto your side of the ledger.</p>
+
+      <div class="toc">
+        <strong>In this guide</strong>
+        <ol>
+          <li><a href="#snapshot">Shopify Managed Markets fees 2026 at a glance</a></li>
+          <li><a href="#what">What the 3.5% buys: Global-e as merchant of record</a></li>
+          <li><a href="#fees">The fee stack: 3.5% and 1.5% on the grossed-up total</a></li>
+          <li><a href="#switch">The default switch: include duties and taxes in prices</a></li>
+          <li><a href="#example">A worked $150 order: pricing on versus pricing off</a></li>
+          <li><a href="#refund">Managed Markets refunds: what comes back before and after delivery</a></li>
+          <li><a href="#returns">Return-rate math: what unrecovered duties cost over a year</a></li>
+          <li><a href="#labels">The label rule: one unsupported label voids the duty guarantee</a></li>
+          <li><a href="#shipping">Shipping services, peak surcharges and guaranteed flat rates</a></li>
+          <li><a href="#ddp">The August 24 DDP change: DDU is gone where DDP exists</a></li>
+          <li><a href="#holds">Holds, address checks and the 7-day first-order deadline</a></li>
+          <li><a href="#compare">Managed Markets versus Shopify Markets: 3.5% against 0.5%</a></li>
+          <li><a href="#limits">Eligibility and what Managed Markets does not support</a></li>
+          <li><a href="#diagnose">What to check in your admin this week: a diagnosis table</a></li>
+          <li><a href="#checklist">The Managed Markets checklist</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </div>
+
+      <div class="callout">
+        <strong>The numbers to keep.</strong> The Managed Markets transaction fee is 3.5% of the order total (3.25% on Shopify Plus), and the currency conversion fee is 1.5% for US stores. Both are charged on the total the buyer pays, including shipping, duties and tax. By default they are built into the buyer's price with your duties and import taxes: on a $150 base price with 10% duty ($15), the buyer pays $173.69, of which $6.08 is the 3.5% fee and $2.61 is the 1.5% conversion fee. That is 5.00% of the total, 5.79% of your $150 base, and a 5.27% premium over the $165 duties-only price. Your payout stays $150 minus Shopify Payments processing. Turn the duties-inclusive pricing switch off and the same order pays you $135.00 instead, which is $8.85 less per order and $42,480 less across 400 orders a month. On a cancel or refund before fulfillment, duties are returned on the following payout; after fulfillment, with a supported label, duties, customs and VAT are not refunded at all, and the Managed Markets fee, conversion fee and processing fee are never returned. Since 24 August 2026 Managed Markets ships DDP everywhere DDP is supported, so duties collected at checkout are the ones you lose on a post-delivery return. Only Managed Markets labels keep the duty guarantee: an unsupported label voids it, and you pay whatever the carrier charges. The 2026 peak season surcharge runs from late September 2026 to early February 2027; it is waived on DHL Express Worldwide and FedEx International Connect Plus and added to DHL eCommerce and UPS labels.</div>
+
+      <h2 id="snapshot">Shopify Managed Markets fees 2026 at a glance</h2>
+      <p>Before the edge cases, here is the entire fee card in one table. The two percentages most sellers remember, 3.5% and 1.5%, are only half of the picture. What matters more is who pays each line by default, because that determines what a refund, a return or a switch-toggling mistake actually costs you. Shopify Managed Markets 2026 has no monthly fee and no contract term, so every cost below is per international order.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Line</th><th>Rate</th><th>Charged on</th><th>Who pays by default</th></tr></thead>
+          <tbody>
+            <tr><td>Managed Markets transaction fee</td><td>3.5% (3.25% on Plus)</td><td>Total order value: item price, shipping, duty, tax</td><td>Buyer, built into the displayed price</td></tr>
+            <tr><td>Currency conversion fee (FX)</td><td>1.5% for US stores (varies by region)</td><td>Total order value</td><td>Buyer, built into the displayed price</td></tr>
+            <tr><td>Shopify Payments processing</td><td>3.9% + $0.30 blended US example (varies by plan, card and issuer)</td><td>Order total</td><td>You, deducted from payout</td></tr>
+            <tr><td>Duties and import tax calculation</td><td>No additional fee</td><td>Duty and tax amount</td><td>Buyer, collected at checkout</td></tr>
+            <tr><td>Duties, customs and VAT on a refund after fulfillment</td><td>Not refunded</td><td>Duty and tax amount</td><td>You</td></tr>
+            <tr><td>Managed Markets fee, FX fee and processing on a refund</td><td>Not returned, even for an unfulfilled or unpaid order</td><td>Original order value</td><td>You</td></tr>
+            <tr><td>Monthly fee and contract</td><td>None</td><td>Not applicable</td><td>Nobody</td></tr>
+            <tr><td>Duties-inclusive pricing</td><td>On by default</td><td>All of the above built into the buyer's price</td><td>Buyer sees one all-in local price</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>To use Managed Markets your store needs Shopify Payments, an online store and the Basic plan or higher, and it has to be based in the continental United States (excluding territories such as Puerto Rico and Guam), or in Canada or the United Kingdom with the extra conditions covered below. Your store currency must be the default currency of your country, your default language and product copy must be in English, and you need a non-PO box location and a fulfillment location. In the United States, eligible orders also get Shopify Protect fraud chargeback cover. PayPal is not supported; Shop Pay, Apple Pay, Google Pay and a list of local payment methods are.</p>
+
+      <p>The practical shape of the service is this: you sell as usual, Global-e acts as the merchant of record across the border, Shopify collects duties and import taxes at checkout, and the parcel arrives with nothing to pay at the door. Shopify calls it DDP, delivered duty paid. The buyer sees one price in their currency. You get a payout in yours. Everything that goes wrong later starts with what happens between those two numbers.</p>
+
+      <h2 id="what">What the 3.5% buys: Global-e as merchant of record</h2>
+      <p>The 3.5% is not a shipping fee and not a payment fee. It is the price of turning Global-e into the merchant of record for your international orders. On its own, Shopify Markets makes you the merchant of record: you are the one who has to know whether you owe VAT in the EU or sales tax in a US state, who registers and files in each country, who classifies the product for customs and who eats the penalty if a parcel is held at the border. That is the part Managed Markets takes off your desk.</p>
+
+      <p>Concretely, the fee covers tax registration and remittance in the countries you sell to, local laws and product restrictions, automatic HS code assignment (adjusted for each destination, and sometimes different from the code you entered), a guaranteed duty and tax amount at checkout, discounted DDP shipping labels from Shopify's carrier rates, local currencies and local payment methods, address validation, and, for US-based stores, Shopify Protect fraud chargeback cover. If the amount customs assesses differs from the amount shown at checkout, Managed Markets covers the difference, up or down, and you do not pay an adjustment later. Refunds made within 30 days of the order use the exchange rate from the day of purchase, and payouts are processed daily through Shopify Payments.</p>
+
+      <p>A few details sit quietly inside this. All Managed Markets questions go to Shopify Support, not to Global-e directly, even though Global-e is the merchant of record. Global-e also sells a standalone app, which is a different product: you cannot run it and Managed Markets at the same time. And the fee is not taxed the same way for everyone: if your legal business address is in the United States, no tax is added to the Managed Markets fee; in the United Kingdom, VAT is added; in Canada, GST, HST, QST, PST or RST applies depending on your province. With duties-inclusive pricing on, any tax on the fee is built into your product prices, so the buyer covers it. With it off, the tax is charged to you and appears on your merchant fee invoice. For a US-based store, that line is a zero.</p>
+
+      <p>Once a customer chooses to buy, the flow of money is worth picturing: Shopify Payments processes the transaction and holds the funds in a Global-e account; Global-e remits tax and duty to the relevant authorities; Shopify pays you out daily. You keep your storefront, your brand and your customer relationship. What you give up is control of the customs declaration and the conversion rate. What you gain is a buyer who is never asked for money at the door, which is the single biggest reason international parcels get refused.</p>
+
+      <h2 id="fees">The fee stack: 3.5% and 1.5% on the grossed-up total</h2>
+      <p>Here is the part most fee summaries get wrong. The 3.5% and the 1.5% are not charged on your item price. They are charged on the buyer's total, which already includes the duty, the shipping and the fees themselves. Shopify publishes a worked example for a US store with a 1.5% conversion fee, and it makes the mechanics obvious.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Step (Shopify's own example)</th><th>Adjustment</th><th>Running total</th></tr></thead>
+          <tbody>
+            <tr><td>Base price (your payout)</td><td></td><td>$150.00</td></tr>
+            <tr><td>Guaranteed duties and import taxes</td><td>+$15.00</td><td>$165.00</td></tr>
+            <tr><td>3.5% Managed Markets fee, plus tax where applicable</td><td>+$6.08</td><td>$171.08</td></tr>
+            <tr><td>1.5% currency conversion fee</td><td>+$2.61</td><td>$173.69</td></tr>
+            <tr><td>Converted to GBP at a guaranteed, stabilized rate (x 0.75)</td><td>£130.27</td><td>£130.27</td></tr>
+            <tr><td>Rounded to improve conversion (displayed price)</td><td>-£0.27</td><td>£130.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Read the arithmetic carefully. Six dollars and eight cents is 3.5% of $173.69, not 3.5% of $150 and not 3.5% of $165. Two dollars and sixty-one cents is 1.5% of $173.69. The combined fee of $8.69 is exactly 5.00% of the buyer's total. To put it differently: 3.5% of $173.69 is 4.05% of your $150 base and 3.68% of the $165 duties-only price; 1.5% of the total is 1.74% of your base. Combined, the fees cost your buyer 5.79% of your base price. Shopify's conversion factor for the FX fee alone is 1 / (1 - 1.5%) = 1.0152; the combined factor for both fees is 1 / (1 - 5%) = 1.05263, which is why $165 divided by 0.95 comes to $173.68 and rounds to $173.69 once the two fees are rounded to the cent.</p>
+
+      <p>That matters at every price point. The table below holds the $150 base constant and changes the duty rate. Notice that the fee total climbs in dollars as duties rise, because the fee is charged on the duty line too: a 1.5% conversion fee on money that is going straight to a tax authority.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Duty rate on a $150 base</th><th>Duty</th><th>Buyer pays</th><th>3.5% fee</th><th>1.5% FX fee</th><th>Fees as % of your base</th></tr></thead>
+          <tbody>
+            <tr><td>0% (duty-free goods)</td><td>$0.00</td><td>$157.90</td><td>$5.53</td><td>$2.37</td><td>5.27%</td></tr>
+            <tr><td>5%</td><td>$7.50</td><td>$165.79</td><td>$5.80</td><td>$2.49</td><td>5.53%</td></tr>
+            <tr><td>10%</td><td>$15.00</td><td>$173.69</td><td>$6.08</td><td>$2.61</td><td>5.79%</td></tr>
+            <tr><td>15%</td><td>$22.50</td><td>$181.58</td><td>$6.36</td><td>$2.72</td><td>6.05%</td></tr>
+            <tr><td>20%</td><td>$30.00</td><td>$189.47</td><td>$6.63</td><td>$2.84</td><td>6.31%</td></tr>
+            <tr><td>32% (about the UK shirt example)</td><td>$48.00</td><td>$208.42</td><td>$7.29</td><td>$3.13</td><td>6.95%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Now hold the duty at 10% and change the base price. The percentages stay flat at 5.79% of your base; only the cents move. A $50 item carries $2.90 of grossed-up fees, a $250 item carries $14.47, and a $500 item carries $28.94.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Your base price</th><th>10% duty</th><th>3.5% fee</th><th>1.5% FX fee</th><th>Buyer pays</th><th>Fees</th></tr></thead>
+          <tbody>
+            <tr><td>$50</td><td>$5.00</td><td>$2.03</td><td>$0.87</td><td>$57.90</td><td>$2.90</td></tr>
+            <tr><td>$100</td><td>$10.00</td><td>$4.05</td><td>$1.74</td><td>$115.79</td><td>$5.79</td></tr>
+            <tr><td>$150</td><td>$15.00</td><td>$6.08</td><td>$2.61</td><td>$173.69</td><td>$8.69</td></tr>
+            <tr><td>$180</td><td>$18.00</td><td>$7.29</td><td>$3.13</td><td>$208.42</td><td>$10.42</td></tr>
+            <tr><td>$250</td><td>$25.00</td><td>$10.13</td><td>$4.34</td><td>$289.47</td><td>$14.47</td></tr>
+            <tr><td>$400</td><td>$40.00</td><td>$16.21</td><td>$6.95</td><td>$463.16</td><td>$23.16</td></tr>
+            <tr><td>$500</td><td>$50.00</td><td>$20.26</td><td>$8.68</td><td>$578.94</td><td>$28.94</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Shopify Plus: 3.25% instead of 3.5%</h3>
+      <p>Plus stores pay 3.25%, which changes every number by the smallest amount. On the same $150 base with 10% duty, the gross-up factor becomes 1 / (1 - 4.75%) = 1.0499, the buyer pays $173.23 instead of $173.69, and the transaction fee is $5.63 instead of $6.08. The saving is $0.46 per order on this example, or $250 for every $100,000 of international sales. It is real money at scale, but it will not rescue a product whose margin is broken by duty and shipping.</p>
+
+      <h3>The official $180 shirt example, and one number that does not add up</h3>
+      <p>Shopify's second worked example is a $180 shirt sold from a US store to a customer in the United Kingdom, priced with duties and import taxes included. The published breakdown is: duties and import taxes $57.68 (32.04% of the $180 base), the 3.25% Managed Markets fee $8.11, the 1.5% conversion fee $3.74, a subtotal of $249.53, and a displayed price of £185 after conversion and rounding. The customer also pays shipping, and Shopify shows $14.58 of shipping in the payout, a gross payout of $194.58, a Shopify Payments fee of $9.04, and a net payout of $185.54. I checked the fee lines and they are exact: 3.25% of $249.53 is $8.11, 1.5% is $3.74, and $237.68 divided by 0.9525 is $249.53. The odd line is the $9.04 processing fee. The same Help page's earlier example describes processing as 3.9% + $0.30, which on $194.58 would be $7.89, not $9.04; $9.04 implies a 4.65% blended rate. Processing varies by plan, card type and issuing country, so the guide to trust is the Payments page in your own admin, not a help-page example. In the tables below I use 3.9% + $0.30, the rate Shopify quotes for US international orders on its international pricing page, and flag wherever the official example differs.</p>
+
+      <p>One more nuance from the same example: the $180 payout for the product is exactly your domestic base price. The $57.68 of duty, the $8.11 fee and the $3.74 conversion fee were all carried by the buyer's £185 price. That is what "Managed Markets doesn't reduce your domestic revenue with cross-border fees" means on Shopify's pricing page. It is true, and it is also the reason the refund rules in a later section matter so much: those fees were never taken out of your payout, so there is nothing to give back when an order reverses.</p>
+<h2 id="switch">The default switch: include duties and taxes in prices</h2>
+      <p>When Managed Markets is activated, one setting does most of the work: Include duties and taxes in prices dynamically by region. It is on by default. With it on, your product prices for each market are adjusted upward to cover import tax, duties and the Managed Markets fees, the buyer sees one all-in price with a short note that duties and taxes are included, and no separate duty line appears at checkout. Your payout stays consistent with domestic orders: the product price you set at home is the product price you are paid abroad.</p>
+
+      <p>Shopify calls the pricing engine adaptive pricing, announced in the changelog on 3 March 2026. Merchants who joined Managed Markets after 14 October 2025 had it from the start, and earlier merchants gained access on 26 March 2026. Two features of it are easy to miss. First, prices can be rounded up or down by as much as 2.5% to reach an attractive number: Shopify's own example is €204.38 rounded down to €200, a 2.14% cut, and the payout is not affected. Second, fixed prices you have set for specific products in a market are not adapted: you are responsible for making sure those prices leave enough margin after duties, taxes and cross-border fees. Gift cards are left out of the adjustment.</p>
+
+      <p>How Shopify estimates the duty is the quiet risk inside the default. The included duties and taxes are calculated as an average for each destination country, not as one global average. A new store, or a store with few international orders, starts from an average for stores in its category and then moves toward its own realized duties for each country as orders come in. If most of your catalog qualifies for duty-free treatment under a trade agreement, your prices can start out higher than they need to be until the average adjusts. The guarantee cuts both ways: if the estimate is off, Managed Markets covers the difference, so you do not pay more after the sale, and your customer does not either.</p>
+
+      <p>Two hard rules come with the switch. Including duties and taxes in prices requires local currencies at their guaranteed exchange rate, so it cannot be combined with a manual exchange rate for a market; to adjust prices for one country, use catalog price adjustments. And it is required if you want to offer flat shipping rates from Managed Markets. If you turn the switch off, you choose how duties and taxes are presented to the buyer, either added to the total at checkout or treated as already included in your prices, and you become responsible for how duties, taxes and pricing are handled for that market.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Same $150 base, 10% duty, US Basic store</th><th>Duties-inclusive pricing ON (default)</th><th>Duties-inclusive pricing OFF</th></tr></thead>
+          <tbody>
+            <tr><td>Buyer pays</td><td>$173.69 in one all-in price</td><td>$165.00, with the $15 duty line handled at checkout</td></tr>
+            <tr><td>3.5% Managed Markets fee</td><td>$6.08, built into the buyer's price</td><td>$5.78, deducted from your payout</td></tr>
+            <tr><td>1.5% currency conversion fee</td><td>$2.61, built into the buyer's price</td><td>$2.48, deducted from your payout</td></tr>
+            <tr><td>Shopify Payments processing (3.9% + $0.30)</td><td>$6.15 on the $150 base</td><td>$6.74 on the $165 total</td></tr>
+            <tr><td>Duty remitted by Global-e</td><td>$15.00, from the buyer's price</td><td>$15.00, from the buyer's price</td></tr>
+            <tr><td>Your payout before costs</td><td>$143.85</td><td>$135.00</td></tr>
+            <tr><td>Cost of the switch, per order</td><td>Reference</td><td>$8.85 less (5.9% of the payout)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>The last row is the number to remember. With the switch off, the 3.5% fee is no longer added to your prices automatically, although Shopify notes that the conversion fee continues to be added when a currency conversion occurs. If your prices for that market are manually fixed or you are working from a rounded local price, the whole stack comes out of your payout, as the €150 example in the next section shows. At the same time, duties are still guaranteed at checkout with the switch off: if customs assesses a different amount, Managed Markets covers the difference. What you lose with the switch off is not the duty guarantee. It is the automatic surcharge on the buyer that pays the cross-border fees.</p>
+
+      <p>Run that difference at volume. An international order worth $150 per day is 30 orders a month, or $265.50 a month; 100 orders a month is $885; 400 orders a month is $3,540 a month, $42,480 a year, on identical products. Most of the stores I talk to who thought the 3.5% was "absorbed" had the switch off and had never compared the payout line to a domestic order. The fix is one toggle per market: Markets, open the market, edit the Managed Markets settings. The duties and taxes customization is locked, so you cannot remove it from the market detail page while Managed Markets is active for that market.</p>
+
+      <h2 id="example">A worked $150 order: pricing on versus pricing off</h2>
+      <p>Numbers on their own are easy to nod at. Let me put a single product through both routes and a domestic order, with costs that a small screen-printing or apparel shop would recognize. All product costs are assumptions, labeled as such, and all fees are the published ones.</p>
+
+      <p>Product: a $150 hoodie. Cost of goods $42, packaging $1.20, a domestic US label $7.80, an international Managed Markets label $19.50, return label $24.00. US store on the Basic plan: 2.9% + $0.30 on a domestic order, 3.9% + $0.30 on the international order. Duty on the UK-bound order is 10%, or $15.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Line</th><th>Domestic US order</th><th>International, pricing ON</th><th>International, pricing OFF</th></tr></thead>
+          <tbody>
+            <tr><td>Buyer pays</td><td>$150.00</td><td>$173.69</td><td>$165.00</td></tr>
+            <tr><td>Duties remitted to customs</td><td>$0.00</td><td>$15.00 (from buyer)</td><td>$15.00 (from buyer)</td></tr>
+            <tr><td>Managed Markets 3.5%</td><td>$0.00</td><td>$6.08 (from buyer)</td><td>$5.78 (from you)</td></tr>
+            <tr><td>Currency conversion 1.5%</td><td>$0.00</td><td>$2.61 (from buyer)</td><td>$2.48 (from you)</td></tr>
+            <tr><td>Shopify Payments processing</td><td>$4.65</td><td>$6.15</td><td>$6.74</td></tr>
+            <tr><td>Shopify payout</td><td>$145.35</td><td>$143.85</td><td>$135.00</td></tr>
+            <tr><td>Shipping label</td><td>$7.80</td><td>$19.50</td><td>$19.50</td></tr>
+            <tr><td>Cost of goods</td><td>$42.00</td><td>$42.00</td><td>$42.00</td></tr>
+            <tr><td>Packaging</td><td>$1.20</td><td>$1.20</td><td>$1.20</td></tr>
+            <tr><td>Contribution before ads</td><td>$94.35</td><td>$81.15</td><td>$72.30</td></tr>
+            <tr><td>Contribution margin on the base price</td><td>62.9%</td><td>54.1%</td><td>48.2%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Three lessons fall out of that table. First, the gap between the domestic and the international order with pricing on is $13.20, and almost all of it is the label ($11.70) plus one extra point of processing ($1.50), not the 3.5%. The fee that makes headlines is paid by the buyer. Second, with the switch off, the same sale earns $8.85 less, and the contribution margin drops 5.9 points. Third, the 3.5% is not free even when the buyer pays it: the buyer's price is 15.79% above your domestic price and 5.27% above the $165 duties-only price. You have moved a fee problem into a conversion problem.</p>
+
+      <p>How big is that conversion problem allowed to be before the fee advantage disappears? Compare Managed Markets with the do-it-yourself route on the same order: Shopify Markets with duties and import taxes calculated at checkout, which charges 0.5% (temporarily lowered from 0.85%) on orders with duties calculated, deducted from your payout. In that setup the buyer pays $165, the 0.5% fee is $0.83, processing is $6.74, and your payout is $142.43: contribution $79.73. Managed Markets pays you $81.15: $1.42 more, or 1.75% more contribution. So the Managed Markets pricing advantage only survives if the higher displayed price costs you less than about 1.75% of your conversion rate. If the $173.69 price converts at 1.96% where the $165 price converts at 2.00%, the two routes are even on margin, and the cheaper price wins on customer acquisition. At the regular 0.85% duty-calculation fee the Managed Markets advantage is $1.99, or 2.45% of contribution, and the tolerance rises to about 2.45%.</p>
+
+      <p>Now the official €150 example, which is what pricing off looks like in Shopify's own documentation. A US store sells a shirt to a customer paying in euros. The shirt is €120, duties are €5, taxes and VAT are €10, shipping is €15, and the customer pays €150, converted to $158.97 at $1 = €0.94364.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Line (Shopify's non-inclusive example)</th><th>EUR</th><th>USD</th><th>Share of the buyer's payment</th></tr></thead>
+          <tbody>
+            <tr><td>Shirt</td><td>€120</td><td>$127.17</td><td>80.0%</td></tr>
+            <tr><td>Duties (withheld and remitted)</td><td>€5</td><td>$5.30</td><td>3.3%</td></tr>
+            <tr><td>Taxes and VAT (withheld and remitted)</td><td>€10</td><td>$10.60</td><td>6.7%</td></tr>
+            <tr><td>Shipping collected from the buyer</td><td>€15</td><td>$15.90</td><td>10.0%</td></tr>
+            <tr><td>Shopify Payments processing (3.9% + $0.30)</td><td></td><td>-$6.50</td><td>4.1%</td></tr>
+            <tr><td>Managed Markets fee (3.5%)</td><td></td><td>-$5.56</td><td>3.5%</td></tr>
+            <tr><td>Currency conversion fee (1.5%)</td><td></td><td>-$2.38</td><td>1.5%</td></tr>
+            <tr><td>Paid out to you</td><td></td><td>$128.63</td><td>80.9%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Two things in that table trip people up in practice. The fee stack is $14.44, or 9.08% of the payment, because all three fees are calculated on the full $158.97, including the €10 of VAT and €5 of duty that were never yours. And the $128.63 payout includes the $15.90 of shipping the buyer paid: your shipping label is charged to the card on file for your Shopify account, separately. Strip the shipping out and the product itself netted $112.73 against a $127.17 shirt price, or 88.65%. If you had priced the shirt at €120 thinking "120 minus 3.5% is €115.80", the real answer was €106.40 before label costs. This is the single strongest argument for leaving duties-inclusive pricing on unless you have a specific reason to fix prices country by country.</p>
+
+      <h2 id="refund">Managed Markets refunds: what comes back before and after delivery</h2>
+      <p>This is where Managed Markets stops being a fee guide and becomes a margin guide. Shopify's refund rules are short, and almost every line ends with the merchant. A refund before fulfillment is mostly recoverable. A refund after fulfillment is mostly not. The difference is not a percentage point or two; on the official UK example it is 3.76 times the loss.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>What you are refunding</th><th>Cancel or refund before fulfillment</th><th>Refund after fulfillment, supported label</th><th>Refund after fulfillment, unsupported label</th></tr></thead>
+          <tbody>
+            <tr><td>Duties and import taxes</td><td>Refunded to you on the following payout date (full order)</td><td>Not refunded</td><td>Returned to your payout so you can pay the carrier; you owe the carrier the duty</td></tr>
+            <tr><td>Import VAT and tax (EU, UK)</td><td>Refunded with duties and customs on a full cancellation before fulfillment</td><td>Not refunded</td><td>Returned to your payout with the duties</td></tr>
+            <tr><td>Low-value goods (LVG) sales tax</td><td>Returned with the order</td><td>Not refunded</td><td>Still deducted: Global-e remits it to the authority</td></tr>
+            <tr><td>US sales tax (non-US stores selling to the US)</td><td>Reversed on the amount you refund</td><td>Not reversed</td><td>Not reversed</td></tr>
+            <tr><td>Managed Markets 3.5% fee</td><td>Not returned, even on an unfulfilled or unpaid order</td><td>Not returned</td><td>Not returned</td></tr>
+            <tr><td>Currency conversion 1.5% fee</td><td>Not returned once the payment is captured</td><td>Not returned</td><td>Not returned</td></tr>
+            <tr><td>Shopify Payments processing fee</td><td>Not returned once the payment is captured</td><td>Not returned</td><td>Not returned</td></tr>
+            <tr><td>Outbound shipping label</td><td>Void it before use and you are not charged</td><td>Sunk cost</td><td>Sunk cost; void an unused Managed Markets label before shipping with another to avoid double duty</td></tr>
+            <tr><td>Return shipping label</td><td>Not applicable</td><td>Your cost; Managed Markets has no return label requirements</td><td>Your cost</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>The exact wording from Shopify's fulfillment help is worth keeping nearby: "If a Managed Markets order is fulfilled with a supported shipping label, then refunds aren't provided for duties, customs fees, or VAT after fulfillment." Duties are refunded after fulfillment only when the order was shipped with an unsupported label. "If a full order is canceled and refunded before fulfillment, then duties and customs are refunded to you on the following payout date." And on fees: the Managed Markets fee is not returned when you cancel or refund an order, "even when you cancel an unfulfilled or unpaid order and duties and import taxes are reversed", and when you refund a captured payment the conversion fee and the Shopify Payments processing fee are not returned either.</p>
+
+      <p>Run the official UK shirt through those rules. The order was $249.53 to the buyer: a $180 base, $57.68 of duty (a brutal 32.04% of the base), an $8.11 Managed Markets fee, a $3.74 conversion fee, and $9.04 of processing, for a fee stack of $20.89 (8.37% of the order).</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Outcome on the $249.53 UK shirt order</th><th>Money back to you</th><th>Your unrecovered loss</th><th>Share of the order</th></tr></thead>
+          <tbody>
+            <tr><td>Canceled and refunded before fulfillment</td><td>Duties $57.68 returned on next payout</td><td>$20.89 (fees and processing)</td><td>8.37%</td></tr>
+            <tr><td>Refunded after fulfillment, supported label</td><td>Nothing on duty</td><td>$78.57 (duty $57.68 + fees $20.89)</td><td>31.49%</td></tr>
+            <tr><td>Refunded after fulfillment, own label (unsupported)</td><td>Duty returned to payout, then paid to carrier</td><td>Fee stack $20.89 plus whatever the carrier charges above the returned duty</td><td>8.37% and up</td></tr>
+            <tr><td>Exchange instead of refund</td><td>Not applicable</td><td>A second order goes through customs: duty paid twice, at least another $57.68</td><td>23.12% more</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>On the smaller $150 hoodie with 10% duty, the same comparison is $14.84 lost before fulfillment (the $8.69 fee gross-up plus $6.15 processing) against $29.84 lost after fulfillment (add the $15 duty), before you pay for the outbound label or a $24 return label. With those labels included, a single post-delivery return costs $19.50 + $24.00 + $29.84 = $73.34 if the hoodie comes back resalable. That is nearly half the contribution ($81.15) of a good sale, which means one return after delivery wipes out the profit on about 0.9 sales.</p>
+
+      <p>For a store in Canada or the UK selling into the United States, the US sales tax rule is the one to learn: Global-e pays US state sales tax when the order is placed, and that tax is reversed only when you refund the customer before the order is fulfilled, and only on the amount you refund. A refund after fulfillment does not reverse sales tax. Neither does fulfilling with your own labels (you still receive the import duties back to pay the carrier, but the sales tax stays deducted), leaving an order unfulfilled for 30 days or more, or canceling an order without refunding the customer. If you later refund before fulfillment, the tax on the refunded amount is reversed. On a $200 US order at 8% tax, that is $16 per post-delivery return; 25 such returns a year is $400.</p>
+
+      <p>Two more rules complete the refund picture. Currency: a Managed Markets order paid in a foreign currency gets a 30-day exchange rate lock, so a refund within 30 days uses the rate from the day of the purchase. After 30 days the lock is gone and the refund converts at the current rate; a 3% adverse move on a $194.58 order is about $5.84. Exchanges: Shopify is explicit that a product exchange counts as a new Managed Markets order that has to go through customs again, and either you or your customer pays duties and taxes a second time. That is a strong argument for a "return and re-order" policy rather than an exchange button, especially on high-duty categories.</p>
+
+      <p>For European Union buyers, Managed Markets automatically applies compliant cancellation and return policies, because EU consumers have a 14-day right of withdrawal, and a requirement for an electronic withdrawal function took effect on 19 June 2026. Automatic does not mean free: you still respond to the requests, buy the return shipping labels and pay for the returns, and Managed Markets does not support product-level exemptions from the right of withdrawal. If you already use a compliant third-party solution you can turn the Managed Markets feature off in Settings, Customer accounts.</p>
+
+      <h2 id="returns">Return-rate math: what unrecovered duties cost over a year</h2>
+      <p>The post-fulfillment refund rule turns your return rate into a duty bill. The table below shows the duty you never recover on 1,000 international orders with a $150 base, by duty rate and return rate, assuming every return happens after the parcel is delivered. It does not include the $14.84 fee stack lost on each of those returns, which at 10% duty and a 5% return rate is another $742, or the return label cost.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Duty rate on a $150 base</th><th>Duty per return</th><th>2% return rate</th><th>5% return rate</th><th>10% return rate</th><th>15% return rate</th><th>20% return rate</th></tr></thead>
+          <tbody>
+            <tr><td>5%</td><td>$7.50</td><td>$150</td><td>$375</td><td>$750</td><td>$1,125</td><td>$1,500</td></tr>
+            <tr><td>10%</td><td>$15.00</td><td>$300</td><td>$750</td><td>$1,500</td><td>$2,250</td><td>$3,000</td></tr>
+            <tr><td>15%</td><td>$22.50</td><td>$450</td><td>$1,125</td><td>$2,250</td><td>$3,375</td><td>$4,500</td></tr>
+            <tr><td>20%</td><td>$30.00</td><td>$600</td><td>$1,500</td><td>$3,000</td><td>$4,500</td><td>$6,000</td></tr>
+            <tr><td>32% (apparel into the UK)</td><td>$48.00</td><td>$960</td><td>$2,400</td><td>$4,800</td><td>$7,200</td><td>$9,600</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Apparel is the category where this bites hardest, because apparel attracts some of the highest duty rates and some of the highest return rates. A UK-bound clothing order with a 32% duty has the worst combination in the grid: a 10% return rate on 1,000 orders is $4,800 of duty you cannot recover, before the fee stack and return postage. A 10% return rate on a 20% duty category (say leather goods) is $3,000. None of these numbers existed for sellers before 24 August 2026 in markets that used to be DDU, where the customer paid the carrier on delivery. That change is covered in its own section below.</p>
+
+      <p>Put the return rule together with the contribution numbers from the hoodie and you get the table I would put in front of any store considering Managed Markets for apparel. It shows expected contribution per order at different return rates, for the domestic order and the international order with pricing on, with the post-fulfillment return loss of $73.34 for international and $20.95 for domestic ($4.65 processing + $7.80 outbound label + $8.50 assumed domestic return label), goods recovered each time.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Return rate</th><th>Domestic expected contribution</th><th>International expected contribution</th><th>International gap</th></tr></thead>
+          <tbody>
+            <tr><td>2%</td><td>$92.04</td><td>$78.06</td><td>-$13.98</td></tr>
+            <tr><td>5%</td><td>$88.59</td><td>$73.43</td><td>-$15.16</td></tr>
+            <tr><td>10%</td><td>$82.82</td><td>$65.70</td><td>-$17.12</td></tr>
+            <tr><td>15%</td><td>$77.06</td><td>$57.98</td><td>-$19.08</td></tr>
+            <tr><td>20%</td><td>$71.29</td><td>$50.25</td><td>-$21.04</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Each additional point of international return rate costs $1.54 per order, because a return flips $81.15 of contribution into a $73.34 loss, a $154.49 swing spread across 100 orders. That is the number to weigh against any conversion gain from international selling: an extra 1% of returns on international orders cancels roughly a 2% relative lift in contribution. International returns are not just more expensive per parcel; they are two to three times more expensive than domestic ones once the duty is gone, and the duty is always gone after delivery.</p>
+
+      <p>There are only four honest ways to manage this, and none is a trick. Refund before the parcel ships whenever a customer asks to cancel, since duties come back on the next payout. Build the expected duty loss into your international price, which adaptive pricing already does if you leave it on: the buyer pays the 3.5% and the 1.5%, so the only new loss is the duty itself. Set a returns policy for international orders that states whether duties are refunded, because the refund decision is yours and an unstated policy defaults to an angry customer and a chargeback. And watch the return rate by country; if one market is above your average, a slightly higher price there is cheaper than a wave of post-delivery duties. If you want the general version of the return-rate math, our guide to the hidden margin cost of returns covers it outside the cross-border context.</p>
+<h2 id="labels">The label rule: one unsupported label voids the duty guarantee</h2>
+      <p>If there is one operational rule to tape to the packing bench, it is this: Managed Markets supports only Managed Markets labels. Buy them in your Shopify admin, or through a fulfillment service that is both compatible and connected to Managed Markets (Flexport, Cymbio, Fulfil.io, ShipStation, ShipHero Inventory and Shipping, and ShipBob are on Shopify's list, and each needs your Managed Markets globally unique identifier before it can buy the labels). Ship a Managed Markets order with anything else, whether a label from your own carrier account or one from a fulfillment app that is not connected, and the duty and tax guarantee does not apply to that order.</p>
+
+      <p>What happens then is spelled out precisely in Shopify's fulfillment help. You are responsible for paying any duties and import taxes the carrier charges, and Global-e cannot contact the carrier about customs charges for you. When a fulfillment app or service ships with an unsupported label, a banner appears on the order page about four days later, and it is not shown on every such order: if you marked the order as fulfilled yourself, no banner appears at all, which means the first warning can be the carrier invoice. If the customer already paid duties and import taxes at checkout, those amounts are returned to your payout so you can pay the carrier. Low-value goods (LVG) sales tax is still deducted, because Global-e remits it to the local tax authority. If the carrier charges your customer for duties on delivery, you can refund the duties the customer paid at checkout so they do not pay twice.</p>
+
+      <p>The expensive version of this mistake is the double-duty trap. If you bought a Managed Markets label for an order and then decided to ship with another label without voiding the Managed Markets one first, you can be charged for duties twice: Global-e charges duties on the Managed Markets label and your other label provider charges them again. Shopify notes that the duties also might not be returned to your payout, and in that case you have to contact Shopify Support. The fix is one click: if the package has not shipped yet, void the unsupported label and buy a supported one; if you bought a Managed Markets label and are switching to another carrier, void the Managed Markets label before you ship.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Label situation</th><th>Duty guarantee</th><th>Who pays customs charges</th><th>What happens to duties collected at checkout</th></tr></thead>
+          <tbody>
+            <tr><td>Managed Markets label bought in Shopify admin</td><td>Applies</td><td>Global-e settles before delivery</td><td>Remitted to customs; buyer pays nothing at the door</td></tr>
+            <tr><td>Managed Markets label via connected fulfillment service</td><td>Applies</td><td>Global-e settles before delivery</td><td>Remitted to customs</td></tr>
+            <tr><td>Own carrier account label, or non-compatible app</td><td>Void for that order</td><td>You, for whatever the carrier charges</td><td>Import duty and tax returned to your payout; LVG sales tax still deducted</td></tr>
+            <tr><td>Managed Markets label bought and not voided, then shipped with another label</td><td>Void, and double duty possible</td><td>You, twice in the worst case</td><td>Duties may not be returned; contact Shopify Support</td></tr>
+            <tr><td>Managed Markets label voided before shipping with another label</td><td>Void for that order</td><td>You</td><td>Import duty and tax returned to your payout</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>How much is the guarantee worth? On the official $180 shirt, the estimated duty was $57.68. If customs assessed 20% more than estimated, that is $69.22, an $11.54 difference that Managed Markets absorbs on a supported label. On a batch of 50 such orders a year, a 20% assessment error in one country is $577 that never reaches your P&amp;L. The guarantee is not a reason to guess your HS codes or country of origin badly, because Shopify says it is your responsibility to keep countries of origin accurate, but it is the main reason to stay inside the label programme once you are on Managed Markets.</p>
+
+      <h3>What a label locks, and what it does not allow</h3>
+      <ul>
+        <li><strong>An order is locked once a label is bought.</strong> You cannot edit a Managed Markets order after you buy a shipping label for it, individually or in bulk, and the order stays locked even if you void the label. You cannot cancel fulfillment for a Managed Markets order. To change items or quantities, refund the order and create a new order.</li>
+        <li><strong>The destination country, province or state cannot be edited</strong> on prepaid-duty orders, or on orders shipping to Canada, the United States or Brazil, so that duty calculations stay accurate.</li>
+        <li><strong>One label per product per order.</strong> Splitting a single product into multiple shipments is not supported; you can buy a total of one shipping label per product for each order, and each shipment needs its own unique label and tracking number. Using one label for several packages strapped together is prohibited.</li>
+        <li><strong>The declared value ceiling is $25,000.</strong> Custom line items are not supported: to ship them you create a draft order and switch the merchant of record to yourself. Free items display $1.00 on the commercial invoice, and there is no way to declare another value. A customer's first or last name cannot be a single letter (J Doe and John D are both rejected).</li>
+        <li><strong>Carrier packages are not supported.</strong> If you fulfill in Shopify you have to use custom packages from your shipping settings. Managed Markets labels also show a weight of 1 lb on all labels to prompt the carrier to weigh the parcel; that does not change your billing, which uses the weight you or your logistics partner declared.</li>
+        <li><strong>DDU labels exist only where DDP is not supported,</strong> and you cannot buy a DDU label on any order where duties have been calculated, even if the calculated duty is $0.00, or where Managed Markets is the merchant of record.</li>
+      </ul>
+
+      <p>Which carriers you can use depends on where your business is based. In the United States, Managed Markets labels are available from DHL Express, DHL eCommerce, UPS and FedEx. In the United Kingdom and Canada, only DHL Express and FedEx labels are available, which is also why peak season surcharges are waived on all Managed Markets labels for UK and Canadian stores: the two carriers that do not waive them, DHL eCommerce and UPS, are not offered there.</p>
+
+      <h2 id="shipping">Shipping services, peak surcharges and guaranteed flat rates</h2>
+      <p>Managed Markets gives you a short list of services, and the differences between them matter for two reasons: whether the service supports DDP, and whether the 2026 peak season surcharge is added to the label or waived. This is the current list as it reads on 21 December 2026, in the middle of the 2026 peak window.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Managed Markets shipping service</th><th>Transit time</th><th>Countries shipped to</th><th>Supports DDP</th><th>Ships to PO boxes</th><th>2026 peak surcharge</th></tr></thead>
+          <tbody>
+            <tr><td>DHL eCommerce Parcel International Direct</td><td>3 to 10 days</td><td>37</td><td>Yes</td><td>Yes</td><td>Added to the label price</td></tr>
+            <tr><td>DHL eCommerce Parcel International Standard</td><td>4 to 8 days</td><td>220</td><td>No</td><td>Yes</td><td>Added to the label price</td></tr>
+            <tr><td>DHL Express Worldwide</td><td>1 to 3 days</td><td>220</td><td>Yes</td><td>No</td><td>Waived</td></tr>
+            <tr><td>FedEx International Connect Plus</td><td>2 to 5 days</td><td>195</td><td>Yes</td><td>No</td><td>Waived</td></tr>
+            <tr><td>UPS Standard</td><td>3 to 9 days</td><td>2</td><td>Yes</td><td>No</td><td>Added to the label price</td></tr>
+            <tr><td>UPS Worldwide Expedited</td><td>3 to 7 days</td><td>210</td><td>Yes</td><td>No</td><td>Added to the label price</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>All six services include tracking. One line in that table deserves attention: DHL eCommerce Parcel International Standard does not support DDP, which means it lands in the delivered duty unpaid bucket, while DHL eCommerce Parcel International Direct does support DDP but ships to only 37 countries. If you are pricing a cheap, slow service, check which of the two you are picking before you promise a duty-free delivery.</p>
+
+      <p>The 2026 peak season surcharge applies from late September 2026 to early February 2027, and each carrier sets its own amounts and dates. Managed Markets waives it on DHL Express Worldwide and FedEx International Connect Plus, adds it to DHL eCommerce Parcel International Direct and Standard and to UPS Standard and UPS Worldwide Expedited, and waives it on every Managed Markets label for stores based in Canada or the United Kingdom. The waiver applies only to labels bought through Managed Markets, in your admin or through a compatible fulfillment service whose Managed Markets integration is complete; that last clause matters in peak season, because a partly connected app can quietly cost you the waiver.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Assumed surcharge per label</th><th>20 orders a week, 8 weeks (160 labels)</th><th>40 orders a week, 8 weeks (320 labels)</th><th>What switching to a waived service is worth</th></tr></thead>
+          <tbody>
+            <tr><td>$1.50</td><td>$240</td><td>$480</td><td>Up to $1.50 more per label for DHL Express Worldwide or FedEx Connect Plus</td></tr>
+            <tr><td>$2.50</td><td>$400</td><td>$800</td><td>Up to $2.50 more per label</td></tr>
+            <tr><td>$4.00</td><td>$640</td><td>$1,280</td><td>Up to $4.00 more per label</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>The surcharge amounts are set by DHL and UPS, not by Shopify, so I have used three assumed values to show the shape of the decision. The rule is simple: if the waived service costs less than the surcharge, switch for the peak window; if it costs more, keep DHL eCommerce or UPS and accept the surcharge. What you should not do is assume the cheapest label in October is still the cheapest in December. And remember that the shipping fee you collect from the buyer is included in your payout while the label cost is charged to the card on file, so a peak surcharge never shows up next to the revenue that paid for it.</p>
+
+      <p>A newer option arrived on 24 October 2026. Managed Markets can now set Standard and Express shipping rates for each destination itself, with part of the shipping cost folded into product prices and the rest charged at checkout, and you can optionally absorb a portion for lower buyer-facing prices. The part that matters for cost control is the guarantee: if you buy qualifying prepaid FedEx or DHL Express labels through Managed Markets, you will not be billed for later carrier cost adjustments. Duty-inclusive pricing is required, the managed rates cannot be edited by hand, and you can turn the feature off per market to use your own rates, without the label-cost guarantee. You can preview prices, checkout totals and expected payouts for each market before you switch it on.</p>
+
+      <h2 id="ddp">The August 24 DDP change: DDU is gone where DDP exists</h2>
+      <p>On 11 August 2026 Shopify announced that, from 24 August 2026, Managed Markets would stop supporting delivered duty unpaid shipping in every country and region where it supports delivered duty paid. Markets that used or inherited DDU were moved automatically to DDP, with buyers paying duties and taxes at checkout instead of to the carrier at the door. Shopify's advice at the time: if you want your customers to keep paying on delivery, turn off Managed Markets before 24 August. Otherwise, no action was needed. As of 21 December 2026 the current help text matches that: Managed Markets collects duties and import taxes at checkout using DDP in every country and region where DDP is supported, and DDU remains available only where DDP is not supported.</p>
+
+      <p>That single change is the reason the refund section of this guide exists in its current form. Under DDU, a refused or returned parcel never touched your payout: the buyer paid the duty to the carrier on delivery, and if they sent the parcel back, the carrier and customs dealt with them. Under DDP, the duty is collected at checkout, paid across the border by Global-e, and, as the refund rule states, not refunded after fulfillment. The money now sits on your side of the ledger. On a $150 order carrying 15% duty, that is $22.50 of exposure per post-delivery return; on the grid above, 1,000 orders at a 5% return rate and 15% duty is $1,125 a year that would not have been your cost under DDU.</p>
+
+      <p>If a market needs to stay DDU, perhaps because you sell low-margin goods there and want buyers to pay the carrier, Shopify's instruction is to deactivate Managed Markets for that market. Doing so makes you the merchant of record there again: you become responsible for tax compliance and regulatory requirements, Managed Markets shipping rates are no longer available, carrier-calculated rates are added automatically where you have no other rates configured, and Managed Markets will no longer calculate duties and import taxes, so you would need Shopify's own Duties and import taxes feature to keep collecting them at checkout. You can turn Managed Markets off for one market while keeping it on for the rest, from the market's detail page. Orders placed while Managed Markets was active still have to be fulfilled through Managed Markets, and you cannot edit them after you deactivate, so clear or fix those first.</p>
+
+      <h2 id="holds">Holds, address checks and the 7-day first-order deadline</h2>
+      <p>Managed Markets puts several holds on orders before they can ship, and most of them resolve by themselves. The main one is the screening hold: every order is held briefly while Managed Markets runs fraud analysis, checks the customer's email and phone number, and confirms that applicable duties and import taxes were collected. Shopify says this is usually removed within 5 minutes, though in some cases it lasts longer. Payment is captured automatically or manually depending on your capture setting once the hold lifts.</p>
+
+      <p>The hold that needs a real decision is on your first international order. Until you decide whether to use Managed Markets, international orders sit on hold with the reason Awaiting order acceptance, with the customer's payment authorized but not captured. You get an email and 7 days, counted on the deadline displayed on the order page, to pick one of three routes:</p>
+
+      <ul>
+        <li><strong>Use Shopify Managed Markets.</strong> The hold lifts, Managed Markets stays active, and you fulfill in your admin or through an external service. While confirming, you can turn off the shipping-cost option if you do not want to absorb part of each shipment's shipping cost.</li>
+        <li><strong>Handle them myself.</strong> Managed Markets is turned off for your store. For the orders that were on hold, customers already paid duties and import taxes, so you must buy labels with prepaid duties to avoid charging them again on delivery; future orders collect duties on delivery.</li>
+        <li><strong>Don't sell internationally.</strong> Your Rest of World market is set to draft and the held orders are either canceled or processed, as you choose.</li>
+      </ul>
+
+      <p>Miss the deadline and the choice is made for you: held orders are canceled, the authorization on the customer's card is released, the items are restocked, and the customer is not notified of the cancellation. You get an email. The only ways to recover are to ask the customer to re-order or to create a draft order. Two held orders averaging $210 each is $420 that evaporates over a week in which you were busy with something else, and an international holiday order that quietly disappears at the worst moment of the year.</p>
+
+      <p>Address correction is the other routine hold. By default, Managed Markets reviews each shipping address and corrections are made automatically; an order is briefly on hold while the address is checked. If the address looks inaccurate, the order stays on hold while it is updated, which can take up to one business day, and the order page shows the change in the timeline. Editing the address during review, or manually releasing the hold before review finishes, stops corrections from being made. You can opt out entirely under Markets, Managed Markets, Allow Managed Markets to correct invalid shipping addresses. In December, turning that off is usually a mistake: a corrected address is cheaper than a returned international parcel and a refunded duty.</p>
+
+      <p>Managed Markets draft orders have their own rules. When you create a draft order for a customer in a market managed by Managed Markets, the Managed Markets merchant of record is selected automatically, and you must assign a Managed Markets shipping service. If you fail to assign one, duties are not calculated and Managed Markets is not set as the merchant of record. Deferred payments, custom line items, restricted products and B2B orders are not supported; the draft needs a customer phone number, email, shipping address and a value above zero. You can switch the merchant of record on a draft order to yourself, which gives you the standard Shopify shipping labels and the legal responsibility that comes with them.</p>
+<h2 id="compare">Managed Markets versus Shopify Markets: 3.5% against 0.5%</h2>
+      <p>When people compare Shopify international fees, the comparison that matters is Managed Markets against doing the same job with plain Shopify Markets. Without Managed Markets you can still use Shopify duties and import taxes at checkout (the self-serve feature that charges 0.5% temporarily, with a regular rate of 0.85% with Shopify Payments and 1.5% with a third-party gateway), and you get the same 1.5% currency conversion fee. What you do not get is a merchant of record, a guaranteed duty assessment, stabilized exchange rates or the Shopify carrier rates.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Feature</th><th>With Shopify Managed Markets</th><th>Without (Shopify Markets and Shopify Payments)</th></tr></thead>
+          <tbody>
+            <tr><td>Transaction fee</td><td>3.5% (3.25% on Plus), built into the buyer's price by default</td><td>No Managed Markets fee</td></tr>
+            <tr><td>Duties and import tax at checkout</td><td>No additional fee; duties and tax calculations guaranteed</td><td>0.5% per transaction for now (regular 0.85% with Shopify Payments, 1.5% without), deducted from your payout, even when the duty calculated is zero</td></tr>
+            <tr><td>Currency conversion</td><td>1.5% for US stores, included in the buyer's price; rates stabilized weekly and locked for 30 days on an order refund</td><td>1.5%, included in the buyer's price; rates not stabilized or guaranteed</td></tr>
+            <tr><td>Shopify Payments processing</td><td>3.9% blended US example, varies by plan, card and issuer</td><td>Same</td></tr>
+            <tr><td>Merchant of record</td><td>Global-e, with tax registration and remittance in destination countries</td><td>You, including tax registration and customs compliance</td></tr>
+            <tr><td>Duty assessment risk</td><td>Covered: Managed Markets absorbs the difference</td><td>Yours: estimates can be wrong and the customer can be charged on delivery</td></tr>
+            <tr><td>Shipping labels</td><td>Discounted DDP labels from DHL, FedEx and UPS, bought in Shopify</td><td>Only carriers that support DDP labels, without the Managed Markets rates or the label-cost guarantee</td></tr>
+            <tr><td>HS codes</td><td>Assigned automatically per destination, unlimited classification</td><td>You add HS codes to products</td></tr>
+            <tr><td>Fraud chargeback cover</td><td>Shopify Protect for eligible US orders</td><td>Not included</td></tr>
+            <tr><td>Monthly fee and contract</td><td>None</td><td>None</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>The Shopify Managed Markets fee is 3.5%, so the direct price of the merchant-of-record service against the self-serve duty feature is 3.0 percentage points. On $100,000 of international sales a year that is $3,000, or $2,650 once you compare against the regular 0.85% fee instead of the temporary 0.5%. On $250,000 it is $7,500. Whether that is expensive depends on what you would otherwise spend. If you sell into two or three tax jurisdictions and would have to register and file VAT or sales tax in each, the fee is usually cheaper than the accountant, the penalty risk and the time. If you sell one low-duty product into one country and already handle the tax, the 3.0 points are a cost you can see.</p>
+
+      <p>There is also the conversion side, which the fee table hides. In the hoodie example, the Managed Markets route earned $1.42 more contribution per order than the self-serve route at the temporary 0.5% fee, and $1.99 more at the regular 0.85%, because the buyer carries the fee. But the buyer also pays a price that is 5.27% higher than the duties-only price. The break-even is about a 1.75% relative difference in conversion rate (2.45% at the regular 0.85% fee): if showing $173.69 instead of $165 costs you more than that in conversion, the cheaper price wins on total contribution. My rule of thumb is to leave the default pricing on unless you have measured that price sensitivity, because most stores do not have enough international traffic to measure it cleanly.</p>
+
+      <p>Two other details when you weigh the routes: Shopify duties and import taxes at checkout does not apply to domestic orders, orders between EU member states or abandoned checkouts, so you are not paying 0.5% on ordinary home sales; and the 0.5% fee is charged on every order with duties calculated, even if the amount calculated is zero. Shopify DDP shipping through Managed Markets has no such gap: the fee is the 3.5%, and it comes out of the buyer's price by default. Whatever you choose, write down which route each market uses before December turns into January.</p>
+
+      <h2 id="limits">Eligibility and what Managed Markets does not support</h2>
+      <p>Managed Markets is narrower than its product page suggests. Before you build a pricing plan around it, check that your business qualifies, because the requirements are specific and some of them cannot be worked around without changing your store setup.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Area</th><th>Requirement or limitation</th><th>What it means in practice</th></tr></thead>
+          <tbody>
+            <tr><td>Plan and checkout</td><td>Basic plan or higher, an online store, Shopify Payments</td><td>No Managed Markets on Starter; PayPal is not supported at checkout; Shop Pay, Apple Pay and Google Pay are</td></tr>
+            <tr><td>Store language and currency</td><td>Default language English, product titles and descriptions in English, store currency equal to your country's default currency</td><td>A USD store for a US business; a local-language catalog has to be translated first</td></tr>
+            <tr><td>US eligibility</td><td>Business based in the continental United States (excluding Puerto Rico and Guam), a non-PO box location and a fulfillment location in the continental US</td><td>Virtual-only setups without a physical location do not qualify</td></tr>
+            <tr><td>Canada eligibility</td><td>Based in Canada, non-PO box and fulfillment locations, all fulfillment locations in one province, Shopify Tax or Basic Tax instead of manual tax settings</td><td>Opened 15 July 2026; DHL Express and FedEx labels only; daily payouts in CAD</td></tr>
+            <tr><td>UK eligibility</td><td>Based in the UK, non-PO box and fulfillment locations, all locations within Great Britain or within Northern Ireland</td><td>Opened 15 July 2026; DHL Express and FedEx labels only; daily payouts in GBP</td></tr>
+            <tr><td>Products</td><td>Must meet prohibited and restricted item rules and Managed Markets shipping rules; accurate country of origin</td><td>Restricted products cannot be added to draft orders either</td></tr>
+            <tr><td>Subscriptions</td><td>Not supported</td><td>Subscriptions work only for domestic orders</td></tr>
+            <tr><td>B2B orders</td><td>Not supported</td><td>You must be your own merchant of record; Shopify B2B switches automatically to your merchant of record</td></tr>
+            <tr><td>Free orders</td><td>$0 orders are not supported</td><td>They default to your own merchant of record</td></tr>
+            <tr><td>Custom line items</td><td>Not supported</td><td>Create a draft order and change the merchant of record to yourself</td></tr>
+            <tr><td>Bundles</td><td>Shopify Bundles are compatible; manual bundles sold as one combined line item are not</td><td>Accurate customs forms cannot be generated for manual bundles</td></tr>
+            <tr><td>Other limitations</td><td>No multiple business entities, no Shopify Collabs, no checkout redirects, no Global-e standalone app at the same time, customer phone number required</td><td>Phone numbers are collected at checkout for Managed Markets orders</td></tr>
+            <tr><td>EU right of withdrawal</td><td>Compliant cancellation and return policies applied automatically; no product-level exemptions</td><td>You still answer requests, buy return labels and pay for returns</td></tr>
+            <tr><td>Order edits</td><td>Cannot edit after a label is bought, cannot cancel fulfillment, cannot change the shipping country, state or province on prepaid-duty orders</td><td>Refund and recreate the order to change items</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>The list explains most of the support tickets. A subscription box that sells fine at home will fail at the border because subscriptions are domestic only. A B2B wholesale order going to a managed market is routed to your own merchant of record, which means you own the tax and the customs paperwork for it. A flash sale with a $0 gift-with-purchase line needs its own merchant-of-record handling. None of these are bugs; they are the boundary of the service, and it is better to find them in a checklist than in a checkout error in December.</p>
+
+      <h2 id="diagnose">What to check in your admin this week: a diagnosis table</h2>
+      <p>Most of the money lost in Managed Markets comes from a handful of recurring mistakes. Here is what each symptom usually means and where to look.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Symptom</th><th>Likely cause</th><th>What to do</th></tr></thead>
+          <tbody>
+            <tr><td>International payout is about 9% below the buyer's payment</td><td>Duties-inclusive pricing is off, or you use fixed prices that are not adapted</td><td>Markets, open the market, Managed Markets settings, turn on Include duties and taxes in prices dynamically by region</td></tr>
+            <tr><td>Buyers see a price 15% above your domestic price and conversion fell</td><td>The fee, duty and FX gross-up at a high duty rate, or a fixed price set before the duty change</td><td>Compare contribution, not price; check fixed prices; consider the 1.75% conversion tolerance before turning the switch off</td></tr>
+            <tr><td>Duty paid on an order is missing after a return</td><td>Refund processed after fulfillment with a supported label</td><td>Duties are not refunded after fulfillment; refund before shipping; set an explicit international returns policy</td></tr>
+            <tr><td>Order page shows a banner saying duties and taxes cannot be guaranteed</td><td>Order fulfilled with an unsupported label or an unconnected fulfillment service</td><td>Use Shopify Managed Markets labels, or complete the Managed Markets integration for your fulfillment service</td></tr>
+            <tr><td>You were charged duties twice on one order</td><td>Managed Markets label bought and not voided, then shipped with another label</td><td>Void Managed Markets labels before shipping with another carrier; contact Shopify Support with the order number</td></tr>
+            <tr><td>You cannot edit an order or its address</td><td>A label has been purchased; the order stays locked even after voiding</td><td>Refund and recreate the order as a draft; edit the address only before a label is bought</td></tr>
+            <tr><td>First international orders show Awaiting order acceptance</td><td>The 7-day first-order hold</td><td>Choose Use Shopify Managed Markets, Handle them myself, or Don't sell internationally on the order page; after the deadline the orders cancel</td></tr>
+            <tr><td>Order stuck on hold for a few minutes or a day</td><td>Screening hold (about 5 minutes) or address review (up to one business day)</td><td>Wait; releasing the hold or editing the address yourself stops automatic corrections</td></tr>
+            <tr><td>Peak season surcharge appears on labels in December</td><td>DHL eCommerce or UPS service in the 2026 peak window (late September 2026 to early February 2027)</td><td>Switch to DHL Express Worldwide or FedEx International Connect Plus, or accept the surcharge if the cheaper service still wins</td></tr>
+            <tr><td>Customer says they were asked to pay duty on delivery</td><td>DDU destination, or an order fulfilled with an unsupported label so the carrier charged customs</td><td>Check the destination; if the carrier charged, refund the duties the customer paid at checkout so they do not pay twice</td></tr>
+            <tr><td>A refund cost more in your currency than expected</td><td>The refund was issued more than 30 days after the order, outside the exchange rate lock</td><td>Refund inside 30 days where possible; note the rate risk in your returns policy</td></tr>
+            <tr><td>Subscription, B2B or $0 order would not go through Managed Markets</td><td>These are outside the service</td><td>Handle with your own merchant of record, or as a draft order</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="checklist">The Managed Markets checklist</h2>
+      <ol>
+        <li><strong>Confirm your pricing switch per market.</strong> Markets, open each market, check that Include duties and taxes in prices dynamically by region is on unless you have measured a reason to turn it off.</li>
+        <li><strong>Audit fixed prices.</strong> Any product with a fixed price in a market is not adapted by adaptive pricing; recheck its margin after duty, fee and FX.</li>
+        <li><strong>Write down the fee as a share of the buyer's total.</strong> On a $150 base with 10% duty it is 5.00% of the total and 5.79% of your base; check that your pricing has room for it.</li>
+        <li><strong>Turn off manual exchange rates for managed markets.</strong> Duties-inclusive pricing requires local currencies at the guaranteed rate.</li>
+        <li><strong>Lock the label process.</strong> Only Shopify Managed Markets labels, or a compatible fulfillment service connected to Managed Markets. Void a Managed Markets label before shipping with anything else.</li>
+        <li><strong>Check the fulfillment service integration.</strong> Confirm your 3PL is on the compatible list, has your Managed Markets GUID, and has a completed integration before the peak window.</li>
+        <li><strong>Decide the returns policy wording for duties.</strong> State whether duties are refunded on international returns, and refund before fulfillment whenever a customer cancels.</li>
+        <li><strong>Budget the unrecovered duty.</strong> Use the return-rate grid: $150 base at 15% duty and a 5% return rate is $1,125 per 1,000 orders, before fees and postage.</li>
+        <li><strong>Choose services with the peak surcharge in mind.</strong> DHL Express Worldwide and FedEx Connect Plus are waived from late September 2026 to early February 2027; DHL eCommerce and UPS are not.</li>
+        <li><strong>Clear the first-order hold and any held orders.</strong> Check the deadline on Awaiting order acceptance orders; after seven days they cancel without notifying the customer.</li>
+        <li><strong>Check order edits before buying a label.</strong> Once a label exists, the order is locked even if voided.</li>
+        <li><strong>Run your international orders through a calculator before the next reprice.</strong> A Shopify fee calculator shows the fee lines and a Shopify profit calculator takes the label, duty loss and return rate into account; both run free in your browser on the home page.</li>
+      </ol>
+
+      <h2 id="faq">FAQ</h2>
+      <div class="faq">
+        <details>
+          <summary>How much does Shopify Managed Markets cost?</summary>
+          <p>3.5% of the order total on Basic, Grow and Advanced, and 3.25% on Shopify Plus, plus the currency conversion fee (1.5% for US stores), plus standard Shopify Payments processing. There is no monthly fee and no contract. By default the 3.5%, the 1.5% and the duties are built into the price your international buyer sees, so your payout stays at your domestic price minus processing.</p>
+        </details>
+        <details>
+          <summary>Is the 3.5% fee taken from my payout?</summary>
+          <p>By default, no: with duties-inclusive pricing on, the fee is added to the buyer's price and your payout stays at your base price minus processing. With the switch off, or with fixed prices that are not adapted, the fee comes out of your payout. On a $150 base with 10% duty, switching off cuts the payout from $143.85 to $135.00, $8.85 per order.</p>
+        </details>
+        <details>
+          <summary>Is the 1.5% conversion fee charged on top of the base price?</summary>
+          <p>It is charged on the buyer's total order value, which already includes duties and the fees themselves. On Shopify's $150 example the 1.5% is $2.61, which is 1.5% of the $173.69 the buyer pays, not of the $150 base. Shopify's gross-up factor for the fee is 1 / (1 - 1.5%) = 1.0152; for both fees together it is 1 / (1 - 5%) = 1.05263.</p>
+        </details>
+        <details>
+          <summary>Do I get duties back when a customer returns an order?</summary>
+          <p>Only if the order is canceled and refunded before fulfillment, in which case duties and customs are refunded on the following payout date. After fulfillment, with a supported Managed Markets label, duties, customs fees and VAT are not refunded. The only exception is an order shipped with an unsupported label, where import duties and taxes are returned to your payout so you can pay the carrier, while low-value goods sales tax stays deducted.</p>
+        </details>
+        <details>
+          <summary>Do I get the Managed Markets fee back on a refund or cancellation?</summary>
+          <p>No. The Managed Markets fee is not returned when you cancel or refund an order, even if you cancel an unfulfilled or unpaid order and the duties are reversed. Once the payment is captured, the currency conversion fee and the Shopify Payments processing fee are not returned either. On the official €150 example the fee stack is $14.44, or 9.08% of the payment, and it is lost on every refund.</p>
+        </details>
+        <details>
+          <summary>What does Managed Markets include that Shopify Markets does not?</summary>
+          <p>A merchant of record (Global-e) that registers and remits tax in destination countries, guaranteed duty and tax calculations, automatic HS code classification, discounted DDP shipping labels, weekly stabilized exchange rates with a 30-day lock on refunds, local payment methods, and Shopify Protect fraud chargeback cover for eligible US orders. The price is the 3.5% fee versus the 0.5% temporary (0.85% regular) self-serve duty calculation fee.</p>
+        </details>
+        <details>
+          <summary>Can I use my own shipping labels with Managed Markets?</summary>
+          <p>You can, but the duty and tax guarantee will not apply to that order. You become responsible for any duties and import taxes the carrier charges and Global-e cannot contact the carrier for you. Only Managed Markets labels, bought in your admin or through a connected compatible fulfillment service such as ShipStation, ShipBob, ShipHero, Flexport, Cymbio or Fulfil.io, keep the guarantee.</p>
+        </details>
+        <details>
+          <summary>What happens if I ship with an unsupported label?</summary>
+          <p>The guarantee is void, the duties and import taxes the customer paid at checkout are returned to your payout so you can pay the carrier, and low-value goods sales tax is still deducted. A banner appears on the order about four days later in some cases, but not if you marked the order fulfilled yourself. Global-e cannot help with carrier customs charges. If you also bought a Managed Markets label and did not void it, you can be charged duties twice.</p>
+        </details>
+        <details>
+          <summary>What changed on August 24, 2026?</summary>
+          <p>Managed Markets stopped supporting delivered duty unpaid shipping in every country and region where DDP is supported. Markets that used or inherited DDU moved automatically to DDP, so buyers now pay duties and taxes at checkout rather than to the carrier on delivery. To keep customers paying on delivery, you have to deactivate Managed Markets for that market and act as your own merchant of record. DDU shipping remains only in countries where DDP is not supported.</p>
+        </details>
+        <details>
+          <summary>Which carriers can I use, and is there a peak season surcharge?</summary>
+          <p>US stores can buy DHL Express, DHL eCommerce, UPS and FedEx labels; UK and Canadian stores can buy DHL Express and FedEx. For the 2026 peak season (late September 2026 to early February 2027), the surcharge is waived on DHL Express Worldwide and FedEx International Connect Plus, added to DHL eCommerce Parcel International Direct and Standard and to UPS Standard and UPS Worldwide Expedited, and waived on all Canadian and UK Managed Markets labels.</p>
+        </details>
+        <details>
+          <summary>How are exchanges handled with Managed Markets?</summary>
+          <p>An exchange counts as a new Managed Markets order that has to clear customs again, so either you or your customer pays duties and taxes a second time. On the official UK shirt with $57.68 of duty that is another $57.68. For high-duty categories, process an exchange as a return plus a new order and say so in your policy.</p>
+        </details>
+        <details>
+          <summary>Does Managed Markets support subscriptions, B2B or free orders?</summary>
+          <p>No. Subscriptions are domestic only, B2B orders require your own merchant of record, and $0 orders are not supported. Custom line items, multiple business entities, Shopify Collabs, checkout redirects, manual bundles and the standalone Global-e app are also outside the service. Shopify Bundles are compatible, and a customer phone number is required on every Managed Markets order.</p>
+        </details>
+        <details>
+          <summary>Which plans and countries can use Managed Markets?</summary>
+          <p>Basic, Grow, Advanced and Plus, with an online store and Shopify Payments. Stores must be based in the continental United States (excluding Puerto Rico and Guam), or in certain stores in Canada and the United Kingdom, which became eligible on 15 July 2026. The store default language and product copy must be in English, and the store currency must be the country's default currency.</p>
+        </details>
+        <details>
+          <summary>How long do orders stay on hold?</summary>
+          <p>The screening hold is usually removed within 5 minutes. Address review can take up to one business day. Your first international order is held in Awaiting order acceptance until you choose how to handle it, with a 7-day deadline shown on the order page; if the deadline passes, the order is canceled, the card authorization is released, the item is restocked and the customer is not notified.</p>
+        </details>
+        <details>
+          <summary>What is the 30-day exchange rate guarantee?</summary>
+          <p>Orders paid in a foreign currency get the exchange rate from the day of the order locked for 30 days, so a refund inside that window uses the same rate. Rates are typically updated every 7 days, and during extreme volatility when the market moves more than 5% from the stabilized rate, Shopify may update them sooner. After 30 days, a refund converts at the current rate.</p>
+        </details>
+        <details>
+          <summary>Is there tax on the Managed Markets fee?</summary>
+          <p>It depends on your legal business address. For a US address, no tax is added to the Managed Markets fee. A UK address adds VAT, and a Canadian address adds GST, HST, QST, PST or RST depending on the province. With duties-inclusive pricing on, any tax on the fee is built into product prices; with it off, the tax is charged to you and shown on your merchant fee invoice.</p>
+        </details>
+        <details>
+          <summary>Should I turn duties-inclusive pricing off?</summary>
+          <p>Only with a reason. With it on, your payout is your domestic price and the buyer carries the 3.5%, 1.5% and duty; with it off, the same order pays $8.85 less on a $150 base and the fee stack comes out of your payout. The exception is if the higher displayed price is measurably hurting conversion, which in the hoodie example has to exceed about a 1.75% relative conversion difference before the cheaper price wins.</p>
+        </details>
+      </div>
+
+      <div class="article-cta">
+        <div>
+          <h3>Price the next international order before it lands</h3>
+          <p>Before you change a market price or turn a switch, run the numbers. Our Shopify fee calculator and Shopify profit calculator, together with the Amazon FBA versus Shopify profit calculator, the Etsy fee calculator, the PayPal and Stripe reverse fee calculator, the TikTok Shop calculator and the 1099 tax estimator, run free in your browser on the home page. Nothing you type leaves your browser.</p>
+        </div>
+        <a class="btn btn-primary" href="/#calculators">Open the calculators</a>
+      </div>
+
+      <div class="article-foot">
+        <p><strong>Editorial note:</strong> rules and figures were read on 21 December 2026 from Shopify's own help pages, all open without a login: How Managed Markets works (overview), Managed Markets with Shopify Payments, Fulfilling and managing Managed Markets orders, International pricing for Managed Markets (adaptive pricing), Shipping services with Managed Markets, Requirements and considerations for using Managed Markets, Deactivating Managed Markets, and Collecting international duties and import taxes at checkout; from Shopify's international pricing page (shopify.com/international/pricing); and from Shopify Changelog entries dated 3 March 2026 (adaptive pricing), 15 July 2026 (Managed Markets available in Canada and the UK), 11 August 2026 (DDU support ends 24 August 2026) and 24 October 2026 (guaranteed flat-rate shipping). Every calculation on this page was recomputed in Python Decimal: the $150 adaptive pricing example (base $150, duty $15, 3.5% fee $6.08, 1.5% fee $2.61, total $173.69, £130.27 rounded to £130.00); the duty-rate grid and the base-price grid; the Plus 3.25% comparison ($173.23, $5.63, $2.60, $0.46 less); the official $180 UK shirt example ($57.68 duty, $8.11 and $3.74 fees, $249.53, $194.58, $9.04 processing, $185.54 net, and the refund losses of $20.89 and $78.57); the official €150 non-inclusive example ($158.97, $6.50, $5.56, $2.38, $5.30, $10.60, $128.63, $112.73 net of shipping, 88.65%); the pricing switch comparison ($143.85 versus $135.00, $8.85, $3,540 a month and $42,480 a year at 400 orders); the self-serve comparison at 0.5% and 0.85% ($142.43 and $141.86, $1.42 and $1.99 advantage, 1.75% and 2.45% conversion tolerance); the hoodie contribution table ($94.35, $81.15, $72.30); the return-rate duty grid and expected contribution table; the peak surcharge illustrations; and the annual fee comparisons at $100,000 and $250,000. Assumptions that are not Shopify figures and are labeled as such in the text: the hoodie's cost of goods ($42), packaging ($1.20), domestic label ($7.80), international label ($19.50), return label ($24.00) and 10% duty; the domestic return label of $8.50 used in the expected contribution table; the processing rate of 3.9% + $0.30 on international orders and 2.9% + $0.30 on domestic orders, which vary by plan, card type and issuing country; the $1.50, $2.50 and $4.00 peak surcharges per label, because DHL and UPS set their own amounts and dates; the 3% and 5% exchange rate move examples; the 20% duty assessment error on the guarantee example; and the examples of 25 US sales tax returns and of 50 assessed orders. Points the documents leave open or that conflict and are flagged in the text: Shopify's official UK example shows a $9.04 processing fee on $194.58, which implies about a 4.65% blended rate rather than the 3.9% + $0.30 described in the same page's earlier example ($7.89); and the help text says the conversion fee continues to be added to prices when duties-inclusive pricing is turned off, while the official €150 non-inclusive example shows both the 3.5% and the 1.5% deducted from the payout when prices are fixed. This is general information, not tax, legal or financial advice. Shopify changes fees, help pages and carrier arrangements periodically; confirm the current rates for your own store in the Shopify admin before you reprice.</p>
+        <p>Read next: <a href="/posts/shopify-currency-conversion-fee-2026">Shopify currency conversion fee 2026</a> &middot; <a href="/posts/shopify-payments-vs-third-party-fees">Shopify Payments versus third-party fees</a> &middot; <a href="/posts/shopify-plans-pricing-fees-2026">Shopify plans pricing and fees 2026</a> &middot; <a href="/posts/shopify-shipping-rates-discount">Shopify shipping rates and discounts</a> &middot; <a href="/posts/shopify-chargeback-fees-prevention">Shopify chargeback fees and prevention</a> &middot; <a href="/posts/shopify-payments-reserve-payout-holds-2026">Shopify Payments reserves and payout holds</a> &middot; <a href="/posts/de-minimis-2026-import-costs">De minimis 2026 import costs</a> &middot; <a href="/posts/etsy-international-shipping-vat-fees">Etsy international shipping and VAT fees</a> &middot; <a href="/posts/product-return-rate-hidden-margin-killer">Product return rate and hidden margin</a> &middot; <a href="/posts/dimensional-weight-shipping-cost-trap">Dimensional weight shipping cost trap</a></p>
+      </div>
+      <nav class="post-tags" aria-label="Related topics">
+        <span class="post-tags-label">Topics</span>
+        <a class="tag-chip" href="/posts/?q=Shopify+Managed+Markets+fees">Shopify Managed Markets fees</a>
+        <a class="tag-chip" href="/posts/?q=Shopify+Managed+Markets+2026">Shopify Managed Markets 2026</a>
+        <a class="tag-chip" href="/posts/?q=Shopify+Managed+Markets+fee">Shopify Managed Markets fee</a>
+        <a class="tag-chip" href="/posts/?q=Managed+Markets+refunds">Managed Markets refunds</a>
+        <a class="tag-chip" href="/posts/?q=Shopify+duties+and+import+taxes">Shopify duties and import taxes</a>
+        <a class="tag-chip" href="/posts/?q=Shopify+DDP+shipping">Shopify DDP shipping</a>
+        <a class="tag-chip" href="/posts/?q=Shopify+Managed+Markets+labels">Shopify Managed Markets labels</a>
+        <a class="tag-chip" href="/posts/?q=Shopify+international+fees">Shopify international fees</a>
+        <a class="tag-chip" href="/posts/?q=Shopify+fee+calculator">Shopify fee calculator</a>
+        <a class="tag-chip" href="/posts/?q=Shopify+profit+calculator">Shopify profit calculator</a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="FeeAndNet home">
+          <span class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="13" width="3.4" height="6" rx="1" fill="#fff" opacity=".85"/><rect x="10.3" y="9" width="3.4" height="10" rx="1" fill="#fff" opacity=".93"/><rect x="16.6" y="5" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+          </span>
+          <span class="brand-name">Fee<span>And</span>Net</span>
+        </a>
+        <p>Free profit calculators and plain-English fee guides for online sellers and freelancers.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Calculators</h4>
+        <a href="/#calc-etsy">Etsy fees</a>
+        <a href="/#calc-fba">FBA vs Shopify</a>
+        <a href="/#calc-reverse">PayPal &amp; Stripe</a>
+        <a href="/#calc-tiktok">TikTok Shop</a>
+        <a href="/#calc-tax">1099 tax</a>
+      </div>
+      <div class="footer-col">
+        <h4>Guides</h4>
+        <a href="/posts/paypal-vs-stripe-fees-freelancers">PayPal vs Stripe</a>
+        <a href="/posts/patreon-vs-substack-fees-2026">Patreon vs Substack</a>
+        <a href="/posts/etsy-digital-products-profit-margin">Digital product margins</a>
+        <a href="/posts/1099-quarterly-taxes-2026">1099 quarterly taxes</a>
+        <a href="/posts/">All guides</a>
+      </div>
+      <div class="footer-col">
+        <h4>Site</h4>
+        <a href="/about">About &amp; editorial policy</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy">Privacy policy</a>
+        <a href="/terms">Terms &amp; disclaimer</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 FeeAndNet. Calculators are free and run in your browser.</p>
+      <p>Not affiliated with Etsy, Amazon, Shopify, TikTok, PayPal, Stripe, Gumroad, Paddle or the IRS.</p>
+    </div>
+    <p class="footer-disclaimer">Figures are estimates provided for planning only and do not constitute financial, tax or legal advice. Platform fees and tax rules change; confirm current rates with the platform or a licensed professional before making business decisions.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/app.js" defer></script>
+<script defer src="/assets/analytics.js?v=20261213"></script>
+</body>
+</html>
