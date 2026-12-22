@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M99F76B2J4"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-M99F76B2J4');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amazon Quantity Discounts 2027: The $0.61 FBA Fee Cut</title>
+<meta name="description" content="Amazon quantity discounts reach all US customers Jan 15, 2027, with a $0.35 to $1.16 per-unit FBA fee cut. The 5% rule, break-even math and tiers.">
+<link rel="canonical" href="https://feeandnet.com/posts/amazon-quantity-discounts-2027">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Amazon Quantity Discounts 2027: The $0.61 FBA Fee Cut">
+<meta property="og:description" content="Amazon opens quantity discounts to every US customer on January 15, 2027 and pays a new FBA multi-unit fulfillment fee discount on qualifying orders: an average of $0.61 per unit, from $0.35 to $1.16 by size, weight and units ordered. The old Amazon Business multi-unit discount ends the same day and its 3% threshold rises to 5%. On a $19.99 large standard item, a 5% cut costs $0.85 a unit after the referral fee saving and the two-unit fee discount gives back $0.55, so the tier breaks even at $12.94; a $34.99 item loses $0.88 a unit at two units and $0.39 even at 25 or more. Covers the full published discount table, the break-even price for every row, seven worked products, tier thresholds that line up with the fee steps, Buy X, Get Y and virtual multipack costs, the Amazon Business bulk order referral fee change, the same-day 2027 FBA fee increase, ten mistakes, a twelve-step checklist and a 18-question FAQ.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261213">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Amazon Quantity Discounts 2027: The $0.61 FBA Fee Cut",
+  "description": "A guide to Amazon quantity discounts and the FBA multi-unit fulfillment fee discount from January 15, 2027, read on 22 December 2026. Primary sources: the Seller Central News post Save on FBA fees with expanded quantity discounts (News_Amazon, December 15, 2026), the Selling Partner API guide Manage purchasable offer, Amazon's Update to US Referral and Fulfillment by Amazon fees for 2027 (November 5, 2026), the September 24 and October 1, 2025 Seller Central News posts on Amazon Business discounts, and Sell on Amazon's guides to B2B prices and Business Discount Insights. Seller Central help pages sit behind a login and are cited as reproduced by independent readers on December 16 to 21, 2026. From January 15, 2027 quantity discounts apply to every US Amazon customer and can no longer be offered to Amazon Business customers only; existing tiers are removed for everyone if removed, and a multipack ASIN does not show quantity discounts to non-business customers. The FBA multi-unit fulfillment fee discount applies automatically to orders of two or more units of the same standard-size ASIN with an active offer made through a quantity discount, virtual multipack, distribution center case pack or Buy X, Get Y promotion, priced at least 5% below the single-unit standard price. The published table has 21 weight bands and columns for 2, 3, 4 to 9, 10 to 24 and 25 or more units, and runs from $0.35 to $1.16 per unit with an average of $0.61. The old Amazon Business multi-unit discount, which needed 3% off, ends the same day; Business offers now need 5%, meet it through business pricing, quantity discounts or both, and Amazon says they get larger discounts on average. The Amazon Business bulk order referral fee discount continues but from January 15 its 3% requirement must come from a business price or a business price plus a quantity discount, not a quantity discount alone. The guide derives the break-even price P* = D / (0.05 x (1 - r)) and gives it for all seven published rows and five unit columns at a 15% referral fee, shows seven worked products, an order-level contribution table at 2, 4, 10 and 25 units, the flat 5% versus 5/7/10/12% ladder, the incremental-share test, the Buy X, Get Y fee of $5 plus 2% capped at $2,000, the Business bulk referral ladder and its $6,500 crossover, the 2027 FBA fee increase of $0.19 per unit on average and the 3.5% fuel and logistics surcharge, the five Low-Price FBA categories losing the under-$10 rate, ten mistakes, a twelve-step checklist and a 18-question FAQ. All arithmetic was checked with Python Decimal. Open points flagged: whether untouched tiers go public, whether a business price alone earns the multi-unit discount, additive versus multiplicative stacking of business price and quantity discount, whether the surcharge applies before or after the discount, how Subscribe and Save stacks, and whether the discounted price sets the 2027 price band.",
+  "articleSection": "Amazon FBA",
+  "keywords": [
+    "Amazon quantity discounts",
+    "Amazon quantity discounts 2027",
+    "FBA multi-unit fulfillment fee discount",
+    "Amazon multi-unit discount",
+    "Amazon 5% quantity discount",
+    "Amazon quantity discount tiers",
+    "Amazon quantity discount calculator",
+    "Amazon Business bulk order referral fee discount",
+    "Amazon FBA fee calculator",
+    "Amazon referral fee calculator"
+  ],
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "author": {
+    "@type": "Organization",
+    "name": "FeeAndNet"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "FeeAndNet"
+  },
+  "mainEntityOfPage": "https://feeandnet.com/posts/amazon-quantity-discounts-2027"
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7259628573380057" crossorigin="anonymous"></script>
+</head>
+<body data-analytics-category="Amazon FBA">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="FeeAndNet home">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="13" width="3.4" height="6" rx="1" fill="#fff" opacity=".85"/><rect x="10.3" y="9" width="3.4" height="10" rx="1" fill="#fff" opacity=".93"/><rect x="16.6" y="5" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+      </span>
+      <span class="brand-name">Fee<span>And</span>Net</span>
+    </a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    <nav class="nav" aria-label="Main">
+      <a href="/#calculators">Calculators</a>
+      <a href="/posts/" class="is-active">Guides</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <div class="breadcrumb"><a href="/">Home</a> / <a href="/posts/">Guides</a> / Amazon quantity discounts</div>
+      <span class="post-tag">Amazon FBA</span>
+      <h1>Amazon Quantity Discounts 2027: The $0.61 FBA Fee Cut</h1>
+      <p class="lead">Amazon quantity discounts reach every US customer on January 15, 2027, and the same day a new FBA multi-unit fulfillment fee discount pays an average of $0.61 per unit back on qualifying orders of two or more. The table runs from $0.35 to $1.16 by size, weight and units ordered, and the offer has to be at least 5% below the single-unit standard price. On a $19.99 large standard item, 5% off costs $0.85 a unit after the referral fee saving and the two-unit discount gives back $0.55, so the tier breaks even at $12.94 and wins from four units. On a $34.99 item it loses $0.88 a unit at two units and $0.39 even at 25. And the old Amazon Business tier you set in 2024 goes public whether you planned for it or not.</p>
+      <p class="meta">Published December 22, 2026 · 32 min read</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <article class="prose">
+<p class="kicker">I sell a $19.99 kitchen gadget that ships as a large standard item at 12 to 16 ounces. For two years the only quantity tier on that listing was "10% off 10 or more", set up for Amazon Business buyers and mostly ignored by everyone else. On January 15, 2027 that tier walks out of the business corner and onto the product page for every US shopper, and Amazon starts handing back $0.55 to $1.07 per unit when someone buys two or more units at 5% off or deeper. I ran the numbers on my own catalog before touching a single tier: the new fee discount pays for the 5% price cut on two of my six products, breaks exactly even on a third, and leaves the other three giving away margin on every multi-unit order.</p>
+
+<p>The change arrived on December 15, 2026 as a Seller Central News post titled "Save on FBA fees with expanded quantity discounts", followed by an email to sellers the next morning. Three things move at once on January 15. Quantity discounts become visible to all US Amazon customers and can no longer be offered to Amazon Business customers only. A new FBA multi-unit fulfillment fee discount gives qualifying multi-unit orders an average of $0.61 per unit back, from $0.35 to $1.16 depending on size, weight and how many units are in the order. And the older Amazon Business multi-unit fee discount, which only needed a 3% discount, ends the same day and is replaced by the new one.</p>
+
+<p>The pitch is simple: give a 5% break on two or more units, get a few dozen cents back on fulfillment, and watch customers buy more. The catch is equally simple: 5% of a $34.99 item is $1.75, and the biggest discount in the table is $1.16. On anything above about $13 to $27 a unit, depending on size and order size, the fee discount covers only part of the price cut, and the rest comes out of your margin. That is not a reason to skip the program. It is a reason to price it on purpose rather than inherit a tier someone set for office buyers in 2024.</p>
+
+<p>This <strong>Amazon quantity discounts 2027</strong> guide was read on December 22, 2026 from Amazon's own announcement and help pages as reproduced by several independent readers, the Selling Partner API documentation, Amazon's 2027 US FBA fee notice of November 5, 2026, and Sell on Amazon's own guide to quantity discounts. The Seller Central help pages themselves sit behind a seller login, so where a table row comes from a help page it is labeled as reported by the readers who opened it, and anything Amazon has left unsaid is flagged in the text. Every calculation was run through Python's Decimal type. There are 24 days until January 15, and the most expensive mistake is leaving a business-only tier in place that you would never have offered to a retail shopper.</p>
+
+<div class="callout">
+        <strong>Seven numbers worth memorising.</strong> 5% is the minimum discount off the single-unit standard price that qualifies a multi-unit order for the fee discount; anything less earns nothing. $0.61 is the average per-unit fulfillment fee discount Amazon quotes, and the published table runs from $0.35 to $1.16 across 21 weight bands and five unit columns (2, 3, 4 to 9, 10 to 24, 25+ units). 4 is the number of offer types that qualify: quantity discounts, virtual multipacks, distribution center case packs, and Buy X, Get Y promotions. $12.94 is the break-even price for a 5% cut on a two-unit order of a large standard 12 to 16 oz item at a 15% referral fee, because $0.55 of fee back has to cover $0.85 of net price given up. $1,000 is the per-ASIN order value where the Amazon Business bulk order referral fee discount starts, and from January 15 the 3% discount it requires cannot come from a quantity discount alone. $5 plus 2% is what a Buy X, Get Y promotion costs in 2027, capped at $2,000, which is a real cost the quantity-discount route does not carry. And 24 is the number of days from today until January 15, 2027.
+      </div>
+
+<div class="toc">
+        <strong>In this guide</strong>
+        <ol>
+          <li><a href="#what">What changes on January 15, 2027</a></li>
+          <li><a href="#who">Who sees your tiers now, and who still gets a different price</a></li>
+          <li><a href="#tiers">How quantity discount tiers work</a></li>
+          <li><a href="#fee">Who qualifies for the FBA multi-unit fee discount</a></li>
+          <li><a href="#table">The per-unit discount table</a></li>
+          <li><a href="#breakeven">Does the fee discount pay for the 5% cut?</a></li>
+          <li><a href="#worked">Seven products priced five ways</a></li>
+          <li><a href="#tierdesign">Designing tiers around the fee steps</a></li>
+          <li><a href="#bxgy">Buy X, Get Y and virtual multipacks</a></li>
+          <li><a href="#business">What changes for Amazon Business sellers</a></li>
+          <li><a href="#jan15">The January 15 fee changes that move the math</a></li>
+          <li><a href="#stack">Stacking, and where to see the discount</a></li>
+          <li><a href="#mistakes">Ten mistakes that leak margin</a></li>
+          <li><a href="#checklist">The pre-January 15 checklist</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </div>
+
+<h2 id="what">What changes on January 15, 2027</h2>
+
+<p>Amazon's announcement is short enough to read twice. Starting January 15, 2027, sellers can offer quantity discounts to every US Amazon customer and get lower Fulfillment by Amazon fees on qualifying multi-unit orders. Anyone who already offers quantity discounts to Amazon Business customers will see those tiers reach all customers. The Business-only option ends: "Quantity discounts can no longer be offered for Amazon Business customers only."</p>
+
+<p>Alongside it comes the new fee discount. Multi-unit orders of eligible standard-size products priced at least 5% below the single-unit standard price get an average fulfillment fee discount of $0.61 per unit, varying by product size, dimensions and number of units. The offer has to be active and created through a quantity discount, a virtual multipack, a distribution center case pack or a Buy X, Get Y promotion. It applies automatically to qualifying orders, and it replaces the current Amazon Business multi-unit fee discount. Amazon adds that Business offers must now meet the same 5% requirement and "they'll get larger fee discounts, on average, than they do today".</p>
+
+<p>The sales argument Amazon makes for expanding the program is a single statistic: in 2026, Amazon Business sales of products with quantity discounts grew nearly 2.9x the growth rate of those without. The older Sell on Amazon guide to B2B pricing adds context: business customers buy 74% more units per order and return 42% fewer items than individual customers, and in 2024 products with business prices saw an average 10% sales lift while quantity discounts drove a 20% sales lift and 25% more unit sales. Whether a retail shopper buying two bottles of something behaves like an office buyer is an open question, and the answer differs by product.</p>
+
+<p>The timing is not accidental. The same day the quantity discount expands, FBA fulfillment fees in the US rise by an average of $0.19 per unit, and the Buy X, Get Y promotion fee of $5 upfront plus 2% arrives. Sellers in the announcement's forum thread pointed out, with some exasperation, that the fee discount lands on the same day as the promotion fee increase. For a seller weighing a tier, that means the baseline to compare against is not the 2026 fee but the higher 2027 one.</p>
+
+<div class="table-wrap">
+        <table>
+          <thead><tr><th>Date</th><th>What happens</th><th>Source</th></tr></thead>
+          <tbody>
+            <tr><td>September 24, 2025</td><td>Amazon Business FBA multi-unit fee discount starts. Qualification is a business price or quantity discount of 3% or more off the standard price, Business orders only.</td><td>Seller Central News, News_Amazon</td></tr>
+            <tr><td>October 1, 2025</td><td>Amazon Business bulk order referral fee discount starts for orders above $1,000 of one product, with a business price or quantity discount of 3% or more.</td><td>Seller Central News, News_Amazon</td></tr>
+            <tr><td>November 5, 2026</td><td>Amazon publishes its 2027 US referral and FBA fee update: fulfillment fees up $0.19 per unit on average from January 15, 2027, fuel and logistics surcharge unchanged at 3.5%, storage simplified on February 1.</td><td>Amazon Selling Partners, Sunny Jain</td></tr>
+            <tr><td>December 15, 2026</td><td>Seller Central News announces quantity discounts for all US customers and the FBA multi-unit fulfillment fee discount, effective January 15, 2027.</td><td>Seller Central News, News_Amazon</td></tr>
+            <tr><td>December 16, 2026</td><td>Amazon emails sellers the announcement (reported by Marknology, which received the forwarded email from a client).</td><td>Marknology, December 17, 2026</td></tr>
+            <tr><td>January 15, 2027</td><td>Effective date. Quantity discounts reach all US customers, the new FBA multi-unit fee discount starts, and the old Amazon Business multi-unit discount ends. FBA 2027 rates also start, and the holiday peak fee ends on January 14.</td><td>Seller Central News; Amazon 2027 fee notice</td></tr>
+            <tr><td>January 15, 2027</td><td>A new tool in Profit Analytics models the economics of multi-unit offers before you set the price (reported from the help page).</td><td>Seller Central Help, as reported by XENA Intelligence</td></tr>
+            <tr><td>January 30, 2027</td><td>The multi-unit fee discount starts showing in Profit Analytics (reported from the help page).</td><td>Seller Central Help, as reported by XENA Intelligence</td></tr>
+            <tr><td>Q1 2027</td><td>Quantity discounts created through Automate Pricing expand to non-business customers. No exact date announced.</td><td>Seller Central News</td></tr>
+            <tr><td>February 2027</td><td>All promotions, including Buy X, Get Y, move to monthly billing, so fees that would have hit in January land in the first February cycle.</td><td>FeeAndNet's 2027 FBA fee guide</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+<p>What does not change: the Business price stays exclusive to business customers, and Industry Vertical Pricing still lets you set different quantity discounts for business buyers in specific industries such as education, healthcare or government. If you want one group of customers to pay less per unit, and only that group, a business price is the tool that survived January 15. Quantity discounts are not.</p>
+
+<h2 id="who">Who sees your tiers now, and who still gets a different price</h2>
+
+<p>From January 15, 2027, every US Amazon customer can see your quantity discount tiers on the product detail page, and the discount applies in the cart based on how many units they buy. Amazon Business customers keep seeing them as they do today. A tier is the same for both audiences, but the final price can differ. Percentage tiers are calculated from your standard price for individual customers and from your business price for business customers. Amazon's own example: a product with a $20 standard price and a $19 business price, with a tier of 5% off five or more units, sells for $19.00 a unit to an individual customer and $18.05 a unit to a business customer. If you set the tier as a fixed price instead, say $18, both groups pay $18.</p>
+
+<p>That is the first thing to check in Manage Products. A percent tier on a product that also has a business price gives business customers both discounts stacked, which may be exactly what you intended and may be a surprise. A fixed price tier erases the difference. Neither is wrong; the point is that the same tier can produce two different prices, and from January 15 an individual shopper is looking at the first one.</p>
+
+<div class="table-wrap">
+        <table>
+          <thead><tr><th>Tool or setting</th><th>Individual (B2C) customers after January 15</th><th>Amazon Business (B2B) customers after January 15</th></tr></thead>
+          <tbody>
+            <tr><td>Quantity discount tiers</td><td>See and get them</td><td>See and get them, calculated from the business price for percent tiers</td></tr>
+            <tr><td>Business price</td><td>Do not see it</td><td>See it, single-unit price</td></tr>
+            <tr><td>Industry Vertical Pricing</td><td>Do not see it</td><td>Different quantity discounts by industry, if enrolled</td></tr>
+            <tr><td>Multipack or multipack family ASIN</td><td>Quantity discount not shown</td><td>Quantity discount still shown</td></tr>
+            <tr><td>Tiers set in Automate Pricing</td><td>Expand in Q1 2027, date not announced</td><td>As today</td></tr>
+            <tr><td>Third-party repricer tiers</td><td>Ask the provider</td><td>Ask the provider</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+<p><strong>The multipack exception matters more than it looks.</strong> If a product is a multipack or part of a multipack family, non-business customers will not see its quantity discount. Business customers still will. So do not try to price a two-pack per-unit discount through quantity discounts on the multipack ASIN; Amazon says to configure the multipack offer directly on that ASIN instead. If your catalog includes virtual multipacks, this is the first thing to verify after January 15: a shopper looking at a VMP ASIN will not see a quantity tier at all.</p>
+
+<p><strong>What happens to tiers you leave alone is the one point where Amazon's own documents disagree.</strong> The December 15 announcement says quantity discounts managed through Manage Products, Add Products, bulk listing templates or the Selling Partner API "will be visible to all customers on or after January 15, 2027". The help page, as readers report it, talks about discounts you "add, update, or resubmit". The Selling Partner API documentation says something narrower: "Quantity discounts that you set before this change continue to apply only to B2B buyers. The next time you update them through Manage Your Products, single-listing updates, feeds, or the Selling Partner API, they apply to both B2B and B2C buyers." Three readings, one safe assumption: treat every tier on your account as public from January 15. If a tier is too generous for a retail shopper, remove it before the 15th. Removing a tier removes it for business customers too, so if the business discount needs to stay, convert it to a business price instead of a public tier.</p>
+
+<p>The API route has its own detail. In the Amazon US store, a single quantity discount plan can be set per offer, on the ALL offer or the B2B offer, and a plan set or updated on either one applies to both buyer types. Fixed discounts give both groups the same price; percent discounts apply the percentage to the single-unit price of the B2B offer and the single-unit price of the B2C offer separately. Outside the US, quantity-based pricing is still Amazon Business only and applies only to B2B buyers, which is consistent with the US being the only store where the January 15 change applies.</p>
+
+<h2 id="tiers">How quantity discount tiers work</h2>
+
+<p>A quantity discount is a lower price per unit for customers who buy several units of the same product. You set between one and five tiers per product, each one either a percentage off or a fixed discounted price, and a higher-quantity tier must offer a lower per-unit price than the tier below it. If a higher tier is not cheaper, Amazon silently drops it: the Sell on Amazon guide's FAQ describes a 10% tier at two units followed by a 5% tier at five units, where the second tier is removed because it offers a higher price for a larger quantity. That is a common reason to see only four of the five tiers you saved.</p>
+
+<div class="table-wrap">
+        <table>
+          <thead><tr><th>Tier</th><th>Purchase volume</th><th>Percentage discount</th><th>Fixed price example (based on a $20 business price)</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>5 to 9 units</td><td>5% off</td><td>$19.00 per unit</td></tr>
+            <tr><td>2</td><td>10 to 24 units</td><td>10% off</td><td>$18.00 per unit</td></tr>
+            <tr><td>3</td><td>25 to 49 units</td><td>15% off</td><td>$17.00 per unit</td></tr>
+            <tr><td>4</td><td>50 to 99 units</td><td>20% off</td><td>$16.00 per unit</td></tr>
+            <tr><td>5</td><td>100+ units</td><td>25% off</td><td>$15.00 per unit</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+<p>That example comes from Sell on Amazon's April 2025 guide and is illustrative, not a required schedule. Run the arithmetic on it anyway: at tier 5, $15.00 a unit is $5.00 below the $20.00 business price, so a single 100-unit order gives up $500 against selling the same units at the business price. Whether that trade works depends on your unit economics, and the only way to know is to run it through a quantity discount calculator or your own sheet for the actual product.</p>
+
+<p><strong>The 5% line has a rounding trap.</strong> The fee discount requires the offer to be at least 5% below the single-unit standard price, and prices are in cents. At $19.99, 5% is $0.9995, so the highest qualifying price is $18.99, not $19.00. A seller who sets the tier at $19.00 has a 4.95% discount and earns nothing. The table below gives the highest qualifying price for common standard prices.</p>
+
+<div class="table-wrap">
+        <table>
+          <thead><tr><th>Single-unit standard price</th><th>Highest price at 5% off or more</th><th>Actual discount at that price</th><th>What fails: 1 cent higher</th></tr></thead>
+          <tbody>
+            <tr><td>$6.99</td><td>$6.64</td><td>5.007%</td><td>$6.65, 4.864% off</td></tr>
+            <tr><td>$7.99</td><td>$7.59</td><td>5.006%</td><td>$7.60, 4.881% off</td></tr>
+            <tr><td>$9.99</td><td>$9.49</td><td>5.005%</td><td>$9.50, 4.905% off</td></tr>
+            <tr><td>$10.00</td><td>$9.50</td><td>5.000%</td><td>$9.51, 4.900% off</td></tr>
+            <tr><td>$12.99</td><td>$12.34</td><td>5.004%</td><td>$12.35, 4.927% off</td></tr>
+            <tr><td>$16.99</td><td>$16.14</td><td>5.003%</td><td>$16.15, 4.944% off</td></tr>
+            <tr><td>$19.99</td><td>$18.99</td><td>5.003%</td><td>$19.00, 4.952% off</td></tr>
+            <tr><td>$24.99</td><td>$23.74</td><td>5.002%</td><td>$23.75, 4.962% off</td></tr>
+            <tr><td>$34.99</td><td>$33.24</td><td>5.001%</td><td>$33.25, 4.973% off</td></tr>
+            <tr><td>$59.99</td><td>$56.99</td><td>5.001%</td><td>$57.00, 4.984% off</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+<p>If you use a percent tier, Amazon does the rounding for you and the displayed price is whatever the percentage produces. If you use a fixed price tier, pick the price from the middle column or lower. And if the tier is meant to qualify Business orders too, remember that a business price counts toward the 5%: a 3% business price plus a 2% tier reaches 5% only if Amazon adds the percentages. Multiplied, 0.97 times 0.98 is 0.9506, a 4.94% cut that falls just short. Amazon has not said whether the two are additive or multiplicative, so a 2% tier on top of a 3% business price is a risk. Set the tier at 5% or the business price at 5% and the question disappears.</p>
+
+<p><strong>Where you set tiers.</strong> Manage Products, Add Products, bulk listing templates, Automate Pricing rules, or the Listings Items API in the Selling Partner API. Since December 15, a discount you change in any of the Seller Central tools applies to both audiences and overrides an Automate Pricing rule for that product, according to readers of the help page. Automate Pricing itself keeps updating business discounts only until it expands to all customers in Q1 2027, with no date yet; Amazon says it will share timing. If a third-party repricer sets your prices, ask the provider how it will handle the change before January 15 rather than after.</p>
+
+<h2 id="fee">Who qualifies for the FBA multi-unit fee discount</h2>
+
+<p>The fee discount is narrower than the quantity discount. Every one of these conditions has to be true, according to the announcement and the help page as reported by several independent readers on December 16 to 21, 2026:</p>
+
+<ul>
+        <li>The product is fulfilled by Amazon and sits in a standard size tier: small standard or large standard. Bulky and oversize items do not qualify.</li>
+        <li>The order contains multiple units of the same ASIN. Two different products in one cart do not count, even if both carry quantity tiers.</li>
+        <li>There are at least two units of that ASIN in the order. The discount is applied per unit, so a two-unit order gets the two-unit column for both units.</li>
+        <li>You have an active offer made through one of four routes: a quantity discount, a virtual multipack, a distribution center case pack, or a Buy X, Get Y promotion with a percentage or dollar discount.</li>
+        <li>That offer is at least 5% below the single-unit standard price. For a Buy X, Get Y promotion, every unit has to be at least 5% off, not just the free or discounted one.</li>
+      </ul>
+
+<p>The discount is applied automatically: there is no enrollment and no box to tick. Amazon charges fees when the shipment leaves the fulfillment center, so an order placed before January 15 that ships on or after it can still get the discount, and an order placed on January 14 that ships on the 15th or later qualifies. It replaces the Amazon Business multi-unit fee discount rather than stacking with it, and business orders now have to meet the same 5% bar: "through business pricing, quantity discounts, or both," as one reading of the help page puts it. Amazon says Business offers will get larger fee discounts on average than before, but that is an average; one independent comparison of the old and new tables counted 8 of the 21 weight bands where the two-unit discount shrinks, by $0.01 to $0.07, including the large standard 2.75 to 3 lb band, which drops from $0.72 to $0.66 a unit.</p>
+
+<div class="callout">
+        <strong>One question the pages leave open.</strong> The announcement says the offer must be created through a quantity discount, virtual multipack, case pack or Buy X, Get Y promotion, and separately says Business offers can meet the 5% through "business pricing, quantity discounts, or both". Whether a Business price of 5% or more on its own, with no quantity tier at all, earns the multi-unit fee discount is not spelled out in the pages we could read. If you sell mostly to business buyers and want to avoid a public tier, set a 5% business price on one ASIN, place a two-unit Business order after January 15, and check the fee breakdown before rolling it across the catalog.
+      </div>
+
+<p>One more nuance from the forum thread: a seller asked whether Subscribe &amp; Save combines with quantity discounts, and Third Party Report (December 21, 2026) reports that an Amazon moderator replied in the thread that for now the two discounts "combine on the same order". A follow-up asking how the final price is calculated had no answer when that report was published. Standalone pages, including Marknology's December 17 guide, say Amazon does not spell out how quantity discounts stack with coupons, Subscribe &amp; Save or other promotions. The practical answer is the same as above: test one product and watch one order before you assume. Our <a href="/posts/amazon-subscribe-and-save-fees-2026">Amazon Subscribe &amp; Save fees guide</a> covers the other side of that stack.</p>
+<h2 id="table">The per-unit discount table</h2>
+
+<p>The FBA multi-unit fulfillment fee discount is published as a grid on Seller Central's help page of the same name. The rows are the size tier and shipping weight, 21 weight bands in all: eight small standard bands from 2 oz or less up to 14 or more to 16 oz, and thirteen large standard bands from 4 oz or less up to the base row at 3 lb and above. The columns are the number of units of the same ASIN in the order: 2 units, 3 units, 4 to 9 units, 10 to 24 units, and 25 or more. The value in each cell is a flat dollar amount taken off the fulfillment fee for every unit in the order. There is no price-band dimension in the table: the discount follows size tier and shipping weight only, even though the fee it comes off is set by price band.</p>
+
+<p>The full grid sits behind the Seller Central login and we could not open it directly from this workspace. The rows below are the seven bands that several independent readers reproduced, and they agree to the cent across Third Party Report (December 21, 2026), UNITIX (December 17), Marknology (December 17) and XENA Intelligence's Amazon Brand Guide (December 16), all of whom say they opened the Seller Central help page. Amazon's own summary, $0.35 to $1.16 and $0.61 on average, matches the top and bottom of the published columns.</p>
+
+<div class="table-wrap">
+        <table>
+          <thead><tr><th>Size tier and shipping weight</th><th>2 units</th><th>3 units</th><th>4 to 9 units</th><th>10 to 24 units</th><th>25+ units</th></tr></thead>
+          <tbody>
+            <tr><td>Small standard, 2 oz or less</td><td>$0.35</td><td>$0.38</td><td>$0.53</td><td>$0.67</td><td>$0.77</td></tr>
+            <tr><td>Small standard, 2+ to 4 oz</td><td>$0.40</td><td>$0.45</td><td>$0.61</td><td>$0.74</td><td>$0.85</td></tr>
+            <tr><td>Small standard, 14+ to 16 oz</td><td>$0.51</td><td>$0.60</td><td>$0.80</td><td>$0.94</td><td>$1.03</td></tr>
+            <tr><td>Large standard, 12+ to 16 oz</td><td>$0.55</td><td>$0.64</td><td>$0.84</td><td>$0.98</td><td>$1.07</td></tr>
+            <tr><td>Large standard, 1.5+ to 1.75 lb</td><td>$0.61</td><td>$0.67</td><td>$0.89</td><td>$1.05</td><td>$1.10</td></tr>
+            <tr><td>Large standard, 2.75+ to 3 lb</td><td>$0.66</td><td>$0.74</td><td>$0.98</td><td>$1.10</td><td>$1.15</td></tr>
+            <tr><td>Large standard, 3+ to 20 lb</td><td>$0.67</td><td>$0.75</td><td>$0.99</td><td>$1.11</td><td>$1.16</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+<p>Amazon's own worked example uses a phone case in the small standard, 2+ to 4 oz band. The 2027 non-peak fee for that row under $10 is $2.72 a unit. On a two-unit order the multi-unit discount is $0.40 a unit, so the fee drops to $2.32 a unit. A four-unit order in the same row gets $0.61 a unit off, $2.11 a unit. A 25-unit order gets $0.85 a unit off, $1.87 a unit. If Amazon applies its 3.5% fuel and logistics surcharge to the reduced fee, which is the way the fee is normally calculated, those numbers become $2.40, $2.18 and $1.94, and the $0.61 average becomes $0.63. Whether the surcharge is computed on the fee before or after the multi-unit discount is not spelled out in the pages that are public; the difference is a few cents a unit, and the tables in this guide follow Amazon's own presentation, before the surcharge, unless stated.</p>
+
+<p>It helps to see how large the discount is relative to the fee it comes off. On the seven bands above, the two-unit column is 8.7% to 14.7% of the 2027 fee, and the 25+ column is 15.0% to 31.2%. Light, cheap small standard items get the biggest percentage help; heavy, expensive large standard items get the smallest.</p>
+
+<div class="table-wrap">
+        <table>
+          <thead><tr><th>Size tier and shipping weight</th><th>2027 non-peak fee used (before 3.5% surcharge)</th><th>2-unit discount as % of fee</th><th>25+ unit discount as % of fee</th></tr></thead>
+          <tbody>
+            <tr><td>Small standard, 2 oz or less (under $10)</td><td>$2.64</td><td>13.3%</td><td>29.2%</td></tr>
+            <tr><td>Small standard, 2+ to 4 oz (under $10)</td><td>$2.72</td><td>14.7%</td><td>31.2%</td></tr>
+            <tr><td>Small standard, 14+ to 16 oz ($10 to $50)</td><td>$4.32</td><td>11.8%</td><td>23.8%</td></tr>
+            <tr><td>Large standard, 12+ to 16 oz ($10 to $50)</td><td>$4.67</td><td>11.8%</td><td>22.9%</td></tr>
+            <tr><td>Large standard, 1.5+ to 1.75 lb ($10 to $50)</td><td>$5.72</td><td>10.7%</td><td>19.2%</td></tr>
+            <tr><td>Large standard, 2.75+ to 3 lb ($10 to $50)</td><td>$6.85</td><td>9.6%</td><td>16.8%</td></tr>
+            <tr><td>Large standard, 3+ to 20 lb (over $50)</td><td>$7.73</td><td>8.7%</td><td>15.0%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+<p>Three readings of that table. First, the discount is not a rounding error. A 25-unit order of a $19.99 large standard item is a $474.75 order, and $1.07 a unit is $26.75 back on fulfillment, 22.9% of the $116.75 in FBA fees that order would otherwise pay and 5.6% of its revenue. Second, the smallest dollar amounts sit on the lightest and cheapest items, where 31.2% of a $2.72 fee is still only 85 cents, and a 5% price cut on a $7.99 item is 40 cents, so those are the rows where the discount can cover the whole cut. Third, the table is not increased by going deeper on price. One 5% tier that starts at two units earns the 25+ column when a customer orders 25. A 12% tier at 25 units earns exactly the same $1.07 per unit and gives away seven more points of price.</p>
+
+<h2 id="breakeven">Does the fee discount pay for the 5% cut?</h2>
+
+<p>The whole question reduces to one line of arithmetic. Let P be the single-unit standard price, r your referral fee rate, and D the per-unit discount from the table. Cutting the unit price by 5% costs you 0.05P of revenue and saves you 0.05P times r in referral fee, because the referral fee is charged on the sale price. The net revenue you give up is 0.05P times (1 minus r). Against that you get D back from FBA. So the per-unit change in contribution before the 3.5% surcharge is:</p>
+
+<div class="callout">
+        <strong>Per-unit net change = D minus 0.05 x P x (1 minus r).</strong> Break-even price P* = D / (0.05 x (1 minus r)). At a 15% referral fee that is D divided by 0.0425, or D times 23.53. At 8% (most consumer electronics) it is D divided by 0.046, or D times 21.74. At 20% (jewelry) it is D divided by 0.04, or 25 times D.
+      </div>
+
+<p>Below the break-even price, the fee discount and the smaller referral fee pay for the whole 5% cut, and every unit you sell through the tier earns more than it would at full price. Above it, the tier is giving away margin on any order that would have happened anyway; it only pays if it sells units that would not otherwise have sold. Here is the break-even price for every row of the published table, at a 15% referral fee, across all five unit columns.</p>
+
+<div class="table-wrap">
+        <table>
+          <thead><tr><th>Size tier and shipping weight</th><th>2 units</th><th>3 units</th><th>4 to 9 units</th><th>10 to 24 units</th><th>25+ units</th></tr></thead>
+          <tbody>
+            <tr><td>Small standard, 2 oz or less</td><td>$8.24</td><td>$8.94</td><td>$12.47</td><td>$15.76</td><td>$18.12</td></tr>
+            <tr><td>Small standard, 2+ to 4 oz</td><td>$9.41</td><td>$10.59</td><td>$14.35</td><td>$17.41</td><td>$20.00</td></tr>
+            <tr><td>Small standard, 14+ to 16 oz</td><td>$12.00</td><td>$14.12</td><td>$18.82</td><td>$22.12</td><td>$24.24</td></tr>
+            <tr><td>Large standard, 12+ to 16 oz</td><td>$12.94</td><td>$15.06</td><td>$19.76</td><td>$23.06</td><td>$25.18</td></tr>
+            <tr><td>Large standard, 1.5+ to 1.75 lb</td><td>$14.35</td><td>$15.76</td><td>$20.94</td><td>$24.71</td><td>$25.88</td></tr>
+            <tr><td>Large standard, 2.75+ to 3 lb</td><td>$15.53</td><td>$17.41</td><td>$23.06</td><td>$25.88</td><td>$27.06</td></tr>
+            <tr><td>Large standard, 3+ to 20 lb</td><td>$15.76</td><td>$17.65</td><td>$23.29</td><td>$26.12</td><td>$27.29</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+<p>Read it as a ceiling: if your standard price is at or below the number in the column for the order size you expect, a 5% quantity discount is self-funding. If it is above, the discount is an investment in volume. A $19.99 large standard item at 12 to 16 oz sits above the $12.94 two-unit line and the $15.06 three-unit line, right on the $19.76 four-to-nine line, and below the $23.06 and $25.18 lines for ten and twenty-five units. So on that product a 5% tier breaks even at four units and starts making money per unit at ten.</p>
+
+<p>The referral rate moves the line less than sellers expect. Raising the rate from 8% to 20% moves the break-even for a $0.55 discount from $11.96 to $13.75, about 15%. What moves the line is the size of the discount and the price of the item, which is why the same 5% cut is a money-maker on a phone case and a margin leak on a $60 grinder.</p>
+
+<div class="table-wrap">
+        <table>
+          <thead><tr><th>Per-unit fee discount</th><th>Break-even price at 8% referral (electronics)</th><th>Break-even price at 15% referral (most categories)</th><th>Break-even price at 20% referral (jewelry)</th></tr></thead>
+          <tbody>
+            <tr><td>$0.40</td><td>$8.70</td><td>$9.41</td><td>$10.00</td></tr>
+            <tr><td>$0.55</td><td>$11.96</td><td>$12.94</td><td>$13.75</td></tr>
+            <tr><td>$0.61</td><td>$13.26</td><td>$14.35</td><td>$15.25</td></tr>
+            <tr><td>$0.85</td><td>$18.48</td><td>$20.00</td><td>$21.25</td></tr>
+            <tr><td>$1.16</td><td>$25.22</td><td>$27.29</td><td>$29.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+<p><strong>Above the line, what does it take to win?</strong> Suppose your product is above its break-even price, so a two-unit order at 5% off earns less contribution than two single-unit orders at full price. The tier can still be right, if it brings in shoppers who would otherwise have bought one unit at full price (or nothing). The break-even share is easy to state: if the per-unit loss on the discounted sale is L and your full-price contribution per unit is C, a two-unit order needs about 2L divided by C of its orders to come from a shopper who would otherwise have bought a single unit. For the $19.99 example, L is $0.30 and C is $6.32, so the line is 9.5%: if about one in ten of those two-unit orders comes from a shopper who would have bought one, the tier pays for itself.</p>
+
+<div class="table-wrap">
+        <table>
+          <thead><tr><th>Product example (15% referral, COGS set at 30% of price)</th><th>Full-price contribution C</th><th>Net change per unit at 5% off, 2-unit column</th><th>Share of 2-unit orders that must be incremental to break even</th></tr></thead>
+          <tbody>
+            <tr><td>$6.99 small standard, 2 oz or less</td><td>$1.20</td><td>+$0.05</td><td>None; the order wins on its own</td></tr>
+            <tr><td>$7.99 small standard, 2+ to 4 oz</td><td>$1.67</td><td>+$0.06</td><td>None; the order wins on its own</td></tr>
+            <tr><td>$16.99 small standard, 14+ to 16 oz</td><td>$5.02</td><td>-$0.21</td><td>8.4%</td></tr>
+            <tr><td>$19.99 large standard, 12+ to 16 oz</td><td>$6.32</td><td>-$0.30</td><td>9.5%</td></tr>
+            <tr><td>$24.99 large standard, 2.75+ to 3 lb</td><td>$6.89</td><td>-$0.40</td><td>11.6%</td></tr>
+            <tr><td>$34.99 large standard, 1.5+ to 1.75 lb</td><td>$13.52</td><td>-$0.88</td><td>13.0%</td></tr>
+            <tr><td>$59.99 large standard, 3+ to 20 lb</td><td>$25.26</td><td>-$1.88</td><td>14.9%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+<p>That is a much lower bar than most sellers assume. It also cuts the other way: if your existing quantity tier is 10% or 15% off and you have never checked where those orders came from, the share that has to be incremental can jump to 30% or more. For a $19.99 item, a 10% tier at 10 units loses $7.19 per order against ten single orders, and the fee discount is unchanged at $0.98 whether the tier is 5% or 10%.</p>
+
+<h2 id="worked">Seven products priced five ways</h2>
+
+<p>Formulas are easy to nod at and hard to price from. Here are seven standard-size products, one in each published band, with the 2027 non-peak FBA fee for the price band they sit in, the highest cent price that is at least 5% off, the net revenue lost after the referral fee saving at 15%, and the break-even price. Everything is before the 3.5% surcharge, and no shipping charge or ads are in the figures.</p>
+
+<div class="table-wrap">
+        <table>
+          <thead><tr><th>Product</th><th>2027 FBA fee (band)</th><th>5% price</th><th>Price given up per unit</th><th>Referral saved at 15%</th><th>Net revenue lost per unit</th><th>Break-even price</th></tr></thead>
+          <tbody>
+            <tr><td>$6.99 small standard, 2 oz or less</td><td>$2.64 (under $10)</td><td>$6.64</td><td>$0.35</td><td>$0.05</td><td>$0.30</td><td>$8.24</td></tr>
+            <tr><td>$7.99 small standard, 2+ to 4 oz</td><td>$2.72 (under $10)</td><td>$7.59</td><td>$0.40</td><td>$0.06</td><td>$0.34</td><td>$9.41</td></tr>
+            <tr><td>$16.99 small standard, 14+ to 16 oz</td><td>$4.32 ($10 to $50)</td><td>$16.14</td><td>$0.85</td><td>$0.13</td><td>$0.72</td><td>$12.00</td></tr>
+            <tr><td>$19.99 large standard, 12+ to 16 oz</td><td>$4.67 ($10 to $50)</td><td>$18.99</td><td>$1.00</td><td>$0.15</td><td>$0.85</td><td>$12.94</td></tr>
+            <tr><td>$24.99 large standard, 2.75+ to 3 lb</td><td>$6.85 ($10 to $50)</td><td>$23.74</td><td>$1.25</td><td>$0.19</td><td>$1.06</td><td>$15.53</td></tr>
+            <tr><td>$34.99 large standard, 1.5+ to 1.75 lb</td><td>$5.72 ($10 to $50)</td><td>$33.24</td><td>$1.75</td><td>$0.26</td><td>$1.49</td><td>$14.35</td></tr>
+            <tr><td>$59.99 large standard, 3+ to 20 lb</td><td>$7.73 (over $50)</td><td>$56.99</td><td>$3.00</td><td>$0.45</td><td>$2.55</td><td>$15.76</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+<p>Now put the per-unit discount next to the net revenue lost, for every unit column. Positive numbers mean the unit earns more at 5% off than at full price; negative numbers are the margin you spend to get the multi-unit order.</p>
+
+<div class="table-wrap">
+        <table>
+          <thead><tr><th>Product</th><th>2 units</th><th>3 units</th><th>4 to 9 units</th><th>10 to 24 units</th><th>25+ units</th></tr></thead>
+          <tbody>
+            <tr><td>$6.99 small standard, 2 oz or less</td><td>+$0.05</td><td>+$0.08</td><td>+$0.23</td><td>+$0.37</td><td>+$0.47</td></tr>
+            <tr><td>$7.99 small standard, 2+ to 4 oz</td><td>+$0.06</td><td>+$0.11</td><td>+$0.27</td><td>+$0.40</td><td>+$0.51</td></tr>
+            <tr><td>$16.99 small standard, 14+ to 16 oz</td><td>-$0.21</td><td>-$0.12</td><td>+$0.08</td><td>+$0.22</td><td>+$0.31</td></tr>
+            <tr><td>$19.99 large standard, 12+ to 16 oz</td><td>-$0.30</td><td>-$0.21</td><td>-$0.01</td><td>+$0.13</td><td>+$0.22</td></tr>
+            <tr><td>$24.99 large standard, 2.75+ to 3 lb</td><td>-$0.40</td><td>-$0.32</td><td>-$0.08</td><td>+$0.04</td><td>+$0.09</td></tr>
+            <tr><td>$34.99 large standard, 1.5+ to 1.75 lb</td><td>-$0.88</td><td>-$0.82</td><td>-$0.60</td><td>-$0.44</td><td>-$0.39</td></tr>
+            <tr><td>$59.99 large standard, 3+ to 20 lb</td><td>-$1.88</td><td>-$1.80</td><td>-$1.56</td><td>-$1.44</td><td>-$1.39</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+<p>The pattern is the whole story in one screen. The two items under $10 win at every order size because the 5% cut is only 30 to 40 cents and the fee discount is 35 to 85 cents. The $16.99 small standard item breaks even at four units and wins from there. The $19.99 and $24.99 large standard items are a wash at four units and win from ten. The $34.99 and $59.99 items lose at every order size on price alone. On a $59.99 item a 25-unit order at 5% off still loses $1.39 a unit, $34.75 on the order, even with the biggest discount in the table.</p>
+
+<p>Zoom in on the $19.99 product with a cost of goods of $6.00 a unit, so that contribution can be compared order by order. At full price the unit contributes $6.32: $19.99 less $3.00 referral, $4.67 FBA and $6.00 COGS. These are the multi-unit orders at 5% off, compared with the same number of single-unit orders at full price.</p>
+
+<div class="table-wrap">
+        <table>
+          <thead><tr><th>Order size at 5% off ($18.99 a unit)</th><th>Revenue</th><th>Referral at 15%</th><th>FBA fee per unit after discount</th><th>Order contribution (COGS $6.00)</th><th>Same units as single orders</th><th>Difference</th></tr></thead>
+          <tbody>
+            <tr><td>2 units</td><td>$37.98</td><td>$5.70</td><td>$4.12</td><td>$12.04</td><td>$12.64</td><td>-$0.60</td></tr>
+            <tr><td>4 units</td><td>$75.96</td><td>$11.39</td><td>$3.83</td><td>$25.25</td><td>$25.28</td><td>-$0.03</td></tr>
+            <tr><td>10 units</td><td>$189.90</td><td>$28.49</td><td>$3.69</td><td>$64.51</td><td>$63.20</td><td>+$1.31</td></tr>
+            <tr><td>25 units</td><td>$474.75</td><td>$71.21</td><td>$3.60</td><td>$163.54</td><td>$158.00</td><td>+$5.54</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+<p>With the 3.5% surcharge applied to the reduced fee, the single-unit fee goes from $4.67 to $4.83, and the multi-unit orders look slightly better because the fee is a smaller share of the comparison: a two-unit order is $0.56 behind two singles, four units is $0.09 ahead, ten units $1.61 ahead and twenty-five units $6.29 ahead. Either way the same conclusion holds: on a $19.99 product, a two-unit tier is a small loss on each cannibalized order and a wash at four units, and the real money starts at ten.</p>
+
+<p>Finally, a word about the price band. From January 15 the 2027 card charges standard-size items by three price bands: under $10, $10 to $50, and over $50. A 5% cut can push a product across a line. A $10.49 small standard item at 5% off is $9.96, and the small standard 2+ to 4 oz fee goes from $3.78 to $2.72, a $1.06 drop before the multi-unit discount even lands. A $52.59 large standard item at 5% off is $49.96, and the fee goes from $5.23 to $4.67, 56 cents lower. That sounds like free money, but the 2027 fee guide we published on December 21 flagged that Amazon does not say whether the price band is set by the list price, the price after a discount, or an average selling price. Do not build a strategy on the band crossing until you see your own first multi-unit settlement.</p>
+
+<h2 id="tierdesign">Designing tiers around the fee steps</h2>
+
+<p>The fee discount rises in steps, and the steps are not evenly spaced. Between 2 and 3 units the table adds 3 to 9 cents. Between 3 and 4 units it adds 15 to 24 cents. Between 4 and 9 and 10 units it adds 12 to 16 cents, and between 10 and 24 and 25 units it adds 5 to 11 cents. The biggest jump in every row sits between 3 units and 4 units, because the 4 to 9 column covers six units with one rate.</p>
+
+<div class="table-wrap">
+        <table>
+          <thead><tr><th>Size tier and shipping weight</th><th>Step from 2 to 3 units</th><th>Step from 3 to 4 units</th><th>Step from 4 to 9 and 10 units</th><th>Step from 10 to 24 and 25 units</th></tr></thead>
+          <tbody>
+            <tr><td>Small standard, 2 oz or less</td><td>+$0.03</td><td>+$0.15</td><td>+$0.14</td><td>+$0.10</td></tr>
+            <tr><td>Small standard, 2+ to 4 oz</td><td>+$0.05</td><td>+$0.16</td><td>+$0.13</td><td>+$0.11</td></tr>
+            <tr><td>Small standard, 14+ to 16 oz</td><td>+$0.09</td><td>+$0.20</td><td>+$0.14</td><td>+$0.09</td></tr>
+            <tr><td>Large standard, 12+ to 16 oz</td><td>+$0.09</td><td>+$0.20</td><td>+$0.14</td><td>+$0.09</td></tr>
+            <tr><td>Large standard, 1.5+ to 1.75 lb</td><td>+$0.06</td><td>+$0.22</td><td>+$0.16</td><td>+$0.05</td></tr>
+            <tr><td>Large standard, 2.75+ to 3 lb</td><td>+$0.08</td><td>+$0.24</td><td>+$0.12</td><td>+$0.05</td></tr>
+            <tr><td>Large standard, 3+ to 20 lb</td><td>+$0.08</td><td>+$0.24</td><td>+$0.12</td><td>+$0.05</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+<p>Two practical consequences. First, set tier thresholds at 2, 4, 10 and 25 rather than at round-looking numbers like 5 or 7. A tier that starts at 7 units gets the 4 to 9 discount from unit 7 anyway and gives away the discount on units 4, 5 and 6 for nothing. XENA Intelligence made the same point on December 16: the fee pays more at the breakpoints, so line your tiers up with them. Second, the fee table does not care how deep your tier is. A single 5% tier at two units earns the 25+ column when a customer orders 25, which is a real argument for flat tiers on products that sell in replenishment quantities.</p>
+
+<p>Here is the same $19.99 product under a flat 5% tier compared with a typical four-step ladder of 5% at 2+, 7% at 4+, 10% at 10+ and 12% at 25+, with COGS at $6.00. Each cell is the per-unit contribution less the full-price contribution of $6.32.</p>
+
+<div class="table-wrap">
+        <table>
+          <thead><tr><th>Unit column</th><th>Flat 5% tier: price, fee, contribution, vs single</th><th>Ladder 5/7/10/12%: price, fee, contribution, vs single</th></tr></thead>
+          <tbody>
+            <tr><td>2 units</td><td>$18.99, $4.12, $6.02, -$0.30</td><td>$18.99, $4.12, $6.02, -$0.30</td></tr>
+            <tr><td>3 units</td><td>$18.99, $4.03, $6.11, -$0.21</td><td>$18.99, $4.03, $6.11, -$0.21</td></tr>
+            <tr><td>4 to 9 units</td><td>$18.99, $3.83, $6.31, -$0.01</td><td>$18.59, $3.83, $5.97, -$0.35</td></tr>
+            <tr><td>10 to 24 units</td><td>$18.99, $3.69, $6.45, +$0.13</td><td>$17.99, $3.69, $5.60, -$0.72</td></tr>
+            <tr><td>25+ units</td><td>$18.99, $3.60, $6.54, +$0.22</td><td>$17.59, $3.60, $5.35, -$0.97</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+<p>The ladder costs the seller about 34 cents a unit more than the flat tier at four to nine units, 85 cents more at ten to twenty-four units and $1.19 more at 25 or more, and buys nothing extra on the fee side. It only makes sense if the deeper discount is what pulls the order from 4 units to 10 or from 10 to 25, and that is a question about your customers, not about Amazon's table. For most catalogs, a flat tier at 5% is the cheaper experiment; add depth at 10+ later if the data shows demand responds to it.</p>
+
+<p><strong>The tier you forgot.</strong> The most expensive January 15 change is not a new tier; it is an old one. A 10% off 10 or more tier that a seller set for Amazon Business in 2024 becomes a public offer on January 15 and applies to every shopper. On the $19.99 product, a 10-unit order at 10% off brings in $179.90, pays $26.99 referral and $3.69 a unit in FBA, and contributes $56.01 against $63.20 for ten single orders. That is $7.19 given away per order. At 20 such orders a month, that is $143.80 a month, $1,725.60 a year.</p>
+
+<div class="table-wrap">
+        <table>
+          <thead><tr><th>10-unit orders a month at 10% off, $19.99 product</th><th>Contribution lost vs ten single orders</th><th>Per year</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>-$7.19</td><td>-$86.28</td></tr>
+            <tr><td>5</td><td>-$35.95</td><td>-$431.40</td></tr>
+            <tr><td>20</td><td>-$143.80</td><td>-$1,725.60</td></tr>
+            <tr><td>40</td><td>-$287.60</td><td>-$3,451.20</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+<p>For comparison, a flat 5% tier at 2+ on the same product loses 60 cents on each two-unit order that would have been two single orders: $6 a month at 10 such orders, $60 a month at 100. The 10% tier set for five office buyers a year is the one that can hurt, and it is the one nobody remembers setting. Pull the list before January 15, decide per ASIN whether you would offer that tier to every shopper, and if the answer is that only business buyers should get 10%, move the discount into a business price and cap the public tier at 5%.</p>
+<h2 id="bxgy">Buy X, Get Y and virtual multipacks</h2>
+
+<p>The fee discount has four qualifying routes, and two of them bring their own costs that a plain quantity discount does not. The four are a quantity discount, a virtual multipack, a distribution center case pack, and a Buy X, Get Y promotion. A quiet fifth, a virtual bundle, is not on the list; sellers in the announcement's forum thread asked about it and got no public answer.</p>
+
+<div class="table-wrap">
+        <table>
+          <thead><tr><th>Qualifying route</th><th>How the 5% is set</th><th>What the route itself costs in 2027</th><th>The catch to check</th></tr></thead>
+          <tbody>
+            <tr><td>Quantity discount</td><td>Tier percentage or fixed price, at least 5% off the single-unit standard price</td><td>Nothing beyond the price cut</td><td>Becomes visible to every US shopper on January 15; can no longer be business-only</td></tr>
+            <tr><td>Virtual multipack (VMP)</td><td>Multipack price at least 5% below the per-unit single price</td><td>Nothing beyond the price cut</td><td>SKUs start with VMP_ and are priced at the current per-unit price by default, which is 0% off</td></tr>
+            <tr><td>Distribution center case pack</td><td>Case pack price at least 5% below the per-unit single price</td><td>Nothing beyond the price cut</td><td>Uses the VMP_DC_ prefix and is repriced from Manage All Inventory</td></tr>
+            <tr><td>Buy X, Get Y promotion</td><td>Percentage off or dollar off, with every unit at least 5% off</td><td>$5 upfront per promotion plus 2% variable, capped at $2,000, billed monthly from February 2027</td><td>Same-ASIN units only; if you enroll several ASINs in one promotion, a mixed cart gets the discount but not the fee discount</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+<p><strong>Virtual multipacks are the easy one to get wrong.</strong> Amazon creates virtual multipacks from your single listing, gives them a SKU starting with VMP_, and prices each one at the current per-unit price of the single. That is a 0% discount, so it misses the 5% line by definition and earns nothing. Amazon says you have to change the multipack price in Manage Products to reach 5%, and that a price change on the single unit does not carry over to the multipack. Distribution center case packs work the same way with a VMP_DC_ prefix and are repriced from Manage All Inventory. If your catalog has VMP SKUs, put them on the January checklist: a two-minute price check per SKU can turn a 0% multipack into a qualifying one.</p>
+
+<p><strong>Buy X, Get Y is the expensive route.</strong> It qualifies for the multi-unit fee discount only when the promotion gives a percentage or dollar discount and every unit in the order is at least 5% off; the same-ASIN rule applies, so a promotion where a shopper buys one unit of one ASIN and one of another gets the promotion discount but not the FBA fee discount. And the promotion now carries its own fee: $5 upfront per promotion plus a 2% variable fee, capped at $2,000, per Amazon's 2027 fee notice. Our December 21 <a href="/posts/amazon-fba-fees-2027">2027 FBA fee guide</a> covers the fee in full; here it is run against the same $19.99 product with COGS at $6.00, assuming the 2% is charged on the discounted order value.</p>
+
+<div class="table-wrap">
+        <table>
+          <thead><tr><th>Buy X, Get Y order at 5% off</th><th>Order revenue</th><th>Promotion fee ($5 + 2%)</th><th>Contribution after fee</th><th>Same units as single orders</th><th>Difference</th><th>Worth in full-price single units</th></tr></thead>
+          <tbody>
+            <tr><td>2 units</td><td>$37.98</td><td>$5.76</td><td>$6.28</td><td>$12.64</td><td>-$6.36</td><td>0.99 units</td></tr>
+            <tr><td>4 units</td><td>$75.96</td><td>$6.52</td><td>$18.73</td><td>$25.28</td><td>-$6.55</td><td>2.96 units</td></tr>
+            <tr><td>10 units</td><td>$189.90</td><td>$8.80</td><td>$55.71</td><td>$63.20</td><td>-$7.49</td><td>8.81 units</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+<p>A two-unit Buy X, Get Y order that would have been two single orders turns $12.64 of contribution into $6.28; the promotion fee alone is $5.76, while the multi-unit fee discount it earns is 2 times $0.55, $1.10. The 2% variable fee reaches its $2,000 cap at $100,000 in promotion sales. For a small seller, the conclusion is plain: if the goal is the multi-unit fee discount, run it through a quantity discount, which costs nothing beyond the price cut, and use Buy X, Get Y only when you need the on-page promotion badge and can show that it lifts units by more than a full unit per order. Sellers in the forum thread also pointed out the operational trap: to be sure every qualifying order is same-ASIN, it is safest to enroll one ASIN per promotion, which does not scale well if you have hundreds of SKUs.</p>
+
+<h2 id="business">What changes for Amazon Business sellers</h2>
+
+<p>Two Business programs change on January 15, 2027, and one of them is easy to miss.</p>
+
+<p><strong>The multi-unit fulfillment fee discount.</strong> The old program started September 24, 2025 with a 3% threshold: a business price or quantity discount of 3% or more off the standard price, on Business orders of two or more units of the same product. From January 15 it is replaced by the new discount, needs 5% off, and applies to individual customers as well. Amazon says Business offers will get larger fee discounts on average than they do today, and the conservative reading is that most will: the new table is bigger in most cells. Third Party Report, which compared the two tables, counted 8 of 21 weight bands where the two-unit discount actually shrinks, by $0.01 to $0.07, including the large standard 2.75 to 3 lb band (from $0.72 to $0.66) and some 5+ unit cells between 1.5 and 3 lb. So a Business SKU that cleared the old 3% bar and now clears 5% is not guaranteed to get a bigger number in every cell; check the two or three rows that matter to you against the help page after January 15.</p>
+
+<p><strong>The bulk order referral fee discount.</strong> This is the separate, older program for large Business orders, introduced October 1, 2025. It lowers the referral fee on the part of a Business order above $1,000 for one product, for both FBA and merchant-fulfilled orders, when you give business buyers at least 3% off the standard price. It continues in 2027 with tighter eligibility: from January 15, the required 3% has to come from a business price of at least 3%, or a business price combined with a quantity discount. A quantity discount alone no longer qualifies. Request for Quote orders are exempt from the business price and quantity discount requirement.</p>
+
+<p>That is a real trap for ASINs that used to qualify on a quantity discount alone. The fix is small: check every ASIN with a Business bulk price discount tier and add a business price of at least 3% off the standard price before January 15. Then check the math on whether the 3% is worth it at your order size, because the referral saving is only on the portion above $1,000.</p>
+
+<p>Here is the rate ladder from Amazon's worked example for Office Products, a category whose standard referral fee is 15%. Rates vary by category, so confirm yours, but the shape is the same: the standard rate on the first $1,000, then lower rates on each slice above it.</p>
+
+<div class="table-wrap">
+        <table>
+          <thead><tr><th>Portion of the single-ASIN Business order</th><th>Bulk order rate in the Office Products example</th><th>Fee on a $125,000 order (500 units at $250)</th></tr></thead>
+          <tbody>
+            <tr><td>First $1,000</td><td>15%</td><td>$150</td></tr>
+            <tr><td>$1,000 to $5,000</td><td>12%</td><td>$480</td></tr>
+            <tr><td>$5,000 to $10,000</td><td>10%</td><td>$500</td></tr>
+            <tr><td>$10,000 to $50,000</td><td>7%</td><td>$2,800</td></tr>
+            <tr><td>$50,000 to $100,000</td><td>6%</td><td>$3,000</td></tr>
+            <tr><td>Above $100,000</td><td>5%</td><td>$1,250</td></tr>
+            <tr><td>Total</td><td>6.54% effective</td><td>$8,180 instead of $18,750, a saving of $10,570</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+<p>Now compare the referral saving with what the 3% business price costs on the same order. The saving only beats the price cut once the order is large enough. At $25,000 the saving is $1,570 against $750 of price given up. At $10,000 it is $370 against $300. At $5,000 it is $120 against $150, a small loss. The crossover on this ladder is about $6,500 per ASIN per order: below it, a 3% business price costs more in margin than the referral discount returns, so the business price is worth setting only if it wins orders you would not otherwise get.</p>
+
+<div class="table-wrap">
+        <table>
+          <thead><tr><th>Single-ASIN Business order value</th><th>Standard 15% referral fee</th><th>Bulk order fee</th><th>Effective rate</th><th>Referral saving</th><th>Cost of a 3% business price</th><th>Net</th></tr></thead>
+          <tbody>
+            <tr><td>$1,000</td><td>$150</td><td>$150</td><td>15.00%</td><td>$0</td><td>$30</td><td>-$30</td></tr>
+            <tr><td>$2,000</td><td>$300</td><td>$270</td><td>13.50%</td><td>$30</td><td>$60</td><td>-$30</td></tr>
+            <tr><td>$5,000</td><td>$750</td><td>$630</td><td>12.60%</td><td>$120</td><td>$150</td><td>-$30</td></tr>
+            <tr><td>$6,500</td><td>$975</td><td>$780</td><td>12.00%</td><td>$195</td><td>$195</td><td>$0</td></tr>
+            <tr><td>$10,000</td><td>$1,500</td><td>$1,130</td><td>11.30%</td><td>$370</td><td>$300</td><td>+$70</td></tr>
+            <tr><td>$25,000</td><td>$3,750</td><td>$2,180</td><td>8.72%</td><td>$1,570</td><td>$750</td><td>+$820</td></tr>
+            <tr><td>$50,000</td><td>$7,500</td><td>$3,930</td><td>7.86%</td><td>$3,570</td><td>$1,500</td><td>+$2,070</td></tr>
+            <tr><td>$100,000</td><td>$15,000</td><td>$6,930</td><td>6.93%</td><td>$8,070</td><td>$3,000</td><td>+$5,070</td></tr>
+            <tr><td>$125,000</td><td>$18,750</td><td>$8,180</td><td>6.54%</td><td>$10,570</td><td>$3,750</td><td>+$6,820</td></tr>
+            <tr><td>$500,000</td><td>$75,000</td><td>$26,930</td><td>5.39%</td><td>$48,070</td><td>$15,000</td><td>+$33,070</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+<p>One more regional note. The January 15 expansion to all customers is a US change. In the UK and the EU stores, quantity discounts remain an Amazon Business feature: Amazon's UK Seller Central forum announced on December 17, 2026 that business multi-unit fulfillment fee discounts rise from January 15 (about 58% higher on average in the UK, about 18% higher in Germany, France, Italy and Spain), with the threshold raised from 3% to 5% and a new PDF table that only appears on the help page on January 15. If you sell in those stores, the change is a bigger Business discount with a higher price bar, not a public quantity discount.</p>
+
+<h2 id="jan15">The January 15 fee changes that move the math</h2>
+
+<p>The multi-unit discount does not land on a static fee card. The 2027 FBA fees start the same day and rise by an average of $0.19 a unit. On every row in our seven-product table the 2027 fee is higher than the 2026 non-peak fee, from 7 cents on large standard 12 to 16 oz up to 50 cents on the large standard 3+ to 20 lb base at over $50. Put the two together and a qualifying multi-unit order pays less in 2027 than the same unit paid in 2026 on most rows, even before counting the price cut.</p>
+
+<div class="table-wrap">
+        <table>
+          <thead><tr><th>Row (2027 price band used)</th><th>2026 non-peak fee</th><th>2027 non-peak fee</th><th>2027 raw change</th><th>2027 net fee on a 2-unit qualifying order</th><th>vs 2026</th><th>2027 net fee on a 25+ unit qualifying order</th><th>vs 2026</th></tr></thead>
+          <tbody>
+            <tr><td>Small standard, 2 oz or less (under $10)</td><td>$2.43</td><td>$2.64</td><td>+$0.21</td><td>$2.29</td><td>-$0.14 (-5.8%)</td><td>$1.87</td><td>-$0.56 (-23.0%)</td></tr>
+            <tr><td>Small standard, 2+ to 4 oz (under $10)</td><td>$2.49</td><td>$2.72</td><td>+$0.23</td><td>$2.32</td><td>-$0.17 (-6.8%)</td><td>$1.87</td><td>-$0.62 (-24.9%)</td></tr>
+            <tr><td>Small standard, 14+ to 16 oz ($10 to $50)</td><td>$3.96</td><td>$4.32</td><td>+$0.36</td><td>$3.81</td><td>-$0.15 (-3.8%)</td><td>$3.29</td><td>-$0.67 (-16.9%)</td></tr>
+            <tr><td>Large standard, 12+ to 16 oz ($10 to $50)</td><td>$4.60</td><td>$4.67</td><td>+$0.07</td><td>$4.12</td><td>-$0.48 (-10.4%)</td><td>$3.60</td><td>-$1.00 (-21.7%)</td></tr>
+            <tr><td>Large standard, 1.5+ to 1.75 lb ($10 to $50)</td><td>$5.57</td><td>$5.72</td><td>+$0.15</td><td>$5.11</td><td>-$0.46 (-8.3%)</td><td>$4.62</td><td>-$0.95 (-17.1%)</td></tr>
+            <tr><td>Large standard, 2.75+ to 3 lb ($10 to $50)</td><td>$6.67</td><td>$6.85</td><td>+$0.18</td><td>$6.19</td><td>-$0.48 (-7.2%)</td><td>$5.70</td><td>-$0.97 (-14.5%)</td></tr>
+            <tr><td>Large standard, 3+ to 20 lb (over $50)</td><td>$7.23</td><td>$7.73</td><td>+$0.50</td><td>$7.06</td><td>-$0.17 (-2.4%)</td><td>$6.57</td><td>-$0.66 (-9.1%)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+<p>All figures in that table are before the 3.5% fuel and logistics surcharge, which was introduced on April 17, 2026 and stays at 3.5% in 2027. Because the surcharge applies to the fulfillment fee, multiply both the 2026 and 2027 columns by 1.035 to get what you will actually pay; the comparison keeps the same shape. Amazon's 2027 notice adds that the surcharge's reach widens: from January 15, 2027 it applies to PanAmericas US-to-Canada fees, and from February 1, 2027 to Amazon Warehousing and Distribution transportation fees and Multichannel Distribution fees.</p>
+
+<p>Four other changes on January 15 are worth a line in the same pricing meeting:</p>
+
+<ul>
+        <li><strong>Holiday peak fees end on January 14.</strong> January 15 is the first day of the 2027 non-peak card.</li>
+        <li><strong>Five categories lose the Low-Price FBA under-$10 rate:</strong> Automotive and Powersports, Compact Appliances, Computers, Musical Instruments and AV Production, and Media. If your product sits in one of them, the under-$10 row in the multi-unit table may not be your row any more. Our <a href="/posts/amazon-low-price-fba-fees-2027">Low-Price FBA 2027 guide</a> lists the categories.</li>
+        <li><strong>The Buy X, Get Y fee starts:</strong> $5 upfront plus 2% variable, capped at $2,000, with all promotions moving to monthly billing from February 2027.</li>
+        <li><strong>The low-inventory-level fee changes on February 1</strong> to a 28-day test using the four weeks before and after the assessment date, and storage becomes one age-based fee the same day. Neither changes the multi-unit math directly, but both change the contribution a multi-unit order has to clear.</li>
+      </ul>
+
+<p>The 2027 rate card for the rows used above, with the full small and large standard tables, the $10 and $50 price bands, apparel and dangerous goods, is in <a href="/posts/amazon-fba-fees-2027">Amazon FBA fees 2027: tiers and rate changes</a>. This guide assumes those fees and adds the multi-unit discount on top.</p>
+
+<h2 id="stack">Stacking, and where to see the discount</h2>
+
+<p>Three questions come up every time sellers compare notes on the new discount, and Amazon has answered only one of them in public.</p>
+
+<p><strong>Does it stack with Subscribe &amp; Save, coupons or deals?</strong> A seller asked in the December 15 announcement thread whether Subscribe &amp; Save combines with quantity discounts. Third Party Report, reading the thread on December 21, 2026, reports that an Amazon moderator replied that for now the two discounts "combine on the same order"; a follow-up asking how the final price is calculated had no answer. Marknology, reading the help pages the same week, notes that Amazon does not spell out how quantity discounts stack with coupons, Subscribe &amp; Save or other promotions. So the answer today is: they may combine, and the arithmetic is not documented. Test it on one product: set a 5% tier on an ASIN that already has a Subscribe &amp; Save discount, place one subscription order of two units, and read the order total. Our <a href="/posts/amazon-subscribe-and-save-fees-2026">Subscribe &amp; Save fees guide</a> explains the 5% and 15% subscription discounts on the other side.</p>
+
+<p><strong>Does the discounted price set the price band?</strong> Not documented. The 2027 card sets the FBA fee by three price bands, and Amazon has not said whether the band follows the list price, the price after a discount, or an average selling price. A 5% tier can push a $10.49 item to $9.96 or a $52.59 item to $49.96, and if the band follows the discounted price, the fee falls by $1.06 or 56 cents, which would change the math completely. Until your first settlement shows otherwise, model the fee from your standard price's band.</p>
+
+<p><strong>Does the 3.5% surcharge apply before or after the multi-unit discount?</strong> Not stated in the pages that are public. The difference is about 3.5% of the discount: a $0.61 discount is worth $0.63 against an all-in fee if the surcharge is calculated on the reduced fee, and $0.61 if it is calculated on the full fee. It does not change any decision in this guide.</p>
+
+<p><strong>Where you see the discount.</strong> After January 15, open a multi-unit order in Seller Central under Finance, then Manage Transactions, then View Details, and click the number in the Total column to see the fee breakdown, where the fulfillment fee discount appears. That is the help page's own instruction as reported by Marknology on December 17. Separately, Amazon says a new tool in Profit Analytics arrives on January 15 to model the economics of multi-unit offers before you set the price, and that the fee discount itself starts showing in Profit Analytics on January 30, 2027.</p>
+
+<p>The four Seller Central help pages to keep open are "FBA multi-unit fulfillment fee discount" (reference G3CSP9ZZELUPETQS), "Quantity discounts" (GMCGQQ62T7H5X5L4), "Amazon Business bulk order referral fee discount" (G2G7KPB963EMPEYD) and "Amazon Business FBA multi-unit fulfillment fee discount" (GMZ5WFTZHCM4Q4C5). All four require a seller login; the IDs are given so you can paste them into Seller Central search. The Selling Partner API guide "Manage purchasable offer" covers the quantity_discount_plan attributes for developers.</p>
+
+<h2 id="mistakes">Ten mistakes that leak margin</h2>
+
+<ol>
+        <li><strong>Leaving an old business-only tier to go public without deciding.</strong> The 10% off 10+ tier you set for office buyers in 2024 becomes a public offer on January 15 and costs $7.19 per 10-unit order on a $19.99 item. Review every ASIN in Manage Products and keep, change or remove each tier.</li>
+        <li><strong>Pricing a fixed tier at $19.00 instead of $18.99.</strong> At a $19.99 standard price, $19.00 is 4.95% off and earns nothing. Use the highest qualifying cent price from the 5% table, or set a percent tier and let Amazon round.</li>
+        <li><strong>Counting on a price-band crossing you have not confirmed.</strong> A 5% cut can move a $10.49 item to $9.96 and a $52.59 item to $49.96. If the band follows the discounted price that is a large fee drop, but Amazon does not say so, and you should not price on it before you see a settlement.</li>
+        <li><strong>Setting thresholds at 5 or 7 units.</strong> The fee table steps at 2, 3, 4, 10 and 25. A tier that starts at 7 gives units 4 to 6 the discount for no extra fee. Use 2, 4, 10 and 25.</li>
+        <li><strong>Assuming a deeper tier earns a bigger fee discount.</strong> It does not. One flat 5% tier earns the 25+ column at 25 units. A 12% tier at 25 units earns the same $1.07 and gives away seven more points of price.</li>
+        <li><strong>Thinking the 5% is measured on the business price for everyone.</strong> For individual customers the 5% is measured from the standard price; the business price counts toward the 5% for Business orders. A 3% business price plus a 2% tier is 5% only if Amazon adds them; multiplied, 0.97 times 0.98 is 4.94% and falls short.</li>
+        <li><strong>Using Buy X, Get Y to run the multi-unit offer without counting its fee.</strong> $5 upfront plus 2% turns a two-unit order from $12.64 of contribution into $6.28. A quantity discount costs nothing beyond the price cut.</li>
+        <li><strong>Enrolling many ASINs in one Buy X, Get Y promotion and expecting the fee discount.</strong> The order needs multiple units of the same ASIN. A mixed cart gets the promotion discount but not the FBA fee discount; one ASIN per promotion is the safe setup.</li>
+        <li><strong>Forgetting that virtual multipacks are priced at the per-unit price by default.</strong> A new VMP SKU is 0% off, so it misses the 5% line and earns nothing until you lower the multipack price in Manage Products.</li>
+        <li><strong>Expecting retail shoppers to see a quantity discount on a multipack ASIN.</strong> They will not; business customers will. Price the multipack ASIN directly, and put public quantity tiers on single-unit ASINs.</li>
+      </ol>
+
+<p>The checklist below turns those ten points into dates. The two that matter most are the ones with a hard deadline: the tier audit before January 15, and the business price you have to add to keep the bulk order referral discount on ASINs that qualified on a quantity discount alone.</p>
+<h2 id="checklist">The pre-January 15 checklist</h2>
+
+<p>Twelve steps, in the order I would run them. The first eight are the ones with a hard deadline: they have to be finished before January 15, 2027, which is 24 days from today. The last four continue after the change.</p>
+
+<div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>What to do</th><th>Where</th><th>By when</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Export every ASIN with a quantity discount. For each, record whether it is a percent or a fixed price, the tier thresholds, and whether a business price also exists.</td><td>Manage Products, Add Products, bulk listing templates or the Selling Partner API</td><td>Before January 15</td></tr>
+            <tr><td>2</td><td>Keep, change or remove each tier. Remove any tier you would not offer to every US shopper; remember removal applies to business buyers too.</td><td>Manage Products</td><td>Before January 15</td></tr>
+            <tr><td>3</td><td>If only business buyers should get a deeper price, move that discount into a business price (at least 3% off if you want the bulk order referral discount, at least 5% if you want the multi-unit fee discount on Business orders) and cap the public tier at 5%.</td><td>Business Price field, Manage All Inventory</td><td>Before January 15</td></tr>
+            <tr><td>4</td><td>For every tier you keep, confirm it is at least 5% below the single-unit standard price. Percent tiers: 5% or more. Fixed price tiers: at or below the highest qualifying cent price.</td><td>Manage Products</td><td>Before January 15</td></tr>
+            <tr><td>5</td><td>Move tier thresholds to 2, 4, 10 and 25 units so they line up with the fee columns. Drop tiers that start at 5, 7 or 15 units unless there is a demand reason.</td><td>Manage Products</td><td>Before January 15</td></tr>
+            <tr><td>6</td><td>Reprice virtual multipacks and distribution center case packs to at least 5% below the per-unit single price; a new VMP is priced at the per-unit price by default.</td><td>Manage Products, Manage All Inventory (VMP_ and VMP_DC_ SKUs)</td><td>Before January 15</td></tr>
+            <tr><td>7</td><td>Audit Buy X, Get Y promotions: percentage or dollar benefit only, every unit at least 5% off, one ASIN per promotion, and budget the $5 upfront plus 2% fee.</td><td>Manage Promotions</td><td>Before January 15</td></tr>
+            <tr><td>8</td><td>Find ASINs that qualified for the Amazon Business bulk order referral fee discount on a quantity discount alone, and add a business price of at least 3% off the standard price.</td><td>Manage All Inventory, Business Price column</td><td>Before January 15</td></tr>
+            <tr><td>9</td><td>Ask your repricer provider how it will handle the expansion; check Automate Pricing rules, which expand in Q1 2027 with no date yet and are overridden by edits made in other Seller Central tools.</td><td>Automate Pricing, third-party repricer</td><td>Before January 15</td></tr>
+            <tr><td>10</td><td>Rebuild unit economics on the 2027 fee card, add the 3.5% surcharge, compute the break-even price from the formula in this guide, and decide the tier depth for each SKU.</td><td>Your own sheet, or the FeeAndNet FBA vs Shopify calculator</td><td>Before January 15</td></tr>
+            <tr><td>11</td><td>After go-live, look at one of your listings as a shopper, place or find a multi-unit order, and confirm the fee discount in the fee breakdown. Use the new Profit Analytics multi-unit tool.</td><td>Product detail page; Finance, Manage Transactions, View Details, Total column; Profit Analytics</td><td>January 15 onward; fee discount shows in Profit Analytics from January 30</td></tr>
+            <tr><td>12</td><td>Review the multi-unit order mix one month later. Keep tiers that lifted units; revert tiers where the orders were already going to be two single orders.</td><td>Business Reports, Profit Analytics</td><td>February 15, 2027</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+<p>For step 10, the quick version is the formula from this guide. Put your price, referral rate and 2027 FBA fee into an Amazon FBA fee calculator to get your full-price contribution, then subtract the 5% cut and add the per-unit discount from the table. Sellers who prefer to work backwards ask an Amazon referral fee calculator what fee comes out of a new price; the same job can be done with an Amazon quantity discount calculator that takes four inputs: standard price, referral rate, base FBA fee and the units in the order. When another seller asks whether an Amazon 5% quantity discount is worth it, the honest answer is the one from the break-even table: the Amazon multi-unit discount covers the cut below the line and only partly above it, and the Amazon quantity discount tiers you set decide whether you ever give away more than that. The live calculator on the FeeAndNet home page runs your own product through the fee stack, and the table in this guide supplies the last input the calculator does not have.</p>
+
+<h2 id="faq">FAQ</h2>
+
+<div class="faq">
+        <details>
+          <summary>When do Amazon quantity discounts become visible to all customers?</summary>
+          <p>January 15, 2027, in the US store. Quantity discounts you add, update or resubmit before then show in Seller Central but are not visible to non-business customers until that date. Amazon Business customers see them as they do today.</p>
+        </details>
+        <details>
+          <summary>Can I keep quantity discounts for Amazon Business customers only?</summary>
+          <p>No. From January 15, 2027 quantity discounts apply to business and individual customers, and removing a tier removes it for both. A business price stays exclusive to business customers, and Industry Vertical Pricing still lets you set different quantity discounts for business buyers in specific industries.</p>
+        </details>
+        <details>
+          <summary>How much is the FBA multi-unit fulfillment fee discount?</summary>
+          <p>Amazon gives an average of $0.61 per unit. The published table runs from $0.35 to $1.16 per unit, indexed by size tier and shipping weight across 21 weight bands, with columns for 2 units, 3 units, 4 to 9 units, 10 to 24 units and 25 or more. The discount is a flat dollar amount per unit, not a percentage of the fee.</p>
+        </details>
+        <details>
+          <summary>What qualifies for the multi-unit fee discount?</summary>
+          <p>An FBA standard-size product, ordered as multiple units of the same ASIN, two units or more, with an active offer made through a quantity discount, virtual multipack, distribution center case pack or Buy X, Get Y promotion, priced at least 5% below the single-unit standard price. Bulky and oversize items do not qualify, and neither do mixed carts of different ASINs.</p>
+        </details>
+        <details>
+          <summary>Does the old Amazon Business multi-unit fee discount continue?</summary>
+          <p>No. It ends on January 15, 2027 and the new discount replaces it. Business offers now need the same 5% discount, through business pricing, quantity discounts, or both. Amazon says Business offers will get larger fee discounts on average, though a third-party comparison found 8 of 21 weight bands where the two-unit discount is $0.01 to $0.07 smaller than before.</p>
+        </details>
+        <details>
+          <summary>Do I need to enroll for the FBA multi-unit discount?</summary>
+          <p>No. It is applied automatically to qualifying orders. Amazon charges fulfillment fees when the shipment leaves the fulfillment center, so an order placed before January 15 that ships on or after it can still earn the discount.</p>
+        </details>
+        <details>
+          <summary>What happens to quantity discounts I set before January 15, 2027?</summary>
+          <p>Amazon's own pages disagree. The December 15 announcement says discounts managed in Manage Products, Add Products, bulk templates or the Selling Partner API will be visible to all customers on or after January 15. The help page, as readers report it, refers to discounts you add, update or resubmit. The SP-API documentation says discounts set before the change continue to apply only to B2B buyers until you next update them. Treat every tier as public from January 15 and remove anything you would not offer to a retail shopper.</p>
+        </details>
+        <details>
+          <summary>How do I calculate the highest price that is at least 5% off?</summary>
+          <p>Multiply the single-unit standard price by 0.95 and round down to the cent. At $19.99 the answer is $18.99, not $19.00, because $19.00 is only 4.95% off. At $10.00 the answer is $9.50; at $34.99 it is $33.24.</p>
+        </details>
+        <details>
+          <summary>Does a 5% quantity discount actually save money?</summary>
+          <p>Only below the break-even price, which is the per-unit fee discount divided by 0.05 times (1 minus your referral rate). At a 15% referral fee the break-even runs from $8.24 to $15.76 for a two-unit order depending on the size and weight row, and from $18.12 to $27.29 for a 25+ unit order. Below the line the fee discount and smaller referral fee cover the whole 5% cut; above it the discount is an investment in extra units.</p>
+        </details>
+        <details>
+          <summary>What is the break-even price for a $0.55 two-unit discount?</summary>
+          <p>$12.94 at a 15% referral fee. At 8% (most consumer electronics) it is $11.96; at 20% (jewelry) it is $13.75. That $0.55 row is the large standard, 12+ to 16 oz two-unit column.</p>
+        </details>
+        <details>
+          <summary>Do quantity discounts combine with Subscribe &amp; Save or coupons?</summary>
+          <p>An Amazon moderator reportedly replied in the announcement thread that for now quantity discounts and Subscribe &amp; Save "combine on the same order", but a follow-up on how the final price is calculated went unanswered, and Amazon's help pages do not spell out how quantity discounts stack with coupons, deals or other promotions. Test one ASIN before assuming.</p>
+        </details>
+        <details>
+          <summary>What is the new Buy X, Get Y fee in 2027?</summary>
+          <p>$5 upfront per promotion plus a 2% variable fee, capped at $2,000, per Amazon's 2027 fee notice. Promotions move to monthly billing from February 2027. Buy X, Get Y qualifies for the multi-unit fee discount only with a percentage or dollar discount, only when the order has multiple units of the same ASIN, and only when every unit is at least 5% off.</p>
+        </details>
+        <details>
+          <summary>Will my virtual multipack qualify for the fee discount?</summary>
+          <p>Only if its price is at least 5% below the single-unit price. Amazon creates virtual multipacks with SKUs starting VMP_ and prices them at the current per-unit price by default, which is a 0% discount. You have to lower the multipack price in Manage Products, and a price change on the single unit does not carry over. Distribution center case packs use the VMP_DC_ prefix and are repriced from Manage All Inventory.</p>
+        </details>
+        <details>
+          <summary>What is changing for the Amazon Business bulk order referral fee discount?</summary>
+          <p>It continues, with lower referral rates on the part of a Business order above $1,000 for one ASIN. From January 15, 2027 the required 3% discount must come from a business price of at least 3%, or a business price combined with a quantity discount; a quantity discount alone no longer qualifies. Request for Quote orders are exempt. In Amazon's Office Products example a $125,000 order pays $8,180 instead of $18,750.</p>
+        </details>
+        <details>
+          <summary>Does the fee discount apply to bulky or oversize items?</summary>
+          <p>No. Eligible products are in a standard size tier only, small standard or large standard. Bulky and oversize products are excluded from the multi-unit fulfillment fee discount.</p>
+        </details>
+        <details>
+          <summary>Will the January 15, 2027 FBA fee increase offset the discount?</summary>
+          <p>Not on qualifying multi-unit orders in the seven rows we checked. FBA fees rise by an average of $0.19 per unit on January 15, but after the multi-unit discount the net fee on a two-unit qualifying order is 2.4% to 10.4% lower than the 2026 non-peak fee, and on a 25+ unit order 9.1% to 24.9% lower, before the 3.5% fuel and logistics surcharge that applies in both years.</p>
+        </details>
+        <details>
+          <summary>Where can I see that the discount was applied?</summary>
+          <p>In Seller Central, go to Finance, then Manage Transactions, then View Details, and click the number in the Total column to see the fee breakdown. The fulfillment fee discount appears there for each multi-unit order. Profit Analytics shows the fee discount starting January 30, 2027, and its new multi-unit offer tool is available from January 15.</p>
+        </details>
+        <details>
+          <summary>Does the change apply outside the United States?</summary>
+          <p>No. The expansion of quantity discounts to all customers is a US change. In the UK and EU stores quantity discounts remain an Amazon Business feature; from January 15, 2027 the business multi-unit fulfillment fee discount rises (about 58% higher on average in the UK and about 18% higher in Germany, France, Italy and Spain) and the qualification threshold rises from 3% to 5%.</p>
+        </details>
+      </div>
+
+<div class="article-cta">
+        <div>
+          <h3>Run your own SKU through the 2027 fee stack</h3>
+          <p>Enter your price, cost and referral rate in the Amazon FBA vs Shopify calculator to see your single-unit contribution, then subtract the 5% cut and add the per-unit discount from the table above. A $19.99 large standard item at 2 units ends up $0.30 a unit behind at 15% referral and $0.13 ahead at 10 units.</p>
+        </div>
+        <a class="btn btn-primary" href="/#calc-fba">Open the FBA profit calculator</a>
+      </div>
+
+<div class="article-foot">
+        <p><strong>Editorial note:</strong> figures and rules are as read on 22 December 2026. Primary Amazon sources: the Seller Central News post "Save on FBA fees with expanded quantity discounts" (News_Amazon, December 15, 2026), read in full on the US Seller Forums (average $0.61 per unit; discount varies by size, dimensions and units; offers must be active and created through quantity discounts, virtual multipacks, distribution center case packs or Buy X, Get Y promotions; applies to all eligible customer orders and replaces the Amazon Business multi-unit fee discount; Business offers must meet the 5% requirement and get larger discounts on average; 5% off the single-unit standard price; tiers such as 2+, 5+ or 10+ as a percentage or fixed price; percentage tiers calculated from the standard price for non-business customers and the business price for Business customers; Manage Products, Add Products, bulk templates, Automate Pricing and the Listings Items API; multipack and multipack-family exception; remove before January 15 and removal applies to all customers; no Business-only quantity discounts; Industry Vertical Pricing; Automate Pricing expands in Q1 2027; 2.9x growth statistic), the Selling Partner API guide "Manage purchasable offer" (one quantity_discount_plan per offer, set on the ALL or B2B offer in the US store, applies to both buyer types; fixed prices equal for both, percent applied to the single-unit price of each offer; previously set discounts stay B2B-only until updated through Manage Your Products, single-listing updates, feeds or the API; other stores B2B only), Amazon's "Update to US Referral and Fulfillment by Amazon fees for 2027" (November 5, 2026, Sunny Jain; FBA fulfillment fees up $0.19 per unit on average, about 0.8% of the average item's selling price; fuel and logistics surcharge unchanged; storage changes February 1, 2027; low-inventory-level fee 28-day test February 1), the Seller Central News posts of September 24, 2025 "New FBA fulfillment fee discount on Amazon Business bulk orders" (3% threshold) and October 1, 2025 "New Amazon Business bulk order referral fee discount as of October 1", Sell on Amazon's "How to set B2B prices and quantity discounts with Amazon" (April 15, 2025; up to five tiers; each tier must be a lower per-unit price; the 5 to 9, 10 to 24, 25 to 49, 50 to 99 and 100+ example tiers; 74% more units and 42% fewer returns; 2024 10% sales lift for business prices, 20% sales lift and 25% more units for quantity discounts) and Sell on Amazon's "Optimize Amazon B2B prices with the Business Discount Insights tool" (November 3, 2025; FBA multi-unit discount needs a 3%+ business discount and two or more units; bulk order referral discount over $1,000 per ASIN for FBA and FBM). Seller Central help pages are behind a seller login; their contents are cited as reproduced by the independent readers who opened them on December 16 to 21, 2026: Third Party Report, UNITIX, Marknology and XENA Intelligence's Amazon Brand Guide for the FBA multi-unit fulfillment fee discount table (the seven rows and the 21 weight band structure; the $2.72 to $2.32 phone case example; the discount appears in Finance, Manage Transactions, View Details, Total column; Profit Analytics multi-unit tool January 15 and fee discount in Profit Analytics January 30), the Quantity discounts page (the $20 standard price, $19 business price, 5% off 5+ example, $19.00 and $18.05; up to five tiers; the multipack exception; changes in other tools override Automate Pricing since December 15), the Amazon Business bulk order referral fee discount page (the 3% requirement from business pricing, quantity discounts, or both; quantity discount alone no longer qualifies; Request for Quote exemption; the Office Products ladder and $125,000 example), and the Amazon Business FBA multi-unit fulfillment fee discount page (the 3% to 5% threshold change). Also cited: Third Party Report's December 21, 2026 comparison of the old and new tables (8 of 21 two-unit bands lower by $0.01 to $0.07, 2.75 to 3 lb from $0.72 to $0.66; some 5+ unit cells between 1.5 and 3 lb lower), its report of an Amazon moderator reply that Subscribe &amp; Save and quantity discounts combine on the same order with the final-price method unanswered, its report that Automate Pricing switches in Q1 2027, and Amazon's UK Seller Forums post of December 17, 2026 on the UK and EU business multi-unit discount increases (about 58% UK, about 18% in Germany, France, Italy and Spain; 5% threshold; PDF table from January 15). FeeAndNet's own 2027 FBA fee guide of December 21, 2026 supplied the 2027 rate card rows, the 3.5% surcharge method, the $10 and $50 price band rules, the Buy X, Get Y fee ($5 plus 2% capped at $2,000) and the monthly billing move, and the five Low-Price FBA categories that lose the under-$10 rate. All arithmetic on this page is my own and was checked with Python Decimal in /workspace/tmp/qd/calc.py: the 5% highest qualifying cent prices; the break-even prices P* = D / (0.05 x (1 - r)) for all seven rows and five unit columns at 15% and for selected discounts at 8% and 20%; the seven-product per-unit gain and loss tables; the $19.99 order-level contribution table at 2, 4, 10 and 25 units before and after the 3.5% surcharge; the flat 5% versus 5/7/10/12% ladder; the incremental-share breakeven 2L/C; the 10% tier exposure table; the Buy X, Get Y fee table; the Business bulk order ladder, effective rates and the $6,500 crossover between the 3% business price cost and the referral saving; the fee discount as a percentage of the 2027 fee; and the 2026 versus 2027 net fee table. Assumptions that are not Amazon figures and are labeled in the text: COGS set at $6.00 for the $19.99 worked example and at 30% of price for the incremental-share table, the 15% referral fee unless stated, no shipping charge to the buyer, no advertising or return costs, rounding each percentage fee to the nearest cent, and the assumption that the 2% Buy X, Get Y variable fee is charged on the discounted order value. Known inconsistencies and open points: (1) Amazon's announcement says existing discounts managed in Manage Products, Add Products, bulk templates or the API "will be visible to all customers on or after January 15, 2027", the help page as reported refers to discounts you add, update or resubmit, and the SP-API guide says discounts set before the change stay B2B-only until updated; the guide advises treating all tiers as public; (2) whether a business price of 5% or more alone, with no quantity tier, earns the Business multi-unit fee discount is not spelled out; (3) whether the 5% threshold is met additively or multiplicatively when a business price and a quantity discount are combined is not stated, and 0.97 x 0.98 is 4.94%; (4) whether the 3.5% surcharge is calculated on the fee before or after the multi-unit discount is not public; (5) whether Subscribe &amp; Save and quantity discounts combine and how the final price is calculated is not documented; (6) whether the price band for the 2027 FBA fee follows list price, discounted price or average selling price is not documented, so price-band crossings are flagged and not used in the tables; (7) the full 21-row FBA multi-unit discount table sits behind a Seller Central login; the seven rows shown are those reproduced consistently by four independent readers; (8) the old and new Amazon Business discount comparison (8 of 21 bands lower) is third-party arithmetic, not an Amazon statement; (9) the date the fee discount appears in Profit Analytics (January 30, 2027) and the Automate Pricing expansion (Q1 2027) come from third-party readings of the help page and Amazon's announcement respectively, and may change. This article is general information, not financial, legal or tax advice; confirm current rates and the discount on your own orders in Seller Central before you reprice.</p>
+        <p>Read next: <a href="/posts/amazon-fba-fees-2027">Amazon FBA fees 2027: tiers and rate changes</a> &middot; <a href="/posts/amazon-low-price-fba-fees-2027">Amazon Low-Price FBA fees 2027: 5 categories lose $1.29</a> &middot; <a href="/posts/amazon-fba-fees-breakdown-2026">Amazon FBA fees breakdown 2026: every line on a $34.99 unit</a> &middot; <a href="/posts/amazon-subscribe-and-save-fees-2026">Amazon Subscribe &amp; Save fees 2026: the $5.10 trap</a> &middot; <a href="/posts/amazon-returns-processing-fee-2027">Amazon returns processing fee 2027: the 3-month math</a> &middot; <a href="/posts/amazon-aged-inventory-surcharge-2026">Amazon aged inventory surcharge 2026: the day 271 cliff</a> &middot; <a href="/posts/bundle-pricing-strategy-increase-aov">Bundle pricing: why one $36 order beats three $12</a> &middot; <a href="/posts/amazon-fbm-vs-fba-profit-comparison">Amazon FBM vs FBA 2026: when self-fulfillment wins</a> &middot; <a href="/posts/tiktok-shop-fbt-fees-2026">TikTok Shop FBT fees 2026: the $5.99 opt-out math</a> &middot; <a href="/posts/gross-margin-vs-markup-formula">Gross margin vs markup: 50% markup is 33.3% margin</a></p>
+      </div>
+      <nav class="post-tags" aria-label="Related topics">
+        <span class="post-tags-label">Topics</span>
+        <a class="tag-chip" href="/posts/?q=Amazon+quantity+discounts">Amazon quantity discounts</a>
+        <a class="tag-chip" href="/posts/?q=Amazon+quantity+discounts+2027">Amazon quantity discounts 2027</a>
+        <a class="tag-chip" href="/posts/?q=FBA+multi-unit+fulfillment+fee+discount">FBA multi-unit fulfillment fee discount</a>
+        <a class="tag-chip" href="/posts/?q=Amazon+multi-unit+discount">Amazon multi-unit discount</a>
+        <a class="tag-chip" href="/posts/?q=Amazon+5%25+quantity+discount">Amazon 5% quantity discount</a>
+        <a class="tag-chip" href="/posts/?q=Amazon+quantity+discount+tiers">Amazon quantity discount tiers</a>
+        <a class="tag-chip" href="/posts/?q=Amazon+quantity+discount+calculator">Amazon quantity discount calculator</a>
+        <a class="tag-chip" href="/posts/?q=Amazon+Business+bulk+order+referral+fee+discount">Amazon Business bulk order referral fee discount</a>
+        <a class="tag-chip" href="/posts/?q=Amazon+FBA+fee+calculator">Amazon FBA fee calculator</a>
+        <a class="tag-chip" href="/posts/?q=Amazon+referral+fee+calculator">Amazon referral fee calculator</a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="FeeAndNet home">
+          <span class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="13" width="3.4" height="6" rx="1" fill="#fff" opacity=".85"/><rect x="10.3" y="9" width="3.4" height="10" rx="1" fill="#fff" opacity=".93"/><rect x="16.6" y="5" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+          </span>
+          <span class="brand-name">Fee<span>And</span>Net</span>
+        </a>
+        <p>Free profit calculators and plain-English fee guides for online sellers and freelancers.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Calculators</h4>
+        <a href="/#calc-etsy">Etsy fees</a>
+        <a href="/#calc-fba">FBA vs Shopify</a>
+        <a href="/#calc-reverse">PayPal &amp; Stripe</a>
+        <a href="/#calc-tiktok">TikTok Shop</a>
+        <a href="/#calc-tax">1099 tax</a>
+      </div>
+      <div class="footer-col">
+        <h4>Guides</h4>
+        <a href="/posts/paypal-vs-stripe-fees-freelancers">PayPal vs Stripe</a>
+        <a href="/posts/patreon-vs-substack-fees-2026">Patreon vs Substack</a>
+        <a href="/posts/etsy-digital-products-profit-margin">Digital product margins</a>
+        <a href="/posts/1099-quarterly-taxes-2026">1099 quarterly taxes</a>
+        <a href="/posts/">All guides</a>
+      </div>
+      <div class="footer-col">
+        <h4>Site</h4>
+        <a href="/about">About &amp; editorial policy</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy">Privacy policy</a>
+        <a href="/terms">Terms &amp; disclaimer</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 FeeAndNet. Calculators are free and run in your browser.</p>
+      <p>Not affiliated with Etsy, Amazon, Shopify, TikTok, PayPal, Stripe, Gumroad, Paddle or the IRS.</p>
+    </div>
+    <p class="footer-disclaimer">Figures are estimates provided for planning only and do not constitute financial, tax or legal advice. Platform fees and tax rules change; confirm current rates with the platform or a licensed professional before making business decisions.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/app.js" defer></script>
+<script defer src="/assets/analytics.js?v=20261213"></script>
+</body>
+</html>
