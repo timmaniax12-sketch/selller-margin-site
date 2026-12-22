@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M99F76B2J4"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-M99F76B2J4');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stripe Radar Fees 2027: The $0.05 Per-Attempt Trap</title>
+<meta name="description" content="Stripe Radar pricing starts Jan 22, 2027: $0.05 per screened transaction on Standard, $0.07 Plus, $0.09 Pro; Radar Lite stays free. The full math.">
+<link rel="canonical" href="https://feeandnet.com/posts/stripe-radar-fees-2027">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Stripe Radar Fees 2027: The $0.05 Per-Attempt Trap">
+<meta property="og:description" content="Stripe Radar pricing changes on January 22, 2027. Radar Lite is included at no additional charge for businesses on standard payments pricing. Radar Standard costs $0.05 per screened transaction, Radar Plus $0.07 and Radar Pro $0.09 plus $0.005 per abuse event, pay as you go, with monthly subscriptions from $10, $14 and $20 that include 200 screens. Every payment attempt Radar screens counts, including declined, blocked and flagged attempts, all supported payment methods and Stripe Billing subscription transactions. Accounts on standard pricing before July 29, 2026 automatically move onto paid Radar Standard or Radar Plus unless they switch to Radar Lite in the Dashboard. Covers the full US rate card, subscription break-even screens, the cheapest way to pay from 100 to 10,000 screens a month, renewal screening limits for Stripe Billing, the 42% fraud break-even by average order value, the processing plus Radar fee stack, the October 2026 all-payment-method expansion, new fee-report names, platforms and connected accounts, and a ten-step checklist.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261213">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Stripe Radar Fees 2027: The $0.05 Per-Attempt Trap",
+  "description": "A guide to Stripe Radar fees for 2027, read on 22 December 2026 from Stripe primary sources: the Stripe Support FAQ Updates to Radar pricing (January 2027), the Stripe Support FAQ Updates to Radar for LPMs and Billing coverage and pricing (October 2026), the Stripe documentation page How Radar works, the stripe.com/radar/pricing page with every pricing panel opened in a browser, and stripe.com/pricing for the US standard card rate of 2.9% plus $0.30 per successful card charge. Stripe introduces four Radar tiers (Lite, Standard, Plus and Pro) with new pricing effective January 22, 2027, for users on Radar and Radar for Fraud Teams on standard pricing prior to July 29, 2026. Radar Lite is included at no additional charge for businesses on standard payments pricing. Radar Standard is $0.05 per screened transaction, Radar Plus $0.07 and Radar Pro $0.09 plus $0.005 per abuse event. Monthly subscriptions include 200, 500, 1,000, 2,500 and 10,000 screens: Standard $10, $24, $48, $119 and $470; Plus $14, $34, $67, $166 and $659; Pro $20, $49, $96, $237 and $940 with 400, 1,000, 2,000, 5,000 and 20,000 abuse events. Radar screens all payment attempt types (successful, declined, blocked and flagged for review) and all supported payment methods; fees apply to one-off payments, recurring transactions, invoice transactions and subscription lifecycle events, and only when Radar screens a transaction. For Stripe Billing subscriptions Radar always screens the first payment and the first payment after a payment method change, and the Dashboard lets you configure how many renewal cycles are screened; skipped renewals are not billed. The October 2026 update extends billing to all Stripe-supported payment methods (including bank debits, digital wallets, Buy Now Pay Later and stablecoins) and to all Billing transactions: October 21, 2026 for notices before October 2026 and January 22, 2027 for October 2026 notices; there is no change to the per-transaction rate; opt-out of newly covered payment methods is available before the applicable effective date. Fee report names change: Radar - usage fee and Radar for Fraud Teams - transaction fee become Radar Screened Transaction Fee, and Radar for Platforms Account Features becomes Radar Active Account Fee. Platform and marketplace pricing starts at $20, $44 and $70 a month, with per-active-connected-account fees where the platform owns loss liability. The guide covers the full US rate card, subscription savings and break-even screens, a cheapest-way-to-pay table for Standard from 100 to 10,000 screens a month, who is auto-moved to a paid plan (including a 2,400-screen example at $118 a month on Standard and $165 on Plus), what counts as a screened transaction, attempts-per-100-orders and card-testing costs, a 150-subscriber renewal screening table, a Radar Lite feature comparison, the 42% fraud break-even by average order value, the processing plus Radar fee stack and reverse pricing, the October 2026 all-payment-method expansion, the new fee names, platforms and connected accounts, a ten-step checklist and a 17-question FAQ.",
+  "articleSection": "Payments",
+  "keywords": [
+    "Stripe Radar fees",
+    "Stripe Radar pricing",
+    "Stripe Radar pricing 2027",
+    "Stripe Radar Lite",
+    "Stripe Radar Standard",
+    "Radar Screened Transaction Fee",
+    "Stripe Radar renewal fee",
+    "Stripe Radar calculator",
+    "Stripe fee calculator",
+    "Stripe payment fees"
+  ],
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "author": {
+    "@type": "Organization",
+    "name": "FeeAndNet"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "FeeAndNet"
+  },
+  "mainEntityOfPage": "https://feeandnet.com/posts/stripe-radar-fees-2027"
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7259628573380057" crossorigin="anonymous"></script>
+</head>
+<body data-analytics-category="Payments">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="FeeAndNet home">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="13" width="3.4" height="6" rx="1" fill="#fff" opacity=".85"/><rect x="10.3" y="9" width="3.4" height="10" rx="1" fill="#fff" opacity=".93"/><rect x="16.6" y="5" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+      </span>
+      <span class="brand-name">Fee<span>And</span>Net</span>
+    </a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    <nav class="nav" aria-label="Main">
+      <a href="/#calculators">Calculators</a>
+      <a href="/posts/" class="is-active">Guides</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <div class="breadcrumb"><a href="/">Home</a> / <a href="/posts/">Guides</a> / Stripe Radar fees 2027</div>
+      <span class="post-tag">Payments</span>
+      <h1>Stripe Radar Fees 2027: The $0.05 Per-Attempt Trap</h1>
+      <p class="lead">Stripe's free ride for bundled Radar ends on January 22, 2027. From that day Radar Standard costs $0.05 per screened transaction, Radar Plus $0.07 and Radar Pro $0.09 plus $0.005 per abuse event, while Radar Lite stays included at no additional charge for businesses on standard payments pricing. Declines, retries and subscription renewals are screened too: a 320-order shop with 45 failed attempts pays $18.25 a month, $219 a year, on Standard, and the fraud break-even is 0.24% of sales at a $50 average order.</p>
+      <p class="meta">Published December 22, 2026 · 22 min read</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <article class="prose">
+<p class="kicker">Most sellers treat a nickel as noise. When Stripe's January 22, 2027 Radar price list first landed in my inbox, I did what I always do: pulled six months of payment attempts and multiplied. Our little store runs about 320 orders a month, but there were 365 attempts once declined cards, blocked tries and flagged reviews were counted. At $0.05 a screen that is $18.25 a month, $219 a year, for protection that sat inside our standard Stripe pricing at no extra charge through 2026. Miss that every retry carries a price and the fee looks like 0.1% of sales. On a $42 order it is $0.057. On 2,000 blocked attempts in a card-testing hour it is $100.</p>
+
+<p>Stripe Radar is the fraud-screening layer built into Stripe. Until this change, accounts on standard US pricing were largely shielded from a separate Radar bill: the support notice says the version most accounts used was the one closest to Standard, and they had been getting it for free. That ends on <strong>January 22, 2027</strong>. Stripe is moving Radar to four tiers (Lite, Standard, Plus and Pro). Lite stays free for businesses on standard payments pricing. Standard, Plus and Pro charge for every transaction Radar screens: <strong>$0.05</strong>, <strong>$0.07</strong> and <strong>$0.09</strong> pay as you go, plus $0.005 per abuse event on Pro, with monthly subscriptions starting at $10, $14 and $20.</p>
+
+<p>This <strong>Stripe Radar fees</strong> guide was read on December 22, 2026 from Stripe's primary pages: the support notices <em>Updates to Radar pricing (January 2027)</em> and <em>Updates to Radar for LPMs and Billing coverage and pricing (October 2026)</em>, the Radar pricing page at stripe.com/radar/pricing with every pricing panel opened in a browser, the Stripe documentation page <em>How Radar works</em>, and stripe.com/pricing for the standard US card rate of 2.9% + $0.30. Every calculation below was run through Python's Decimal type. There are 31 days between today and the effective date, and the single most expensive misunderstanding is thinking that the fee applies per order. It applies per attempt Radar screens, declines included.</p>
+
+<div class="callout">
+        <strong>Five numbers worth memorising.</strong> $0.05 is Standard's price per screened transaction; Plus is $0.07 and Pro is $0.09 plus $0.005 per abuse event. January 22, 2027 is the date the new pricing takes effect and every free Standard trial ends. October 21, 2026 was the date accounts with earlier notices already saw expanded billing for all payment methods and all Stripe Billing transactions. 200 is the number of screens in the entry subscription tier, which at $10 costs exactly what pay as you go costs at 200 screens ($10.00) and more below that. $0 is Radar Lite, still included at no additional charge for businesses on standard payments pricing and a one-click switch in the Dashboard.
+      </div>
+
+<div class="toc">
+        <strong>In this guide</strong>
+        <ol>
+          <li><a href="#timeline">What changes on January 22, 2027</a></li>
+          <li><a href="#rates">Stripe Radar pricing 2027: the full US rate card</a></li>
+          <li><a href="#tiers">The subscription tiers: when $10 becomes $470</a></li>
+          <li><a href="#who">Who gets auto-moved to a paid plan</a></li>
+          <li><a href="#screened">What counts as a screened transaction</a></li>
+          <li><a href="#attempts">Declines, retries and card testing: billed per attempt</a></li>
+          <li><a href="#renewals">Stripe Billing renewals: the setting that caps fees</a></li>
+          <li><a href="#lite">Radar Lite: the free switch and what you give up</a></li>
+          <li><a href="#breakeven">Is Standard worth $0.05? The fraud break-even</a></li>
+          <li><a href="#stack">What Radar adds to Stripe payment fees</a></li>
+          <li><a href="#lpm">All payment methods: the October 2026 expansion</a></li>
+          <li><a href="#names">Reading the new fee names in your reports</a></li>
+          <li><a href="#platforms">Platforms, marketplaces and connected accounts</a></li>
+          <li><a href="#checklist">What I would do before January 22, 2027</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </div>
+
+<h2 id="timeline">What changes on January 22, 2027</h2>
+
+<p>Stripe's January notice is short once you strip out the marketing: "Starting January 22, 2027, new Radar pricing will go into effect." It introduces four tiers (Lite, Standard, Plus and Pro) and says the support page is relevant for users on Radar and Radar for Fraud Teams on standard pricing prior to July 29, 2026. If you are in that group, two things already happened to you in 2026, and one bill arrives in 2027.</p>
+
+<p>First, on July 29, 2026, accounts that had Radar bundled with standard pricing were placed on a free trial of <strong>Radar Standard</strong>, which Stripe says now includes broad protection across all payment methods plus analytics. Accounts that had Radar for Fraud Teams were moved onto <strong>Radar Plus</strong> on the same date. Second, on your effective date (October 21, 2026 for notices before October 2026, or January 22, 2027 for notices sent in October 2026), Stripe's expanded coverage began or begins to be billed: not just cards, ACH and SEPA Direct Debit, but all Stripe-supported payment methods, and not just the first payment of a Stripe Billing subscription but every screened transaction in the subscription. Third, on January 22, 2027, the trial ends and the new price list applies.</p>
+
+<p>The support page is unusually blunt about doing nothing: "Radar will remain enabled for your account and you'll be charged at standard pricing on January 22, 2027." It adds that there is no action needed at that time and the changes apply automatically. That sentence is true for the billing and dangerous for the budget. Radar cannot be switched off in the Dashboard, but you can move to Radar Lite in one click if your business is eligible, and Lite carries no per-transaction fee.</p>
+
+<div class="table-wrap">
+        <table>
+          <thead><tr><th>Date</th><th>What happened or happens</th><th>Who it applies to</th></tr></thead>
+          <tbody>
+            <tr><td>July 29, 2026</td><td>Radar accounts on standard pricing began a free trial of Radar Standard; Radar for Fraud Teams accounts moved to Radar Plus</td><td>Accounts on standard pricing before July 29, 2026</td></tr>
+            <tr><td>October 21, 2026</td><td>Expanded billing for all payment methods and all Stripe Billing subscription transactions took effect for accounts notified before October 2026; the payment-method opt-out window closed</td><td>Accounts whose notice named this date</td></tr>
+            <tr><td>January 22, 2027</td><td>New Radar pricing takes effect: the Standard trial ends, Radar Plus moves to standard pricing, and expanded coverage billing begins for accounts notified in October 2026</td><td>Same legacy accounts; for October-notified accounts this is also the deadline to ask Support to opt out of newly covered payment methods</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+<p>One boundary matters: the January 22 support page says it is written for accounts on standard pricing before July 29, 2026. Stripe does not say on that page what happens to an account opened after that date, or one on custom pricing. If that is you, open the Radar plans page in the Dashboard (dashboard.stripe.com/settings/plans-and-fees/plans/radar/choose) and read the plan you are actually on rather than assuming this notice describes you. Custom Radar plans are changed by contacting your Stripe account team.</p>
+
+<h2 id="rates">Stripe Radar pricing 2027: the full US rate card</h2>
+
+<p>Here is the whole price list for US businesses on standard payments pricing, exactly as the pricing panels on stripe.com/radar/pricing displayed it when opened on December 22, 2026. Stripe describes pay as you go as "pay for what you use, no recurring fees" and the subscription as a monthly plan "with tiers that scale with your business". The monthly plans are a slider with five stops: 200, 500, 1,000, 2,500 and 10,000 screens included per month, and a "Contact sales" link above 10,000.</p>
+
+<div class="table-wrap">
+        <table>
+          <thead><tr><th>Plan</th><th>Pay as you go</th><th>Monthly subscription</th><th>Who it is for</th></tr></thead>
+          <tbody>
+            <tr><td>Radar Lite</td><td>No additional charge on standard payments pricing</td><td>None</td><td>Card payments only: AI fraud prevention, card testing prevention and fraud alerts</td></tr>
+            <tr><td>Radar Standard</td><td>$0.05 per screened transaction</td><td>From $10 a month, includes 200 screens, then $0.05 each</td><td>All payment methods, fraud analytics, default rules, allowlists and blocklists, risk level</td></tr>
+            <tr><td>Radar Plus</td><td>$0.07 per screened transaction</td><td>From $14 a month, includes 200 screens, then $0.07 each</td><td>Adds risk scores 0 to 99, custom rules and backtesting, manual reviews, risk preferences, Adaptive 3D Secure, Smart Refunds</td></tr>
+            <tr><td>Radar Pro</td><td>$0.09 per screened transaction plus $0.005 per abuse event</td><td>From $20 a month, includes 200 screens and 400 abuse events, then $0.09 and $0.005 each</td><td>Adds dynamic risk thresholds and abuse prevention: free trial, bot, multi-account, account sharing and pay-as-you-go signals</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+<p>Three details from the same page are easy to skim past. Pro has a second meter, the abuse event, priced at half a cent each; its monthly tiers bundle two abuse events for every included screen (400 events with 200 screens, 20,000 with 10,000). The fraudulent website signal on Pro carries "additional fees apply". And platforms and marketplaces have a separate price list, which starts at $20, $44 and $70 a month for Standard, Plus and Pro rather than $10, $14 and $20.</p>
+
+<p>Stripe's justification for the change is volume. Its FAQ says Radar blocked USD 110 billion in fraud last year, that its models are trained on more than 70 trillion data points across the Stripe network, and that Radar Lite runs on models trained on more than USD 1.9 trillion in annual payment volume. The documentation adds a number sellers should hold onto: on average, businesses block 42% more fraud on Standard compared with Lite. The Plus FAQ claims up to 30% lower fraud rates on eligible transactions. The October 2026 notice looks back three years and says Radar users have seen average dispute rates drop 17% and false positives cut in half.</p>
+
+<h2 id="tiers">The subscription tiers: when $10 becomes $470</h2>
+
+<p>Before you pick a tier, understand what the monthly subscription is and is not. It is not a discount card. It is a prepaid block of screens at your plan's per-screen rate, rounded to a price that looks tidy. The $10 Standard tier includes 200 screens: $10 divided by $0.05 is exactly 200, so at any usage of 200 screens or more the subscription total is $10 + $0.05 × (n − 200), which equals $0.05 × n, the same as pay as you go. Below 200 screens the subscription costs more than pay as you go. The higher tiers are where a small discount appears, and only when you actually use the screens you prepaid.</p>
+
+<div class="table-wrap">
+        <table>
+          <thead><tr><th>Plan</th><th>Included screens</th><th>Monthly price</th><th>Pay as you go for the same</th><th>Monthly saving</th><th>Saving</th></tr></thead>
+          <tbody>
+            <tr><td>Standard</td><td>200</td><td>$10</td><td>$10.00</td><td>$0.00</td><td>0.0%</td></tr>
+            <tr><td>Standard</td><td>500</td><td>$24</td><td>$25.00</td><td>$1.00</td><td>4.0%</td></tr>
+            <tr><td>Standard</td><td>1,000</td><td>$48</td><td>$50.00</td><td>$2.00</td><td>4.0%</td></tr>
+            <tr><td>Standard</td><td>2,500</td><td>$119</td><td>$125.00</td><td>$6.00</td><td>4.8%</td></tr>
+            <tr><td>Standard</td><td>10,000</td><td>$470</td><td>$500.00</td><td>$30.00</td><td>6.0%</td></tr>
+            <tr><td>Plus</td><td>200</td><td>$14</td><td>$14.00</td><td>$0.00</td><td>0.0%</td></tr>
+            <tr><td>Plus</td><td>500</td><td>$34</td><td>$35.00</td><td>$1.00</td><td>2.9%</td></tr>
+            <tr><td>Plus</td><td>1,000</td><td>$67</td><td>$70.00</td><td>$3.00</td><td>4.3%</td></tr>
+            <tr><td>Plus</td><td>2,500</td><td>$166</td><td>$175.00</td><td>$9.00</td><td>5.1%</td></tr>
+            <tr><td>Plus</td><td>10,000</td><td>$659</td><td>$700.00</td><td>$41.00</td><td>5.9%</td></tr>
+            <tr><td>Pro</td><td>500 screens + 1,000 events</td><td>$49</td><td>$50.00</td><td>$1.00</td><td>2.0%</td></tr>
+            <tr><td>Pro</td><td>1,000 screens + 2,000 events</td><td>$96</td><td>$100.00</td><td>$4.00</td><td>4.0%</td></tr>
+            <tr><td>Pro</td><td>2,500 screens + 5,000 events</td><td>$237</td><td>$250.00</td><td>$13.00</td><td>5.2%</td></tr>
+            <tr><td>Pro</td><td>10,000 screens + 20,000 events</td><td>$940</td><td>$1,000.00</td><td>$60.00</td><td>6.0%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+<p>The Pro row assumes you use both included events and screens; the 200-screen Pro tier at $20 includes 400 events, which is $20.00 pay as you go, so it ties too. In practice, the subscription starts to beat pay as you go only once your monthly screens exceed the price divided by your effective per-screen rate. At the threshold, the two are equal; one screen above it, the subscription wins.</p>
+
+<div class="table-wrap">
+        <table>
+          <thead><tr><th>Plan</th><th>500 tier</th><th>1,000 tier</th><th>2,500 tier</th><th>10,000 tier</th></tr></thead>
+          <tbody>
+            <tr><td>Standard ($0.05 a screen)</td><td>Above 480 screens</td><td>Above 960 screens</td><td>Above 2,380 screens</td><td>Above 9,400 screens</td></tr>
+            <tr><td>Plus ($0.07 a screen)</td><td>Above 486 screens</td><td>Above 958 screens</td><td>Above 2,372 screens</td><td>Above 9,415 screens</td></tr>
+            <tr><td>Pro ($0.09 plus 2 events per screen)</td><td>Above 490 screens</td><td>Above 960 screens</td><td>Above 2,370 screens</td><td>Above 9,400 screens</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+<p>For a Standard-plan store, here is the cheapest way to pay at ten common monthly screening volumes, using the pay-as-you-go rate and whichever subscription tier comes out lowest. Notice that at 2,400 screens the best option is not the 2,500 tier at $119 but the 1,000 tier plus 1,400 extra screens at $118. That one-dollar difference is why you should run the arithmetic instead of picking the nearest round tier.</p>
+
+<div class="table-wrap">
+        <table>
+          <thead><tr><th>Screens a month</th><th>Cheapest way to pay (Standard)</th><th>Monthly</th><th>Annual</th></tr></thead>
+          <tbody>
+            <tr><td>100</td><td>Pay as you go</td><td>$5.00</td><td>$60.00</td></tr>
+            <tr><td>150</td><td>Pay as you go</td><td>$7.50</td><td>$90.00</td></tr>
+            <tr><td>200</td><td>Either; the two tie</td><td>$10.00</td><td>$120.00</td></tr>
+            <tr><td>400</td><td>Pay as you go</td><td>$20.00</td><td>$240.00</td></tr>
+            <tr><td>500</td><td>$24 tier for 500 screens</td><td>$24.00</td><td>$288.00</td></tr>
+            <tr><td>1,000</td><td>$48 tier for 1,000 screens</td><td>$48.00</td><td>$576.00</td></tr>
+            <tr><td>2,400</td><td>$48 tier plus 1,400 extra screens</td><td>$118.00</td><td>$1,416.00</td></tr>
+            <tr><td>2,500</td><td>$119 tier for 2,500 screens</td><td>$119.00</td><td>$1,428.00</td></tr>
+            <tr><td>5,000</td><td>$119 tier plus 2,500 extra screens</td><td>$244.00</td><td>$2,928.00</td></tr>
+            <tr><td>10,000</td><td>$470 tier for 10,000 screens</td><td>$470.00</td><td>$5,640.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+<h2 id="who">Who gets auto-moved to a paid plan</h2>
+
+<p>Stripe splits the affected accounts into two groups, and the difference is which paid plan you land on if you do nothing. Accounts that had the bundled Radar product on standard pricing before July 29, 2026 were put on a free trial of Stripe Radar Standard and will automatically continue on the Stripe Radar Standard plan from January 22, 2027. Accounts that had Radar for Fraud Teams were moved to Radar Plus on July 29, 2026 and will be charged Plus pricing from January 22, 2027. In both cases the support FAQ says no action is needed: the plan stays enabled and the charge starts on its own.</p>
+
+<div class="table-wrap">
+        <table>
+          <thead><tr><th>What you had before July 29, 2026</th><th>What Stripe moved you to</th><th>What you pay from January 22, 2027 if you do nothing</th><th>Where to change it</th></tr></thead>
+          <tbody>
+            <tr><td>Radar bundled with standard pricing</td><td>Free trial of Radar Standard</td><td>Standard tier pricing: $0.05 per screened transaction or the cheapest Standard subscription tier</td><td>Radar plans page in the Dashboard; Radar Lite is a one-click switch</td></tr>
+            <tr><td>Radar for Fraud Teams</td><td>Radar Plus</td><td>Plus tier pricing: $0.07 per screened transaction or the cheapest Plus subscription tier</td><td>Radar plans page in the Dashboard; you can change tier or move to Radar Lite</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+<p>To make the size of the auto-move concrete, take a legacy account that screens 2,400 transactions a month (successful payments, declines, blocked attempts and flagged reviews combined). Before the change the Radar charge on the statement was effectively zero. From January 22, 2027, on Radar Standard, the cheapest combination is the $48 tier for 1,000 screens plus 1,400 extra at $0.05: <strong>$118.00 a month, $1,416.00 a year</strong>. If that account was on Radar for Fraud Teams and lands on Plus, the cheapest setup is the $67 tier for 1,000 screens plus 1,400 at $0.07: <strong>$165.00 a month, $1,980.00 a year</strong>. If it moved to Pro, pay as you go with no abuse events is $216.00 a month, $2,592.00 a year. Radar Lite costs $0 in every one of those cases.</p>
+
+<p>That is not an argument that Lite is right for everyone. It is an argument that the default is expensive enough to deserve a deliberate decision. The gap between "do nothing" and "click Lite" for that store is $1,416 to $1,980 a year, and the only way to know which side is cheaper for you is the fraud math in the break-even section below. Also check whether you actually received the notice: businesses opened after July 29, 2026, and those on custom pricing, are not described by the January support page, and the plan you see in the Dashboard is the only reliable record of what you will be charged.</p>
+
+<h2 id="screened">What counts as a screened transaction</h2>
+
+<p>Stripe's documentation defines the meter in one sentence: "Radar screens all payment attempt types (for example, successful, declined, blocked, and flagged for review) and all supported payment methods." The fees paragraph adds: "This applies to any authorization or charge evaluated by Radar, including one-off payments, recurring transactions, invoice transactions, and subscription lifecycle events. Fees are charged only when Radar screens a transaction." If Radar is enabled for SetupIntents, setup attempts are screened too.</p>
+
+<p>Two consequences follow, and both show up on the first invoice. First, a declined attempt is a screened transaction on Standard, Plus and Pro. Stripe's card fee (2.9% + $0.30 in the US) is charged per successful card charge, so an attempt that is declined never pays the processing fee; the Radar fee is different, because the attempt was evaluated before it was declined. Second, the bill follows attempts, not orders. A customer whose first card is declined and whose second works creates two screens and one order. A shop with 320 orders and 45 failed or blocked attempts has 365 screens.</p>
+
+<div class="table-wrap">
+        <table>
+          <thead><tr><th>Event</th><th>Billed on Standard, Plus and Pro?</th><th>Note</th></tr></thead>
+          <tbody>
+            <tr><td>Successful payment on any supported method</td><td>Yes</td><td>One screen per authorization Radar evaluates</td></tr>
+            <tr><td>Declined card attempt</td><td>Yes</td><td>Declined is one of the attempt types Stripe lists</td></tr>
+            <tr><td>Attempt blocked by a Radar rule</td><td>Yes</td><td>Blocked is one of the attempt types Stripe lists</td></tr>
+            <tr><td>Payment flagged for review</td><td>Yes</td><td>Flagged for review is one of the attempt types Stripe lists</td></tr>
+            <tr><td>Retry after a decline</td><td>Yes</td><td>A second authorization is a second screen</td></tr>
+            <tr><td>One-off payment</td><td>Yes</td><td>Named in the fees documentation</td></tr>
+            <tr><td>Invoice paid by card or bank</td><td>Yes</td><td>Invoice transactions are named in the fees documentation</td></tr>
+            <tr><td>First payment of a Stripe Billing subscription</td><td>Yes</td><td>Always screened and charged on paid plans</td></tr>
+            <tr><td>First payment after a payment method change</td><td>Yes</td><td>Radar resumes screening and the skip pattern restarts</td></tr>
+            <tr><td>Later subscription renewals</td><td>Depends on your setting</td><td>Screened up to the number of cycles you set; skipped renewals are not billed</td></tr>
+            <tr><td>Free-trial signup at $0</td><td>No</td><td>For a subscription with a free trial, the first screened payment is when the customer is charged</td></tr>
+            <tr><td>SetupIntents, if Radar for SetupIntents is on</td><td>Yes</td><td>Setup attempts are screened for supported payment methods</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+<p>There is also a one-line rule that catches people who search for a red button: "You can't turn off Radar in the Dashboard." The only way to stop per-transaction fees is to switch to Radar Lite on the Radar plans page, if your business is eligible, or to have a custom plan changed by your account team. When you do not want a payment screened, the only control Stripe documents is the renewal cycle limit for Stripe Billing subscriptions described below.</p>
+
+<h2 id="attempts">Declines, retries and card testing: billed per attempt</h2>
+
+<p>Retries are where "0.05 dollars" becomes a real line on the P&amp;L. Per 100 orders, a clean checkout with no declines creates 100 screens. Add 10 declined or retried attempts and you have 110. Add 30 and you have 130. On Standard pay as you go that is $5.00, $5.50, $5.75 and $6.50 per 100 orders, or $0.050 to $0.065 per order. On a 1,000-order month, the difference between a clean checkout and a sloppy one (130 attempts per 100 orders) is $15 a month, $180 a year.</p>
+
+<div class="table-wrap">
+        <table>
+          <thead><tr><th>Attempts per 100 orders</th><th>Screens per 100 orders</th><th>Standard cost per 100 orders</th><th>Cost per order</th></tr></thead>
+          <tbody>
+            <tr><td>100 (no declines)</td><td>100</td><td>$5.00</td><td>$0.050</td></tr>
+            <tr><td>110</td><td>110</td><td>$5.50</td><td>$0.055</td></tr>
+            <tr><td>115</td><td>115</td><td>$5.75</td><td>$0.0575</td></tr>
+            <tr><td>130</td><td>130</td><td>$6.50</td><td>$0.065</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+<p>Now put real numbers on a small store. Maya sells on Shopify through Stripe: 320 successful orders in a month, 38 declined or retried attempts, 7 blocked attempts, 365 screens in total. Her average order is $42. Here is what each Radar plan would cost her if she stays on paid Radar, before any subscription optimisation:</p>
+
+<div class="table-wrap">
+        <table>
+          <thead><tr><th>Plan</th><th>Screens a month</th><th>Monthly cost</th><th>Annual cost</th><th>Per order</th><th>Share of a $42 order</th></tr></thead>
+          <tbody>
+            <tr><td>Radar Lite</td><td>0 billed</td><td>$0.00</td><td>$0.00</td><td>$0.0000</td><td>0.000%</td></tr>
+            <tr><td>Radar Standard</td><td>365</td><td>$18.25</td><td>$219.00</td><td>$0.0570</td><td>0.136%</td></tr>
+            <tr><td>Radar Plus</td><td>365</td><td>$25.55</td><td>$306.60</td><td>$0.0798</td><td>0.190%</td></tr>
+            <tr><td>Radar Pro (no abuse events)</td><td>365</td><td>$32.85</td><td>$394.20</td><td>$0.1027</td><td>0.244%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+<p>At Maya's volume none of the subscriptions helps: the 200 tier for Standard is $10 for 200 screens plus 165 extra at $0.05, which is $18.25, the same as pay as you go; the 500 tier at $24 is more than $18.25 because she never reaches its 480-screen break-even. That is a useful pattern for small stores: below roughly 480 screens a month, Standard pay as you go (or the $10 tier, which ties) is the cheapest paid option, and Lite is cheaper still.</p>
+
+<p>The scenario that actually hurts is a card-testing attack. Stripe's documentation says Radar screens declined, blocked and flagged attempts too, so 2,000 blocked attempts in a single hour on Standard pay as you go cost <strong>$100.00</strong>; on Plus, $140.00; on Pro, $180.00. That is 65.9 times the $1.52 card fee Stripe charges on one successful $42 order. Radar is doing its job in that hour (no processing fees are charged on the declined attempts), but the screening meter still runs. If card testing has hit your checkout before, count the blocked attempts in your volume estimate, not just the orders that got through. Radar Lite includes card testing prevention and fraud alerts at no additional charge, which is worth knowing before you pick a paid tier in the middle of an attack.</p>
+
+<p>One more distinction to keep straight: the Radar screening fee is separate from chargeback and dispute fees. A cardholder dispute still carries its own fee on Stripe, and the two fees have nothing to do with each other; our guide to <a href="/posts/stripe-dispute-fees-2026">Stripe dispute fees</a> walks through that bill separately.</p>
+
+<h2 id="renewals">Stripe Billing renewals: the setting that caps fees</h2>
+
+<p>Subscription businesses got two changes in the same package. The Stripe Radar renewal fee is charged for each screened renewal at your plan's per-transaction rate, so the cycle setting below is the only real cap on it. The October 2026 notice says Radar had already been screening all Stripe Billing transactions, including renewals, trial conversions and payments after a payment method change, and that from the effective date "every screened transaction will be billed consistently, similar to how it already works for non-Billing recurring payments today." The January notice repeats it for every Radar plan: the support FAQ says you can configure how many billing cycles Radar screens for each subscription in the Dashboard, that Radar will always screen the first payment for recurring transactions (including after a payment method change) regardless of your configuration, and that when Radar does not screen a payment you are not billed for it.</p>
+
+<p>The documentation describes the same control: for subscriptions created through Stripe Billing, Radar always screens and charges the first payment and the first payment after any payment method change. Beyond that, "you can use the Dashboard to configure the number of successful renewal cycles Radar screens before stopping. For example, you might screen the first five renewals after the first payment on the subscription and then stop." If the payment method changes, Radar resumes screening on the next payment and the configured skip pattern resumes from that point. For subscriptions with a free trial, the first screened payment happens when the customer is charged.</p>
+
+<p>Watch the counting carefully, because Stripe's two pages use different wording. The support FAQ's example is "screen the first 5 billing cycles and let later renewals pass without screening." The documentation's example is "the first five renewals after the first payment," which, if every charge succeeds on the first attempt, is up to six screened charges (the first payment plus five renewals). Stripe does not explain the difference on either page. When you change the setting, open one real subscription and count its screened charges against your number.</p>
+
+<div class="table-wrap">
+        <table>
+          <thead><tr><th>Renewal screening setting</th><th>Screens a year (150 subscribers, monthly)</th><th>Standard at $0.05</th><th>Plus at $0.07</th><th>Pro at $0.09</th><th>Saved vs screening all renewals (Standard)</th></tr></thead>
+          <tbody>
+            <tr><td>All 12 monthly charges screened</td><td>1,800</td><td>$90.00</td><td>$126.00</td><td>$162.00</td><td>$0.00</td></tr>
+            <tr><td>First 6 charges (first payment plus 5 renewals)</td><td>900</td><td>$45.00</td><td>$63.00</td><td>$81.00</td><td>$45.00 (50.0%)</td></tr>
+            <tr><td>First 5 billing cycles</td><td>750</td><td>$37.50</td><td>$52.50</td><td>$67.50</td><td>$52.50 (58.3%)</td></tr>
+            <tr><td>First 3 billing cycles</td><td>450</td><td>$22.50</td><td>$31.50</td><td>$40.50</td><td>$67.50 (75.0%)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+<p>The table assumes 150 subscribers stay for all 12 months, each month produces one payment attempt with no failures, and nobody changes a payment method (which would restart screening). At $20 a month that is $36,000 of revenue, so screening every renewal on Standard costs 0.25% of revenue; the cap saves the most for the long-tenured customers who pay reliably. Two points are not answered by Stripe's pages and are worth checking on your first bill: whether cycles completed before January 22, 2027 count toward an existing subscriber's limit, and how a failed renewal attempt is counted. Stripe's documentation describes this control for subscriptions created through Stripe Billing; if you charge saved cards on your own schedule outside Stripe Billing, this setting is not the one that governs you. The setting lives at dashboard.stripe.com/settings/radar.</p>
+<h2 id="lite">Radar Lite: the free switch and what you give up</h2>
+
+<p>Stripe Radar Lite is the option Stripe itself points to when a business asks how to stop paying per screen. The January support FAQ asks "Can I opt out of Radar?" and answers that if you prefer to opt out of Radar and continue receiving fraud protection for free, you can switch to Radar Lite in one click at any time from the Dashboard. Lite provides essential fraud protection for card payments and is included at no additional cost with your payment processing. The documentation is equally direct: "To stop paying a fee for each screened transaction, switch to Radar Lite on the Radar plans page, if your business is eligible."</p>
+
+<p>What Lite actually does is narrower than the name suggests. On the pricing page it covers AI fraud prevention for card payments, card testing prevention and fraud alerts. It does not include protection across other payment methods, fraud analytics, default rules or the default allowlists and blocklists that Standard lists. Stripe's documentation puts averages on the gap: businesses block 42% more fraud on Standard compared with Lite. The support FAQ calls the bundle a switch you make in the Dashboard, and notes that a business on a custom Radar plan must contact its Stripe account team instead.</p>
+
+<div class="table-wrap">
+        <table>
+          <thead><tr><th>Feature</th><th>Radar Lite</th><th>Radar Standard</th><th>Radar Plus</th><th>Radar Pro</th></tr></thead>
+          <tbody>
+            <tr><td>AI fraud prevention for card payments</td><td>Included</td><td>Included</td><td>Included</td><td>Included</td></tr>
+            <tr><td>Card testing prevention</td><td>Included</td><td>Included</td><td>Included</td><td>Included</td></tr>
+            <tr><td>Fraud alerts</td><td>Included</td><td>Included</td><td>Included</td><td>Included</td></tr>
+            <tr><td>Protection across all supported payment methods</td><td>No</td><td>Included</td><td>Included</td><td>Included</td></tr>
+            <tr><td>Fraud analytics</td><td>No</td><td>Included</td><td>Included</td><td>Included</td></tr>
+            <tr><td>Default rules</td><td>No</td><td>Included</td><td>Included</td><td>Included</td></tr>
+            <tr><td>Default allowlists and blocklists</td><td>No</td><td>Included</td><td>Included</td><td>Included</td></tr>
+            <tr><td>Risk level (highest, elevated, normal)</td><td>No</td><td>Included</td><td>Included</td><td>Included</td></tr>
+            <tr><td>Risk scores (0 to 99)</td><td>No</td><td>No</td><td>Included</td><td>Included</td></tr>
+            <tr><td>Custom rules and backtesting</td><td>No</td><td>No</td><td>Included</td><td>Included</td></tr>
+            <tr><td>Manual reviews</td><td>No</td><td>No</td><td>Included</td><td>Included</td></tr>
+            <tr><td>Risk preferences and Adaptive 3D Secure</td><td>No</td><td>No</td><td>Included</td><td>Included</td></tr>
+            <tr><td>Smart Refunds and advanced fraud analytics</td><td>No</td><td>No</td><td>Included</td><td>Included</td></tr>
+            <tr><td>Dynamic risk thresholds</td><td>No</td><td>No</td><td>No</td><td>Included</td></tr>
+            <tr><td>Abuse prevention (free trial, bot, multi-account, account sharing, pay-as-you-go)</td><td>No</td><td>No</td><td>No</td><td>Included</td></tr>
+            <tr><td>Fraudulent website signal</td><td>No</td><td>No</td><td>No</td><td>Additional fees apply</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+<p>If you sell only physical goods paid by card, ship to a confirmed address and rarely see disputes, Lite gives you card testing protection and fraud alerts for nothing and removes the per-screen meter entirely. If you take wallets, bank debits or buy now, pay later, or if you rely on Radar's rules and blocklists, Lite removes coverage on those methods and the rule controls. The practical test is not whether the features sound useful; it is the fraud number on your last six statements.</p>
+
+<h2 id="breakeven">Is Standard worth $0.05? The fraud break-even</h2>
+
+<p>Stripe gives one useful average for this decision: on average, businesses block 42% more fraud on Standard compared with Lite. Treat that as a planning assumption, not a promise for your store. On that assumption, the expected fraud saving from Standard is 0.42 times the card fraud loss you would otherwise take on Lite. Setting the saving equal to the fee gives the break-even point: the fee per screened transaction divided by 0.42, which is $0.05 ÷ 0.42 = $0.119 of avoided fraud loss per screen. Expressed as a share of sales, the threshold depends on your average order value.</p>
+
+<div class="table-wrap">
+        <table>
+          <thead><tr><th>Average order value</th><th>Fraud loss on Lite that makes Standard break even</th><th>Per order</th></tr></thead>
+          <tbody>
+            <tr><td>$20</td><td>0.595% of sales</td><td>$0.119</td></tr>
+            <tr><td>$35</td><td>0.340% of sales</td><td>$0.119</td></tr>
+            <tr><td>$50</td><td>0.238% of sales</td><td>$0.119</td></tr>
+            <tr><td>$75</td><td>0.159% of sales</td><td>$0.119</td></tr>
+            <tr><td>$100</td><td>0.119% of sales</td><td>$0.119</td></tr>
+            <tr><td>$150</td><td>0.079% of sales</td><td>$0.119</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+<p>The "per order" column is constant because it is the same formula at every price point: $0.05 divided by 0.42. If your average order is $50, Standard is the better deal when the fraud loss you would take on Lite is more than about $0.119 per order, or 0.238% of sales. If your disputes and fraudulent orders run below that, Lite saves money even after counting the extra fraud that slips through.</p>
+
+<p>Run it on the 2,400-screen account from earlier. Its cheapest Standard option is $118 a month. Divide by 0.42 and the monthly fraud loss on Lite has to exceed <strong>$280.95</strong> for Standard to pay for itself. At a $42 average order, 2,400 screens implies about $100,800 of card volume, so the threshold is 0.279% of sales. If your fraud loss on Lite would be 0.50% of sales ($504), Standard's extra 42% blocking saves $211.68 and the fee is $118, leaving $93.68 a month ahead. If your loss would be 0.25% of sales ($252), the extra blocking saves $105.84, which is $12.16 short of the fee: Lite wins. Note that a single blocked fraudulent order of $40 is worth 800 screens at $0.05, so businesses that see even one or two large disputes a month clear the bar easily, and businesses that never see a dispute usually do not.</p>
+
+<p>Upgrading from Standard to Plus is a second, separate break-even. At the same 2,400 screens, Plus costs $165 a month at its cheapest, $47 more than Standard. Stripe says businesses that use Radar Plus see up to 30% lower fraud rates on eligible transactions. For the extra $47 to pay for itself, the fraud loss still slipping through on Standard would need to exceed $47 ÷ 0.30 = $156.67 a month. Where you can get that money back is chargebacks, custom rules and manual review; whether those features are worth turning on is an operational question, not a pricing question. Find your own fraud number from chargebacks (amount plus dispute fee), refunds you made on suspicious orders, and inventory you shipped and lost.</p>
+
+<h2 id="stack">What Radar adds to Stripe payment fees</h2>
+
+<p>Radar is a separate line from Stripe's processing fee. The standard US rate at stripe.com/pricing was 2.9% + $0.30 per successful card charge when read on December 22, 2026. Radar is then charged per successful attempt, so on a clean order the stack is processing plus $0.05. On a $20 order the processing fee is $0.88 and Radar adds $0.05, taking the effective all-in cost from 4.40% to 4.65%. On a $100 order the processing fee is $3.20 and Radar adds $0.05, moving 3.20% to 3.25%. The smaller the order, the more the nickel matters.</p>
+
+<div class="table-wrap">
+        <table>
+          <thead><tr><th>Order value</th><th>Stripe processing fee</th><th>Effective processing rate</th><th>Radar Standard</th><th>Total</th><th>Total effective rate</th><th>Radar as a share of Stripe's take</th></tr></thead>
+          <tbody>
+            <tr><td>$20</td><td>$0.880</td><td>4.40%</td><td>$0.050</td><td>$0.930</td><td>4.65%</td><td>5.68%</td></tr>
+            <tr><td>$50</td><td>$1.750</td><td>3.50%</td><td>$0.050</td><td>$1.800</td><td>3.60%</td><td>2.86%</td></tr>
+            <tr><td>$100</td><td>$3.200</td><td>3.20%</td><td>$0.050</td><td>$3.250</td><td>3.25%</td><td>1.56%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+<p>Per $1,000 of sales the Radar line depends entirely on how many orders it takes to make $1,000. At a $15 average order, that is 66.7 orders and $3.33 of Radar fees per $1,000 (0.333% of sales). At $100 an order it is ten orders and $0.50 (0.050%). If you price in a per-order buffer, the reverse formula is simple: to keep a target net T after Stripe's 2.9% + $0.30 and one $0.05 screen, list at (T + $0.30 + $0.05) ÷ 0.971. To net $20, that is (20 + 0.35) ÷ 0.971 = $20.96, against $20.91 without Radar, so the price buffer is about five cents. A rounded $21.00 price on a $20 target covers it.</p>
+
+<div class="table-wrap">
+        <table>
+          <thead><tr><th>Average order value</th><th>Orders per $1,000 in sales</th><th>Radar fees per $1,000 (Standard)</th><th>Share of sales</th></tr></thead>
+          <tbody>
+            <tr><td>$15</td><td>66.7</td><td>$3.33</td><td>0.333%</td></tr>
+            <tr><td>$25</td><td>40.0</td><td>$2.00</td><td>0.200%</td></tr>
+            <tr><td>$40</td><td>25.0</td><td>$1.25</td><td>0.125%</td></tr>
+            <tr><td>$60</td><td>16.7</td><td>$0.83</td><td>0.083%</td></tr>
+            <tr><td>$100</td><td>10.0</td><td>$0.50</td><td>0.050%</td></tr>
+            <tr><td>$150</td><td>6.7</td><td>$0.33</td><td>0.033%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+<p>On a real order the Radar line sits on top of everything else in the margin. Maya's $42 order has $16 of product cost, a $7.20 label and $0.80 of packaging, leaving $18.00 before any payment fee. Stripe's $1.518 card fee takes that to $16.482, and Radar's $0.057 (she averages 1.1406 screens per order) takes it to $16.425. The Radar fee is 0.35% of the contribution that survives processing. It will not sink a product on its own, and that is exactly why it is easy to miss. A store doing $60,000 a month at a $40 average order has 1,500 orders and a similar count of screens; its cheapest Standard option is the $48 tier plus 500 extra screens at $25, or $73 a month, $876 a year, which is 0.122% of sales. Weigh that against the fraud it prevents, not against zero.</p>
+
+<h2 id="lpm">All payment methods: the October 2026 expansion</h2>
+
+<p>The other fee change is about scope rather than price. The October 2026 notice says Radar now blocks high-risk transactions across all Stripe-supported payment methods, including digital wallets, bank debits, Buy Now, Pay Later options and stablecoins, and that "Radar pricing will apply to all supported payment methods, not just cards, starting on the effective date that applies to your business." Before the change, Radar had supported and charged for screening on cards, ACH and SEPA Direct Debit. The FAQ is candid about who this catches: a business that mainly or only accepts local payment methods such as wallets, bank debits or buy now, pay later "may not have been charged for Radar before," because pricing previously applied only to those three methods, and starting on its effective date each transaction Radar screens on a supported payment method is charged at its Radar rate.</p>
+
+<p>The effective date is whichever notice you received. If Stripe sent you a notice before October 2026 describing these changes, they took effect on October 21, 2026. If the notice arrived in October 2026, they take effect on January 22, 2027; Radar is already screening those transactions on that cohort, but the fees are not charged until January 22. There is no change to the per-transaction price in this update; the same $0.05, $0.07 or $0.09 applies to every screened transaction regardless of payment method.</p>
+
+<div class="table-wrap">
+        <table>
+          <thead><tr><th>Payment method</th><th>Billed for Radar before this update</th><th>Billed now, at your Radar rate</th></tr></thead>
+          <tbody>
+            <tr><td>Cards</td><td>Yes</td><td>Yes</td></tr>
+            <tr><td>ACH</td><td>Yes</td><td>Yes</td></tr>
+            <tr><td>SEPA Direct Debit</td><td>Yes</td><td>Yes</td></tr>
+            <tr><td>Other bank debits</td><td>No, newly covered</td><td>Yes</td></tr>
+            <tr><td>Digital wallets</td><td>No, newly covered</td><td>Yes</td></tr>
+            <tr><td>Buy Now, Pay Later</td><td>No, newly covered</td><td>Yes</td></tr>
+            <tr><td>Stablecoins</td><td>No, newly covered</td><td>Yes</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+<p>Two controls exist, and both have deadlines. First, you can request an opt-out from screening on the newly covered payment methods by contacting Stripe Support before the effective date that applies to you: January 22, 2027 for accounts whose notice came in October 2026; the window closed on October 21, 2026 for accounts notified earlier. If you opt out, Radar will not screen those methods and you will not be billed for them, but the opt-out covers only the methods newly added in this update; cards, ACH and SEPA Direct Debit were never eligible. Second, custom rules now apply to all supported payment methods. Stripe says that from October 21, 2026 the custom rules you write apply across every supported method, and that you can use Radar's :payment_method_type: attribute to limit a rule to specific methods, "otherwise any rule you write will apply to all payment methods by default." If you have a rule built for cards, check it before it starts blocking a wallet payment.</p>
+<h2 id="names">Reading the new fee names in your reports</h2>
+
+<p>Stripe is renaming the Radar lines that appear in fee reports as part of this update. The change matters for anyone whose bookkeeping, spreadsheet import or Sigma query matches on the product name: when the name changes, a rule that looks for the old text silently stops matching, and your margin report starts treating the fee as zero. Update the old names before the first January 22 invoice lands, and check a January fee report against the table below.</p>
+
+<div class="table-wrap">
+        <table>
+          <thead><tr><th>Old name in fee reports</th><th>New name from the update</th><th>Who sees it</th></tr></thead>
+          <tbody>
+            <tr><td>Radar - usage fee</td><td>Radar Screened Transaction Fee</td><td>Businesses charged per screened transaction</td></tr>
+            <tr><td>Radar for Fraud Teams - transaction fee</td><td>Radar Screened Transaction Fee</td><td>Accounts formerly on Radar for Fraud Teams, now billed on Radar Plus</td></tr>
+            <tr><td>Radar for Platforms Account Features</td><td>Radar Active Account Fee</td><td>Platforms and marketplaces</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+<p>The support FAQ tells you where to see the cost of Radar: Balances, fee reports, Sigma and invoices. Before January 22, run a saved search for both the old and new label names so you catch the switch whichever way it goes, and keep the January invoice as the baseline for what a normal month looks like on your new plan. If your accounting integration maps Stripe fee types to categories, add "Radar Screened Transaction Fee" to the processor fee category now rather than after month-end.</p>
+
+<h2 id="platforms">Platforms, marketplaces and connected accounts</h2>
+
+<p>If you run a platform or marketplace that onboards other merchants, Stripe's Radar pricing page has a separate set of prices for you: starting at $20 a month for Radar Standard, $44 a month for Radar Plus and $70 a month for Radar Pro, shown on the "For platforms and marketplaces" tab, compared with $10, $14 and $20 on the business tab. The January 22 support page describes how the fees land depending on how your connected accounts process payments.</p>
+
+<p>With destination charges or on-behalf-of charges, the platform is billed directly for Radar per screened transaction across its own payment volume and any volume processed through its connected accounts. Starting January 22, 2027, the platform is also charged per active connected account, where the platform owns loss liability, for Radar's account fraud prevention capabilities. "Active" is defined narrowly: a connected account counts in a month if it receives at least one payout in that month. The public page does not state the per-active-account amount; check the Dashboard or your account team for the number that applies to your account.</p>
+
+<p>With direct charges, who pays depends on your pricing relationship with Stripe. If Stripe manages pricing for your connected accounts, each connected account is billed individually for Radar at its own rate, and accounts without Dashboard access receive Radar Lite at no additional charge. If your platform manages pricing for its connected accounts, the platform is billed per screened transaction on behalf of those accounts; you can configure connected accounts with Dashboard access to use Radar Lite in Radar Settings, and additional charges may apply if you allow them to run their own Radar rules through Plus or Pro. The documentation adds one more option for Connect: for payments collected by the platform account and transferred to a connected account, you can pass Radar fees to the connected account by reducing the transferred amount.</p>
+
+<h2 id="checklist">What I would do before January 22, 2027</h2>
+
+<p>Ten steps, in the order I would do them with 31 days on the clock. None of them takes long; the point is to make the January 22 default a decision you made rather than a bill you find.</p>
+
+<ol>
+        <li><strong>Open your Radar plan page.</strong> Go to dashboard.stripe.com/settings/plans-and-fees/plans/radar/choose and confirm the tier you are on. If your account opened after July 29, 2026 or is on custom pricing, the January notice may not describe you; trust the Dashboard, not the email.</li>
+        <li><strong>Count attempts, not orders.</strong> Export three to six months of payment attempts: successful, declined, blocked and flagged for review. That total is your monthly screen count. If a card-testing burst hit you, include the blocked attempts in the month it happened.</li>
+        <li><strong>Price the bill on each plan.</strong> Multiply screens by $0.05 for Standard, $0.07 for Plus or $0.09 for Pro plus $0.005 per abuse event. Then compare pay as you go with the subscription tiers using the break-even table in this guide; a Stripe Radar calculator is just that multiplication and comparison, so do not pay for an outside tool to do it.</li>
+        <li><strong>Decide Lite or paid.</strong> Compare the expected monthly bill with the fraud loss on Lite that would justify it (0.595% of sales at a $20 order, 0.238% at $50, 0.119% at $100). If your fraud loss is below the line, the free plan is the arithmetic answer.</li>
+        <li><strong>Switch if you choose Lite.</strong> Radar Lite is a one-click change on the Radar plans page. Stripe says you cannot turn Radar off in the Dashboard, so Lite is the way to a zero per-screen bill while keeping card fraud protection. On a custom plan, contact your account team.</li>
+        <li><strong>Cap subscription screening.</strong> If you bill subscriptions through Stripe Billing, set how many billing cycles Radar screens per subscription at dashboard.stripe.com/settings/radar. The first payment and the first after a payment-method change are always screened; skipped renewals are not billed.</li>
+        <li><strong>Use the payment-method opt-out if you need it.</strong> If your notice came in October 2026 and it covers newly covered payment methods you would rather not have screened, contact Stripe Support before January 22, 2027. Accounts notified before October 2026 lost that window on October 21, 2026.</li>
+        <li><strong>Fix the books before month-end.</strong> Update Sigma queries, accounting rules and spreadsheet lookups to the new names: Radar Screened Transaction Fee and Radar Active Account Fee. Run both old and new labels through a test search.</li>
+        <li><strong>Review platforms and connected accounts.</strong> Confirm which accounts are active (at least one payout in the month), decide Lite or Standard for them, and get the per-active-account fee from the Dashboard if you own loss liability.</li>
+        <li><strong>Reconcile the February statement.</strong> Compare the first invoice after January 22 with your estimate and check that the fee appears as Radar Screened Transaction Fee. If the number does not match, count the screens in the fee report before assuming the rate is wrong.</li>
+      </ol>
+
+<h2 id="faq">FAQ</h2>
+
+<div class="faq">
+        <details>
+          <summary>When does the new Stripe Radar pricing start?</summary>
+          <p>January 22, 2027. That is when the new four-tier Radar price list takes effect and when the free trial of Radar Standard ends for accounts that had bundled Radar on standard pricing before July 29, 2026. One part of the change already applies earlier: for accounts whose notice came before October 2026, expanded billing for all payment methods and all Stripe Billing transactions took effect on October 21, 2026.</p>
+        </details>
+        <details>
+          <summary>How much does Stripe Radar cost in 2027?</summary>
+          <p>Radar Lite is included at no additional charge for businesses on standard payments pricing. Radar Standard is $0.05 per screened transaction, Radar Plus $0.07 and Radar Pro $0.09 plus $0.005 per abuse event, pay as you go. Monthly subscriptions start at $10, $14 and $20 and include 200 screens (and 400 abuse events on Pro), then charge the same per-screen rate. Higher tiers run up to $470, $659 and $940 a month for 10,000 screens.</p>
+        </details>
+        <details>
+          <summary>Do I need to do anything on January 22, 2027?</summary>
+          <p>Stripe says no action is needed: if you do nothing, Radar stays enabled and you are charged at standard pricing on January 22, 2027. That is why you should decide before then whether to stay on Standard or Plus or switch to the free Radar Lite plan in the Dashboard.</p>
+        </details>
+        <details>
+          <summary>Is Stripe Radar Lite really free, and what do I lose?</summary>
+          <p>Yes. Radar Lite is included at no additional charge for businesses on standard payments pricing and covers card payment fraud prevention, card testing prevention and fraud alerts. You give up protection across non-card payment methods, fraud analytics, default rules, default allowlists and blocklists, and the risk level view. Stripe says businesses on average block 42% more fraud on Standard compared with Lite.</p>
+        </details>
+        <details>
+          <summary>Can I turn Radar off completely?</summary>
+          <p>Not in the Dashboard. Stripe's documentation says you cannot turn off Radar in the Dashboard; the way to stop the per-transaction fee is to switch to Radar Lite on the Radar plans page, if your business is eligible. If you are on a custom Radar plan, contact your Stripe account team.</p>
+        </details>
+        <details>
+          <summary>What counts as a screened transaction?</summary>
+          <p>Any authorization or charge Radar evaluates. Stripe's documentation lists all payment attempt types (successful, declined, blocked and flagged for review) and says the fee applies to one-off payments, recurring transactions, invoice transactions and subscription lifecycle events. If Radar for SetupIntents is enabled, setup attempts are screened too.</p>
+        </details>
+        <details>
+          <summary>Am I charged when a card is declined?</summary>
+          <p>Yes, on Standard, Plus and Pro. A declined attempt was still screened, so it is a billed screened transaction of $0.05, $0.07 or $0.09. Stripe's 2.9% + $0.30 card fee is charged per successful card charge, so the two behave differently on a declined attempt.</p>
+        </details>
+        <details>
+          <summary>Does Radar charge on subscription renewals?</summary>
+          <p>For subscriptions created through Stripe Billing, yes. Radar always screens and charges the first payment and the first payment after any payment method change. Beyond that, you set how many renewal cycles Radar screens in the Dashboard; skipped renewals are not billed. Stripe says Radar had already been screening these transactions, and the new pricing bills every screened one consistently.</p>
+        </details>
+        <details>
+          <summary>How many renewal cycles does Radar screen by default?</summary>
+          <p>Stripe does not publish a default number on the pages read for this guide. The setting is at dashboard.stripe.com/settings/radar, and the support FAQ and documentation describe it with slightly different counting: the FAQ example screens the first 5 billing cycles, while the documentation example screens the first five renewals after the first payment. Check your own setting and count one real subscription before January 22.</p>
+        </details>
+        <details>
+          <summary>Does a monthly Radar subscription save money?</summary>
+          <p>Only if you use the included screens. The 200-screen entry tier costs $10, exactly what pay as you go costs for 200 screens, and below 200 screens pay as you go is cheaper. Higher tiers save between about 2% and 6% when fully used: for Standard, $24 saves $1 on 500 screens, $48 saves $2 on 1,000, $119 saves $6 on 2,500 and $470 saves $30 on 10,000. Below the break-even count, pay as you go wins.</p>
+        </details>
+        <details>
+          <summary>Which Radar plan includes custom rules and 3D Secure?</summary>
+          <p>Radar Plus and Radar Pro. Plus adds risk scores from 0 to 99, custom rules and backtesting, manual reviews, risk preferences, Adaptive 3D Secure, Smart Refunds, Radar Assistant and advanced fraud analytics. Pro adds dynamic risk thresholds, free trial, bot, multi-account, account sharing and pay-as-you-go abuse signals.</p>
+        </details>
+        <details>
+          <summary>What changes for digital wallets and Buy Now, Pay Later payments?</summary>
+          <p>They are now screened and billed at your same Radar rate. Radar previously supported and charged for cards, ACH and SEPA Direct Debit; the October 2026 update extends protection and pricing to all Stripe-supported payment methods, including bank debits, digital wallets, Buy Now, Pay Later options and stablecoins. Accounts whose notice came in October 2026 can ask Stripe Support to opt out of newly covered payment methods before January 22, 2027; the earlier window closed October 21, 2026.</p>
+        </details>
+        <details>
+          <summary>Will my Stripe fee reports look different?</summary>
+          <p>Yes. Radar - usage fee and Radar for Fraud Teams - transaction fee both become Radar Screened Transaction Fee, and Radar for Platforms Account Features becomes Radar Active Account Fee. Stripe warns that automated workflows, Sigma queries or accounting integrations matching the old names may need updating.</p>
+        </details>
+        <details>
+          <summary>I received a notice in October 2026. What is my January 22 deadline?</summary>
+          <p>If that notice covered the newly added payment methods and you do not want them screened, you must ask Stripe Support to opt out before January 22, 2027. That is also the date the expanded coverage starts being billed for your group; Radar is already screening those transactions but has not been charging for them until then.</p>
+        </details>
+        <details>
+          <summary>Does the January 22 notice apply to accounts opened after July 29, 2026?</summary>
+          <p>Stripe's January support page says it is relevant for users on Radar and Radar for Fraud Teams on standard pricing prior to July 29, 2026, and it does not describe the treatment of newer accounts or custom pricing. Check your actual plan on the Radar plans page in the Dashboard; a custom Radar plan is changed through your Stripe account team.</p>
+        </details>
+        <details>
+          <summary>What about platforms and marketplaces?</summary>
+          <p>They have their own pricing: Standard from $20 a month, Plus from $44 and Pro from $70 on the platforms tab. With destination or on-behalf-of charges the platform is billed per screened transaction across its own and connected accounts' volume, plus, from January 22, 2027, a fee per active connected account (one that receives at least one payout in the month) where the platform owns loss liability. The per-account amount is not published on the public page.</p>
+        </details>
+        <details>
+          <summary>Is the Radar screening fee the same as a Stripe chargeback fee?</summary>
+          <p>No. Radar screening is charged per transaction Radar evaluates, while a cardholder dispute carries its own separate fee and the disputed amount can be reversed. The two line items are unrelated; our Stripe dispute fees guide covers the chargeback side separately.</p>
+        </details>
+      </div>
+
+<div class="article-cta">
+        <div>
+          <h3>Price the $0.05 screen into your next order</h3>
+          <p>Now that Radar is part of the per-order cost, the list price should cover it. The PayPal &amp; Stripe reverse fee calculator on the home page takes a target net amount and returns the invoice or list price that lands it after Stripe's 2.9% + $0.30. Land $20 and it gives you $20.91 without Radar and $20.96 with one $0.05 screen, so a rounded $21.00 covers both. For a quick Stripe fee calculator on the page, open the same tab and type your order value.</p>
+        </div>
+        <a class="btn btn-primary" href="/#calc-reverse">Open the PayPal &amp; Stripe reverse fee calculator</a>
+      </div>
+
+<div class="article-foot">
+        <p><strong>Editorial note:</strong> figures and rules are as read on 22 December 2026 from Stripe primary sources: the Stripe Support FAQ "Updates to Radar pricing (January 2027)" (four tiers Lite, Standard, Plus and Pro; new pricing effective January 22, 2027; relevance to users on Radar and Radar for Fraud Teams on standard pricing prior to July 29, 2026; July 29, 2026 free trial of Radar Standard and move of Fraud Teams accounts to Radar Plus; automatic continuation and charge on January 22, 2027 if no action is taken; Radar Lite included at no additional charge with payment processing and a one-click Dashboard switch; fee-report renames to Radar Screened Transaction Fee and Radar Active Account Fee; where to see Radar cost; plans and features; the 42% more fraud blocked on Standard compared with Lite in the documentation, the up to 30% lower fraud rates on eligible transactions for Plus, the USD 110 billion blocked last year, 70 trillion data points and USD 1.9 trillion annual payment volume; all payment methods including bank debits, wallets, Buy Now, Pay Later and stablecoins; October 21, 2026 and January 22, 2027 effective dates; opt-out of newly covered payment methods before the effective date; custom rules applying to all payment methods from October 21, 2026 and the payment_method_type attribute; Stripe Billing renewals, the Dashboard setting for the first n billing cycles, always screening the first payment and the first after a payment method change, and skipped renewals not being billed; platforms and marketplaces pricing and how fees apply to destination, on-behalf-of and direct charges, and active connected accounts defined as receiving at least one payout in a month), the Stripe Support FAQ "Updates to Radar for LPMs and Billing coverage and pricing (October 2026)" (same coverage and billing changes; pre-October 2026 notices effective October 21, 2026 and October 2026 notices effective January 22, 2027; no change to per-transaction pricing; opt-out window closed October 21, 2026 for the earlier group; three-year average dispute rate drop of 17% and false positives halved), the Stripe documentation "How Radar works" (all payment attempt types including successful, declined, blocked and flagged for review; all supported payment methods; SetupIntents when enabled; fees on Standard, Plus and Pro for each screened transaction including one-off, recurring, invoice and subscription lifecycle events, only when Radar screens; cannot turn off Radar in the Dashboard; switch to Radar Lite or contact the account team for custom plans; Stripe Billing first payment and first after payment method change always screened and charged, renewal cycle limit example of the first five renewals after the first payment, skipped renewals not billed, screening resumes after a payment method change, free-trial first screened payment when the customer is charged; Connect account fees and passing Radar fees by reducing transfers), the stripe.com/radar/pricing page read in a browser with each pricing panel open on 22 December 2026 (Standard $0.05, Plus $0.07, Pro $0.09 plus $0.005 per abuse event; subscription tiers of 200, 500, 1,000, 2,500 and 10,000 screens at $10/$24/$48/$119/$470 for Standard, $14/$34/$67/$166/$659 for Plus and $20/$49/$96/$237/$940 with 400/1,000/2,000/5,000/20,000 abuse events for Pro; pay-as-you-go beyond included screens at the same rate; "Contact sales" above 10,000; platform and marketplace starting prices of $20, $44 and $70 a month; plan feature comparison; Lite included at no additional charge for businesses on standard payments pricing), and stripe.com/pricing (US standard card processing 2.9% + $0.30 per successful card charge). All arithmetic on this page is my own and was checked with Python Decimal: the subscription saving and break-even tables, the Standard cheapest-payment table at ten volumes, the attempts-per-100-orders table, Maya's 365-screen monthly and annual costs and per-order figures, the 2,000-attempt card testing costs, the 150-subscriber renewal table, the break-even fraud-loss table by average order value, the $118 break-even of $280.95 and the 0.50% and 0.25% fraud scenarios, the $47 Plus break-even of $156.67, the processing plus Radar stack table, the fee per $1,000 by average order value, and the reverse price of $20.96. Assumptions that are not Stripe figures and are labeled as such in the text: Maya's shop, the 320 orders, 45 failed or blocked attempts, $42 average order, $16 product cost, $7.20 label, $0.80 packaging and the 2,400-screen, 150-subscriber and 1,500-order store profiles are hypothetical illustrations, not any person's account; the 42% figure and the up-to-30% figure are Stripe's own averages and not a guarantee for any store; the 2.9% + $0.30 card rate is standard US pricing and varies by payment method, country and negotiated rates, and excludes international card, currency conversion, refund and dispute fees; the renewal table assumes all 150 subscribers stay 12 months with one successful attempt a month and no payment method changes. Known inconsistencies and open points: (1) the support FAQ example of "the first 5 billing cycles" and the documentation example of "the first five renewals after the first payment" differ by up to one screened charge, and Stripe does not address the difference; (2) Stripe does not say whether cycles completed before January 22, 2027 count toward an existing subscriber's configured limit; (3) the January 22 support page is written for accounts on standard pricing before July 29, 2026 and does not describe accounts opened after that date or on custom pricing; (4) the per-active-connected-account fee for platforms is not shown on the public pricing page read today and must be checked in the Dashboard or with the account team; (5) the Pro subscription tiers assume two abuse events per screen and will overpay if your event meter is low; (6) prices were read on a live pricing page on 22 December 2026 and may change before the effective date. This article is general information, not financial, legal or tax advice; confirm your own plan and volume in your Stripe Dashboard before choosing a tier.</p>
+        <p>Read next: <a href="/posts/stripe-dispute-fees-2026">Stripe dispute fees 2026: a lost fight costs $30</a> &middot; <a href="/posts/stripe-vs-square-fees-2026">Stripe vs Square 2026: which costs less at $100</a> &middot; <a href="/posts/paypal-vs-stripe-fees-freelancers">PayPal vs Stripe for freelancers: 2.9% is never 2.9%</a> &middot; <a href="/posts/shopify-payments-vs-third-party-fees">Shopify Payments vs Stripe: the 2% gateway penalty</a> &middot; <a href="/posts/shopify-chargeback-fees-prevention">Shopify chargeback fees: prevention and the $15 bill</a> &middot; <a href="/posts/paypal-chargeback-fees-2026">PayPal chargeback fees 2026: why winning still costs $20</a> &middot; <a href="/posts/paypal-goods-and-services-fee-math">PayPal goods and services fee: 2.99% vs 3.49%</a> &middot; <a href="/posts/shopify-payments-reserve-payout-holds-2026">Shopify Payments reserve 2026: why payouts get held</a> &middot; <a href="/posts/shopify-plans-pricing-fees-2026">Shopify plans pricing 2026: which plan pays for itself</a> &middot; <a href="/posts/gross-margin-vs-markup-formula">Gross margin vs markup: the formula that prices right</a></p>
+      </div>
+      <nav class="post-tags" aria-label="Related topics">
+        <span class="post-tags-label">Topics</span>
+        <a class="tag-chip" href="/posts/?q=Stripe+Radar+fees">Stripe Radar fees</a>
+        <a class="tag-chip" href="/posts/?q=Stripe+Radar+pricing">Stripe Radar pricing</a>
+        <a class="tag-chip" href="/posts/?q=Stripe+Radar+pricing+2027">Stripe Radar pricing 2027</a>
+        <a class="tag-chip" href="/posts/?q=Stripe+Radar+Lite">Stripe Radar Lite</a>
+        <a class="tag-chip" href="/posts/?q=Stripe+Radar+Standard">Stripe Radar Standard</a>
+        <a class="tag-chip" href="/posts/?q=Radar+Screened+Transaction+Fee">Radar Screened Transaction Fee</a>
+        <a class="tag-chip" href="/posts/?q=Stripe+Radar+renewal+fee">Stripe Radar renewal fee</a>
+        <a class="tag-chip" href="/posts/?q=Stripe+Radar+calculator">Stripe Radar calculator</a>
+        <a class="tag-chip" href="/posts/?q=Stripe+fee+calculator">Stripe fee calculator</a>
+        <a class="tag-chip" href="/posts/?q=Stripe+payment+fees">Stripe payment fees</a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="FeeAndNet home">
+          <span class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="13" width="3.4" height="6" rx="1" fill="#fff" opacity=".85"/><rect x="10.3" y="9" width="3.4" height="10" rx="1" fill="#fff" opacity=".93"/><rect x="16.6" y="5" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+          </span>
+          <span class="brand-name">Fee<span>And</span>Net</span>
+        </a>
+        <p>Free profit calculators and plain-English fee guides for online sellers and freelancers.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Calculators</h4>
+        <a href="/#calc-etsy">Etsy fees</a>
+        <a href="/#calc-fba">FBA vs Shopify</a>
+        <a href="/#calc-reverse">PayPal &amp; Stripe</a>
+        <a href="/#calc-tiktok">TikTok Shop</a>
+        <a href="/#calc-tax">1099 tax</a>
+      </div>
+      <div class="footer-col">
+        <h4>Guides</h4>
+        <a href="/posts/paypal-vs-stripe-fees-freelancers">PayPal vs Stripe</a>
+        <a href="/posts/patreon-vs-substack-fees-2026">Patreon vs Substack</a>
+        <a href="/posts/etsy-digital-products-profit-margin">Digital product margins</a>
+        <a href="/posts/1099-quarterly-taxes-2026">1099 quarterly taxes</a>
+        <a href="/posts/">All guides</a>
+      </div>
+      <div class="footer-col">
+        <h4>Site</h4>
+        <a href="/about">About &amp; editorial policy</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy">Privacy policy</a>
+        <a href="/terms">Terms &amp; disclaimer</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 FeeAndNet. Calculators are free and run in your browser.</p>
+      <p>Not affiliated with Etsy, Amazon, Shopify, TikTok, PayPal, Stripe, Gumroad, Paddle or the IRS.</p>
+    </div>
+    <p class="footer-disclaimer">Figures are estimates provided for planning only and do not constitute financial, tax or legal advice. Platform fees and tax rules change; confirm current rates with the platform or a licensed professional before making business decisions.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/app.js" defer></script>
+<script defer src="/assets/analytics.js?v=20261213"></script>
+</body>
+</html>
