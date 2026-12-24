@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M99F76B2J4"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-M99F76B2J4');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Massachusetts Estimated Tax Penalty 2026: 80% &amp; 9% Rate</title>
+<meta name="description" content="Massachusetts estimated tax penalty 2026: 80% rule, $400 floor, simple interest at 7%, 8%, 8% and 9%, Form M-2210 lines and the 100% prior-year safe harbor.">
+<link rel="canonical" href="https://feeandnet.com/posts/massachusetts-estimated-tax-penalty-2026">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Massachusetts Estimated Tax Penalty 2026: 80% &amp; 9% Rate">
+<meta property="og:description" content="Massachusetts charges simple interest on underpaid estimated tax installments: 7%, 8%, 8% and 9% across the four 2026 quarter windows, with no daily compounding and no 110% high-income safe harbor. The required annual payment is the lesser of 80% of 2026 tax or 100% of 2025 tax, and the floor is $400, not $1,000. This guide walks through the 2026 Form M-2210 line by line with the 2026 draft instructions, TIR 26-7 (9% for the first quarter of 2027), AP 241, worked seller examples (a $4,464 required annual payment costs $247.09 if nothing is paid until the return and $148.04 on a January 15, 2027 lump sum), the annualized income method, the $1,107,750 surtax line, withholding, waivers, the late-payment rules after April 15, 2027, a comparison with the IRS, New York, California and Illinois, ten mistakes, a checklist and a 28-question FAQ.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261213">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Massachusetts Estimated Tax Penalty 2026: 80% & 9% Rate",
+  "description": "A guide to the Massachusetts estimated tax penalty for tax year 2026, read on December 24, 2026. Primary sources: Massachusetts Department of Revenue TIR 26-7 (December 16, 2026), G.L. c. 62B, section 14, G.L. c. 62C, sections 32 and 33, AP 241 (January 29, 2025), AP 612 (January 24, 2024), the 2026 draft Form M-2210 and instructions (draft dated September 25, 2026), the 2025 Form M-2210 and instructions, the 2026 Form 1-ES instructions and worksheets, the 2025 Form 1 instructions (revised August 4, 2026), Mass.gov estimated tax, interest, tax rates, 4% surtax, exemptions, extensions and e-file pages, 830 CMR 62C.33.1, and IRS IR-2026-144 and Revenue Ruling 2026-25. Rates: the addition under G.L. c. 62B, section 14(a) is simple interest, without daily compounding, at the G.L. c. 62C, section 32 underpayment rate of the federal short-term rate plus four percentage points. Across the 2026 quarter windows the rate is 7% for days after April 15, 2026 and before July 1, 2026, 8% for days after June 30, 2026 and before October 1, 2026, 8% for days after September 30, 2026 and before January 1, 2027, and 9% for days after December 31, 2026 and before April 15, 2027 (TIR 26-7; line 23 of the September draft prints X%). The required annual payment is the lesser of 80% of 2026 tax after credits (66.67% for a qualified farmer or fisherman) or 100% of 2025 tax after credits when a full 12-month 2025 return was filed, split into four 25% installments due April 15, June 15 and September 15, 2026 and January 15, 2027; there is no 110% high-income step. The floor is $400 of 2026 tax due after credits and withholding (the statute states it without withholding), and DOR says there is no safe harbor for first-year filers. Form M-2210 has Part 1 (lines 1 to 13), Part 2 (lines 14 to 24, underpayment times days divided by 365 times the window rate) and Part 3 (annualized income, factors 4, 2.4, 1.5 and 1, percentages 20%, 40%, 60% and 80%, 5.0%, 8.5% and 12% income lines, and the 2026 4% surtax threshold of $1,107,750). Worked arithmetic with Python Decimal: a $1,000 shortfall in the first installment costs 8.0795% ($80.79) paid April 15, 2027, and 6.9096%, 4.9342% and 2.2192% for the second, third and fourth installments; missing all four installments costs 22.1425% of one installment, 5.5356% of the required annual payment ($247.09 on $4,464; $664.26 on $12,000). Maya's $118,000 Schedule C year produces $5,580 of tax, a $4,464 required annual payment of $1,116 per installment and a $247.09 penalty paid at the return, $148.04 on a January 15, 2027 lump of $4,464 and $130.52 on a December 24, 2026 lump, because section 14(b) credits payments to the oldest unpaid installment first. Devon's first year costs $141.73 with no prior-year harbor; Casey's fourth-quarter year drops from $177.12 to $98.21 under Part 3. Also covers the June 15 versus June 16, 2026 due date conflict, the 4% surtax over $1,107,750, Massachusetts tax rates (5%, 8.5% short-term gains, 12% collectibles, 5% long-term gains), exemptions and deductions, withholding and Form M-4, overpayment carryforward, MassTaxConnect and Form 1-ES payment, where the amount goes on Form 1 line 55 and Form 1-NR/PY line 59, the two statutory waivers, the 1% per month late-payment penalty and 9% daily-compounded interest after April 15, 2027, a comparison with the IRS, New York, California and Illinois, ten mistakes, a checklist and a 28-question FAQ. Flagged as not stated: the June 15 versus June 16 conflict; line 23 X% filled by TIR 26-7; the $400 wording difference; the 2017 regulation's general daily-compounding language; 2025 Form 1 line references in the 2026 draft instructions; Form M-2210A mentioned in AP 612; line 8 installment count read with the AP 241 table; rounding order of a few cents; later 2027 quarters not announced; whether section 33(b) applies to the M-2210 amount; the annualized income measure; and the simplified examples.",
+  "articleSection": "Taxes",
+  "keywords": [
+    "Massachusetts Estimated Tax Penalty",
+    "Massachusetts Estimated Tax Penalty 2026",
+    "Form M-2210",
+    "Massachusetts Underpayment Penalty",
+    "Massachusetts Estimated Tax Payments",
+    "Massachusetts Estimated Tax Penalty Calculator",
+    "Massachusetts 80% Safe Harbor",
+    "Massachusetts Interest Rate 2027",
+    "Massachusetts Annualized Income Installment",
+    "Massachusetts 4% Surtax"
+  ],
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "author": {
+    "@type": "Organization",
+    "name": "FeeAndNet"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "FeeAndNet"
+  },
+  "mainEntityOfPage": "https://feeandnet.com/posts/massachusetts-estimated-tax-penalty-2026"
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7259628573380057" crossorigin="anonymous"></script>
+</head>
+<body data-analytics-category="Taxes">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="FeeAndNet home">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="13" width="3.4" height="6" rx="1" fill="#fff" opacity=".85"/><rect x="10.3" y="9" width="3.4" height="10" rx="1" fill="#fff" opacity=".93"/><rect x="16.6" y="5" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+      </span>
+      <span class="brand-name">Fee<span>And</span>Net</span>
+    </a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    <nav class="nav" aria-label="Main">
+      <a href="/#calculators">Calculators</a>
+      <a href="/" class="is-active">Guides</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a class="nav-cta" href="/#calculators">Open calculators</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <div class="breadcrumb"><a href="/">Home</a> / <a href="/posts/">Guides</a> / Massachusetts estimated tax penalty</div>
+      <span class="post-tag">Taxes</span>
+      <h1>Massachusetts Estimated Tax Penalty 2026: 80% &amp; 9% Rate</h1>
+      <p class="lead">Massachusetts charges simple interest on underpaid estimated tax installments: 7%, 8%, 8% and 9% across the four 2026 quarter windows, an 80% target, a $400 floor and no 110% high-income safe harbor. Here is Form M-2210 line by line, the 100% prior-year harbor, the annualized method and three worked seller examples.</p>
+      <p class="meta">Published December 24, 2026 &middot; 40 min read</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <article class="prose">
+<p class="kicker">Massachusetts does not charge a flat 2% or 10% like Illinois or a single 7% rate for the whole year like California. It charges simple interest on each underpaid installment at the underpayment rate of G.L. c. 62C, § 32, applied by G.L. c. 62B, § 14 "without daily compounding and on a per annum basis." The number that moved this month is the rate: 7% for days after April 15, 2026, 8% for days after June 30 and after September 30, and 9% for days after December 31, 2026. The Department of Revenue issued TIR 26-7 on December 16, 2026, and it sets the first-quarter 2027 underpayment rate at 9% (overpayments at 7%).</p>
+
+<p>Two rules make Massachusetts easier to plan than the <a href="/posts/irs-underpayment-penalty-2026">federal underpayment penalty</a>, and two make it easier to miss. Easier: the threshold is 80% of this year's tax rather than 90%, the prior-year safe harbor is 100% of last year's tax for every taxpayer with no 110% high-income step, and the math is days ÷ 365 × the quarter's rate, so a calendar and a calculator give you the exact figure. Easier to miss: there is no safe harbor for first-year filers, and the floor is $400, not $1,000, so a side shop that would owe nothing to the IRS can still owe a Massachusetts estimated tax penalty.</p>
+
+<p>When I ran the numbers on a $118,000 Schedule C year (Maya, below), the 2026 Massachusetts tax came to $5,580 and the required annual payment to $4,464. Doing nothing until the return costs $247.09. One lump sum on January 15, 2027 cuts that to $148.04, because the statute credits a payment against the oldest unpaid installment first. Matching last year's $4,800 in four on-time installments costs nothing extra: $0 penalty, same tax.</p>
+
+<p>This guide works through the 2026 draft Form M-2210 and its line-by-line instructions (draft dated September 25, 2026), the 2025 instructions it carries over, the 2026 Form 1-ES instructions, TIR 26-7, AP 241, AP 612, and the General Laws behind them. Every figure was computed in Python with Decimal and rounded to the cent.</p>
+
+<div class="callout">
+        <strong>Ten numbers to remember.</strong> 80% is the share of your 2026 Massachusetts tax that timely estimated payments and withholding must cover (66.67% for a qualified farmer or fisherman). 100% is the prior-year safe harbor: last year's tax in four timely 25% installments is enough for every taxpayer, with no 110% step. $400 is the floor: no penalty when the 2026 tax due after credits and withholding is $400 or less. 25% is each required installment, which is line 6 divided by four, or by the number of installments required for the year. 7%, 8%, 8% and 9% are the four quarterly rates that touch a 2026 shortfall: 7% through June 30, 2026, 8% from July 1 through December 31, 2026, and 9% from January 1, 2027. 365 is the divisor in lines 20 to 23: underpayment × days ÷ 365 × rate. 8.0795% is what a first-installment shortfall costs if it stays open from April 15, 2026 to April 15, 2027 (76 days at 7%, 92 at 8%, 92 at 8%, 105 at 9%). 22.1425% is the sum of the four full-year figures, which is 5.5356% of the required annual payment if every installment is missed until the return. 20%, 40%, 60% and 80% are the annualized income percentages in Part 3, with factors 4, 2.4, 1.5 and 1. $1,107,750 is the 2026 threshold for the 4% surtax, which is part of the tax you estimate; April 15, 2027 is the last day of the penalty period on line 14; and 9% is the first-quarter 2027 rate that fills the "X%" printed on line 23 of the September draft.
+      </div>
+
+<div class="toc">
+        <strong>In this guide</strong>
+        <ol>
+          <li><a href="#quick">The short answer: 80% of the tax, simple interest at 9%</a></li>
+          <li><a href="#rates">The 2026-2027 rate schedule: 7%, 8%, 8% and the 9% Q1 jump</a></li>
+          <li><a href="#calendar">The 2026 installment calendar and the June 15 vs June 16 question</a></li>
+          <li><a href="#who">Who owes the penalty: the 80% rule, the $400 floor and four exceptions</a></li>
+          <li><a href="#howtax">How your Massachusetts tax is set: 5%, 8.5%, 12% and the $1,107,750 surtax line</a></li>
+          <li><a href="#safeharbor">The safe harbor: 100% of last year's tax, with no 110% step</a></li>
+          <li><a href="#form">Form M-2210 Part 1 line by line: from total tax to the installment shortfall</a></li>
+          <li><a href="#part2">Form M-2210 Part 2: the day-count math in lines 14 to 24</a></li>
+          <li><a href="#maya">Worked example: Maya's $118,000 Schedule C year costs $247.09</a></li>
+          <li><a href="#waiting">What waiting costs: a $1,000 shortfall on every date</a></li>
+          <li><a href="#tables">What the penalty costs from $500 to $100,000 of underpayment</a></li>
+          <li><a href="#cliff">The $400 cliff and the first-year trap: Devon's first Massachusetts year</a></li>
+          <li><a href="#annualized">Part 3: the annualized income method for a fourth-quarter seller</a></li>
+          <li><a href="#lump">Paying a lump sum late: how Massachusetts applies it to quarters</a></li>
+          <li><a href="#withholding">Withholding, Form M-4 and the equal-installment rule</a></li>
+          <li><a href="#paying">Paying estimates and reporting the M-2210: MassTaxConnect, Form 1-ES and line 55</a></li>
+          <li><a href="#waiver">Waiving the penalty: casualty, disaster, age 62 and what DOR does not accept</a></li>
+          <li><a href="#latetax">Paying with the return or after April 15, 2027: the 1% late-payment penalty and 9% daily interest</a></li>
+          <li><a href="#compare">Massachusetts against the IRS, New York, California and Illinois</a></li>
+          <li><a href="#mistakes">Ten mistakes that trigger a Massachusetts estimated tax penalty</a></li>
+          <li><a href="#checklist">The January 15, 2027 checklist</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#sources">Sources and editorial note</a></li>
+        </ol>
+      </div>
+
+<h2 id="quick">The short answer: 80% of the tax, simple interest at 9%</h2>
+      <p>If you only have a minute, the table below carries the whole rule. Massachusetts charges simple interest on each underpaid required installment for the days the shortfall is open. Form M-2210 calls it a penalty; the Massachusetts underpayment penalty is set by G.L. c. 62B, § 14, and the rate is the underpayment rate of G.L. c. 62C, § 32 applied "without daily compounding and on a per annum basis." For tax year 2026 the rate runs 7%, 8%, 8% and then 9% across the four quarter windows, and the last window stays open through April 15, 2027.</p>
+
+      <table>
+        <thead><tr><th>Question</th><th>Short answer</th></tr></thead>
+        <tbody>
+          <tr><td>What is the Massachusetts estimated tax penalty?</td><td>Simple interest on each underpaid required installment for the days the shortfall is open, at the quarterly underpayment rate: 7% for days after April 15, 2026 and before July 1, 2026, 8% for days after June 30, 2026 and before January 1, 2027, and 9% for days after December 31, 2026 and before April 15, 2027.</td></tr>
+          <tr><td>What rate is in effect right now?</td><td>9% for the first quarter of 2027, set by TIR 26-7 (December 16, 2026). The fourth quarter of 2026 was 8%, the second quarter of 2026 was 7%.</td></tr>
+          <tr><td>When is each 2026 installment due?</td><td>April 15, 2026; June 15, 2026; September 15, 2026; and January 15, 2027. DOR's overview page lists June 16, 2026 for the second installment; the 2026 Form 1-ES instructions and the 2026 draft Form M-2210 both say June 15, 2026.</td></tr>
+          <tr><td>How much do I have to pay?</td><td>At least 80% of your 2026 Massachusetts tax after credits, or 100% of your 2025 tax after credits if you filed a full 12-month 2025 Massachusetts return, whichever is smaller. That is the required annual payment, split into four 25% installments.</td></tr>
+          <tr><td>How is the Massachusetts tax itself figured?</td><td>Start from federal AGI, add back what Massachusetts does not allow, subtract Massachusetts deductions and exemptions, and multiply the rest by 5%. Short-term capital gains use 8.5%, long-term collectible gains 12%, most long-term gains 5%. Add the 4% surtax on taxable income over $1,107,750 for 2026.</td></tr>
+          <tr><td>Is there a 110% high-income step?</td><td>No. G.L. c. 62B, § 14(c)(ii) says 100% of last year's tax for every taxpayer, whatever your income.</td></tr>
+          <tr><td>What is the $400 test?</td><td>No penalty when your 2026 tax due after credits and withholding is $400 or less. DOR's form instructions put it "after credits and withholding"; the statute, § 14(d)(i), states the test without withholding.</td></tr>
+          <tr><td>I am a first-year filer. Is there a safe harbor?</td><td>No. DOR's estimated tax page says: "There is no safe harbor provision for first-year filers." Without a full 12-month 2025 Massachusetts return, your required annual payment is 80% of your 2026 tax.</td></tr>
+          <tr><td>Is the penalty compounded daily?</td><td>No. The estimated tax underpayment is simple interest, days ÷ 365 × rate (lines 20 to 23). Interest on tax still unpaid after April 15, 2027 is compounded daily.</td></tr>
+          <tr><td>What does missing every installment cost?</td><td>22.1425% of one installment, which is 5.5356% of the required annual payment: $247.09 on $4,464, $664.26 on $12,000, $2,214.22 on $40,000.</td></tr>
+          <tr><td>Can I annualize my income?</td><td>Yes. Part 3 uses percentages 20%, 40%, 60% and 80% with factors 4, 2.4, 1.5 and 1. It is the tool for a fourth-quarter-heavy year.</td></tr>
+          <tr><td>Is there a short method on Form M-2210?</td><td>No. The 2026 draft has Part 1 (required installments), Part 2 (penalty) and Part 3 (annualized income) only. There is no short method like federal Form 2210 or New York's.</td></tr>
+          <tr><td>How do I report the penalty?</td><td>Enclose Form M-2210 with your 2026 Form 1 (or 1-NR/PY) and enter the Part 2 line 24 amount in the box labeled "M-2210 amount" under Form 1 line 55 (Form 1-NR/PY line 59).</td></tr>
+          <tr><td>Where do I pay?</td><td>MassTaxConnect at mass.gov/masstaxconnect, or Form 1-ES vouchers by mail. All taxpayers subject to the 4% surtax must file and make all payments electronically.</td></tr>
+          <tr><td>Does a filing extension to October 15, 2027 remove the penalty?</td><td>No. An extension is an extension to file, not to pay, and a valid extension needs at least 80% of the tax paid by April 15, 2027.</td></tr>
+        </tbody>
+      </table>
+
+      <p>The rest of this guide takes each line apart, because the details that decide the number are specific: which quarter window a day falls in, which date starts the clock on each installment, whether the prior-year harbor is available to you at all, and whether annualizing your income cuts the bill or makes it worse.</p>
+
+<h2 id="rates">The 2026-2027 rate schedule: 7%, 8%, 8% and the 9% Q1 jump</h2>
+      <p>TIR 26-7, dated December 16, 2026, announces the quarterly rates determined under G.L. c. 62C, §§ 32 and 40. The underpayment rate is the federal short-term rate plus four percentage points; the overpayment rate is the federal short-term rate plus two points, simple interest. For the first quarter of 2027 the TIR lists 9% for underpayments and 7% for overpayments. For the fourth quarter of 2026 it listed 8% and 6%. These are the numbers that go on the four lines of Form M-2210 Part 2.</p>
+
+      <table>
+        <thead><tr><th>Days falling in this window</th><th>Form M-2210 line</th><th>Underpayment rate</th><th>Overpayment rate</th></tr></thead>
+        <tbody>
+          <tr><td>After April 15, 2026 and before July 1, 2026</td><td>Line 16 and line 20</td><td>7%</td><td>5%</td></tr>
+          <tr><td>After June 30, 2026 and before October 1, 2026</td><td>Line 17 and line 21</td><td>8%</td><td>6%</td></tr>
+          <tr><td>After September 30, 2026 and before January 1, 2027</td><td>Line 18 and line 22</td><td>8%</td><td>6%</td></tr>
+          <tr><td>After December 31, 2026 and before April 15, 2027</td><td>Line 19 and line 23</td><td>9%</td><td>7%</td></tr>
+        </tbody>
+      </table>
+
+      <p>The 2026 draft Form M-2210 was released September 25, 2026, before TIR 26-7. It prints 7% on line 20, 8% on line 21, 8% on line 22, and "X%" on line 23 for the days after December 31, 2026. TIR 26-7 supplies the missing figure: 9%. The draft is marked "DO NOT FILE" and will be replaced by the final 2026 form; the rates on lines 20 to 23 will be the ones above.</p>
+
+      <p>Where the rates come from: the federal short-term rate for the first quarter of 2027 is 5% (Revenue Ruling 2026-25, from the October 2026 short-term rate). The IRS underpayment rate for individuals is that rate plus 3 points, so 8% for the first quarter of 2027, announced in IR-2026-144. Massachusetts adds 4 points, so 9%. The one-point gap holds every quarter of 2026 as well: 7% against the federal 6% in the second quarter, 8% against 7% in the third and fourth, 9% against 8% in the first quarter of 2027.</p>
+
+      <table>
+        <thead><tr><th>Year</th><th>First quarter</th><th>Second quarter</th><th>Third quarter</th><th>Fourth quarter</th></tr></thead>
+        <tbody>
+          <tr><td>2022</td><td>4%</td><td>5%</td><td>6%</td><td>7%</td></tr>
+          <tr><td>2023</td><td>8%</td><td>8%</td><td>8%</td><td>9%</td></tr>
+          <tr><td>2024</td><td>9%</td><td>9%</td><td>9%</td><td>9%</td></tr>
+          <tr><td>2025</td><td>8%</td><td>8%</td><td>8%</td><td>8%</td></tr>
+          <tr><td>2026</td><td>8%</td><td>7%</td><td>8%</td><td>8%</td></tr>
+          <tr><td>2027</td><td>9%</td><td>Not yet announced</td><td>Not yet announced</td><td>Not yet announced</td></tr>
+        </tbody>
+      </table>
+
+      <p>The Massachusetts interest rate 2027 table therefore opens at 9% for underpayments and 7% for overpayments, up one point from the fourth quarter of 2026. Rates can change every quarter, and only the first quarter of 2027 is published as of December 24, 2026.</p>
+
+      <p>One distinction matters more than any other on this page. General underpayment interest under G.L. c. 62C, § 32 is "compounded daily" (that is the rate TIR 26-7 is describing), but the addition for underpayment of estimated tax under G.L. c. 62B, § 14(a) uses "the rate but without daily compounding and on a per annum basis." DOR's interest page repeats it: "Penalties for underpayment of estimated income tax is now calculated with simple interest instead of daily compounding." So the estimated tax penalty is the rate multiplied by days and divided by 365, with no compounding, which is why every figure in this guide is a straight product.</p>
+
+      <p>The quarterly rate applies by calendar window, not by installment. A first-installment shortfall that stays open until the return crosses all four windows and picks up each rate in turn: 76 days at 7%, then 92 days at 8%, 92 days at 8% and 105 days at 9%. The next section shows the day counts.</p>
+
+<h2 id="calendar">The 2026 installment calendar and the June 15 vs June 16 question</h2>
+      <p>Massachusetts uses four equal installments on the same dates as the IRS: 25% of the required annual payment on April 15, June 15 and September 15 of the tax year, and January 15 of the following year (G.L. c. 62B, § 14(c); AP 241, section 241.3). Line 7 of the 2026 draft Form M-2210 prints April 15, 2026; June 15, 2026; September 15, 2026; and January 15, 2027.</p>
+
+      <table>
+        <thead><tr><th>Installment</th><th>Due date</th><th>Day</th><th>Share of the required annual payment</th><th>Days open to April 15, 2027</th><th>Days by rate window</th><th>Rate on a $1,000 shortfall paid April 15, 2027</th></tr></thead>
+        <tbody>
+          <tr><td>1st</td><td>April 15, 2026</td><td>Wednesday</td><td>25%</td><td>365</td><td>76 at 7% + 92 at 8% + 92 at 8% + 105 at 9%</td><td>8.0795% = $80.79</td></tr>
+          <tr><td>2nd</td><td>June 15, 2026</td><td>Monday</td><td>25%</td><td>304</td><td>15 at 7% + 92 at 8% + 92 at 8% + 105 at 9%</td><td>6.9096% = $69.10</td></tr>
+          <tr><td>3rd</td><td>September 15, 2026</td><td>Tuesday</td><td>25%</td><td>212</td><td>15 at 8% + 92 at 8% + 105 at 9%</td><td>4.9342% = $49.34</td></tr>
+          <tr><td>4th</td><td>January 15, 2027</td><td>Friday</td><td>25%</td><td>90</td><td>90 at 9%</td><td>2.2192% = $22.19</td></tr>
+          <tr><td>All four</td><td>unpaid</td><td></td><td>100%</td><td></td><td>Sum of the four rows above</td><td>22.1425% = $221.41 per $1,000 each</td></tr>
+        </tbody>
+      </table>
+
+      <p>The day counts come straight from lines 15 to 19 of Form M-2210. Line 15 is the number of days from the installment due date to the date on line 14 (the date you paid, or April 15, 2027, whichever is earlier). Lines 16 to 19 then ask how many of those days fall in each fixed window: after 4/15/26 and before 7/1/26 (76 days in total), after 6/30/26 and before 10/1/26 (92 days), after 9/30/26 and before 1/1/27 (92 days), and after 12/31/26 and before 4/15/27 (105 days). The four windows sum to 365 days, which is exactly April 15, 2026 to April 15, 2027.</p>
+
+      <p>For the second installment the June 15 start date cuts 61 days off the first window: only June 16 through June 30, 15 days, fall inside it. That is why the second installment's full-year rate is 6.9096% rather than 8.0795%. For the third installment the first window contributes nothing: the whole 15-day slice is inside the second window at 8%. And the fourth installment, due January 15, 2027, sits entirely in the 9% window and runs only 90 days to the April 15 ceiling.</p>
+
+      <p><strong>The June 15 vs June 16 question.</strong> DOR's "Personal Income and Fiduciary Estimated Tax Payments" page (updated June 18, 2026) lists the 2026 dates as April 15, 2026, June 16, 2026, September 15, 2026 and January 15, 2027. The 2026 Form 1-ES instructions say: "Generally, your estimated tax must be paid in full on or before April 15, 2026, or in equal installments on or before April 15, 2026; June 15, 2026; September 15, 2026; and January 15, 2027." The 2026 draft Form M-2210 prints June 15, 2026 in the installment header. June 15, 2026 is a Monday, and Massachusetts has no June 15 legal holiday; June 16 was where the second installment moved in 2025, when June 15, 2025 fell on a Sunday. Treat June 15, 2026 as the due date and pay by then; the cost of guessing the other way is small (one day on the installment, under a quarter on a $1,116 payment) but the rule is not in doubt on the forms.</p>
+
+      <p>The general holiday rule is in the instructions: "Whenever a due date falls on a Saturday, Sunday or legal holiday, the payment may be made on the next succeeding business day." None of the four 2026 dates needs that rule.</p>
+
+      <p><strong>If your income changed during the year.</strong> AP 241, section 241.3 has a table that tells people who become obligated to pay estimates partway through 2026 when their first voucher is due. Form 1-ES carries the same table:</p>
+
+      <table>
+        <thead><tr><th>Date of the change in income or deductions</th><th>Due date of the first payment voucher</th><th>Remaining payment dates</th></tr></thead>
+        <tbody>
+          <tr><td>Between April 1 and May 31</td><td>June 15</td><td>September 15, January 15 of the following year</td></tr>
+          <tr><td>Between June 1 and August 31</td><td>September 15</td><td>January 15 of the following year</td></tr>
+          <tr><td>September 1 and thereafter</td><td>January 15 of the following year</td><td>None</td></tr>
+        </tbody>
+      </table>
+
+      <p>Line 8 of Form M-2210 says to divide line 6 by "the number of installments required for the year." Read together with the AP 241 table, a seller whose obligation began with the September 15 voucher has two installments, not four, and a seller whose change occurred on September 1 or later has one. A seller who was required from the start still has four.</p>
+
+      <p>Fiscal-year filers: the due dates are the 15th day of the fourth, sixth and ninth months of the fiscal year and the 15th day of the next fiscal year, and the instructions say to attach a separate statement to calculate the penalty based on the interest rate in effect for the period of the underpayment. Everything else in this guide assumes a calendar year.</p>
+
+<h2 id="who">Who owes the penalty: the 80% rule, the $400 floor and four exceptions</h2>
+      <p>The obligation starts with a simple test. DOR's estimated tax page and AP 241, section 241.1 say you must make estimated payments if you expect to owe more than $400 in Massachusetts tax on income not subject to withholding. That covers residents, nonresidents with Massachusetts-source income, fiduciaries, clubs and other entities taxed under G.L. c. 62. The list of income that usually has no Massachusetts withholding includes salary from an employer not required to withhold in Massachusetts, unemployment compensation without voluntary withholding, dividends and interest, gains from the sale of assets, and "income from a trade, business, profession, partnership, or S corporation." That last item is where marketplace and freelance sellers live.</p>
+
+      <p>Once you are in, the target is 80%: "Generally, you need to pay at least 80% of your annual income tax liability before you file your return for the year through withholding or by making quarterly estimated tax payments on any income not subject to withholding." A qualified farmer or fisherman uses 66.67% instead. The mechanics are in G.L. c. 62B, § 14(c): four required installments, each 25% of the "required annual payment," which is the lesser of 80% of the tax shown on the return for the year or 100% of the tax shown on the return for the preceding year (provided you filed a return for the preceding year and that year was 12 months).</p>
+
+      <p><strong>Why sellers get caught.</strong> Etsy, Amazon, eBay, Shopify, TikTok Shop and the rest do not withhold Massachusetts income tax from your payouts. Marketplace facilitator statutes make the platform collect and remit sales tax; they have nothing to do with income tax withholding. A 1099-K or 1099-NEC reports your gross to the IRS and to DOR, but no money is sent in. So unless you have a W-2 job whose Massachusetts withholding covers the side income (or you ask payroll for extra withholding on Form M-4), the whole Massachusetts tax on your Schedule C profit has to come from your own estimated payments.</p>
+
+      <table>
+        <thead><tr><th>Exception</th><th>What the DOR instructions say</th><th>What it means in practice</th></tr></thead>
+        <tbody>
+          <tr><td>1. The $400 floor</td><td>"Your 2026 tax due after credits and withholding is $400 or less."</td><td>Below $400 you do not need Form M-2210 at all. At $401 the penalty is computed on the required annual payment, which is 80% of $401, or $320.80 (see the cliff section below).</td></tr>
+          <tr><td>2. Farmer or fisherman</td><td>A qualified farmer or fisherman who files and pays in full with the return by March 1, 2027, where gross income from farming or fishing is at least two-thirds of annual gross income.</td><td>Not a seller exception; listed here because it is the only group whose 80% becomes 66.67%.</td></tr>
+          <tr><td>3. Resident with no prior-year tax</td><td>"You were a resident of Massachusetts for the full 12 months of the previous taxable year and were not liable for taxes."</td><td>A full-year 2025 resident who owed no 2025 Massachusetts tax enters 0 on line 5, which makes line 6 zero and the penalty zero.</td></tr>
+          <tr><td>4. Prior-year safe harbor</td><td>"Your 2026 estimated payments and withholding (line 8) made on or before each installment due date in the taxable year equal or exceed the tax shown on the 2025 return divided among the four installment due dates provided that such return was for a full 12-month period."</td><td>Pay one-quarter of your 2025 tax by each of the four dates and the penalty is zero, whatever your 2026 tax turns out to be. It has to be timely, installment by installment.</td></tr>
+        </tbody>
+      </table>
+
+      <p>DOR then lists two waivers for "one or more installments": casualty, disaster or unusual circumstance, and retirement after age 62 or disability "due to reasonable cause and not willful neglect." The waiver section below covers how to claim them. Note what the page says at the end: "Please note: There is no safe harbor provision for first-year filers."</p>
+
+      <p>Think of the 2026 rule as two tests side by side: the Massachusetts 80% safe harbor for the current year and a 100% prior-year harbor, with no 110% step for anybody. The 80% test is checked against the required annual payment on line 4, and the prior-year harbor on line 5; line 6 takes the smaller of the two.</p>
+
+      <p><strong>The $400 wording.</strong> The statute, G.L. c. 62B, § 14(d)(i), says no addition is imposed if "the tax shown on the return for the taxable year less the amount of the credits allowed by section 9 of this chapter and section 6 of chapter 62 is less than $400." DOR's estimated tax page and the Form M-2210 instructions both phrase it as "tax due after credits and withholding is $400 or less." For a seller with no withholding the two readings give the same answer. If you have W-2 withholding, follow the DOR wording on the form and keep the return's arithmetic in front of you.</p>
+
+      <p><strong>Who files which form.</strong> Form M-2210 covers filers of Form 1 (resident), Form 1-NR/PY (nonresident and part-year resident), Form 3M, Form MA NRCR and Form 63D-ELT. A nonresident or part-year resident who has Massachusetts-source income works the same penalty on Form 1-NR/PY and reports the Form M-2210 amount under line 59 of that return instead of line 55. The $8,000 gross income threshold for filing a Massachusetts return is separate from the estimated tax rule; someone at that level with a $2,000 tax bill still owes estimates.</p>
+
+<h2 id="howtax">How your Massachusetts tax is set: 5%, 8.5%, 12% and the $1,107,750 surtax line</h2>
+      <p>Line 1 of Form M-2210 asks for your 2026 tax, and the form instructions point you to Form 1, line 28 (or Form 1-NR/PY lines 32a and 32b). So the estimate math starts from the same number you will report on the return. Massachusetts uses a flat structure rather than brackets: one rate for most income, separate rates for two kinds of capital gain, and a 4% surtax above a threshold.</p>
+
+      <table>
+        <thead><tr><th>Income</th><th>2026 rate</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Wages, Schedule C business income, rents, pensions and most other income (Part B)</td><td>5.00%</td><td>The rate that applies to marketplace and freelance profit after your deductions and exemptions.</td></tr>
+          <tr><td>Interest and dividends (Part A, except Massachusetts bank interest)</td><td>5.00%</td><td>Reported on Schedule B.</td></tr>
+          <tr><td>Short-term capital gains</td><td>8.50%</td><td>8.5% for tax years beginning on or after January 1, 2023 (it was 12% through 2022).</td></tr>
+          <tr><td>Long-term capital gains (most assets)</td><td>5.00%</td><td>Part C income.</td></tr>
+          <tr><td>Long-term gains on collectibles</td><td>12.00%</td><td>Subject to a 50% deduction.</td></tr>
+          <tr><td>4% surtax</td><td>4% on the excess</td><td>Applies to taxable income above $1,107,750 for 2026 ($1,083,150 for 2025; $1,053,750 for 2024; $1,000,000 for 2023). One threshold per return, joint filers included.</td></tr>
+        </tbody>
+      </table>
+
+      <p><strong>What comes off before the 5%.</strong> Massachusetts taxable income is your Massachusetts adjusted gross income (which starts from federal AGI) minus Massachusetts deductions and exemptions. The exemptions on Form 1 are $4,400 for single or married filing separately, $6,800 for head of household and $8,800 for married filing jointly, plus $1,000 per dependent, $700 for each spouse aged 65 or over and $2,200 for blindness. The deductions a seller actually uses are the Social Security and Medicare deduction (up to $2,000 per person, and it includes the self-employment tax shown on your federal return), the rental deduction (50% of rent for your principal Massachusetts residence, up to $4,000), and the Schedule Y items such as the self-employed health insurance deduction and health savings account contributions.</p>
+
+      <p>What does not come off matters just as much. Massachusetts does not allow the federal standard deduction, the 20% qualified business income deduction, the federal deduction for one-half of self-employment tax (the $2,000 FICA and Medicare cap replaces it), or contributions to SEP, SIMPLE and qualified plans for the self-employed. A seller who plans the Massachusetts number from the federal taxable income line will underestimate it.</p>
+
+      <p><strong>The Massachusetts 4% surtax is part of your estimate.</strong> AP 241 says taxpayers who reasonably expect taxable income above the surtax threshold "must consider the 4% surtax when determining the required estimated income tax payments for the taxable year," and the 2026 Form 1-ES instructions say the surtax must be included in the total tax you expect to owe on line 4 of its estimated tax worksheet. For 2026 the threshold is $1,107,750. The surtax is measured on the sum of Part A, Part B and Part C taxable income, with any negative Part counted as zero, so a large short-term gain or a collectible gain can push you over. All taxpayers subject to the 4% surtax must file their returns and make all payments electronically.</p>
+
+      <p><strong>Maya's 2026 number, step by step.</strong> She is single, lives in Massachusetts all year, sells on Etsy and Amazon, has no W-2 wages, no withholding, no credits and no other income. Her Schedule C net profit is $118,000. Her self-employment tax is $16,672.87 ($118,000 × 0.9235 = $108,973 net earnings, times 15.3%, see <a href="/posts/self-employment-tax-15-3-explained">self-employment tax 15.3% explained</a>), so her federal AGI is $118,000 minus the federal half, $8,336.43, or $109,663.57. Massachusetts adds the federal half back (it is not a Massachusetts deduction) to reach $118,000 of Massachusetts AGI.</p>
+
+      <table>
+        <thead><tr><th>Form 1 line (2025 numbering)</th><th>Description</th><th>Maya</th></tr></thead>
+        <tbody>
+          <tr><td>Line 10</td><td>Massachusetts adjusted gross income</td><td>$118,000</td></tr>
+          <tr><td>Line 11a</td><td>Social Security and Medicare deduction, capped at $2,000 (includes self-employment tax)</td><td>$2,000</td></tr>
+          <tr><td>Line 16</td><td>Total deductions</td><td>$2,000</td></tr>
+          <tr><td>Line 17</td><td>5.0% income after deductions</td><td>$116,000</td></tr>
+          <tr><td>Line 18</td><td>Total exemptions (single $4,400, no dependents)</td><td>$4,400</td></tr>
+          <tr><td>Line 19</td><td>5.0% income after exemptions</td><td>$111,600</td></tr>
+          <tr><td>Line 22</td><td>Tax on 5.0% income ($111,600 × 5%; the tax table applies only to $24,000 or less)</td><td>$5,580</td></tr>
+          <tr><td>Line 28</td><td>Total tax (no surtax; taxable income is below $1,107,750)</td><td>$5,580</td></tr>
+        </tbody>
+      </table>
+
+      <p>Line 2 of Form M-2210 asks for total credits, and the 2026 draft instructions point to Form 1 lines 29 through 31 and line 48 (Form 1-NR/PY line 32c, lines 33 through 35 and line 52). Maya has none, so line 3 equals line 1. If you claimed a credit on the return, subtract it on line 2 before you multiply by 80%: the required annual payment is built on the tax after credits.</p>
+
+      <p>One practical note on the surtax threshold and long-term gains: the annualized worksheet has three income columns, 5.0%, 8.5% and 12%, and applies the 4% surtax on line 19 on top of them. A seller whose income mix includes short-term trading gains has to split them into the 8.5% line to annualize correctly.</p>
+
+<h2 id="safeharbor">The safe harbor: 100% of last year's tax, with no 110% step</h2>
+      <p>Form M-2210 builds the required annual payment from two lines. Line 4 is 80% of your 2026 tax after credits (or 66.67% for a qualified farmer or fisherman). Line 5 is "2025 tax liability after credits (from 2025 return)." Line 6 is the smaller of the two, and line 8 divides line 6 into the required installments. That is the entire harbor.</p>
+
+      <table>
+        <thead><tr><th>2025 tax after credits</th><th>2026 tax after credits</th><th>Line 4: 80% of 2026</th><th>Line 5: 2025 tax</th><th>Line 6: required annual payment</th><th>Line 8: each of four installments</th></tr></thead>
+        <tbody>
+          <tr><td>$4,800</td><td>$5,580</td><td>$4,464</td><td>$4,800</td><td>$4,464</td><td>$1,116</td></tr>
+          <tr><td>$3,500</td><td>$5,580</td><td>$4,464</td><td>$3,500</td><td>$3,500</td><td>$875</td></tr>
+          <tr><td>$0 (full-year 2025 resident with no liability)</td><td>$5,580</td><td>$4,464</td><td>$0</td><td>$0</td><td>$0</td></tr>
+          <tr><td>No 2025 return, or a 2025 tax year shorter than 12 months</td><td>$5,580</td><td>$4,464</td><td>Leave blank</td><td>$4,464 (line 4 goes in line 6)</td><td>$1,116</td></tr>
+        </tbody>
+      </table>
+
+      <p><strong>Why there is no 110% step.</strong> The federal safe harbor raises the prior-year number to 110% when prior-year AGI was over $150,000 (IRC section 6654(d)(1)(C)), and New York and California do the same with their own versions of the rule (see the <a href="/posts/new-york-estimated-tax-penalty-2026">New York</a> and <a href="/posts/california-estimated-tax-penalty-2026">California</a> guides). Massachusetts did not add that clause. G.L. c. 62B, § 14(c)(ii) says "one hundred per cent of the tax shown on the return of the taxpayer for the preceding taxable year, provided the taxpayer filed a return for the preceding taxable year and such preceding year was a taxable year of twelve months." A high-income Massachusetts seller gets the same 100% harbor as everyone else.</p>
+
+      <p><strong>The harbor is tested installment by installment.</strong> The 2026 draft instructions: "Your 2026 estimated payments and withholding (line 8) made on or before each installment due date in the taxable year equal or exceed the tax shown on the 2025 return divided among the four installment due dates provided that such return was for a full 12-month period." So paying 100% of the 2025 tax late, in September, does not qualify. One-quarter of the 2025 tax has to be in by each of April 15, June 15, September 15 and January 15. In Maya's case the 2025 tax was $4,800, so $1,200 per date clears the harbor even though 80% of 2026 is only $4,464.</p>
+
+      <p><strong>The safe harbor removes the penalty, not the tax.</strong> If Maya pays $4,800 through the year, she still owes the $780 balance on April 15, 2027, and pays it with the return. What she avoids is the $247.09 Form M-2210 amount. If she instead pays 80% of 2026 ($4,464), she also avoids the penalty and leaves $1,116 for April. Either route has the same total tax; the difference is only when the money leaves her account.</p>
+
+      <p><strong>When line 5 is unavailable.</strong> The instructions are explicit: if you did not file a return for 2025, or if your 2025 tax year was less than 12 months, do not complete line 5; instead enter the amount from line 4 in line 6. That is the first-year rule in practice. It catches a seller who moved into Massachusetts partway through 2025, a seller who formed the business in 2026, and a seller whose only prior Massachusetts contact was a part-year return.</p>
+
+<h2 id="form">Form M-2210 Part 1 line by line: from total tax to the installment shortfall</h2>
+      <p>The 2026 draft Form M-2210 has three parts. Part 1 has four columns, one for each installment due date printed on line 7, and lines 7 through 13 run across all four. Here are the lines with Maya's numbers, using the 2026 draft instructions (which carry the same references as the 2025 instructions).</p>
+
+      <table>
+        <thead><tr><th>Line</th><th>What goes in</th><th>Maya's 2026 form</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Total tax for 2026: Form 1 line 28 (Form 1-NR/PY lines 32a and 32b; Form 3M line 9; Form 63D-ELT Calculation line 2; Form MA NRCR line 14)</td><td>$5,580</td></tr>
+          <tr><td>2</td><td>Total credits for 2026: Form 1 lines 29 through 31 and line 48 (Form 1-NR/PY line 32c, lines 33 through 35 and line 52)</td><td>$0</td></tr>
+          <tr><td>3</td><td>Balance: line 1 minus line 2, not less than 0</td><td>$5,580</td></tr>
+          <tr><td>4</td><td>80% of line 3 (66.67% if you are a qualified farmer or fisherman)</td><td>$4,464</td></tr>
+          <tr><td>5</td><td>2025 tax liability after credits, from your 2025 return</td><td>$4,800</td></tr>
+          <tr><td>6</td><td>Smaller of line 4 or line 5</td><td>$4,464</td></tr>
+          <tr><td>7</td><td>Installment due dates</td><td>April 15, June 15, September 15, 2026; January 15, 2027</td></tr>
+          <tr><td>8</td><td>Required installments: line 6 divided by the number of installments required for the year, or the Part 3 line 31 amounts if you annualize</td><td>$1,116 in each of the four columns</td></tr>
+          <tr><td>9</td><td>Estimated taxes paid and taxes withheld for each installment</td><td>$0, $0, $0, $0</td></tr>
+          <tr><td>10</td><td>Overpayment of previous installment</td><td>$0</td></tr>
+          <tr><td>11</td><td>Total: line 9 plus line 10</td><td>$0, $0, $0, $0</td></tr>
+          <tr><td>12</td><td>Overpayment: line 11 minus line 8</td><td>None</td></tr>
+          <tr><td>13</td><td>Underpayment: line 8 minus line 11</td><td>$1,116, $1,116, $1,116, $1,116</td></tr>
+        </tbody>
+      </table>
+
+      <p><strong>Line 1 and line 2.</strong> Use the total tax and total credits from your return, not the balance due. The difference matters for a seller who had withholding: the balance due looks small, but line 1 is the gross tax that sets the 80% test. The 2026 draft instructions give the line references for every return type, including Form 1-NR/PY lines 32a and 32b for nonresidents and part-year residents.</p>
+
+      <p><strong>Line 4, line 5 and line 6.</strong> Line 4 is a straight multiplication of line 3 by 0.80 (0.6667 for a farmer or fisherman). Line 5 is last year's tax after credits. Line 6 takes the smaller number. If line 5 is not available because there was no 2025 return or the year was shorter than 12 months, enter line 4 in line 6 and do not complete line 5. If you were a full-year 2025 Massachusetts resident and owed no 2025 tax, enter 0 on line 5: line 6 becomes zero, the required installments are zero, and there is no penalty.</p>
+
+      <p><strong>Line 8.</strong> Divide line 6 by the number of installments required for the year. For a full calendar year that is four. If your obligation began with the September voucher under the AP 241 change-in-income table, it is two; if it began with the January voucher, it is one. If you annualize income on Part 3, enter the Part 3 line 31 amounts here instead.</p>
+
+      <p><strong>Line 9.</strong> This is where payments and withholding go, by installment. The instruction on withholding: "If you had any taxes withheld during the year, you may apply an equal part of those taxes as payment on each required installment. If you can establish the actual dates and amounts of your withholding, you may consider those amounts as payments on the dates they were actually withheld." If more than one payment is made for a given installment, the instruction says to attach a separate penalty computation for each payment. Maya had no withholding and paid nothing, so all four columns show $0.</p>
+
+      <p><strong>Lines 10 through 13.</strong> An overpayment in one column is carried to the next column on line 10 before the next installment is tested. The line 12 instruction adds: "If line 12 shows an overpayment, that overpayment may be used as payment of any existing underpayment amount. Overpayments used as payments of prior underpayment amounts do not decrease the actual underpayment amount but serve to reduce instead the period of underpayment subject to penalty." In other words, a good quarter can shorten an earlier shortfall but does not erase the fact that the earlier installment was late. Line 13 is the amount Part 2 works on.</p>
+
+      <p>The 2025 instructions reference Form 1 line 28 for total tax and lines 29 through 31 and 48 for credits; the 2026 final Form 1 may move a line by one or two numbers, so check the line labels on the final form when it is released.</p>
+
+<h2 id="part2">Form M-2210 Part 2: the day-count math in lines 14 to 24</h2>
+      <p>Part 2 turns the line 13 underpayment into dollars. It has a single column for each installment, and every line is a straight arithmetic step. Lines 15 through 19 count days; lines 20 through 23 apply the quarter rate; line 24 adds.</p>
+
+      <table>
+        <thead><tr><th>Line</th><th>Formula</th><th>1st: April 15, 2026</th><th>2nd: June 15, 2026</th><th>3rd: September 15, 2026</th><th>4th: January 15, 2027</th></tr></thead>
+        <tbody>
+          <tr><td>13</td><td>Underpayment from Part 1</td><td>$1,116.00</td><td>$1,116.00</td><td>$1,116.00</td><td>$1,116.00</td></tr>
+          <tr><td>14</td><td>Date paid, or April 15, 2027, whichever is earlier</td><td>April 15, 2027</td><td>April 15, 2027</td><td>April 15, 2027</td><td>April 15, 2027</td></tr>
+          <tr><td>15</td><td>Days from the installment due date to the line 14 date</td><td>365</td><td>304</td><td>212</td><td>90</td></tr>
+          <tr><td>16</td><td>Days in line 15 after 4/15/26 and before 7/1/26</td><td>76</td><td>15</td><td>0</td><td>0</td></tr>
+          <tr><td>17</td><td>Days in line 15 after 6/30/26 and before 10/1/26</td><td>92</td><td>92</td><td>15</td><td>0</td></tr>
+          <tr><td>18</td><td>Days in line 15 after 9/30/26 and before 1/1/27</td><td>92</td><td>92</td><td>92</td><td>0</td></tr>
+          <tr><td>19</td><td>Days in line 15 after 12/31/26 and before 4/15/27</td><td>105</td><td>105</td><td>105</td><td>90</td></tr>
+          <tr><td>20</td><td>Line 13 × (line 16 ÷ 365) × 7%</td><td>$16.27</td><td>$3.21</td><td>$0.00</td><td>$0.00</td></tr>
+          <tr><td>21</td><td>Line 13 × (line 17 ÷ 365) × 8%</td><td>$22.50</td><td>$22.50</td><td>$3.67</td><td>$0.00</td></tr>
+          <tr><td>22</td><td>Line 13 × (line 18 ÷ 365) × 8%</td><td>$22.50</td><td>$22.50</td><td>$22.50</td><td>$0.00</td></tr>
+          <tr><td>23</td><td>Line 13 × (line 19 ÷ 365) × X% (X% is 9% under TIR 26-7)</td><td>$28.89</td><td>$28.89</td><td>$28.89</td><td>$24.77</td></tr>
+          <tr><td>24</td><td>Penalty: add lines 20 through 23</td><td>$90.16</td><td>$77.10</td><td>$55.06</td><td>$24.77</td></tr>
+        </tbody>
+      </table>
+
+      <p>The four line 24 amounts add to $247.09. We round each of lines 20 to 23 to the cent and then add them, the way the printed form reads. If you multiply each installment once and round only at the end, you get $247.12, three cents more, because the rounding order differs. Either figure is within a few cents of what DOR's MassTaxConnect calculator will show.</p>
+
+      <p><strong>Line 14 is the ceiling.</strong> The date on line 14 is "the date you paid the amount in line 13 or the 15th day of the fourth month after the close of the taxable year, whichever is earlier." For a calendar-year 2026 filer that ceiling is April 15, 2027. The clock stops there even if you file in October on an extension and pay in October: the penalty is computed only to April 15, 2027, and any interest after that date is a different charge (covered in the late-tax section).</p>
+
+      <p><strong>Why there is no rounding to whole days or whole months.</strong> The form works in days and divides by 365. Every rate window is a fixed calendar block, so the same shortfall produces the same rate no matter which installment it belongs to; the only variable is how many of the days in line 15 fall inside each window. That is what makes the waiting table below possible.</p>
+
+      <p><strong>Where line 24 goes.</strong> The instructions: "Add all amounts shown in lines 20 through 23. Enter this amount on Form 1, under line 55; Form 1-NR/PY, under line 59; Form 3M, line 21a; Form 63D-ELT, Calculation line 12a; or Form NRCR, line 30." On Form 1 you will find a box labeled "M-2210 amount" under line 55. If an exception or waiver applies, you fill the oval instead and attach the form.</p>
+
+<h2 id="maya">Worked example: Maya's $118,000 Schedule C year costs $247.09</h2>
+      <p>Let us put the whole form together on one seller. Maya is single, lives in Massachusetts all year, sells on Etsy and Amazon, has no W-2 wages, no withholding, no credits and no other income. Her Schedule C net profit is $118,000. From the tax section above, her 2026 Form 1 shows $5,580 of tax on $111,600 of 5.0% income after the $2,000 FICA and Medicare deduction and the $4,400 personal exemption.</p>
+
+      <p>Her 2025 Massachusetts tax after credits was $4,800, from a full 12-month return. Line 4 is 80% of $5,580, or $4,464. Line 5 is $4,800. Line 6 is the smaller, $4,464. Line 8 is $4,464 divided by four, or $1,116 per installment. She pays nothing during 2026 and files on April 15, 2027, paying the $5,580 balance with the return.</p>
+
+      <table>
+        <thead><tr><th>Installment</th><th>Required (line 8)</th><th>Paid (line 9)</th><th>Underpayment (line 13)</th><th>Days by window (lines 16 to 19)</th><th>Penalty (line 24)</th></tr></thead>
+        <tbody>
+          <tr><td>1st, April 15, 2026</td><td>$1,116.00</td><td>$0.00</td><td>$1,116.00</td><td>76 at 7%, 92 at 8%, 92 at 8%, 105 at 9% (365 days)</td><td>$90.16</td></tr>
+          <tr><td>2nd, June 15, 2026</td><td>$1,116.00</td><td>$0.00</td><td>$1,116.00</td><td>15 at 7%, 92 at 8%, 92 at 8%, 105 at 9% (304 days)</td><td>$77.10</td></tr>
+          <tr><td>3rd, September 15, 2026</td><td>$1,116.00</td><td>$0.00</td><td>$1,116.00</td><td>15 at 8%, 92 at 8%, 105 at 9% (212 days)</td><td>$55.06</td></tr>
+          <tr><td>4th, January 15, 2027</td><td>$1,116.00</td><td>$0.00</td><td>$1,116.00</td><td>90 at 9% (90 days)</td><td>$24.77</td></tr>
+          <tr><td>Total</td><td>$4,464.00</td><td>$0.00</td><td>$4,464.00</td><td></td><td>$247.09</td></tr>
+        </tbody>
+      </table>
+
+      <p>The $247.09 is 4.43% of her $5,580 tax and 5.54% of the $4,464 required annual payment. Notice what the penalty is not charged on: the last 20% of her tax, $1,116, is never part of the calculation. She pays it with the return on April 15, 2027, on time, with no penalty attached to it. That is the practical shape of every Massachusetts M-2210: the penalty lives on the 80% (or the smaller prior-year number), not on the full bill.</p>
+
+      <table>
+        <thead><tr><th>What Maya does</th><th>Paid during 2026 and early 2027</th><th>M-2210 penalty</th><th>Balance with the return on April 15, 2027</th><th>Total cash out</th></tr></thead>
+        <tbody>
+          <tr><td>Nothing until the return</td><td>$0</td><td>$247.09</td><td>$5,580.00 tax plus $247.09 penalty</td><td>$5,827.09</td></tr>
+          <tr><td>80% in four on-time installments of $1,116</td><td>$4,464</td><td>$0.00</td><td>$1,116.00</td><td>$5,580.00</td></tr>
+          <tr><td>100% of the 2025 tax in four on-time installments of $1,200</td><td>$4,800</td><td>$0.00</td><td>$780.00</td><td>$5,580.00</td></tr>
+          <tr><td>One lump of $4,464 on December 24, 2026</td><td>$4,464</td><td>$130.52</td><td>$1,116.00</td><td>$5,710.52</td></tr>
+          <tr><td>One lump of $4,464 on January 15, 2027</td><td>$4,464</td><td>$148.04</td><td>$1,116.00</td><td>$5,728.04</td></tr>
+        </tbody>
+      </table>
+
+      <p>The two on-time rows have the same total cash out, $5,580, because the tax is the tax; only the timing changes. The lump-sum rows show why paying late is not the same as not paying: a lump on January 15, 2027 still cuts the $247.09 penalty by $99.05, to $148.04, because the payment is credited to the oldest unpaid installment first. A lump paid today, December 24, 2026, cuts it to $130.52.</p>
+
+<h2 id="waiting">What waiting costs: a $1,000 shortfall on every date</h2>
+      <p>Because the penalty is simple interest on actual days, a single table answers "what if I pay on this date." Each cell is the penalty on a $1,000 underpayment for the installment in that column, paid on the date in the row. Every figure rounds each rate window to the cent and adds them.</p>
+
+      <table>
+        <thead><tr><th>If the $1,000 shortfall is paid on</th><th>1st installment (due April 15, 2026)</th><th>2nd installment (due June 15, 2026)</th><th>3rd installment (due September 15, 2026)</th><th>4th installment (due January 15, 2027)</th></tr></thead>
+        <tbody>
+          <tr><td>June 30, 2026</td><td>$14.58 (76 days at 7%)</td><td>$2.88 (15 days at 7%)</td><td>Not due yet</td><td>Not due yet</td></tr>
+          <tr><td>September 30, 2026</td><td>$34.74 (76 at 7% + 92 at 8%)</td><td>$23.04 (15 at 7% + 92 at 8%)</td><td>$3.29 (15 days at 8%)</td><td>Not due yet</td></tr>
+          <tr><td>December 31, 2026</td><td>$54.90 (76 at 7% + 92 at 8% + 92 at 8%)</td><td>$43.20 (15 at 7% + 92 at 8% + 92 at 8%)</td><td>$23.45 (15 at 8% + 92 at 8%)</td><td>Not due yet</td></tr>
+          <tr><td>January 15, 2027</td><td>$58.60 (275 days: adds 15 at 9%)</td><td>$46.90 (214 days: adds 15 at 9%)</td><td>$27.15 (122 days: adds 15 at 9%)</td><td>$0.00 (paid on the due date)</td></tr>
+          <tr><td>April 15, 2027</td><td>$80.79 (365 days)</td><td>$69.09 (304 days)</td><td>$49.34 (212 days)</td><td>$22.19 (90 days at 9%)</td></tr>
+        </tbody>
+      </table>
+
+      <p>Two details jump out of the table. First, a first-installment shortfall paid on January 15 costs $58.60 per $1,000, not $80.79: the 9% window is where the extra $22.19 comes from. Second, the second and third installments differ even when paid on the same date: the June 15 installment gets 15 days at 7% because it starts inside the first window, while the September 15 installment's first 15 days fall at 8%. That is what the fixed windows on lines 16 to 19 do.</p>
+
+      <p>The worksheet behind the table is the same every time. Take the shortfall, multiply by the days in each window, divide by 365, multiply by that window's rate, round each window to the cent, add. On the January 15, 2027 row for the first installment: $1,000 × 76 ÷ 365 × 7% = $14.58; $1,000 × 92 ÷ 365 × 8% = $20.16; another $20.16; $1,000 × 15 ÷ 365 × 9% = $3.70; total $58.60.</p>
+
+<h2 id="tables">What the penalty costs from $500 to $100,000 of underpayment</h2>
+      <p>The same arithmetic scaled up. Each row is the amount underpaid in one installment column; the last column is the penalty when all four installments are short by that amount and nothing is paid until April 15, 2027 (which is 5.5356% of the required annual payment, or four times the row amount).</p>
+
+      <table>
+        <thead><tr><th>Underpaid in each installment</th><th>1st (8.0795%)</th><th>2nd (6.9096%)</th><th>3rd (4.9342%)</th><th>4th (2.2192%)</th><th>All four missed to April 15, 2027</th></tr></thead>
+        <tbody>
+          <tr><td>$500</td><td>$40.40</td><td>$34.55</td><td>$24.67</td><td>$11.10</td><td>$110.72</td></tr>
+          <tr><td>$1,000</td><td>$80.79</td><td>$69.09</td><td>$49.34</td><td>$22.19</td><td>$221.41</td></tr>
+          <tr><td>$2,500</td><td>$201.99</td><td>$172.74</td><td>$123.36</td><td>$55.48</td><td>$553.57</td></tr>
+          <tr><td>$5,000</td><td>$403.97</td><td>$345.47</td><td>$246.71</td><td>$110.96</td><td>$1,107.11</td></tr>
+          <tr><td>$10,000</td><td>$807.93</td><td>$690.95</td><td>$493.42</td><td>$221.92</td><td>$2,214.22</td></tr>
+          <tr><td>$25,000</td><td>$2,019.86</td><td>$1,727.40</td><td>$1,233.56</td><td>$554.79</td><td>$5,535.61</td></tr>
+          <tr><td>$50,000</td><td>$4,039.73</td><td>$3,454.80</td><td>$2,467.12</td><td>$1,109.59</td><td>$11,071.24</td></tr>
+          <tr><td>$100,000</td><td>$8,079.45</td><td>$6,909.59</td><td>$4,934.25</td><td>$2,219.18</td><td>$22,142.47</td></tr>
+        </tbody>
+      </table>
+
+      <p>To read the last column as a share of the required annual payment: a $12,000 required annual payment is $3,000 per installment, and missing all four costs $664.26 (5.54% of $12,000), not $12,000 and not 10%. A $40,000 required annual payment is $10,000 per installment and costs $2,214.22. Put next to Illinois's flat 10% of the installment or New York's 8.5% to 10.5% factors, the Massachusetts number is modest; the trap is not the size of the rate but that the $400 floor pulls small sellers into a form they have never filed.</p>
+
+<h2 id="cliff">The $400 cliff and the first-year trap: Devon's first Massachusetts year</h2>
+      <p>Massachusetts has a cliff at $400, but it is a gentle one. Below the line there is no penalty and no Form M-2210. At $401 the penalty is computed on the required annual payment, which is 80% of $401, or $320.80, split four ways at $80.20.</p>
+
+      <table>
+        <thead><tr><th>2026 tax due after credits and withholding</th><th>Required annual payment (line 6)</th><th>Each installment (line 8)</th><th>Penalty if all four installments are missed until April 15, 2027</th></tr></thead>
+        <tbody>
+          <tr><td>$400</td><td>$0 (Exception 1)</td><td>$0</td><td>$0.00</td></tr>
+          <tr><td>$401</td><td>$320.80</td><td>$80.20</td><td>$17.78</td></tr>
+          <tr><td>$5,580 with a 2025 tax of $200 (prior-year harbor)</td><td>$200.00</td><td>$50.00</td><td>$11.06</td></tr>
+        </tbody>
+      </table>
+
+      <p>One dollar past the line exposes you to $17.78 of penalty, not $400. If your prior-year tax is low, the prior-year harbor shrinks the exposure: a $200 prior-year tax makes the required annual payment $200 and the all-missed penalty $11.06. Still, the form and the arithmetic are the same, and the $400 floor is one-fifth of the federal $1,000 floor, so a Massachusetts side business with a few thousand dollars of profit lands inside it.</p>
+
+      <p><strong>Devon's first year.</strong> Devon is single and moved from New Hampshire to Massachusetts in December 2025. He sold on Shopify and did freelance design in 2026, his first full Massachusetts year. His 2025 Massachusetts filing was a part-year Form 1-NR/PY for December, a tax year shorter than 12 months. His 2026 Massachusetts tax after credits is $3,200 (5% of $64,000 of 5.0% income after the FICA deduction and the exemption).</p>
+
+      <table>
+        <thead><tr><th>Devon's Form M-2210 line</th><th>Amount</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Line 1, 2026 tax</td><td>$3,200</td><td>Form 1 line 28</td></tr>
+          <tr><td>Line 2, credits</td><td>$0</td><td>None</td></tr>
+          <tr><td>Line 4, 80% of line 3</td><td>$2,560</td><td>80% of $3,200</td></tr>
+          <tr><td>Line 5, 2025 tax</td><td>Blank</td><td>No 2025 return for a full 12 months; the instructions say do not complete line 5</td></tr>
+          <tr><td>Line 6, required annual payment</td><td>$2,560</td><td>Line 4 goes in line 6 when line 5 is unavailable</td></tr>
+          <tr><td>Line 8, each installment</td><td>$640</td><td>$2,560 ÷ 4</td></tr>
+          <tr><td>Line 24 if nothing is paid until April 15, 2027</td><td>$141.73</td><td>$51.72 + $44.23 + $31.58 + $14.20</td></tr>
+          <tr><td>Line 24 if $2,560 is paid in one lump on January 15, 2027</td><td>$84.93</td><td>$37.52 + $30.03 + $17.38 + $0</td></tr>
+          <tr><td>Line 24 if $640 is paid on each of the four due dates</td><td>$0.00</td><td>No shortfall</td></tr>
+        </tbody>
+      </table>
+
+      <p>This is the first-year trap DOR warns about: "There is no safe harbor provision for first-year filers." Devon could not use 2025 as a harbor because his 2025 Massachusetts year was less than 12 months, so his target is 80% of 2026, paid during 2026. If he had lived in Massachusetts for all of 2025 and owed no 2025 tax, Exception 3 would have made line 5 zero and the penalty zero. A seller who moves into the state mid-year, or starts the business in the current year, does not get that result.</p>
+
+<h2 id="annualized">Part 3: the annualized income method for a fourth-quarter seller</h2>
+      <p>Part 3 of Form M-2210 is the annualized income installment method, and G.L. c. 62B, § 14(c) builds it into the statute: if the annualized income installment is less than the installment otherwise required, the required installment is the annualized amount, and "any reduction in a required installment resulting therefrom shall be recaptured by increasing the amount of the next required installment or installments." On the form, that recapture is lines 27 to 30, and the result of each column lands on line 31 and then on line 8.</p>
+
+      <p>The Massachusetts annualized income installment percentages are 20%, 40%, 60% and 80%, and the annualization factors are 4, 2.4, 1.5 and 1, for the periods ending March 31, May 31, August 31 and December 31. (The federal and New York percentages are 22.5%, 45%, 67.5% and 90%; Massachusetts uses the lower 20/40/60/80 set.) Part 3 has three income lines: taxable 5.0% income (including long-term capital gain income taxed at 5.0%), taxable 8.5% income (short-term capital gains) and taxable 12% income (collectible gains), then the 4% surtax on line 19 with the $1,107,750 threshold on line 15.</p>
+
+      <p><strong>Casey's fourth-quarter year.</strong> Casey is also a first-year filer with no 2025 Massachusetts return. Her 2026 Massachusetts tax is $4,000 ($80,000 of taxable 5.0% income at 5%). Almost all of it arrived in the fourth quarter: her taxable 5.0% income was $10,000 by March 31 and stayed at $10,000 through May 31 and August 31, then jumped to $80,000 for the year. Her required annual payment is 80% of $4,000, or $3,200, and line 27 is $800 per column.</p>
+
+      <table>
+        <thead><tr><th>Part 3 line</th><th>Jan 1 to Mar 31</th><th>Jan 1 to May 31</th><th>Jan 1 to Aug 31</th><th>Jan 1 to Dec 31</th></tr></thead>
+        <tbody>
+          <tr><td>1. Taxable 5.0% income each period</td><td>$10,000</td><td>$10,000</td><td>$10,000</td><td>$80,000</td></tr>
+          <tr><td>2. Annualization amount</td><td>4</td><td>2.4</td><td>1.5</td><td>1</td></tr>
+          <tr><td>3. Line 1 × line 2</td><td>$40,000</td><td>$24,000</td><td>$15,000</td><td>$80,000</td></tr>
+          <tr><td>4. Tax on line 3 at 5%</td><td>$2,000</td><td>$1,200</td><td>$750</td><td>$4,000</td></tr>
+          <tr><td>5 to 12. 8.5% and 12% income</td><td>$0</td><td>$0</td><td>$0</td><td>$0</td></tr>
+          <tr><td>13. Total taxable income</td><td>$40,000</td><td>$24,000</td><td>$15,000</td><td>$80,000</td></tr>
+          <tr><td>14. Total tax</td><td>$2,000</td><td>$1,200</td><td>$750</td><td>$4,000</td></tr>
+          <tr><td>16 to 19. 4% surtax above $1,107,750</td><td>$0</td><td>$0</td><td>$0</td><td>$0</td></tr>
+          <tr><td>22. Total tax after credits</td><td>$2,000</td><td>$1,200</td><td>$750</td><td>$4,000</td></tr>
+          <tr><td>23. Applicable percentage</td><td>20%</td><td>40%</td><td>60%</td><td>80%</td></tr>
+          <tr><td>24. Line 22 × line 23</td><td>$400</td><td>$480</td><td>$450</td><td>$3,200</td></tr>
+          <tr><td>25. Combined line 31 from earlier periods</td><td>$0</td><td>$400</td><td>$480</td><td>$480</td></tr>
+          <tr><td>26. Line 24 minus line 25 (not less than 0)</td><td>$400</td><td>$80</td><td>$0</td><td>$2,720</td></tr>
+          <tr><td>28. Line 30 from the preceding column</td><td>$0</td><td>$400</td><td>$1,120</td><td>$1,920</td></tr>
+          <tr><td>29. Line 27 plus line 28 ($800 plus line 28)</td><td>$800</td><td>$1,200</td><td>$1,920</td><td>$2,720</td></tr>
+          <tr><td>30. Line 29 minus line 26 if more, otherwise 0</td><td>$400</td><td>$1,120</td><td>$1,920</td><td>$0</td></tr>
+          <tr><td>31. Smaller of line 26 or line 29 (to line 8)</td><td>$400</td><td>$80</td><td>$0</td><td>$2,720</td></tr>
+        </tbody>
+      </table>
+
+      <p>The required installments become $400, $80, $0 and $2,720 instead of four times $800. The total is still $3,200; annualization moves it later, it does not reduce it. That matches the extra income: the January 15, 2027 installment is where the fourth-quarter money gets paid.</p>
+
+      <table>
+        <thead><tr><th>How Casey pays</th><th>Regular method (four times $800)</th><th>Annualized method (Part 3)</th><th>Saving</th></tr></thead>
+        <tbody>
+          <tr><td>Each required installment on time</td><td>$0.00</td><td>$0.00</td><td>$0.00</td></tr>
+          <tr><td>Nothing until one lump of $3,200 on January 15, 2027</td><td>$106.12</td><td>$27.20</td><td>$78.92</td></tr>
+          <tr><td>Nothing until the return on April 15, 2027</td><td>$177.12</td><td>$98.21</td><td>$78.91</td></tr>
+        </tbody>
+      </table>
+
+      <p>The annualized numbers: a $3,200 lump on January 15, 2027 produces $23.45 on the $400 first installment (76 + 92 + 92 + 15 days) and $3.75 on the $80 second installment, with the third at zero and the $2,720 fourth installment paid on its due date, for $27.20. Paid at the return, the $400 costs $32.33, the $80 costs $5.52 and the $2,720 costs $60.36, for $98.21. Either way the saving is about $79, which is the price of not annualizing a seasonal year.</p>
+
+      <p>To use the method you complete Part 3 and put its line 31 amounts on line 8; the instructions say: "If your income varied throughout the year and your penalty is reduced or eliminated when calculated using the annualized income installment method on Part 3, fill in the oval. Note: You must figure the penalty using Part 3 of this form as well as Parts 1 and 2." DOR's estimated tax page adds that the method "may result in a smaller or no penalty." It also notes you can annualize even after a poor estimate: Part 3 is computed from actual income through each period, not from what you guessed.</p>
+
+<h2 id="lump">Paying a lump sum late: how Massachusetts applies it to quarters</h2>
+      <p>G.L. c. 62B, § 14(b) settles a question sellers ask every January: "A payment of estimated tax shall be credited against unpaid required installments in the order in which such installments are required to be paid." A payment made in January is not spread evenly over the four quarters; it clears the oldest unpaid installment first, then the next, and so on. Each installment's penalty stops on the date its share is covered.</p>
+
+      <table>
+        <thead><tr><th>Maya's $4,464 lump paid on</th><th>Credited to</th><th>Credit applied to</th><th>Penalty on the $4,464</th></tr></thead>
+        <tbody>
+          <tr><td>December 24, 2026</td><td>First $1,116 to the 1st installment, next to the 2nd, next to the 3rd; $1,116 left for the 4th on its due date</td><td>1st: 253 days ($59.56); 2nd: 192 days ($46.50); 3rd: 100 days ($24.46); 4th on time ($0)</td><td>$130.52</td></tr>
+          <tr><td>January 15, 2027</td><td>First $1,116 to the 1st installment, next to the 2nd, next to the 3rd, last to the 4th on its due date</td><td>1st: 275 days ($65.40); 2nd: 214 days ($52.34); 3rd: 122 days ($30.30); 4th on time ($0)</td><td>$148.04</td></tr>
+          <tr><td>April 15, 2027</td><td>All four shortfalls stay open to the ceiling on line 14</td><td>1st: $90.16; 2nd: $77.10; 3rd: $55.06; 4th: $24.77</td><td>$247.09</td></tr>
+        </tbody>
+      </table>
+
+      <p>Check the first row's day counts against the windows: the first installment from April 15 to December 24, 2026 is 76 days at 7%, 92 at 8% and 85 at 8% (October 1 to December 24), 253 days in all, which gives $16.27 + $22.50 + $20.79 = $59.56. The second installment's 192 days are 15 at 7%, 92 at 8% and 85 at 8%. The third is 15 at 8% and 85 at 8%, 100 days, for $24.46.</p>
+
+      <p>The overpayment instruction on line 12 adds a second rule: "If line 12 shows an overpayment, that overpayment may be used as payment of any existing underpayment amount. Overpayments used as payments of prior underpayment amounts do not decrease the actual underpayment amount but serve to reduce instead the period of underpayment subject to penalty. If there are no existing underpayment amounts, the overpayment is applied as a credit against the next installment." In plain terms, an overpayment in a later quarter can shorten an earlier shortfall's clock but does not change the amount of the shortfall itself; an overpayment with no earlier shortfall rolls forward to the next installment.</p>
+
+      <p>After the lump, Maya still owes the last 20% of her tax: $1,116 on April 15, 2027 with her return. That piece is paid on time and has no penalty of its own. If the lump exceeds the required installments (say she paid the full $5,580 on January 15), the excess is an overpayment that carries forward to the next installment or comes back as a refund on the return, depending on what she elects on the Form 1.</p>
+
+<h2 id="withholding">Withholding, Form M-4 and the equal-installment rule</h2>
+      <p>Massachusetts counts withholding as a payment of estimated tax. The line 9 instruction: "If you had any taxes withheld during the year, you may apply an equal part of those taxes as payment on each required installment. If you can establish the actual dates and amounts of your withholding, you may consider those amounts as payments on the dates they were actually withheld." The default, then, is a quarter of the year's withholding counted on each due date, whether or not the employer actually withheld it then.</p>
+
+      <p>That default is a planning tool. A seller with a W-2 job can cover the whole safe harbor with extra State withholding instead of sending estimated payments. AP 241, section 241.2: "Instead of making estimated payments, individual income taxpayers may request that their employers withhold additional amounts from their salaries to cover taxes on income that is not subject to withholding. Taxpayers may make such a request on the Massachusetts Employees Withholding Exemption Certificate, Form M-4." Because the default rule spreads the year's withholding equally across the four installment dates, extra withholding late in the year still shores up the earlier quarters on Form M-2210 (unless you choose the actual-date method).</p>
+
+      <p>Withholding also counts toward the 80% test and the prior-year harbor. G.L. c. 62B, § 14(f) says the credit allowed under section 9 "shall be deemed a payment of estimated tax, and an equal part of such amount shall be deemed paid on each installment date ... unless the taxpayer establishes the dates on which all amounts were actually withheld." The instructions tell you to enter "estimated taxes paid and taxes withheld for each installment" on line 9 together.</p>
+
+      <p><strong>Carrying a 2025 overpayment forward.</strong> If your 2025 return showed a refund and you elected to carry part or all of it to 2026 estimated tax, the Form 1-ES instructions say the overpayment "may be applied in whole or in part to any installment period. If any overpayment credit remains, apply it to the next installment." Report the carryforward on Form 1 line 39 (Form 1-NR/PY line 43) and estimated payments on Form 1 line 40 (Form 1-NR/PY line 44). DOR's page warns that once you choose to apply an overpayment to the next year, it cannot be refunded later or moved back to the original year, even on an amended return.</p>
+
+      <p><strong>Pass-through items.</strong> AP 241 lets members of pass-through entities that paid the elective excise under G.L. c. 63D take the PTE credit into account in determining estimated payments, and members subject to pass-through withholding may reduce estimated payments by amounts previously withheld and paid by the entity (830 CMR 62B.2.2(6)(b)). An LLC taxed as an S corporation or a partnership that withholds on your K-1 can therefore change your line 9 numbers. Most single-member LLCs on Schedule C do not meet this and fall back to the plain Form 1-ES and M-2210 math.</p>
+
+<h2 id="paying">Paying estimates and reporting the M-2210: MassTaxConnect, Form 1-ES and line 55</h2>
+      <p>Massachusetts takes estimated payments two ways. Online through MassTaxConnect at mass.gov/masstaxconnect, which gives you payment history and the ability to schedule, change or cancel a payment, or by mailing a Form 1-ES voucher with a check or money order payable to the Commonwealth of Massachusetts, with your Social Security number on it, to Massachusetts Department of Revenue, PO Box 419540, Boston, MA 02241-9540. Electronic payments do not need a voucher; keep the confirmation.</p>
+
+      <p>Two payment rules to know. All taxpayers subject to the 4% surtax must file their returns and make all payments electronically (2026 Form 1-ES instructions). Extension payments of $5,000 or more must be made electronically, and a personal income tax preparer who files more than 10 Massachusetts Forms 1 and 1-NR/PY in a year must e-file. Everyone else may choose.</p>
+
+      <p>MassTaxConnect also hosts DOR's "Estimated tax penalty calculator (Form M-2210)." The mass.gov estimated tax page links to it alongside the paper form. It is the Massachusetts estimated tax penalty calculator most sellers use: it does the Part 1 to Part 2 arithmetic for you from the payment dates and amounts you enter, and for a quick check before January 15 it is faster than the worksheet. The figures in this guide were computed directly from the printed lines so you can follow along.</p>
+
+      <p><strong>Where the penalty goes on the return.</strong> DOR's page: "Once you are done calculating your underpayment of estimated tax penalty, complete and enclose Form M-2210 with your tax return. You do not have to complete Form M-2210 if the balance due with your tax return is $400 or less. If you owe a penalty, enter the amount in the box entitled 'M-2210 amount' under Form 1 Line 55 or Form 1 NR/PY, Line 59. Add the penalty amount to the tax you owe when making your payment."</p>
+
+      <table>
+        <thead><tr><th>Return you file</th><th>Where the Form M-2210 line 24 amount goes</th></tr></thead>
+        <tbody>
+          <tr><td>Form 1 (Massachusetts resident)</td><td>Under line 55, in the "M-2210 amount" box; fill the "Exception" oval if you qualify for an exception or waiver</td></tr>
+          <tr><td>Form 1-NR/PY (nonresident or part-year resident)</td><td>Under line 59</td></tr>
+          <tr><td>Form 3M</td><td>Line 21a</td></tr>
+          <tr><td>Form 63D-ELT</td><td>Calculation line 12a</td></tr>
+          <tr><td>Form MA NRCR</td><td>Line 30</td></tr>
+        </tbody>
+      </table>
+
+      <p>If you qualify for an exception, the instructions say not to complete lines 14 through 24: check the appropriate box on the front of Form M-2210, fill the "Exception. Enclose Form M-2210" oval on the return, and enclose the form. For the first exception (the $400 test) you do not need Form M-2210 at all. If you leave the line blank, DOR will compute and bill the penalty; it does not vanish because you did not fill in the form.</p>
+
+      <p><strong>The estimated tax worksheet inside Form 1-ES.</strong> Form 1-ES carries an Estimated Tax Worksheet. Line 4 is the total tax you expect to owe for 2026, and the 2026 instructions say that if the 4% surtax applies to you, it must be included in that line to determine the full estimated tax amount due. The worksheet also has an Amended Computation Worksheet for when your estimate changes during the year. A seller who starts the year with one projection and ends it with another uses that amended sheet to adjust the January payment rather than rebuilding everything.</p>
+
+      <p><strong>Paying the penalty itself.</strong> The M-2210 amount is added to the tax you owe and paid with the return, through MassTaxConnect or by mail. If it is not paid on time, it carries interest like any other unpaid balance (830 CMR 62C.33.1 defines interest to include a charge for "failing to pay a penalty that has accrued or has been assessed").</p>
+
+<h2 id="waiver">Waiving the penalty: casualty, disaster, age 62 and what DOR does not accept</h2>
+      <p>G.L. c. 62B, § 14(e) gives the Commissioner authority to waive the addition for any underpayment "to the extent the commissioner determines that by reason of casualty, disaster, or other unusual circumstances the imposition of such addition to tax would be against equity and good conscience," or if the taxpayer "retired after having attained age sixty-two or became disabled in the taxable year for which estimated payments were required to be made or in the taxable year preceding such taxable year, and such underpayment was due to reasonable cause and not to willful neglect."</p>
+
+      <p>DOR's estimated tax page lists the same two waivers: "The underpayment was because of casualty, disaster or unusual circumstances" and "You retired in the current or previous taxable year after reaching age 62, or you became disabled during the taxable year, and the underpayment was due to reasonable cause and not willful neglect." Those are the only two grounds on the statute.</p>
+
+      <p><strong>How to claim a waiver.</strong> The Form M-2210 instructions: "If you qualify for the waiver, complete lines 7 through 13 for the installment for which you are claiming a waiver, and write 'WAIVER' in the appropriate box in line 14. Fill in the 'Exception' oval on Form 1, Form 1-NR/PY, Form 3M, Form 63D-ELT or Form NRCR. Enclose this form and an explanation of your reasons for claiming the waiver with your return." The explanation is the part people skip. Put the facts on paper: what happened, when, how it kept the payment from being made, and what you did when you could.</p>
+
+      <p><strong>What does not work.</strong> Cash flow was tight, I forgot, I did not know Massachusetts had its own estimates, I was waiting for my 1099-K, my platform changed payout dates, or my bank made an error are not among the statutory grounds. For the similar late-payment and late-filing penalties under G.L. c. 62C, § 33, DOR's regulation says: "A mere assertion, by affidavit or otherwise, that the failure to file timely was reasonable or excusable due to oversight or inadvertence is not sufficient to establish reasonable cause." Expect the same standard for the § 14 waiver.</p>
+
+      <p><strong>No first-time abatement.</strong> DOR's estimated tax page describes no first-time abatement for the Form M-2210 addition; the two waivers above are what it lists. That is a difference from the IRS, which has its First Time Abate program for certain penalties, and from California, which has a one-time timeliness abatement under FTB 2918. If you think DOR's math or record is wrong, contact DOR or file an abatement request through MassTaxConnect with the payment records attached; that is a correction, not a waiver.</p>
+
+      <p>One more limit: DOR's interest page says "The assessment of interest isn't discretionary and the Commissioner doesn't have the authority to abate interest accrued on unpaid tax." The § 14 addition has its own waiver language; the § 32 interest on tax left unpaid after the return due date generally does not.</p>
+
+<h2 id="latetax">Paying with the return or after April 15, 2027: the 1% late-payment penalty and 9% daily interest</h2>
+      <p>There are two different charges, and sellers often confuse them. The estimated tax penalty under G.L. c. 62B, § 14 is simple interest that runs from each installment due date to the earlier of payment or April 15, 2027. If you pay your whole tax balance with the return by April 15, 2027, the Form M-2210 amount is the only extra charge: no late-payment penalty, no daily-compounded interest, because the tax itself is paid on time.</p>
+
+      <p>If the tax is still unpaid after April 15, 2027, three things add up from April 16, 2027. First, interest under G.L. c. 62C, § 32: the federal short-term rate plus four points, compounded daily. The rate for the quarter that begins January 1, 2027 is 9%; the second-quarter 2027 rate had not been announced as of December 24, 2026. Second, a late-payment penalty under G.L. c. 62C, § 33(b): 1% of the unpaid tax for each month or fraction of a month it stays unpaid, capped at 25%. Third, if the return itself is late past its due date or a valid extension, a late-filing penalty under § 33(a): 1% per month or fraction, also capped at 25%.</p>
+
+      <p>Note what § 33(e) says: the § 33 late penalties "shall not apply to any failure to file a declaration of estimated tax required by chapters sixty-two B or sixty-three B or to pay any estimated tax required to be paid by said chapters." That is why the only charge for late estimates is the § 14 addition. But § 33(b) does apply to the tax shown on the return that is unpaid after April 15, 2027.</p>
+
+      <p><strong>Maya pays on June 15, 2027 instead of April 15, 2027.</strong> Project the bill: the Form M-2210 amount stays $247.09 (the clock stopped at April 15, 2027 on line 14); the § 33(b) late-payment penalty on the $5,580 unpaid tax is 2% for two months (April 16 to May 15 and May 16 to June 15), or $111.60; and § 32 daily-compounded interest runs on the $5,580 (and on the $247.09) from April 15 to June 15, 61 days. At 9% simple that is about $83.93; daily compounding makes it slightly more, and the actual Q2 2027 rate will be announced before then. The point of the illustration is the order of magnitude: waiting two months adds about $195 on top of the $247.09, taking the total cost above $440 on a $5,580 tax.</p>
+
+      <p><strong>Extension to October 15, 2027.</strong> Massachusetts grants a 6-month extension to file, so a 2026 Form 1 can be filed as late as October 15, 2027, but the extension is a filing extension, not a payment extension: "An extension is an extension of time to file not to pay, any amount due will incur interest even if a valid extension is on file." To make it valid, at least 80% of the tax liability must be paid on or before April 15, 2027 through payments, withholding and credits; there are no zero-dollar extensions, and the extension is requested on Form M-4868 or through MassTaxConnect by April 15, 2027. Extension payments of $5,000 or more must be electronic. "Filing an extension with the IRS does not count as filing an extension for Massachusetts." And paying 80% by April 15, 2027 to validate the extension does not erase the Form M-2210 penalty for missed installments: that is computed separately from the installment dates.</p>
+
+      <h2 id="compare">Massachusetts against the IRS, New York, California and Illinois</h2>
+      <p>Put the five systems side by side and the Massachusetts character shows: the same four dates and 25% quarters as the IRS, a lower threshold, a lower current-year target, a higher rate than the IRS, no 110% step, and simple rather than daily-compounded interest. The federal, <a href="/posts/new-york-estimated-tax-penalty-2026">New York</a>, <a href="/posts/california-estimated-tax-penalty-2026">California</a> and <a href="/posts/illinois-estimated-tax-penalty-2026">Illinois</a> columns come from the FeeAndNet guides published December 20 to 23, 2026 and the sources cited there; the Massachusetts column is Form M-2210, G.L. c. 62B, § 14, AP 241 and TIR 26-7.</p>
+
+      <table>
+        <thead><tr><th>Rule for the 2026 tax year</th><th>Massachusetts (Form M-2210)</th><th>IRS (Form 2210)</th><th>New York (IT-2105.9)</th><th>California (FTB 5805)</th><th>Illinois (IL-2210)</th></tr></thead>
+        <tbody>
+          <tr><td>Due dates and installment shares</td><td>April 15, June 15, September 15, 2026 and January 15, 2027; 25% each</td><td>Same four dates; 25% each</td><td>Same four dates; 25% each</td><td>Same dates; 30% April 15, 40% June 15, 0% September 15, 30% January 15</td><td>Same four dates; 25% each</td></tr>
+          <tr><td>Threshold before estimates are required / floor</td><td>More than $400 of tax due; no penalty when tax due after credits and withholding is $400 or less</td><td>$1,000 of tax after withholding and refundable credits</td><td>$300 of tax after withholding, per tax</td><td>$500 ($250 married or RDP filing separately)</td><td>$1,000 of Illinois tax after credits and withholding</td></tr>
+          <tr><td>Current-year target</td><td>80%</td><td>90%</td><td>90%</td><td>90%</td><td>90%</td></tr>
+          <tr><td>Prior-year safe harbor</td><td>100% of 2025 tax; no 110% step</td><td>100%, or 110% if 2025 AGI over $150,000</td><td>100%, or 110% over $150,000 ($75,000 married filing separately)</td><td>100%, or 110% over $150,000; harbor removed when 2026 California AGI is $1,000,000 or more</td><td>100%; no 110% step</td></tr>
+          <tr><td>2026 rates across the four windows</td><td>7%, 8%, 8%, 9% (simple, days ÷ 365)</td><td>6%, 7%, 7%, 8% (compounded daily)</td><td>8.5%, 9.5%, 9.5%, 10.5%</td><td>7% flat for the year</td><td>2% flat if 1 to 30 days late; 10% flat from day 31; plus 8% interest in the first half of 2027</td></tr>
+          <tr><td>Penalty on a $12,000 required annual payment paid nothing until the return date</td><td>$664.26 (5.54%)</td><td>$584.47 (4.87%)</td><td>$783.48</td><td>$593.98 (4.95%)</td><td>$1,200 (10%)</td></tr>
+          <tr><td>Annualized income percentages</td><td>20%, 40%, 60%, 80% (factors 4, 2.4, 1.5, 1)</td><td>22.5%, 45%, 67.5%, 90%</td><td>22.5%, 45%, 67.5%, 90%</td><td>27%, 63%, 63%, 90%</td><td>22.5%, 45%, 67.5%, 90%</td></tr>
+          <tr><td>Short method</td><td>None; Part 1 to Part 2 regular method or Part 3 annualized only</td><td>Yes</td><td>Yes</td><td>Yes</td><td>None</td></tr>
+          <tr><td>Early return that replaces the fourth installment</td><td>None in G.L. c. 62B, § 14</td><td>File and pay by February 1, 2027</td><td>File and pay by January 31, 2027</td><td>File and pay by January 31, 2027</td><td>Not provided in the IL-2210 instructions</td></tr>
+          <tr><td>Waivers and abatement</td><td>Casualty, disaster or unusual circumstances; retired at 62 or older or disabled; no published first-time abatement</td><td>Unusual circumstances; retired or disabled; first-time abatement available</td><td>Casualty, disaster or unusual circumstances; recently retired 62 or older or disabled; no one-time abatement</td><td>Reasonable cause (FTB 2917); one-time timeliness abatement (FTB 2918)</td><td>Reasonable cause</td></tr>
+        </tbody>
+      </table>
+
+      <p>The $12,000 row is the cleanest comparison. Massachusetts charges $664.26 on the same $12,000 the IRS fines $584.47: $79.79 more, about 14% more than the federal penalty, and $119.22 less than New York's $783.48. California is close to the federal figure at $593.98 because its flat 7% offsets the 30/40/0/30 calendar; Illinois is $1,200, the flat 10%. A seller with a $12,000 Massachusetts required payment who pays nothing all year is looking at 5.54% of it, not 10% or 8.5%.</p>
+
+      <p>The threshold is the bigger difference for small sellers. At $2,000 of Massachusetts tax due after credits and withholding, the required annual payment is $1,600 ($400 per installment) and missing all four costs $88.61; the federal penalty on the same fact pattern is zero because the federal floor is $1,000. At $1,000 of Massachusetts tax, the required annual payment is $800 ($200 per installment) and the all-missed penalty is $44.29. That is the practical weight of the $400 floor.</p>
+
+      <p>What the comparison does not show: the tax itself. Massachusetts is a 5% flat tax (plus the 4% surtax above $1,107,750) on a narrower base with no standard deduction and no QBI deduction, so the Massachusetts tax on a Schedule C profit is often a much smaller dollar amount than the federal tax on the same profit. The penalty is computed on that smaller number even though the percentage is higher.</p>
+
+<h2 id="mistakes">Ten mistakes that trigger a Massachusetts estimated tax penalty</h2>
+      <p>Most of the Form M-2210 amounts I have seen on seller returns start with one of these, roughly in this order.</p>
+
+      <table>
+        <thead><tr><th>Mistake</th><th>What it costs</th><th>Fix</th></tr></thead>
+        <tbody>
+          <tr><td>1. Using the federal $1,000 floor and the 90% test</td><td>Massachusetts requires estimates above $400 and targets 80%. On $2,000 of Massachusetts tax with nothing paid, that is $88.61; on $1,000, $44.29, where the federal penalty would be zero.</td><td>Run the 80% and $400 tests on the Massachusetts tax after credits and withholding, not on the federal numbers.</td></tr>
+          <tr><td>2. Budgeting for a 110% safe harbor</td><td>There is no 110% step in G.L. c. 62B, § 14(c)(ii). A seller who pays 110% of last year's tax sets aside 10% more than needed; a seller who skips the prior-year harbor thinking it is not available overpays the penalty.</td><td>Line 5 is 100% of 2025 tax for every income level.</td></tr>
+          <tr><td>3. Assuming a first-year safe harbor</td><td>DOR: "There is no safe harbor provision for first-year filers." Devon's first year cost $141.73 when nothing was paid until the return, against $0 had 2025 been a full-year return.</td><td>In your first full year, target 80% of this year's tax from the first installment; no 100% prior-year harbor exists.</td></tr>
+          <tr><td>4. Paying the June 16 date from DOR's overview page</td><td>The 2026 Form 1-ES instructions and the draft M-2210 say June 15, 2026, a Monday. A payment that lands June 16 is one day late, about $0.24 on a $1,116 installment, and it adds a line to the worksheet.</td><td>Use June 15, 2026; the DOR overview page's June 16 is a leftover from 2025.</td></tr>
+          <tr><td>5. Waiting for the return because the penalty is "small anyway"</td><td>Maya's $247.09 against $148.04 for a lump on January 15, 2027, and $0 if paid on time. The penalty is simple interest, so the earlier the payment the shorter the clock.</td><td>Pay whatever you can as soon as you can; the statute credits it to the oldest unpaid installment.</td></tr>
+          <tr><td>6. Thinking a lump is spread evenly over four quarters</td><td>It is not: G.L. c. 62B, § 14(b) credits payments to the unpaid installments "in the order in which such installments are required to be paid." A December 24, 2026 lump of $4,464 leaves $130.52; the same money on April 15, 2027 leaves $247.09.</td><td>Send the lump before January 15, 2027 if you can; each month earlier removes days at 9% from the oldest shortfall.</td></tr>
+          <tr><td>7. Leaving the 4% surtax out of the estimate</td><td>Above $1,107,750 of 2026 taxable income, the surtax is 4% of the excess. At $1,200,000, the excess is $92,250 and the surtax is $3,690; 80% of it is $2,952, and missing all four installments on that alone costs $163.42.</td><td>Include the surtax on line 4 of the Form 1-ES worksheet and in your Form M-2210 line 1; pay all surtax-year amounts electronically.</td></tr>
+          <tr><td>8. Not annualizing a fourth-quarter-heavy year (or annualizing a steady one)</td><td>Casey's regular-method penalty was $177.12 at the return or $106.12 on a January 15 lump; Part 3 cut it to $98.21 or $27.20, a saving of about $79. On steady income Part 3 changes nothing but adds work.</td><td>If most of your profit lands in Q4, complete Part 3 and put its line 31 amounts on line 8.</td></tr>
+          <tr><td>9. Treating the filing extension as a payment extension</td><td>From April 16, 2027 the unpaid tax carries 9% daily-compounded interest (Q1 2027 rate) plus a 1% per month late-payment penalty up to 25%; an extension is void below 80% paid by April 15, 2027.</td><td>File Form M-4868 or the MassTaxConnect extension by April 15, 2027 with at least 80% paid, and pay the balance as soon as you can.</td></tr>
+          <tr><td>10. Leaving Form M-2210 off the return</td><td>DOR computes and bills the penalty plus interest; the amount does not disappear because you did not fill it in. Filing the September 25 draft instead of the final form is worse: "DRAFT forms will not be processed."</td><td>Use the final 2026 Form M-2210, enter line 24 in the "M-2210 amount" box under Form 1 line 55 (Form 1-NR/PY line 59) and enclose it.</td></tr>
+        </tbody>
+      </table>
+
+      <p>Two more worth a mention. Do not claim actual withholding dates without the pay stubs to show them: the default rule counts a quarter of the year's withholding on each installment date, which is usually the better number anyway. And do not copy 2025 Form 1 line numbers blindly onto the 2026 return; the draft instructions carry 2025 references and the final Form 1 may have moved a line.</p>
+
+<h2 id="checklist">The January 15, 2027 checklist</h2>
+      <p>The one date in front of a 2026 Massachusetts seller right now is Friday, January 15, 2027, the fourth installment, and the rate from January 1 is 9%. Here is the sequence I would run, in order.</p>
+
+      <ol>
+        <li><strong>Get your 2026 Massachusetts tax.</strong> Form 1 line 28: 5% on 5.0% income after the FICA and Medicare deduction (up to $2,000) and your exemptions, plus 8.5% on short-term capital gains, 12% on collectible gains, and the 4% surtax on taxable income above $1,107,750.</li>
+        <li><strong>Run the $400 test.</strong> Tax after credits and withholding of $400 or less: stop, no Form M-2210 and no penalty.</li>
+        <li><strong>Find your 2025 tax after credits.</strong> Line 5 is available only if you filed a full 12-month 2025 Massachusetts return. If not, skip line 5 and put line 4 in line 6.</li>
+        <li><strong>Set the required annual payment.</strong> The smaller of 80% of 2026 tax and 100% of 2025 tax, divided by four (or by the number of installments required for the year).</li>
+        <li><strong>Pull your payment history from MassTaxConnect.</strong> Total the estimated payments and withholding that landed by each of the four due dates, April 15, June 15, September 15, 2026 and January 15, 2027. Withholding counts a quarter per date unless you have the actual dates.</li>
+        <li><strong>If income was uneven, run Part 3.</strong> The 20/40/60/80 percentages, factors 4, 2.4, 1.5 and 1, and the 4% surtax line at $1,107,750 can cut the fourth installment or the penalty; the line 31 amounts go on line 8.</li>
+        <li><strong>Pay the fourth installment by Friday, January 15, 2027</strong> through MassTaxConnect (or a Form 1-ES voucher by mail). Electronic payments need no voucher; keep the confirmation. If you have W-2 wages, consider raising 2027 withholding on Form M-4 instead.</li>
+        <li><strong>If you need more time to file,</strong> request the extension (Form M-4868 or MassTaxConnect) by April 15, 2027 with at least 80% of the tax paid; extension payments of $5,000 or more must be electronic. Filing a federal extension does not count.</li>
+        <li><strong>Complete the final 2026 Form M-2210</strong> (not the September 25 draft) with the TIR 26-7 rates: 7%, 8%, 8% and 9% on lines 20 to 23. Enter line 24 in the "M-2210 amount" box under Form 1 line 55 (Form 1-NR/PY line 59).</li>
+        <li><strong>Claim any exception or waiver correctly.</strong> Fill the "Exception" oval, enclose the form, and for a waiver write "WAIVER" in the line 14 box for that installment with a written explanation attached.</li>
+        <li><strong>Pay the balance and the penalty by April 15, 2027</strong> with the return; after that date § 32 daily-compounded interest at the quarterly rate (9% for the first quarter of 2027) and the 1% per month late-payment penalty start.</li>
+        <li><strong>Keep the paper.</strong> MassTaxConnect confirmations, the M-2210 worksheet and the payment dates are the evidence if DOR's record differs from yours.</li>
+      </ol>
+
+      <p><strong>Run the numbers before you reprice.</strong> FeeAndNet's free <a href="/#calc-tax">1099 tax calculator</a> estimates the federal self-employment tax and income tax on a Schedule C profit, which is the base the Massachusetts 5% sits on top of; the <a href="/#calc-reverse">reverse fee calculator</a> works backward from the payout you want to keep so a January 15 estimate does not come out of the wrong pocket. Both run in your browser, free, and nothing you type leaves your device. For the full list see <a href="/#calculators">the calculators</a>.</p>
+
+<h2 id="faq">FAQ</h2>
+      <div class="faq">
+        <details>
+          <summary>What is the Massachusetts estimated tax penalty for 2026?</summary>
+          <p>Simple interest on each underpaid required installment for the days the shortfall is open, at the quarterly underpayment rate of G.L. c. 62C, § 32: 7% for days after April 15, 2026 and before July 1, 2026, 8% for days after June 30, 2026 and before January 1, 2027, and 9% for days after December 31, 2026 and before April 15, 2027. The math is underpayment × days ÷ 365 × rate, without daily compounding.</p>
+        </details>
+        <details>
+          <summary>What rate does Massachusetts charge for underpayment of estimated tax right now?</summary>
+          <p>9% for the first quarter of 2027, set by TIR 26-7 (December 16, 2026). The third and fourth quarters of 2026 were 8%, the second quarter of 2026 was 7%, and the first quarter of 2026 was 8%.</p>
+        </details>
+        <details>
+          <summary>When are the 2026 Massachusetts estimated tax payments due?</summary>
+          <p>April 15, 2026; June 15, 2026; September 15, 2026; and January 15, 2027. Each installment is 25% of the required annual payment.</p>
+        </details>
+        <details>
+          <summary>Is the second installment due June 15 or June 16, 2026?</summary>
+          <p>The 2026 Form 1-ES instructions and the 2026 draft Form M-2210 both say June 15, 2026, and June 15, 2026 is a Monday with no Massachusetts holiday. DOR's "Personal Income and Fiduciary Estimated Tax Payments" page lists June 16, 2026, which appears to be a leftover from 2025, when June 15 fell on a Sunday. Pay by June 15, 2026.</p>
+        </details>
+        <details>
+          <summary>What is the 80% rule?</summary>
+          <p>You need to pay at least 80% of your 2026 Massachusetts income tax through withholding and quarterly estimated payments before you file your return (66.67% for a qualified farmer or fisherman). Form M-2210, line 4 computes 80% of your tax after credits.</p>
+        </details>
+        <details>
+          <summary>What is the Massachusetts 80% safe harbor?</summary>
+          <p>Timely estimated payments and withholding equal to the smaller of 80% of your 2026 tax after credits or 100% of your 2025 tax after credits avoid the penalty. Line 4 is the 80% figure, line 5 is the 100% prior-year figure, and line 6 takes the smaller, split into four 25% installments.</p>
+        </details>
+        <details>
+          <summary>Is there a 110% step for high-income taxpayers?</summary>
+          <p>No. G.L. c. 62B, § 14(c)(ii) sets the prior-year harbor at 100% of last year's tax for every taxpayer, with no high-income increase. The federal rule, New York and California use 110% when prior-year income is over $150,000; Massachusetts does not.</p>
+        </details>
+        <details>
+          <summary>What is the $400 exception?</summary>
+          <p>No penalty when your 2026 tax due after credits and withholding is $400 or less, and you do not need to complete Form M-2210. DOR's instructions state the test "after credits and withholding"; the statute, G.L. c. 62B, § 14(d)(i), states it without withholding. At $401, the penalty is computed on the required annual payment of $320.80 ($80.20 per installment), which costs $17.78 if all four installments are missed.</p>
+        </details>
+        <details>
+          <summary>I am filing in Massachusetts for the first time. Is there a safe harbor?</summary>
+          <p>No. DOR's estimated tax page says: "There is no safe harbor provision for first-year filers." If you did not file a full 12-month 2025 Massachusetts return, the instructions say to leave line 5 blank and enter line 4 in line 6, so your required annual payment is 80% of your 2026 tax.</p>
+        </details>
+        <details>
+          <summary>What is the required annual payment, and what goes on lines 4, 5 and 6?</summary>
+          <p>Line 4 is 80% of your 2026 tax after credits (66.67% for a farmer or fisherman). Line 5 is your 2025 tax liability after credits from your 2025 return. Line 6 is the smaller of the two, and line 8 divides it into four installments.</p>
+        </details>
+        <details>
+          <summary>Is the Massachusetts estimated tax penalty compounded daily?</summary>
+          <p>No. G.L. c. 62B, § 14(a) applies the rate "without daily compounding and on a per annum basis," and DOR's interest page says underpayment of estimated income tax is calculated with simple interest instead of daily compounding. Interest on tax still unpaid after April 15, 2027 under G.L. c. 62C, § 32 is compounded daily.</p>
+        </details>
+        <details>
+          <summary>When does the penalty period end?</summary>
+          <p>The earlier of the date you paid the shortfall or April 15, 2027, the 15th day of the fourth month after the close of the tax year (Form M-2210, line 14). A filing extension to October 15, 2027 does not move that date.</p>
+        </details>
+        <details>
+          <summary>What does it cost if I pay nothing until I file my 2026 return?</summary>
+          <p>22.1425% of one required installment, which is 5.5356% of the required annual payment: $247.09 on a $4,464 required annual payment ($1,116 per installment), $664.26 on $12,000, and $2,214.22 on $40,000.</p>
+        </details>
+        <details>
+          <summary>What is the annualized income installment method?</summary>
+          <p>Part 3 of Form M-2210. You annualize taxable income through March 31, May 31, August 31 and December 31 (factors 4, 2.4, 1.5 and 1), apply 20%, 40%, 60% and 80%, and carry the result to line 8. The reduction in early installments is recaptured in later ones. In the Casey example it cut the penalty from $177.12 to $98.21 (or from $106.12 to $27.20 on a January 15 lump).</p>
+        </details>
+        <details>
+          <summary>How are my payments applied if I pay one lump sum late?</summary>
+          <p>G.L. c. 62B, § 14(b) credits a payment against unpaid required installments in the order they were required to be paid: the oldest first, then the next, and so on. In Maya's example a $4,464 lump on January 15, 2027 produced $148.04 of penalty, a $4,464 lump on December 24, 2026 produced $130.52, and waiting until April 15, 2027 produced $247.09.</p>
+        </details>
+        <details>
+          <summary>How is withholding treated on Form M-2210?</summary>
+          <p>Line 9 takes estimated payments and withholding by installment. The instructions let you apply an equal part of the year's withholding to each installment, or use the actual dates and amounts if you can establish them. Extra withholding requested from your employer on Form M-4 therefore counts toward the 80% test and the prior-year harbor.</p>
+        </details>
+        <details>
+          <summary>Do I need to make estimates if I have a W-2 job with Massachusetts withholding?</summary>
+          <p>Only if the withholding does not cover the 80% target. Your employer's Massachusetts withholding on wages counts on line 9. If the tax due after credits and withholding is $400 or less, no penalty. Otherwise, you can raise withholding on Form M-4 instead of sending quarterly estimates.</p>
+        </details>
+        <details>
+          <summary>Does a filing extension to October 15, 2027 change my deadline to pay?</summary>
+          <p>No. An extension is an extension to file, not to pay. To make the extension valid you must pay at least 80% of the tax liability by April 15, 2027 through payments, withholding and credits, using Form M-4868 or MassTaxConnect; extension payments of $5,000 or more must be electronic; and filing a federal extension does not count.</p>
+        </details>
+        <details>
+          <summary>What happens if I pay with my return on April 15, 2027 instead of quarterly?</summary>
+          <p>The Form M-2210 amount is the only extra charge. The tax itself is paid by its due date, so there is no late-payment penalty and no daily-compounded interest. Maya pays $247.09 of estimated tax penalty on top of her $5,580 tax.</p>
+        </details>
+        <details>
+          <summary>What happens if I pay after April 15, 2027?</summary>
+          <p>From April 16, 2027 the unpaid tax carries daily-compounded interest under G.L. c. 62C, § 32 at the quarterly rate (9% for the first quarter of 2027; later quarters not yet announced) plus a 1% per month late-payment penalty under § 33(b), capped at 25%. If the return is late too, § 33(a) adds a 1% per month late-filing penalty, also capped at 25%.</p>
+        </details>
+        <details>
+          <summary>How do I report the Form M-2210 amount on my return?</summary>
+          <p>Enter the line 24 amount in the "M-2210 amount" box under Form 1 line 55 (Form 1-NR/PY line 59; Form 3M line 21a; Form 63D-ELT Calculation line 12a; Form MA NRCR line 30), add it to the tax you owe, and enclose Form M-2210 with the return.</p>
+        </details>
+        <details>
+          <summary>How do I request a waiver?</summary>
+          <p>Only two grounds exist: casualty, disaster or unusual circumstances, and retirement after age 62 or disability with reasonable cause and not willful neglect. Complete lines 7 through 13 for the installment, write "WAIVER" in the line 14 box, fill the "Exception" oval on Form 1 and attach a written explanation. Cash flow problems, forgetting and waiting for 1099 forms are not grounds.</p>
+        </details>
+        <details>
+          <summary>Does the 4% surtax count in my estimated payments?</summary>
+          <p>Yes. AP 241 says taxpayers who expect taxable income above the surtax threshold must consider the 4% surtax in their required estimated payments, and the 2026 Form 1-ES instructions say to include it on line 4 of the estimated tax worksheet. The 2026 threshold is $1,107,750. All taxpayers subject to the surtax must file and pay electronically.</p>
+        </details>
+        <details>
+          <summary>I sell on Etsy and Amazon. Do the platforms withhold Massachusetts income tax?</summary>
+          <p>No. Marketplace facilitator laws require platforms to collect and remit sales tax, not income tax withholding, and 1099-K and 1099-NEC forms report income without withholding any Massachusetts tax. Unless W-2 withholding covers it, the Massachusetts tax on your Schedule C profit has to come from your own estimated payments.</p>
+        </details>
+        <details>
+          <summary>Is the 2026 Form M-2210 final yet?</summary>
+          <p>No. The form available on December 24, 2026 is a draft dated September 25, 2026 marked "DO NOT FILE." It prints 7%, 8%, 8% and "X%" on lines 20 to 23; TIR 26-7 (December 16, 2026) sets the last one at 9%. Use the final 2026 form when it is released with the 2026 Form 1.</p>
+        </details>
+        <details>
+          <summary>Is there a short method on Form M-2210?</summary>
+          <p>No. The 2026 draft has Part 1 (required installments), Part 2 (penalty) and Part 3 (annualized income) only. There is also no January 31 early-filing exception that would replace the January 15 installment; G.L. c. 62B, § 14 has no such provision.</p>
+        </details>
+        <details>
+          <summary>Where do I pay my Massachusetts estimated tax?</summary>
+          <p>Electronically through MassTaxConnect at mass.gov/masstaxconnect, or by mailing a Form 1-ES voucher with a check or money order to Massachusetts Department of Revenue, PO Box 419540, Boston, MA 02241-9540. Electronic payments do not need a voucher. MassTaxConnect also has the estimated tax penalty calculator for Form M-2210.</p>
+        </details>
+        <details>
+          <summary>Is this tax or legal advice?</summary>
+          <p>No. It is a plain-English summary of Massachusetts DOR's published forms, regulations, Technical Information Releases and General Laws read on December 24, 2026, with worked arithmetic. Rates, thresholds and terms change; confirm your own figures with DOR, MassTaxConnect and a licensed professional before filing.</p>
+        </details>
+      </div>
+
+<h2 id="sources">Sources and editorial note</h2>
+      <p>Everything in this guide was read on December 24, 2026. The primary sources are Massachusetts Department of Revenue publications, the General Laws and the IRS rate releases:</p>
+      <ul>
+        <li><strong>TIR 26-7: Interest Rate On Overpayments And Underpayments</strong> (Massachusetts DOR, December 16, 2026). The quarterly table: first quarter 2027 overpayment 7% and underpayment 9%; fourth quarter 2026 6% and 8%; third quarter 2026 6% and 8%; second quarter 2026 5% and 7%; first quarter 2026 6% and 8%; 2025 whole year 6% and 8%; 2024 whole year 7% and 9%. The underpayment rate is the federal short-term rate plus four points and the overpayment rate is the federal short-term rate plus two points, simple interest.</li>
+        <li><strong>G.L. c. 62B, § 14: Underpayment of estimated tax; installments.</strong> Subsection (a): the addition is "at the rate but without daily compounding and on a per annum basis established under section thirty-two of chapter 62C." Subsection (b): the period runs from the due date to the 15th day of the fourth month after the close of the year or the date paid, whichever is earlier, and payments are credited against unpaid installments in the order required. Subsection (c): four installments on April 15, June 15, September 15 and January 15, each 25% of the required annual payment, which is the lesser of 80% (66.67% for a farmer or fisherman) of the current-year tax or 100% of the prior-year tax, plus the annualized income installment and recapture rule. Subsection (d): the $400 exception and the resident-with-no-prior-liability exception. Subsection (e): the casualty, disaster and unusual circumstances waiver and the age-62 or disability waiver. Subsection (f): withholding deemed paid in equal parts on each installment date unless actual dates are established. Subsection (h): the farmer and fisherman rule.</li>
+        <li><strong>G.L. c. 62C, § 32</strong> (interest at the federal short-term rate plus four percentage points, compounded daily, from the statutory due date) and <strong>§ 33</strong> (late-filing and late-payment penalties of 1% per month or fraction, up to 25%; § 33(e) excludes estimated tax under chapter 62B from § 33).</li>
+        <li><strong>AP 241: Estimated Income Tax Payments</strong> (Massachusetts DOR, January 29, 2025). Section 241.1 (the more-than-$400 rule, the 80% requirement, the 4% surtax paragraph, Form 1-ES and MassTaxConnect, the pass-through entity credit); section 241.3 (the four due dates and the change-in-income table); section 241.4 (underpayment, the four exceptions and the two waivers).</li>
+        <li><strong>AP 612: Interest and Penalties</strong> (Massachusetts DOR, January 24, 2024). Section 612.9 describes the estimated tax addition at the federal short-term rate plus four percentage points and mentions Form M-2210 and Form M-2220.</li>
+        <li><strong>2026 Form M-2210 and instructions, draft dated September 25, 2026</strong> (marked DO NOT FILE). Part 1 lines 1 to 13 (line 4 is 80% or 66.67% of line 3; line 5 is 2025 tax after credits; line 6 the smaller of line 4 or line 5; line 8 line 6 divided by the number of installments required for the year; line 9 estimated taxes paid and withholding); Part 2 lines 14 to 24 (line 14 the date paid or April 15, 2027; lines 16 to 19 the four day windows; lines 20 to 23 at 7%, 8%, 8% and X%; line 24 the sum); Part 3 lines 1 to 31 (5.0%, 8.5% and 12% income lines; the $1,107,750 surtax threshold; annualization amounts 4, 2.4, 1.5 and 1; applicable percentages 20%, 40%, 60% and 80%). The exceptions list and the line-by-line instructions.</li>
+        <li><strong>2025 Form M-2210 and instructions</strong> (final form, same structure, rates 8% on all four lines). Used for the line language on line 1 (Form 1 line 28), line 2 (Form 1 lines 29 through 31 and line 48), line 5 (three bullets for the no-return and short-year cases), line 9 (withholding equal parts or actual dates; separate computation for multiple payments), line 12 (overpayment used against an earlier underpayment), line 14 (April 15, 2026 for the 2025 tax year), line 24 (where the amount goes), and the Part 3 note.</li>
+        <li><strong>2026 Form 1-ES Estimated Tax Payment Vouchers, Instructions and Worksheets.</strong> The 2026 due dates (April 15, June 15, September 15, 2026 and January 15, 2027); the $1,107,750 surtax threshold for 2026 and the requirement to include the surtax on line 4 of the estimated tax worksheet; the electronic filing and payment requirement for surtax payers; the mailing address PO Box 419540, Boston, MA 02241-9540; the change-in-income table; the overpayment carryforward rule.</li>
+        <li><strong>2025 Form 1 instructions (revised August 4, 2026) and 2025 Schedule Y.</strong> Personal exemptions $4,400 single or married filing separately, $6,800 head of household, $8,800 married filing jointly, $1,000 per dependent, $700 age 65 or over, $2,200 blindness; the FICA and Medicare deduction up to $2,000 including self-employment tax; the rental deduction (50% of rent, up to $4,000); the line 22 tax computation (5% above $24,000 of 5.0% income); the Schedule Y self-employed health insurance and HSA deductions.</li>
+        <li><strong>Mass.gov, "Personal Income and Fiduciary Estimated Tax Payments"</strong> (updated June 18, 2026). The $400 rule, the 80% rule, the 2026 due dates as listed there (including June 16, 2026 for the second installment), the penalty description, the reporting position under Form 1 line 55 and Form 1-NR/PY line 59, the four exceptions, the two waivers, the sentence "Please note: There is no safe harbor provision for first-year filers," and the annualized income installment method paragraph.</li>
+        <li><strong>Mass.gov, "Estimated Tax Payments"</strong> (updated December 10, 2026) and <strong>"Interest on Tax Underpayment or Overpayment."</strong> The 80% rule and the statement that estimated income tax penalties are calculated with simple interest instead of daily compounding; the sentence on the Commissioner's lack of authority to abate interest accrued on unpaid tax.</li>
+        <li><strong>Mass.gov, "Tax Rates"</strong> (updated December 30, 2025), <strong>"Massachusetts 4% Surtax on Taxable Income"</strong> (last updated December 21, 2026) and <strong>"Differences Between MA and Federal Tax Law for Personal Income"</strong> (updated October 22, 2026). The 5.00% general rate, 8.50% short-term capital gains for tax years beginning on or after January 1, 2023, 12.00% long-term collectibles gains (subject to a 50% deduction), the 4% surtax thresholds ($1,107,750 for 2026; $1,083,150 for 2025; $1,053,750 for 2024; $1,000,000 for 2023), and the definition of taxable income for the surtax.</li>
+        <li><strong>Mass.gov, "Tax Due Dates and Extensions"</strong> (updated December 14, 2026) and <strong>"File an Extension and Pay MA Personal Income, Fiduciary, or Partnership Tax"</strong> (updated December 16, 2026). The April 15, 2027 due date, the October 15, 2027 extended due date, the 80%-paid extension condition, the electronic requirement at $5,000, and the statement that filing a federal extension does not count.</li>
+        <li><strong>Mass.gov, "Personal Income Tax Exemptions"</strong> (updated October 30, 2026), <strong>"Gross, Adjusted Gross, and Taxable Income"</strong> and <strong>"Deductions on Rent Paid in Massachusetts."</strong> The exemption amounts and the rental deduction mechanics.</li>
+        <li><strong>830 CMR 62C.33.1: Interest, Penalties, and Application of Payments</strong> (February 24, 2017) and <strong>DOR E-filing and Payment Requirements</strong> (updated October 25, 2024) with TIR 16-9.</li>
+        <li><strong>IRS:</strong> IR-2026-144 (November 24, 2026), "Interest rates increase for the first quarter of 2027" (8% for individual overpayments and underpayments); Revenue Ruling 2026-25 (federal short-term rate 5% for the first quarter of 2027); IRS Quarterly interest rates page (updated December 15, 2026) with the 2026 quarters (7%, 6%, 7%, 7% underpayments; 7%, 6%, 7%, 7% individual overpayments).</li>
+      </ul>
+
+      <p>Secondary sources used for the comparison table only: FeeAndNet's own guides "IRS Underpayment Penalty 2026" (December 20, 2026), "New York Estimated Tax Penalty 2026" (December 22, 2026), "California Estimated Tax Penalty 2026" (December 21, 2026) and "Illinois Estimated Tax Penalty 2026" (December 23, 2026). Their federal, New York, California and Illinois figures ($584.47, $783.48, $593.98, $1,200 on a $12,000 required annual payment; percentages; thresholds; waivers) are quoted from those guides and were not re-derived from the underlying state forms for this article.</p>
+
+      <p>Flagged as not stated by DOR or not fully resolvable from its pages: (1) the second installment date, where DOR's overview page says June 16, 2026 and the 2026 Form 1-ES instructions and 2026 draft Form M-2210 both say June 15, 2026; this guide uses June 15. (2) Line 23 of the September 25, 2026 draft prints "X%"; TIR 26-7 supplies 9%, and the final 2026 form has not been released as of December 24, 2026. (3) The $400 test: G.L. c. 62B, § 14(d)(i) states it on tax shown less credits, while DOR's instructions and page say after credits and withholding. (4) 830 CMR 62C.33.1 (2017) still describes § 32 interest as compounded daily; the simple-interest treatment for estimated tax comes from § 14(a) and DOR's interest page. (5) The line 1 and line 2 references in the 2026 draft instructions carry 2025 Form 1 line numbers, which may move on the final 2026 Form 1. (6) AP 612 mentions Form M-2210A for annualized income; the 2026 draft M-2210 includes Part 3 on the form itself and no M-2210A is listed. (7) Line 8's "number of installments required for the year" is read together with the AP 241 change-in-income table in this guide; DOR does not spell out the arithmetic. (8) Rounding: rounding each of lines 20 to 23 to the cent gives $247.09 for Maya, while one multiplication per installment gives $247.12; DOR's MassTaxConnect calculator may differ by a few cents. (9) The rate for the second quarter of 2027 and later quarters was not yet announced on December 24, 2026. (10) Whether the § 33(b) late-payment penalty applies to the Form M-2210 amount itself is not stated; the illustration applies it only to the tax shown on the return. (11) The annualized illustration assumes "taxable 5.0% income each period" is measured the same way through each period; the instructions give no further detail. (12) Line 5 asks for 2025 "tax liability after credits" while the exception text says "tax shown on the 2025 return"; this guide uses the after-credits wording. (13) The worked examples are simplified: single filer, full-year resident unless stated, no credits, no other income, no withholding, and they are not tax advice.</p>
+
+<p>Read next: <a href="/posts/new-york-estimated-tax-penalty-2026">New York estimated tax penalty 2026</a> &middot; <a href="/posts/california-estimated-tax-penalty-2026">California estimated tax penalty 2026</a> &middot; <a href="/posts/illinois-estimated-tax-penalty-2026">Illinois estimated tax penalty 2026</a> &middot; <a href="/posts/irs-underpayment-penalty-2026">IRS underpayment penalty 2026</a> &middot; <a href="/posts/1099-quarterly-taxes-2026">1099 quarterly taxes 2026</a> &middot; <a href="/posts/self-employment-tax-15-3-explained">Self-employment tax 15.3% explained</a> &middot; <a href="/posts/schedule-c-deductions-online-sellers">Schedule C deductions for online sellers</a> &middot; <a href="/posts/irs-2027-tax-brackets">2027 tax brackets</a> &middot; <a href="/posts/qbi-deduction-2026-sellers">QBI deduction for sellers</a> &middot; <a href="/posts/llc-vs-sole-proprietor-tax-math">LLC vs sole proprietor tax math</a> &middot; <a href="/posts/resale-certificate-2027-renewal-deadlines">Resale certificate 2027 renewal deadlines</a> &middot; <a href="/posts/us-sales-tax-nexus-marketplace-facilitator">Sales tax nexus and marketplace facilitator</a> &middot; <a href="/posts/us-1099k-reporting-threshold-2026">IRS 1099-K reporting threshold 2026</a> &middot; <a href="/posts/w2-vs-1099-misclassification-3509">W-2 vs 1099 misclassification</a> &middot; <a href="/posts/home-office-deduction-simplified-vs-actual">Home office deduction</a></p>
+      <nav class="post-tags" aria-label="Related topics">
+        <span class="post-tags-label">Topics</span>
+        <a class="tag-chip" href="/posts/?q=Massachusetts+Estimated+Tax+Penalty">Massachusetts Estimated Tax Penalty</a>
+        <a class="tag-chip" href="/posts/?q=Massachusetts+Estimated+Tax+Penalty+2026">Massachusetts Estimated Tax Penalty 2026</a>
+        <a class="tag-chip" href="/posts/?q=Form+M-2210">Form M-2210</a>
+        <a class="tag-chip" href="/posts/?q=Massachusetts+Underpayment+Penalty">Massachusetts Underpayment Penalty</a>
+        <a class="tag-chip" href="/posts/?q=Massachusetts+Estimated+Tax+Payments">Massachusetts Estimated Tax Payments</a>
+        <a class="tag-chip" href="/posts/?q=Massachusetts+Estimated+Tax+Penalty+Calculator">Massachusetts Estimated Tax Penalty Calculator</a>
+        <a class="tag-chip" href="/posts/?q=Massachusetts+80%25+Safe+Harbor">Massachusetts 80% Safe Harbor</a>
+        <a class="tag-chip" href="/posts/?q=Massachusetts+Interest+Rate+2027">Massachusetts Interest Rate 2027</a>
+        <a class="tag-chip" href="/posts/?q=Massachusetts+Annualized+Income+Installment">Massachusetts Annualized Income Installment</a>
+        <a class="tag-chip" href="/posts/?q=Massachusetts+4%25+Surtax">Massachusetts 4% Surtax</a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/">
+          <span class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="13" width="3.4" height="6" rx="1" fill="#fff" opacity=".85"/><rect x="10.3" y="9" width="3.4" height="10" rx="1" fill="#fff" opacity=".93"/><rect x="16.6" y="5" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+          </span>
+          <span class="brand-name">Fee<span>And</span>Net</span>
+        </a>
+        <p>Free profit calculators and plain-English fee guides for online sellers and freelancers.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Calculators</h4>
+        <a href="/#calc-etsy">Etsy fees</a>
+        <a href="/#calc-fba">FBA vs Shopify</a>
+        <a href="/#calc-reverse">PayPal &amp; Stripe</a>
+        <a href="/#calc-tiktok">TikTok Shop</a>
+        <a href="/#calc-tax">1099 tax</a>
+      </div>
+      <div class="footer-col">
+        <h4>Guides</h4>
+        <a href="/posts/etsy-seller-fees-2026">Etsy fees 2026</a>
+        <a href="/posts/paypal-vs-stripe-fees-freelancers">PayPal vs Stripe</a>
+        <a href="/posts/amazon-fba-vs-shopify-2026">FBA vs Shopify</a>
+        <a href="/posts/tiktok-shop-fees-break-even">TikTok Shop fees</a>
+        <a href="/posts/1099-quarterly-taxes-2026">1099 quarterly taxes</a>
+      </div>
+      <div class="footer-col">
+        <h4>Site</h4>
+        <a href="/about">About &amp; editorial policy</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy">Privacy policy</a>
+        <a href="/terms">Terms &amp; disclaimer</a>
+        <a href="/">All guides</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 FeeAndNet. Calculators are free and run in your browser.</p>
+      <p>Not affiliated with Etsy, Amazon, Shopify, TikTok, PayPal, Stripe, Meta, StockX, eBay or the IRS.</p>
+    </div>
+    <p class="footer-disclaimer">Figures are estimates provided for planning only and do not constitute financial, tax or legal advice. Platform fees and tax rules change; confirm current rates with the platform or a licensed professional before making business decisions.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/app.js" defer></script>
+<script defer src="/assets/analytics.js?v=20261213"></script>
+</body>
+</html>
