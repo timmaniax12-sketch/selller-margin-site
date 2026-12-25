@@ -1205,13 +1205,14 @@ body{background:var(--s-bg);color:var(--s-text)}
       '<div><span class="sr-badge st-' + st.stage + '">' + esc(st.name) + '</span>' +
       '<div class="sr-eq">Runway Years = 4-yr net worth (' + nwTxt + ') ÷ (<b>$' + fmtInt(st.monthlyTarget) + '</b> × 12) = <b>' + runwayTxt + '</b></div>' +
       '<div class="sr-sum">' + esc(st.summary) + ' · ' + (st.usedDefault ? 'Your target take-home was $0, so the default <b>$2,500/mo</b> is used' : 'Monthly target take-home $' + fmtInt(st.monthlyTarget) + ' → annual $' + fmtInt(st.annualTarget)) + '</div></div></div>';
+    var moTxt = st.monthsToNext + (st.monthsToNext === 1 ? ' month' : ' months');
     var nextHtml;
     if (st.topStage) {
       nextHtml = '<div class="sr-next top">🏆 <b>Top stage reached.</b> You hold 2.5+ years of runway at your $' + fmtInt(st.monthlyTarget) + '/mo take-home target — that is $' + fmtInt(Math.round(st.annualTarget * 2.5)) + '+ in net worth. Keep it there.</div>';
     } else if (st.stage === 5) {
-      nextHtml = '<div class="sr-next">📈 <b>To reach ' + esc(st.nextStageName) + ':</b> clear <b>$' + fmtInt(st.amountToNext) + '</b> of net debt to get back to $0 net worth (about ' + st.monthsToNext + ' months of your $' + fmtInt(st.monthlyTarget) + '/mo take-home). Then <b>$' + fmtInt(Math.round(0.5 * st.annualTarget)) + '</b> (6 months of take-home) takes you to Stage 3 · Caution.</div>';
+      nextHtml = '<div class="sr-next">📈 <b>To reach ' + esc(st.nextStageName) + ':</b> clear <b>$' + fmtInt(st.amountToNext) + '</b> of net debt to get back to $0 net worth (about ' + moTxt + ' of your $' + fmtInt(st.monthlyTarget) + '/mo take-home). Then <b>$' + fmtInt(Math.round(0.5 * st.annualTarget)) + '</b> (6 months of take-home) takes you to Stage 3 · Caution.</div>';
     } else {
-      nextHtml = '<div class="sr-next">📈 <b>To reach ' + esc(st.nextStageName) + ' (' + st.nextStageMinRunway + '+ years runway):</b> add <b>$' + fmtInt(st.amountToNext) + '</b> more net worth — about ' + st.monthsToNext + ' months of your $' + fmtInt(st.monthlyTarget) + '/mo take-home. Target: $' + fmtInt(st.nextStageNetWorth) + ' net worth.</div>';
+      nextHtml = '<div class="sr-next">📈 <b>To reach ' + esc(st.nextStageName) + ' (' + st.nextStageMinRunway + '+ years runway):</b> add <b>$' + fmtInt(st.amountToNext) + '</b> more net worth — about ' + moTxt + ' of your $' + fmtInt(st.monthlyTarget) + '/mo take-home. Target: $' + fmtInt(st.nextStageNetWorth) + ' net worth.</div>';
     }
     var rows = E.STAGES.map(function (s) {
       var cur = s.n === st.stage;
