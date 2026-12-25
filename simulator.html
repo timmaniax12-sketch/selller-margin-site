@@ -212,9 +212,24 @@ body{background:var(--s-bg);color:var(--s-text)}
 .result-hero{text-align:center;position:relative;overflow:hidden;background:linear-gradient(165deg,#0b1220 0%,#0f2f2a 55%,#065f46 100%);color:#fff;border:0;padding:24px 20px 20px}
 .result-hero::after{content:"";position:absolute;right:-70px;top:-80px;width:240px;height:240px;border-radius:50%;background:rgba(253,224,71,.10);pointer-events:none}
 .rh-kicker{font-size:0.76rem;font-weight:900;color:var(--s-gold);letter-spacing:.1em;text-transform:uppercase;margin:0 0 6px}
-.rh-art{width:168px;height:168px;margin:0 auto 2px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fefce8,#d1fae5 76%);border:3px solid rgba(253,224,71,.85);display:flex;align-items:center;justify-content:center;box-shadow:0 12px 26px rgba(0,0,0,.28);position:relative;z-index:1}
-.rh-art img{width:142px;height:142px;object-fit:contain}
-.rh-badge{display:inline-block;font-size:0.8rem;font-weight:900;background:rgba(253,224,71,.16);border:1px solid rgba(253,224,71,.55);color:var(--s-gold);border-radius:99px;padding:4px 13px;margin:8px 0 4px;position:relative;z-index:1}
+.rh-art{width:188px;height:188px;margin:0 auto 4px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fefce8,#d1fae5 76%);border:3px solid var(--stg,#fde047);display:flex;align-items:center;justify-content:center;box-shadow:0 12px 26px rgba(0,0,0,.28);position:relative;z-index:1;overflow:hidden}
+.rh-art img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.rh-badge{display:inline-block;font-size:1rem;font-weight:900;letter-spacing:.01em;background:var(--stg-soft,rgba(253,224,71,.16));border:1.5px solid var(--stg,#fde047);color:var(--stg,#fde047);border-radius:99px;padding:6px 17px;margin:8px 0 4px;position:relative;z-index:1}
+#r-hero[data-stage="1"]{--stg:#6ee7b7;--stg-soft:rgba(110,231,183,.16)}
+#r-hero[data-stage="2"]{--stg:#5eead4;--stg-soft:rgba(94,234,212,.16)}
+#r-hero[data-stage="3"]{--stg:#fcd34d;--stg-soft:rgba(252,211,77,.16)}
+#r-hero[data-stage="4"]{--stg:#fdba74;--stg-soft:rgba(253,186,116,.17)}
+#r-hero[data-stage="5"]{--stg:#fca5a5;--stg-soft:rgba(252,165,165,.18)}
+.rh-stagebar{position:relative;max-width:560px;margin:10px auto 12px;z-index:1}
+.rh-sttrack{position:relative;height:6px;border-radius:99px;background:rgba(255,255,255,.18);margin:0 8% 8px;overflow:hidden}
+.rh-stfill{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#059669,#6ee7b7);transition:width .5s ease}
+.rh-snodes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.rh-snode{background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.16);border-radius:10px;padding:5px 3px 4px;text-align:center;opacity:.72;min-width:0}
+.rh-snode b{display:block;font-size:11px;color:#e2e8f0;line-height:1.25;white-space:nowrap}
+.rh-snode span{display:block;font-size:10px;color:#94a3b8;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rh-snode.cur{opacity:1;background:var(--stg-soft,rgba(253,224,71,.16));border-color:var(--stg,#fde047);box-shadow:0 4px 12px rgba(0,0,0,.22)}
+.rh-snode.cur b{color:#fff}
+.rh-snode.cur span{color:var(--stg,#fde047);font-weight:900}
 .result-hero h2{font-size:clamp(1.8rem,6vw,2.4rem);font-weight:900;letter-spacing:-.03em;line-height:1.16;margin:2px 0 8px;color:#fff;position:relative;z-index:1}
 .rh-line{position:relative;z-index:1;display:inline-block;max-width:560px;margin:4px auto 10px;padding:11px 16px;border-radius:16px 16px 16px 5px;background:#fff;color:var(--s-ink);font-size:0.94rem;font-weight:750;line-height:1.55;text-align:left;box-shadow:0 8px 20px rgba(0,0,0,.22)}
 .rh-line b{color:var(--s-green-dark)}
@@ -233,6 +248,35 @@ body{background:var(--s-bg);color:var(--s-text)}
 .png-preview-wrap p{font-size:0.78rem;color:#d1fae5;margin:0 0 6px;text-align:center}
 .png-preview-wrap img{display:block;width:100%;max-width:320px;margin:0 auto;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.32)}
 
+/* 5-stage readiness rubric card */
+.stage-rubric .sr-your{display:flex;align-items:center;gap:12px;background:#f0fdf9;border:1.5px solid #34d399;border-radius:14px;padding:11px 13px;margin:0 0 10px}
+.sr-your img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:0 0 64px;border:2.5px solid #047857}
+.sr-badge{display:inline-flex;font-size:0.86rem;font-weight:900;border-radius:99px;padding:4px 12px;color:#fff;background:#047857;margin-bottom:4px}
+.sr-badge.st-1,.sr-tag.st-1{background:#047857;color:#fff}
+.sr-badge.st-2,.sr-tag.st-2{background:#0f766e;color:#fff}
+.sr-badge.st-3,.sr-tag.st-3{background:#b45309;color:#fff}
+.sr-badge.st-4,.sr-tag.st-4{background:#c2410c;color:#fff}
+.sr-badge.st-5,.sr-tag.st-5{background:#b91c1c;color:#fff}
+.sr-your .sr-eq{font-size:0.93rem;font-weight:700;color:var(--s-ink);line-height:1.55}
+.sr-your .sr-eq b{font-weight:900;color:var(--s-green-dark);font-variant-numeric:tabular-nums}
+.sr-your .sr-sum{font-size:0.82rem;color:var(--s-muted);font-weight:650;line-height:1.45;margin-top:2px}
+.sr-next{background:#fef9c3;border:1.5px solid #fde047;border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:0.9rem;font-weight:650;color:#713f12;line-height:1.6}
+.sr-next b{font-weight:900;color:#422006}
+.sr-next.top{background:#ecfdf5;border-color:#34d399;color:#064e3b}
+.sr-next.top b{color:var(--s-green-dark)}
+.stage-rows{display:flex;flex-direction:column;gap:7px;margin:0 0 10px}
+.stage-row{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;border:1.5px solid var(--s-line);border-radius:13px;padding:8px 11px;background:#f8fafc}
+.stage-row img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--s-line)}
+.stage-row .sr-head{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+.stage-row .sr-tag{font-size:0.82rem;font-weight:900;border-radius:99px;padding:3px 10px;line-height:1.3}
+.stage-row .sr-rule{font-size:0.72rem;font-weight:800;border-radius:99px;padding:2px 8px;background:#e2e8f0;color:var(--s-text);line-height:1.45}
+.stage-row .sr-desc{font-size:0.82rem;color:var(--s-text);font-weight:550;line-height:1.5;margin-top:3px}
+.stage-row.cur{border-color:#047857;background:#ecfdf5;box-shadow:0 0 0 2px rgba(4,120,87,.16)}
+.stage-row.cur img{border-color:#047857}
+.stage-note{font-size:0.78rem;color:var(--s-muted);line-height:1.65;margin:0}
+.stage-note b{color:var(--s-text)}
+.report-bubble .rb-type{display:block;font-size:0.8rem;font-weight:700;color:#065f46;line-height:1.5;margin-top:8px;padding-top:7px;border-top:1px dashed #34d399}
+
 /* Result cards */
 .rc-card h3{display:flex;align-items:center;gap:8px;font-size:1.12rem;color:var(--s-ink);letter-spacing:-.01em;margin:0 0 12px;line-height:1.3}
 .rc-card h3 small{font-size:0.76rem;font-weight:700;color:var(--s-muted);margin-left:auto;letter-spacing:0}
@@ -240,7 +284,7 @@ body{background:var(--s-bg);color:var(--s-text)}
 
 /* Illustrated interpretation report */
 .report-lead{display:grid;grid-template-columns:112px 1fr;gap:12px;align-items:center;margin:0 0 14px}
-.report-lead img{width:112px;height:112px;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(11,18,32,.14))}
+.report-lead img{width:112px;height:112px;object-fit:cover;border-radius:50%;border:3px solid #34d399;background:#fff;filter:drop-shadow(0 8px 10px rgba(11,18,32,.14))}
 .report-bubble{position:relative;background:var(--s-mint);border:1.5px solid #34d399;border-radius:18px 18px 18px 5px;padding:13px 15px}
 .report-bubble .rb-k{font-size:0.72rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--s-green-dark);display:block;margin-bottom:3px}
 .report-bubble b{display:block;font-size:1.16rem;color:var(--s-ink);line-height:1.3;margin-bottom:3px}
@@ -425,6 +469,10 @@ body{background:var(--s-bg);color:var(--s-text)}
   .next-card .nc-go{flex:0 0 100%}
   .rh-quick{gap:5px}
   .rh-q .v{font-size:13px}
+  .rh-art{width:164px;height:164px}
+  .rh-snode b{font-size:10px}
+  .rh-snode span{font-size:9px}
+  .rh-badge{font-size:0.92rem}
   .health-box{flex-direction:column;align-items:center;text-align:left}
   .health-box img{width:76px;height:76px;flex-basis:76px}
 }
@@ -561,11 +609,12 @@ body{background:var(--s-bg);color:var(--s-text)}
 
     <!-- ============ RESULT ============ -->
     <section class="screen" id="screen-result" aria-label="Result report">
-      <div class="sim-card result-hero" id="r-hero">
-        <div class="rh-kicker">Your margin reset type</div>
-        <div class="rh-art"><img id="r-pose" src="/assets/simulator/pose-happy.png" alt="Reset type mascot"></div>
-        <div class="rh-badge" id="r-badge">🏗️ Margin Architect</div>
-        <h2 id="r-title">Margin Architect</h2>
+      <div class="sim-card result-hero" id="r-hero" data-stage="1">
+        <div class="rh-kicker">Your 4-year readiness grade</div>
+        <div class="rh-art"><img id="r-pose" src="/assets/simulator/stage-1.png" alt="Stage 1 mascot"></div>
+        <div class="rh-badge" id="r-badge">Stage 1 · Thriving</div>
+        <h2 id="r-title">Best readiness — work by choice</h2>
+        <div class="rh-stagebar" id="r-stagebar" aria-label="5-stage readiness scale"></div>
         <div class="rh-line" id="r-line"></div>
         <p class="rh-desc" id="r-desc"></p>
         <div class="rh-quick">
@@ -583,6 +632,9 @@ body{background:var(--s-bg);color:var(--s-text)}
           <img id="png-preview" alt="Saved result card preview">
         </div>
       </div>
+
+      <!-- 0. 5-stage readiness rubric -->
+      <div class="sim-card rc-card stage-rubric" id="r-stage-card"></div>
 
       <!-- 1. Illustrated Interpretation Report -->
       <div class="sim-card rc-card" id="r-report-card">
@@ -656,6 +708,7 @@ body{background:var(--s-bg);color:var(--s-text)}
         <li><b>Debt</b> is charged your APR every month on the remaining balance; the monthly payment pays interest first. If cash runs short, the shortfall is added to the debt balance.</li>
         <li><b>Owner take-home</b> is paid after the debt payment. If cash cannot cover it, the shortfall is recorded and take-home is cut — the model never lets cash go negative for personal pay.</li>
         <li><b>Positive cash</b> earns 3.0% APY. Net worth = cash − debt.</li>
+        <li><b>Readiness stage (1–5).</b> <b>Runway Years = 4-year net worth ÷ (monthly target take-home × 12)</b>. If the target take-home is $0 or less, a default <b>$2,500/mo</b> is used. <b>Stage 1 · Thriving</b> = 2.5+ years (30+ months cushion), <b>Stage 2 · Stable</b> = 1.2–2.5 years, <b>Stage 3 · Caution</b> = 0.5–1.2 years, <b>Stage 4 · Fragile</b> = 0–0.5 years, <b>Stage 5 · Critical</b> = negative net worth or debt trap.</li>
         <li><b>Burnout risk</b> = average of stress and time-load scores (0–100) moved by your choices. It is a directional warning, not a medical measure.</li>
         <li><b>Privacy:</b> every calculation runs in your browser. The share link only encodes your own numbers in the URL.</li>
       </ul>
@@ -732,7 +785,7 @@ body{background:var(--s-bg);color:var(--s-text)}
   </div>
 </footer>
 
-<script src="/assets/simulator/engine.js?v=20261225v3c"></script>
+<script src="/assets/simulator/engine.js?v=20261225v4"></script>
 <script>
 (function () {
   'use strict';
@@ -740,6 +793,7 @@ body{background:var(--s-bg);color:var(--s-text)}
   if (!E) return;
   var $ = function (id) { return document.getElementById(id); };
   var POSE = function (p) { return '/assets/simulator/pose-' + p + '.png'; };
+  var STAGE_BG = { 1: '#047857', 2: '#0f766e', 3: '#b45309', 4: '#c2410c', 5: '#b91c1c' };
   var Q_KEYS = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6'];
   var MONEY_FIELDS = [['in-cash', 'cash'], ['in-debt', 'debt'], ['in-revenue', 'revenue'], ['in-fixed', 'fixed'], ['in-ads', 'ads'], ['in-take', 'takeHome'], ['in-principal', 'principal'], ['in-interest', 'interest']];
   var RATE_FIELDS = [['in-apr', 'apr'], ['in-fee', 'feePct'], ['in-tax', 'taxPct']];
@@ -1133,14 +1187,55 @@ body{background:var(--s-bg);color:var(--s-text)}
     }
   }
 
+  function renderStageBar(st) {
+    var pct = st.runwayYears == null ? 0 : Math.max(0, Math.min(100, st.runwayYears / 2.5 * 100));
+    var html = '<div class="rh-sttrack"><span class="rh-stfill" style="width:' + pct.toFixed(1) + '%"></span></div><div class="rh-snodes">';
+    E.STAGES.forEach(function (s) {
+      html += '<div class="rh-snode' + (s.n === st.stage ? ' cur' : '') + '"><b>Stage ' + s.n + '</b><span>' + esc(s.label) + '</span></div>';
+    });
+    html += '</div>';
+    $('r-stagebar').innerHTML = html;
+  }
+
+  function renderStageRubric(st) {
+    var runwayTxt = st.runwayYears == null ? 'negative net worth' : st.runwayYears.toFixed(2) + ' years';
+    var nwTxt = (st.netWorth < 0 ? '−' : '') + '$' + fmtInt(Math.abs(st.netWorth));
+    var calcHtml = '<div class="sr-your">' +
+      '<img src="' + st.image + '" alt="' + esc(st.name) + ' mascot">' +
+      '<div><span class="sr-badge st-' + st.stage + '">' + esc(st.name) + '</span>' +
+      '<div class="sr-eq">Runway Years = ' + nwTxt + ' 4-yr net worth ÷ (<b>$' + fmtInt(st.monthlyTarget) + '</b> × 12) = <b>' + runwayTxt + '</b></div>' +
+      '<div class="sr-sum">' + esc(st.summary) + ' · ' + (st.usedDefault ? 'Your target take-home was $0, so the default <b>$2,500/mo</b> is used' : 'Monthly target take-home $' + fmtInt(st.monthlyTarget) + ' → annual $' + fmtInt(st.annualTarget)) + '</div></div></div>';
+    var nextHtml;
+    if (st.topStage) {
+      nextHtml = '<div class="sr-next top">🏆 <b>Top stage reached.</b> You hold 2.5+ years of runway at your $' + fmtInt(st.monthlyTarget) + '/mo take-home target — that is $' + fmtInt(Math.round(st.annualTarget * 2.5)) + '+ in net worth. Keep it there.</div>';
+    } else if (st.stage === 5) {
+      nextHtml = '<div class="sr-next">📈 <b>To reach ' + esc(st.nextStageName) + ':</b> clear <b>$' + fmtInt(st.amountToNext) + '</b> of net debt to get back to $0 net worth (about ' + st.monthsToNext + ' months of your $' + fmtInt(st.monthlyTarget) + '/mo take-home). Then <b>$' + fmtInt(Math.round(0.5 * st.annualTarget)) + '</b> (6 months of take-home) takes you to Stage 3 · Caution.</div>';
+    } else {
+      nextHtml = '<div class="sr-next">📈 <b>To reach ' + esc(st.nextStageName) + ' (' + st.nextStageMinRunway + '+ years runway):</b> add <b>$' + fmtInt(st.amountToNext) + '</b> more net worth — about ' + st.monthsToNext + ' months of your $' + fmtInt(st.monthlyTarget) + '/mo take-home. Target: $' + fmtInt(st.nextStageNetWorth) + ' net worth.</div>';
+    }
+    var rows = E.STAGES.map(function (s) {
+      var cur = s.n === st.stage;
+      return '<div class="stage-row' + (cur ? ' cur' : '') + '"><img src="' + s.image + '" alt=""><div>' +
+        '<div class="sr-head"><span class="sr-tag st-' + s.n + '">Stage ' + s.n + ' · ' + esc(s.label) + '</span><span class="sr-rule">' + esc(s.rule) + '</span><span class="sr-rule">' + esc(s.cushion) + '</span></div>' +
+        '<div class="sr-desc">' + esc(s.summary) + ' — ' + esc(s.desc) + '</div></div></div>';
+    }).join('');
+    $('r-stage-card').innerHTML = '<h3><span class="rc-ico">🏅</span> Your 4-year readiness stage <small>5-stage rubric, fully public</small></h3>' +
+      calcHtml + nextHtml + '<div class="stage-rows">' + rows + '</div>' +
+      '<p class="stage-note">Exact formula: <b>Runway Years = 4-year net worth (cash − debt at month 48) ÷ (monthly target take-home × 12)</b>. If your monthly target is $0 or less, a default <b>$2,500/mo</b> is used. Stage 5 = negative net worth or debt trap. Stages are a planning benchmark, not a guarantee.</p>';
+  }
+
   function renderResult() {
-    var rep = state.report, sim = rep.sim, refs = rep.refs, e = rep.ending;
-    $('r-pose').setAttribute('src', POSE(e.pose));
-    $('r-pose').alt = e.title + ' mascot';
-    $('r-badge').textContent = e.badge + ' Your Margin Reset Type';
-    $('r-title').textContent = e.title;
-    $('r-line').textContent = '“' + e.line + '”';
+    var rep = state.report, sim = rep.sim, refs = rep.refs, e = rep.ending, st = rep.stage;
+    $('r-hero').setAttribute('data-stage', String(st.stage));
+    $('r-hero').style.setProperty('--stg', ({ 1: '#6ee7b7', 2: '#5eead4', 3: '#fcd34d', 4: '#fdba74', 5: '#fca5a5' })[st.stage]);
+    $('r-pose').setAttribute('src', st.image);
+    $('r-pose').alt = st.name + ' mascot';
+    $('r-badge').textContent = st.name;
+    $('r-title').textContent = st.summary;
+    $('r-line').textContent = 'Reset type · ' + e.badge + ' ' + e.title + ' — “' + e.line + '”';
     $('r-desc').textContent = e.desc;
+    renderStageBar(st);
+    renderStageRubric(st);
     $('r-q-net').textContent = signedMoney(sim.finalNetWorth);
     $('r-q-profit').textContent = fmtMoney(sim.monthly.netProfit);
     $('r-q-payoff').textContent = sim.payoffLabel;
@@ -1158,8 +1253,9 @@ body{background:var(--s-bg);color:var(--s-text)}
     }).join('');
     var explainHtml = rep.interpretation.map(function (t) { return '<li>' + t + '</li>'; }).join('');
     $('r-report').innerHTML =
-      '<div class="report-lead"><img src="' + POSE(e.pose) + '" alt="' + esc(e.title) + ' mascot">' +
-      '<div class="report-bubble"><span class="rb-k">Your reset type · ' + esc(e.badge) + '</span><b>' + esc(e.title) + '</b><span>' + esc(e.line) + '</span></div></div>' +
+      '<div class="report-lead"><img src="' + st.image + '" alt="' + esc(st.name) + ' mascot">' +
+      '<div class="report-bubble"><span class="rb-k">Readiness grade · Stage ' + st.stage + ' of 5</span><b>' + esc(st.name) + ' — ' + esc(st.summary) + '</b><span>' + esc(st.desc) + '</span>' +
+      '<span class="rb-type">Your reset type · ' + esc(e.badge) + ' ' + esc(e.title) + ' — “' + esc(e.line) + '”</span></div></div>' +
       '<div class="story-grid">' + storyHtml + '</div>' +
       '<div class="report-stats">' + statsHtml + '</div>' +
       '<ol class="explain-list">' + explainHtml + '</ol>';
@@ -1346,7 +1442,7 @@ body{background:var(--s-bg);color:var(--s-text)}
   var FONT_STACK = '"Segoe UI",Arial,Helvetica,sans-serif';
 
   function renderShareCanvas(rep) {
-    var sim = rep.sim, refs = rep.refs;
+    var sim = rep.sim, refs = rep.refs, st = rep.stage;
     return new Promise(function (resolve) {
       var W = 800, H = 1250;
       var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
@@ -1374,19 +1470,33 @@ body{background:var(--s-bg);color:var(--s-text)}
 
         ctx.beginPath(); ctx.arc(400, 205, 116, 0, Math.PI * 2);
         ctx.fillStyle = '#f7fbf8'; ctx.fill();
+        if (pose.complete && pose.naturalWidth) {
+          ctx.save(); ctx.beginPath(); ctx.arc(400, 205, 114, 0, Math.PI * 2); ctx.clip();
+          ctx.drawImage(pose, 400 - 116, 205 - 116, 232, 232); ctx.restore();
+        }
+        ctx.beginPath(); ctx.arc(400, 205, 116, 0, Math.PI * 2);
         ctx.strokeStyle = 'rgba(253,224,71,.85)'; ctx.lineWidth = 4; ctx.stroke();
-        if (pose.complete && pose.naturalWidth) ctx.drawImage(pose, 400 - 100, 205 - 100, 200, 200);
 
-        ctx.fillStyle = '#fde047'; ctx.font = '800 20px ' + FONT_STACK;
-        ctx.fillText('YOUR MARGIN RESET TYPE', W / 2, 352);
-        ctx.fillStyle = '#ffffff'; var tSize = 48; ctx.font = '900 ' + tSize + 'px ' + FONT_STACK;
-        var titleTxt = sim.ending.title;
-        while (ctx.measureText(titleTxt).width > W - 80 && tSize > 30) { tSize -= 2; ctx.font = '900 ' + tSize + 'px ' + FONT_STACK; }
-        ctx.fillText(titleTxt, W / 2, 404);
+        ctx.fillStyle = STAGE_BG[st.stage] || '#047857'; ctx.font = '900 23px ' + FONT_STACK;
+        var badgeTxt = 'STAGE ' + st.stage + ' · ' + st.label.toUpperCase();
+        var badgeW = ctx.measureText(badgeTxt).width + 56;
+        rr(ctx, (W - badgeW) / 2, 336, badgeW, 42, 21);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = '#ffffff'; ctx.fillText(badgeTxt, W / 2, 357);
 
-        ctx.fillStyle = '#d1fae5'; ctx.font = '600 18px ' + FONT_STACK;
+        ctx.fillStyle = '#d1fae5'; ctx.font = '800 17px ' + FONT_STACK;
+        var runwayTxt2 = st.runwayYears == null ? 'negative net worth' : st.runwayYears.toFixed(2) + ' years runway';
+        ctx.fillText(runwayTxt2 + '  ·  ' + (st.usedDefault ? 'default $2,500/mo target' : '$' + fmtInt(st.monthlyTarget) + '/mo target'), W / 2, 398);
+
+        ctx.fillStyle = '#ffffff'; var tSize = 40; ctx.font = '900 ' + tSize + 'px ' + FONT_STACK;
+        var titleTxt = sim.ending.badge + ' ' + sim.ending.title;
+        while (ctx.measureText(titleTxt).width > W - 80 && tSize > 26) { tSize -= 2; ctx.font = '900 ' + tSize + 'px ' + FONT_STACK; }
+        ctx.fillText(titleTxt, W / 2, 442);
+
+        ctx.fillStyle = '#d1fae5'; ctx.font = '600 17px ' + FONT_STACK;
         var dl = wrapLines(ctx, sim.ending.line, W - 120, 2);
-        dl.forEach(function (line, i) { ctx.fillText(line, W / 2, 452 + i * 26); });
+        dl.forEach(function (line, i) { ctx.fillText(line, W / 2, 480 + i * 24); });
 
         var mo = sim.monthly;
         var boxes = [
@@ -1470,7 +1580,7 @@ body{background:var(--s-bg);color:var(--s-text)}
         resolve(cv);
       }
       pose.onload = drawAll; pose.onerror = drawAll;
-      pose.src = POSE(sim.ending.pose);
+      pose.src = rep.stage.image;
       if (pose.complete && pose.naturalWidth) drawAll();
     });
   }
@@ -1629,6 +1739,6 @@ body{background:var(--s-bg);color:var(--s-text)}
   }
 })();
 </script>
-<script src="/assets/analytics.js?v=20261225v3" defer></script>
+<script src="/assets/analytics.js?v=20261225v4" defer></script>
 </body>
 </html>

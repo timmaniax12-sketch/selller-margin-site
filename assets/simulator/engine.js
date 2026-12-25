@@ -1055,6 +1055,111 @@
     return endingCopy(ENDINGS[key]);
   }
 
+  /* ── 5-stage readiness grade (transparent rubric) ───────────────
+   * Runway Years = 4-Year Net Worth ÷ (Monthly Target Take-Home × 12)
+   * If the monthly target take-home is 0 or less, $2,500/mo is used.
+   *   Stage 1 · Thriving : >= 2.5 years (30+ months cushion) — debt-free or ultra-low debt
+   *   Stage 2 · Stable   : 1.2 – 2.5 years (14–30 months cushion)
+   *   Stage 3 · Caution  : 0.5 – 1.2 years (6–14 months cushion)
+   *   Stage 4 · Fragile  : 0 – 0.5 years (0–6 months cushion)
+   *   Stage 5 · Critical : negative net worth or debt trap
+   */
+  var STAGE_DEFAULT_MONTHLY = 2500;
+  var STAGES = [
+    {
+      n: 1, key: 'thriving', label: 'Thriving', image: '/assets/simulator/stage-1.png', imageFile: 'stage-1.png',
+      minRunway: 2.5, rule: '2.5+ years runway', cushion: '30+ months cushion · debt-free or ultra-low debt',
+      summary: 'Best readiness — work by choice',
+      desc: 'A 30+ month cushion means one slow quarter is an inconvenience, not a crisis. You work because you choose to.'
+    },
+    {
+      n: 2, key: 'stable', label: 'Stable', image: '/assets/simulator/stage-2.png', imageFile: 'stage-2.png',
+      minRunway: 1.2, rule: '1.2 – 2.5 years runway', cushion: '14–30 months cushion',
+      summary: 'Strong buffer, sustainable pace',
+      desc: 'Your buffer covers more than a year of take-home. Keep the fee drag and debt interest down and the pace holds.'
+    },
+    {
+      n: 3, key: 'caution', label: 'Caution', image: '/assets/simulator/stage-3.png', imageFile: 'stage-3.png',
+      minRunway: 0.5, rule: '0.5 – 1.2 years runway', cushion: '6–14 months cushion',
+      summary: 'Halfway there — tight margin for shocks',
+      desc: 'You have half a year to a year of take-home in net worth. A slow quarter, a fee hike or a tax bill can wipe out most of it.'
+    },
+    {
+      n: 4, key: 'fragile', label: 'Fragile', image: '/assets/simulator/stage-4.png', imageFile: 'stage-4.png',
+      minRunway: 0, rule: '0 – 0.5 years runway', cushion: '0–6 months cushion',
+      summary: 'Underprepared — one slow month hurts',
+      desc: 'Less than six months of take-home in net worth. One slow month, a payout hold or a surprise bill goes straight onto the card.'
+    },
+    {
+      n: 5, key: 'critical', label: 'Critical', image: '/assets/simulator/stage-5.png', imageFile: 'stage-5.png',
+      minRunway: null, rule: 'Negative net worth or debt trap', cushion: 'Negative net worth',
+      summary: 'Unprepared — must keep grinding to survive',
+      desc: 'Debt is larger than cash, so there is no runway at all. The priority is stopping the bleed: fees, ad waste and debt interest.'
+    }
+  ];
+
+  function stageBasis(rawInputs) {
+    var inputs = normalizeInputs(rawInputs);
+    var take = Number(inputs.takeHome) || 0;
+    var usedDefault = !(take > 0);
+    var monthlyTarget = usedDefault ? STAGE_DEFAULT_MONTHLY : take;
+    return { takeHome: take, monthlyTarget: monthlyTarget, annualTarget: monthlyTarget * 12, usedDefault: usedDefault };
+  }
+
+  function stageFromNetWorth(netWorth, monthlyTarget, usedDefault) {
+    var nw = round2(netWorth);
+    var mt = Number(monthlyTarget) > 0 ? Number(monthlyTarget) : STAGE_DEFAULT_MONTHLY;
+    var annual = mt * 12;
+    var rawRunway = nw < 0 ? null : nw / annual;
+    var n = nw < 0 ? 5 : (rawRunway >= 2.5 ? 1 : rawRunway >= 1.2 ? 2 : rawRunway >= 0.5 ? 3 : 4);
+    var def = STAGES[n - 1];
+    var next = n > 1 ? STAGES[n - 2] : null;
+    var nextMin = next ? (next.minRunway || 0) : null;
+    var nextThreshold = next ? Math.round(nextMin * annual * 100) / 100 : null;
+    var amountToNext = next ? Math.max(0, round2(nextThreshold - nw)) : 0;
+    return {
+      stage: n,
+      key: def.key,
+      label: def.label,
+      name: 'Stage ' + n + ' · ' + def.label,
+      badge: 'Stage ' + n + ' · ' + def.label,
+      image: def.image,
+      imageFile: def.imageFile,
+      summary: def.summary,
+      desc: def.desc,
+      rule: def.rule,
+      cushion: def.cushion,
+      netWorth: nw,
+      monthlyTarget: mt,
+      annualTarget: Math.round(annual * 100) / 100,
+      usedDefault: !!usedDefault,
+      runwayYears: rawRunway == null ? null : Math.round(rawRunway * 100) / 100,
+      runwayExact: rawRunway,
+      topStage: n === 1,
+      nextStage: next ? next.n : null,
+      nextStageLabel: next ? next.label : null,
+      nextStageName: next ? ('Stage ' + next.n + ' · ' + next.label) : null,
+      nextStageMinRunway: nextMin,
+      nextStageNetWorth: nextThreshold,
+      amountToNext: amountToNext,
+      monthsToNext: next && amountToNext > 0 ? Math.ceil(amountToNext / mt) : 0,
+      stages: STAGES
+    };
+  }
+
+  /* Grade a 4-year net worth against the monthly take-home target. */
+  function stageGrade(netWorth, rawInputs) {
+    var basis = stageBasis(rawInputs);
+    return stageFromNetWorth(netWorth, basis.monthlyTarget, basis.usedDefault);
+  }
+
+  /* Grade the simulator result for a full set of inputs/answers/amounts. */
+  function stageOf(rawInputs, rawAnswers, rawAmounts) {
+    var inputs = normalizeInputs(rawInputs);
+    var sim = simulate(inputs, rawAnswers || {}, rawAmounts || {});
+    return stageGrade(sim.finalNetWorth, inputs);
+  }
+
   /* ── Reference paths: Baseline vs Aggressive fee-cut plan ─────── */
   var AGGRESSIVE_ANSWERS = { q1: ['b'], q2: ['a'], q3: ['b'], q4: ['a'], q5: ['a'], q6: ['a'] };
   var AGGRESSIVE_AMOUNTS = {
@@ -1281,6 +1386,7 @@
     var y4 = sim.snapshots.y4;
     var base4 = refs.baseline.snapshots.y4;
     var ending = sim.ending;
+    var stage = stageGrade(sim.finalNetWorth, inputs);
     var diff = sim.finalNetWorth - refs.baseline.finalNetWorth;
     var runway = mo.cashflow < -0.5 ? Math.floor(inputs.cash / (-mo.cashflow)) : null;
     var feesAds = mo.fees + mo.ads;
@@ -1364,7 +1470,7 @@
     notDo = notDo.slice(0, 6);
 
     return {
-      sim: sim, refs: refs, ending: ending,
+      sim: sim, refs: refs, ending: ending, stage: stage,
       story: story,
       stats: [
         { k: 'Net profit / mo', v: f(mo.netProfit), s: fmtPct1(mo.marginPct) + '% margin' },
@@ -1399,6 +1505,12 @@
     START_TIME: START_TIME,
     QUESTIONS: QUESTIONS,
     ENDINGS: ENDINGS,
+    STAGES: STAGES,
+    STAGE_DEFAULT_MONTHLY: STAGE_DEFAULT_MONTHLY,
+    stageBasis: stageBasis,
+    stageFromNetWorth: stageFromNetWorth,
+    stageGrade: stageGrade,
+    stageOf: stageOf,
     AGGRESSIVE_ANSWERS: AGGRESSIVE_ANSWERS,
     AGGRESSIVE_AMOUNTS: AGGRESSIVE_AMOUNTS,
     GUIDE_CATALOG: GUIDE_CATALOG,

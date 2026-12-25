@@ -527,6 +527,79 @@
     near(spInp.paydown, 150, 'split: principal+interest wins over legacy paydown');
   })();
 
+  /* 10. 5-stage readiness grade — transparent rubric & boundaries */
+  (function () {
+    /* 10a. stage catalog */
+    eq(E.STAGES.length, 5, '5 stages defined');
+    eq(E.STAGES.map(function (s) { return s.n; }).join(','), '1,2,3,4,5', 'stage numbers 1..5');
+    eq(E.STAGES[0].label, 'Thriving', 'stage 1 label Thriving');
+    eq(E.STAGES[1].label, 'Stable', 'stage 2 label Stable');
+    eq(E.STAGES[2].label, 'Caution', 'stage 3 label Caution');
+    eq(E.STAGES[3].label, 'Fragile', 'stage 4 label Fragile');
+    eq(E.STAGES[4].label, 'Critical', 'stage 5 label Critical');
+    E.STAGES.forEach(function (s, i) {
+      eq(s.image, '/assets/simulator/stage-' + (i + 1) + '.png', 'stage ' + (i + 1) + ' image path');
+      eq(s.imageFile, 'stage-' + (i + 1) + '.png', 'stage ' + (i + 1) + ' image file');
+    });
+    eq(E.STAGE_DEFAULT_MONTHLY, 2500, 'default stage monthly target $2,500');
+
+    /* 10b. exact boundaries at $2,500/mo → $30,000/yr */
+    var g;
+    g = E.stageFromNetWorth(75000, 2500); eq(g.stage, 1, 'boundary 2.5 yrs -> stage 1'); eq(g.name, 'Stage 1 · Thriving', 'boundary 2.5 name');
+    g = E.stageFromNetWorth(74999.99, 2500); eq(g.stage, 2, 'just below 2.5 yrs -> stage 2');
+    g = E.stageFromNetWorth(36000, 2500); eq(g.stage, 2, 'boundary 1.2 yrs -> stage 2'); eq(g.name, 'Stage 2 · Stable', 'boundary 1.2 name');
+    g = E.stageFromNetWorth(35999.99, 2500); eq(g.stage, 3, 'just below 1.2 yrs -> stage 3');
+    g = E.stageFromNetWorth(15000, 2500); eq(g.stage, 3, 'boundary 0.5 yrs -> stage 3'); eq(g.name, 'Stage 3 · Caution', 'boundary 0.5 name');
+    g = E.stageFromNetWorth(14999.99, 2500); eq(g.stage, 4, 'just below 0.5 yrs -> stage 4');
+    g = E.stageFromNetWorth(0, 2500); eq(g.stage, 4, 'zero net worth -> stage 4'); eq(g.name, 'Stage 4 · Fragile', 'zero net worth name');
+    g = E.stageFromNetWorth(0.01, 2500); eq(g.stage, 4, 'one cent positive -> stage 4');
+    g = E.stageFromNetWorth(-0.01, 2500); eq(g.stage, 5, 'negative net worth -> stage 5'); eq(g.name, 'Stage 5 · Critical', 'negative net worth name');
+    g = E.stageFromNetWorth(-5000, 2500); eq(g.stage, 5, '-$5,000 -> stage 5'); eq(g.runwayYears, null, 'negative runway is null');
+
+    /* 10c. runway years + display fields */
+    g = E.stageFromNetWorth(45000, 2500); eq(g.runwayYears, 1.5, 'runway 1.5 yrs'); eq(g.annualTarget, 30000, 'annual target 30000');
+    g = E.stageFromNetWorth(60000, 5000); eq(g.stage, 3, '60000 at 5000/mo = 1.0 yr -> stage 3'); eq(g.runwayYears, 1, '60000 at 5000/mo runway 1.0');
+
+    /* 10d. next better stage amount */
+    g = E.stageFromNetWorth(36000, 2500);
+    eq(g.nextStage, 1, 'stage 2 next is 1'); eq(g.nextStageName, 'Stage 1 · Thriving', 'stage 2 next name');
+    near(g.amountToNext, 39000, 'stage 2 at 1.2 yrs needs $39,000 for stage 1'); eq(g.monthsToNext, 16, 'stage 2 months to next');
+    g = E.stageFromNetWorth(15000, 2500);
+    eq(g.nextStage, 2, 'stage 3 next is 2'); near(g.amountToNext, 21000, 'stage 3 at 0.5 yrs needs $21,000 for stage 2');
+    g = E.stageFromNetWorth(3000, 2500);
+    eq(g.nextStage, 3, 'stage 4 next is 3'); near(g.amountToNext, 12000, 'stage 4 at $3,000 needs $12,000 for stage 3');
+    g = E.stageFromNetWorth(-4000, 2500);
+    eq(g.nextStage, 4, 'stage 5 next is 4'); eq(g.nextStageName, 'Stage 4 · Fragile', 'stage 5 next name');
+    near(g.amountToNext, 4000, 'stage 5 -$4,000 needs $4,000 to reach $0'); eq(g.monthsToNext, 2, 'stage 5 months to next');
+    g = E.stageFromNetWorth(75000, 2500);
+    eq(g.topStage, true, 'stage 1 topStage'); eq(g.nextStage, null, 'stage 1 has no next stage'); eq(g.amountToNext, 0, 'stage 1 amountToNext 0');
+
+    /* 10e. stageGrade uses the monthly take-home target, or $2,500 when 0 */
+    g = E.stageGrade(150000, { takeHome: 5000 });
+    eq(g.stage, 1, 'takeHome 5000: 150000 = 2.5 yrs -> stage 1'); eq(g.monthlyTarget, 5000, 'uses takeHome 5000'); eq(g.usedDefault, false, 'not default');
+    eq(E.stageGrade(149999, { takeHome: 5000 }).stage, 2, 'takeHome 5000: just below 2.5 yrs -> stage 2');
+    eq(E.stageGrade(36000, { takeHome: 5000 }).stage, 3, 'takeHome 5000: 36000 = 0.6 yr -> stage 3');
+    eq(E.stageGrade(60000, { takeHome: 5000 }).stage, 3, 'takeHome 5000: 60000 = 1.0 yr -> stage 3');
+    eq(E.stageGrade(60000, { takeHome: 5000 }).runwayYears, 1, 'takeHome 5000 runway 1.0');
+    eq(E.stageGrade(72000, { takeHome: 5000 }).stage, 2, 'takeHome 5000: 72000 = 1.2 yrs -> stage 2');
+    g = E.stageGrade(75000, { takeHome: 0 });
+    eq(g.usedDefault, true, 'takeHome 0 -> default flag'); eq(g.monthlyTarget, 2500, 'takeHome 0 -> $2,500 default'); eq(g.stage, 1, 'takeHome 0: 75000 -> stage 1');
+    g = E.stageGrade(30000, { takeHome: 0 });
+    eq(g.stage, 3, 'takeHome 0: 30000 = 1.0 yr -> stage 3'); eq(g.runwayYears, 1, 'takeHome 0 runway 1.0');
+    g = E.stageGrade(15000, { takeHome: -100 });
+    eq(g.usedDefault, true, 'negative takeHome -> default'); eq(g.monthlyTarget, 2500, 'negative takeHome -> $2,500 default');
+
+    /* 10f. report carries the stage; stageOf matches the simulated 4-year net worth */
+    var sim = E.simulate(D, {}, {});
+    var rep = E.buildReport(D, {}, {});
+    ok(!!rep.stage, 'buildReport includes stage');
+    eq(rep.stage.stage, E.stageGrade(sim.finalNetWorth, D).stage, 'report stage = grade of 4-yr net worth');
+    eq(rep.stage.image, '/assets/simulator/stage-' + rep.stage.stage + '.png', 'report stage image');
+    var so = E.stageOf(D, {}, {});
+    eq(so.stage, rep.stage.stage, 'stageOf matches report stage');
+    near(so.netWorth, sim.finalNetWorth, 'stageOf uses finalNetWorth');
+  })();
+
   var summary = { pass: pass, fail: fail, failures: failures };
   if (typeof module !== 'undefined' && module.exports) module.exports = summary;
   global.__SIM_TEST_RESULT = summary;
