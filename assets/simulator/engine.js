@@ -1372,7 +1372,7 @@
         { k: 'Tax reserve / mo', v: f(mo.tax), s: fmtNumTrim(sim.plan.taxPct) + '% of profit' },
         { k: 'Monthly cashflow', v: signedUSD(mo.cashflow), s: (mo.cashflow < 0 ? 'short of target' : 'surplus') },
         { k: 'Debt-free in', v: sim.payoffLabel, s: fmtNumTrim(sim.plan.apr) + '% APR · ' + fmtUSD(sim.inputs.principal) + ' + ' + fmtUSD(sim.inputs.interest) + '/mo' },
-        { k: 'Burnout risk', v: sim.burnout + '/100', s: 'Stress ' + sim.stress + ' · Time ' + sim.time + ' · 70+ danger' }
+        { k: 'Burnout risk', v: sim.burnout + '/100', s: 'Stress ' + sim.stress + ' · Time ' + Math.round(sim.time) + ' · 70+ danger' }
       ],
       interpretation: interpretation,
       actions: actions,

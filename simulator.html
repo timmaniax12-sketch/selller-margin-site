@@ -732,7 +732,7 @@ body{background:var(--s-bg);color:var(--s-text)}
   </div>
 </footer>
 
-<script src="/assets/simulator/engine.js?v=20261225v3b"></script>
+<script src="/assets/simulator/engine.js?v=20261225v3c"></script>
 <script>
 (function () {
   'use strict';
@@ -1101,8 +1101,22 @@ body{background:var(--s-bg);color:var(--s-text)}
   }
 
   /* ── result ─────────────────────────────────────────── */
+  /* Keep the share link short: only amounts of the cards actually selected (plus any question-level fields). */
+  function shareAmounts() {
+    var out = {};
+    Object.keys(state.amounts).forEach(function (k) {
+      var m = k.match(/^q([1-6])\.([a-d])\.(.+)$/);
+      if (m) {
+        var sel = state.answers['q' + m[1]] || [];
+        if (sel.indexOf(m[2]) >= 0) out[k] = state.amounts[k];
+      } else if (/^q[1-6]\./.test(k)) {
+        out[k] = state.amounts[k];
+      }
+    });
+    return out;
+  }
   function shareUrl() {
-    return location.origin + location.pathname + E.encodeShare(state.inputs, state.answers, state.amounts);
+    return location.origin + location.pathname + E.encodeShare(state.inputs, state.answers, shareAmounts());
   }
 
   function finish(fromShare) {
@@ -1561,6 +1575,11 @@ body{background:var(--s-bg);color:var(--s-text)}
       var oid = optEl.getAttribute('data-opt');
       state.amounts[q.id + '.' + oid + '.' + input.getAttribute('data-amount-key')] = parseFieldInput(input);
       refreshOptionView(q, oid, optEl);
+      /* If this card is selected, keep the character's speech in sync with the edited number. */
+      if ((state.answers[q.id] || []).indexOf(oid) >= 0) {
+        var vNow = E.optionView(q.id, oid, state.amounts, state.inputs);
+        if (vNow) $('q-bubble').textContent = vNow.speech;
+      }
     }
     state.hud = E.hud(state.inputs, state.answers, state.amounts);
     applyHud(state.hud);
