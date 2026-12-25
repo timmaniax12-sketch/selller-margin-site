@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M99F76B2J4"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-M99F76B2J4');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Margin Reset Simulator: Start With Your Numbers | FeeAndNet</title>
+<meta name="description" content="Free interactive margin reset simulator for online sellers and freelancers. Enter your sales, fees, ad spend, tax set-aside and debt, then make 6 story choices — every amount editable — to see your 4-year net worth, cashflow, debt-free date, illustrated diagnosis, must-do checklist and what NOT to do.">
+<link rel="canonical" href="https://feeandnet.com/simulator">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FeeAndNet">
+<meta property="og:title" content="Margin Reset Simulator — Start with your numbers | FeeAndNet">
+<meta property="og:description" content="Six story choices, every dollar editable. See your 4-year net worth, debt-free date and burnout risk — with a plain-English diagnosis, must-do checklist and what NOT to do.">
+<meta property="og:url" content="https://feeandnet.com/simulator">
+<meta property="og:image" content="https://feeandnet.com/assets/simulator/og-simulator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Margin Reset Simulator — Start with your numbers">
+<meta name="twitter:description" content="Free interactive simulator for online sellers and freelancers. 6 choices, editable amounts, illustrated report, must-do list and what NOT to do.">
+<meta name="twitter:image" content="https://feeandnet.com/assets/simulator/og-simulator.png">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261225">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://feeandnet.com/simulator#app",
+      "name": "FeeAndNet Margin Reset Simulator",
+      "url": "https://feeandnet.com/simulator",
+      "description": "Interactive 48-month margin reset simulator for online sellers and freelancers: start with your own sales, fees, fixed costs, ad spend, tax set-aside, debt and take-home target, then make six story choices to see net profit, fee drag, cashflow, debt-free timeline, burnout risk and a 3-path net worth chart.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "HTML5, JavaScript",
+      "isAccessibleForFree": true,
+      "inLanguage": "en-US",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "publisher": { "@type": "Organization", "name": "FeeAndNet", "url": "https://feeandnet.com/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://feeandnet.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Margin Reset Simulator", "item": "https://feeandnet.com/simulator" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is the FeeAndNet Margin Reset Simulator free?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The simulator is 100% free, runs entirely in your browser and needs no sign-up or email address." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I change the amounts inside each option?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every dollar amount, fee percentage, ad budget, tax rate, payment and month in Questions 1 to 6 is an editable input. The badges and totals update as you type." }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the simulator calculate net worth and cashflow?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Each month it subtracts platform fees, fixed and product costs, ad spend and a tax set-aside from revenue, applies your debt APR and payment, pays your target take-home, and tracks the remaining cash over 48 months. Net worth is cash minus debt." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my data saved or shared?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Nothing you type is sent to a server. The save-result link only encodes your own numbers in the URL so you can reopen or share your own result." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7259628573380057" crossorigin="anonymous"></script>
+<style>
+/* FeeAndNet simulator (2026-12-25) — high-contrast emerald / navy system */
+:root{--s-ink:#0b1220;--s-text:#1e293b;--s-muted:#475569;--s-green:#047857;--s-green-dark:#065f46;--s-mint:#d1fae5;--s-mint-2:#ecfdf5;--s-gold:#fde047;--s-amber:#92400e;--s-amber-soft:#fef3c7;--s-red:#b91c1c;--s-red-soft:#fee2e2;--s-line:#cbd5e1;--s-bg:#eef2f7}
+[hidden]{display:none!important}
+body{background:var(--s-bg);color:var(--s-text)}
+.sim-wrap{max-width:900px;margin:0 auto;padding:22px 18px 28px}
+.sim-crumb{font-size:0.84rem;color:var(--s-muted);margin:0 0 10px;font-weight:600}
+.sim-crumb a{color:var(--s-green-dark);font-weight:700}
+.sim-head{text-align:center;max-width:760px;margin:0 auto 6px}
+.sim-badge{display:inline-flex;align-items:center;gap:7px;background:var(--s-green-dark);color:#fff;border-radius:999px;padding:6px 14px;font-size:0.78rem;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:12px}
+.sim-head h1{font-size:clamp(1.65rem,4.2vw,2.4rem);line-height:1.22;color:var(--s-ink);margin:0 0 10px;letter-spacing:-0.03em}
+.sim-head h1 b{color:var(--s-green-dark)}
+.sim-head p{margin:0;color:var(--s-text);font-size:1rem;line-height:1.68}
+.sim-head p b{color:var(--s-ink)}
+.game{max-width:780px;margin:18px auto 0;position:relative}
+
+/* HUD */
+.hud{background:linear-gradient(160deg,#0b1220 0%,#0f2a26 58%,#0b3b2e 100%);color:#fff;border-radius:22px;padding:15px 15px 14px;box-shadow:0 16px 36px rgba(11,18,32,.32);margin-bottom:14px;position:relative;overflow:hidden;border:1px solid #052e24}
+.hud::after{content:"";position:absolute;right:-50px;top:-70px;width:180px;height:180px;border-radius:50%;background:rgba(253,224,71,.09);pointer-events:none}
+.hud-top{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:800;color:#a7f3d0}
+.hud-top .hud-q{color:var(--s-gold);white-space:nowrap;font-variant-numeric:tabular-nums}
+.hud-steps{display:flex;gap:4px;flex:1}
+.hud-step{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.18);transition:background .3s ease}
+.hud-step.done{background:#34d399}
+.hud-step.cur{background:var(--s-gold);box-shadow:0 0 0 2px rgba(253,224,71,.3)}
+.hud-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px}
+.hud-cell{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:13px;padding:8px 11px 7px;min-width:0}
+.hud-cell .k{font-size:10.5px;color:#a7f3d0;font-weight:800;letter-spacing:.4px;text-transform:uppercase}
+.hud-cell .v{font-size:20px;font-weight:900;letter-spacing:-.4px;line-height:1.25;font-variant-numeric:tabular-nums;white-space:nowrap;color:#fff}
+.hud-cell .v.pos{color:#6ee7b7}
+.hud-cell .v.neg{color:#fca5a5}
+.hud-cell .v.gold{color:var(--s-gold)}
+.hud-cell .v.small{font-size:15px;padding:3px 0 2px;white-space:normal;line-height:1.25}
+.hud-cell .s{font-size:10.5px;color:#cbd5e1;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud-cell .sbar{height:5px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin-top:4px}
+.hud-cell .sbar i{display:block;height:100%;border-radius:99px;background:#34d399;transition:width .45s ease,background .3s}
+.hud-cell .sbar i.mid{background:#fbbf24}
+.hud-cell .sbar i.high{background:#f87171}
+.bump{animation:bump .5s ease}
+@keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.07)}100%{transform:scale(1)}}
+@keyframes screenIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes posePop{0%{transform:scale(.86) rotate(-3deg)}60%{transform:scale(1.05) rotate(1deg)}100%{transform:scale(1)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+.screen{display:none}
+.screen.active{display:block;animation:screenIn .32s ease}
+.sim-card{background:#fff;border:1.5px solid var(--s-line);border-radius:22px;padding:22px 20px 20px;box-shadow:0 12px 30px rgba(11,18,32,.08);margin-bottom:14px}
+.game[data-screen="intro"] .hud,.game[data-screen="result"] .hud{display:none}
+
+/* Intro */
+.intro-card{text-align:center;padding:24px 20px 20px;position:relative;overflow:hidden}
+.intro-card::before{content:"";position:absolute;left:50%;top:-130px;width:440px;height:440px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(4,120,87,.14),rgba(4,120,87,0) 68%);pointer-events:none}
+.intro-art{position:relative;height:168px;width:290px;margin:0 auto 4px}
+.intro-art .ia-glow{position:absolute;left:50%;top:50%;width:158px;height:158px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 50% 42%,#fefce8,#d1fae5 74%);border:2px solid #fde047;box-shadow:0 10px 22px rgba(11,18,32,.12)}
+.intro-art img{position:absolute;bottom:0;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(11,18,32,.16))}
+.intro-art .ia-main{left:50%;width:164px;height:164px;transform:translateX(-50%);animation:float 3.6s ease-in-out infinite;z-index:2}
+.intro-art .ia-side{left:0;width:96px;height:96px;bottom:4px;transform:rotate(-6deg);z-index:1}
+.intro-art .ia-side2{right:0;width:92px;height:92px;bottom:6px;transform:rotate(6deg);z-index:1}
+.intro-kicker{font-size:0.76rem;font-weight:900;color:var(--s-green-dark);letter-spacing:.08em;text-transform:uppercase;margin:6px 0 6px}
+.intro-card h2{font-size:clamp(1.3rem,4.2vw,1.7rem);line-height:1.34;color:var(--s-ink);letter-spacing:-.02em;margin:0 0 8px}
+.intro-card h2 b{color:var(--s-green-dark)}
+.intro-desc{font-size:0.96rem;color:var(--s-text);line-height:1.66;margin:0 auto 16px;max-width:560px}
+.intro-form{max-width:640px;margin:0 auto;text-align:left;background:#f8fafc;border:1.5px solid var(--s-line);border-radius:16px;padding:14px 14px 12px}
+.intro-form h3{font-size:0.98rem;color:var(--s-ink);margin:0 0 3px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.intro-form h3 small{font-size:0.76rem;color:var(--s-muted);font-weight:600}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px;margin-top:9px}
+.form-grid label{display:block;font-size:0.78rem;font-weight:800;color:var(--s-ink);line-height:1.4}
+.form-grid label em{font-style:normal;color:var(--s-muted);font-weight:600}
+.form-grid input{width:100%;margin-top:3px;border:1.5px solid #94a3b8;border-radius:10px;padding:9px 10px;background:#fff;color:var(--s-ink);font:inherit;font-size:0.95rem;font-weight:750;outline:none;font-variant-numeric:tabular-nums}
+.form-grid input:focus{border-color:var(--s-green);box-shadow:0 0 0 3px rgba(4,120,87,.18)}
+.preview-strip{display:flex;flex-wrap:wrap;gap:6px 8px;margin:11px 0 0}
+.preview-strip span{display:inline-flex;align-items:center;gap:6px;font-size:0.78rem;font-weight:800;border-radius:999px;padding:5px 11px;background:#fff;border:1.5px solid var(--s-line);color:var(--s-text)}
+.preview-strip span b{color:var(--s-green-dark);font-weight:900}
+.preview-strip span.warn b{color:var(--s-red)}
+.preview-strip span.warn{border-color:#fca5a5;background:var(--s-red-soft)}
+.intro-actions{display:flex;flex-direction:column;gap:8px;max-width:420px;margin:14px auto 0}
+.btn-main{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:14px;padding:14px 18px;background:linear-gradient(135deg,#047857,#065f46);color:#fff;font-weight:900;font-size:1.02rem;letter-spacing:-.01em;box-shadow:0 8px 18px rgba(4,120,87,.32);cursor:pointer;font-family:inherit;transition:transform .12s ease,filter .12s ease}
+.btn-main:hover{filter:brightness(1.07)}
+.btn-main:active{transform:translateY(1px)}
+.btn-main:disabled{opacity:.65;cursor:wait}
+.btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid #94a3b8;border-radius:14px;padding:12px 16px;background:#fff;color:var(--s-ink);font-weight:800;font-size:0.92rem;cursor:pointer;font-family:inherit;transition:background .12s ease,border-color .12s ease}
+.btn-ghost:hover{background:var(--s-mint);border-color:var(--s-green)}
+.intro-note{font-size:0.78rem;color:var(--s-muted);margin:12px 0 0;font-weight:600}
+.link-btn{background:none;border:0;padding:0;color:var(--s-green-dark);font-weight:800;text-decoration:underline;cursor:pointer;font-family:inherit;font-size:inherit}
+
+/* Question */
+.q-card{position:relative;overflow:hidden}
+.q-progress{display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;font-weight:900;color:var(--s-green-dark);letter-spacing:.02em;margin-bottom:7px}
+.q-progress span:last-child{color:var(--s-muted);font-weight:800;font-variant-numeric:tabular-nums}
+.q-card h2{font-size:clamp(1.28rem,3.8vw,1.62rem);line-height:1.3;color:var(--s-ink);letter-spacing:-.02em;margin:0 0 8px}
+.q-desc{font-size:0.95rem;line-height:1.66;color:var(--s-text);margin:0 0 13px}
+.char-row{display:flex;align-items:flex-end;gap:10px;margin:0 0 14px}
+.char-bubble{flex:1;position:relative;background:var(--s-mint);border:1.5px solid #6ee7b7;border-radius:16px 16px 16px 5px;padding:11px 13px;font-size:0.92rem;font-weight:700;color:#064e3b;line-height:1.55;min-height:52px}
+.char-img{width:104px;height:104px;flex:0 0 104px;object-fit:contain;filter:drop-shadow(0 7px 9px rgba(11,18,32,.16));animation:float 3.4s ease-in-out infinite;transform-origin:50% 90%}
+.char-img.pop{animation:posePop .5s ease,float 3.4s ease-in-out .5s infinite}
+.options{display:flex;flex-direction:column;gap:9px}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--s-line);background:#fff;border-radius:16px;transition:border-color .14s ease,background .14s ease,transform .12s ease,box-shadow .14s ease;overflow:hidden}
+.opt:hover{border-color:var(--s-green);background:#f0fdf9;box-shadow:0 6px 16px rgba(4,120,87,.12);transform:translateY(-1px)}
+.opt:focus-within{border-color:var(--s-green)}
+.opt-main{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:transparent;padding:12px 12px;color:inherit;border-radius:16px;cursor:pointer;font-family:inherit}
+.opt-main:focus-visible{outline:3px solid var(--s-green);outline-offset:-3px}
+.opt-amounts{display:flex;flex-wrap:wrap;gap:6px 8px;padding:0 12px 12px 60px;align-items:center}
+.opt-amounts label{display:inline-flex;align-items:center;gap:5px;font-size:0.74rem;font-weight:800;color:var(--s-ink);background:#f1f5f9;border:1.5px solid var(--s-line);border-radius:10px;padding:3px 4px 3px 8px;white-space:nowrap}
+.opt-amounts input{width:84px;border:1.5px solid #94a3b8;border-radius:7px;padding:4px 6px;text-align:right;font-size:0.82rem;font-weight:800;color:var(--s-ink);background:#fff;font-variant-numeric:tabular-nums;outline:none;font-family:inherit}
+.opt-amounts input:focus{border-color:var(--s-green);box-shadow:0 0 0 2px rgba(4,120,87,.18)}
+.q-extra{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:0 0 11px;background:#fef3c7;border:1.5px solid #f59e0b;border-radius:12px;padding:8px 10px}
+.q-extra label{display:inline-flex;align-items:center;gap:6px;font-size:0.78rem;font-weight:900;color:#78350f}
+.q-extra input{width:124px;border:1.5px solid #d97706;border-radius:8px;padding:6px 8px;text-align:right;font-size:0.88rem;font-weight:900;color:var(--s-ink);background:#fff;outline:none;font-variant-numeric:tabular-nums;font-family:inherit}
+.opt-emoji{flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:var(--s-mint);display:flex;align-items:center;justify-content:center;font-size:20px}
+.opt-body{flex:1;min-width:0}
+.opt-label{display:block;font-size:1rem;font-weight:900;color:var(--s-ink);letter-spacing:-.01em;line-height:1.36}
+.opt-sub{display:block;font-size:0.82rem;color:var(--s-muted);line-height:1.5;margin-top:2px;font-weight:600}
+.opt-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.opt-chips i{font-style:normal;font-size:0.72rem;font-weight:800;border-radius:99px;padding:2px 8px;background:#e2e8f0;color:var(--s-ink);line-height:1.5;white-space:nowrap}
+.opt-chips i.pos{background:var(--s-mint);color:var(--s-green-dark)}
+.opt-chips i.neg{background:var(--s-red-soft);color:var(--s-red)}
+.opt-arrow{flex:0 0 auto;color:var(--s-green);font-size:22px;font-weight:900;line-height:1}
+.q-card.reacted .options{display:none}
+.q-card.reacted .reaction{animation:screenIn .3s ease}
+.reaction-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.rchip{display:inline-flex;align-items:center;gap:4px;border-radius:99px;padding:5px 11px;font-size:0.8rem;font-weight:900;background:var(--s-mint);color:var(--s-green-dark);animation:screenIn .35s ease both}
+.rchip.neg{background:var(--s-red-soft);color:var(--s-red)}
+.rchip.gold{background:#fef9c3;color:#713f12}
+.reaction .btn-main{width:100%}
+.auto-note{text-align:center;font-size:0.78rem;color:var(--s-muted);margin:8px 0 0;font-weight:600}
+
+/* Result hero */
+.result-hero{text-align:center;position:relative;overflow:hidden;background:linear-gradient(165deg,#0b1220 0%,#0f2f2a 55%,#065f46 100%);color:#fff;border:0;padding:24px 20px 20px}
+.result-hero::after{content:"";position:absolute;right:-70px;top:-80px;width:240px;height:240px;border-radius:50%;background:rgba(253,224,71,.10);pointer-events:none}
+.rh-kicker{font-size:0.76rem;font-weight:900;color:var(--s-gold);letter-spacing:.1em;text-transform:uppercase;margin:0 0 6px}
+.rh-art{width:168px;height:168px;margin:0 auto 2px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fefce8,#d1fae5 76%);border:3px solid rgba(253,224,71,.85);display:flex;align-items:center;justify-content:center;box-shadow:0 12px 26px rgba(0,0,0,.28);position:relative;z-index:1}
+.rh-art img{width:142px;height:142px;object-fit:contain}
+.rh-badge{display:inline-block;font-size:0.8rem;font-weight:900;background:rgba(253,224,71,.16);border:1px solid rgba(253,224,71,.55);color:var(--s-gold);border-radius:99px;padding:4px 13px;margin:8px 0 4px;position:relative;z-index:1}
+.result-hero h2{font-size:clamp(1.8rem,6vw,2.4rem);font-weight:900;letter-spacing:-.03em;line-height:1.16;margin:2px 0 8px;color:#fff;position:relative;z-index:1}
+.rh-line{position:relative;z-index:1;display:inline-block;max-width:560px;margin:4px auto 10px;padding:11px 16px;border-radius:16px 16px 16px 5px;background:#fff;color:var(--s-ink);font-size:0.94rem;font-weight:750;line-height:1.55;text-align:left;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.rh-line b{color:var(--s-green-dark)}
+.rh-desc{font-size:0.9rem;color:#d1fae5;line-height:1.68;margin:0 auto 14px;max-width:480px;position:relative;z-index:1}
+.rh-quick{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 14px;position:relative;z-index:1}
+.rh-q{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.2);border-radius:13px;padding:8px 6px 7px;min-width:0}
+.rh-q .k{font-size:10.5px;color:#a7f3d0;font-weight:800;white-space:nowrap}
+.rh-q .v{font-size:15.5px;font-weight:900;letter-spacing:-.4px;line-height:1.3;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rh-q .v.gold{color:var(--s-gold)}
+.rh-q .v.small{font-size:13px}
+.rh-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;position:relative;z-index:1}
+.rh-actions .btn-main{grid-column:1 / -1;font-size:0.98rem;padding:13px 14px}
+.rh-actions .btn-ghost{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4);color:#fff;padding:11px 10px;font-size:0.88rem}
+.rh-actions .btn-ghost:hover{background:rgba(255,255,255,.22)}
+.png-preview-wrap{margin:12px 0 0;text-align:left;position:relative;z-index:1}
+.png-preview-wrap p{font-size:0.78rem;color:#d1fae5;margin:0 0 6px;text-align:center}
+.png-preview-wrap img{display:block;width:100%;max-width:320px;margin:0 auto;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.32)}
+
+/* Result cards */
+.rc-card h3{display:flex;align-items:center;gap:8px;font-size:1.12rem;color:var(--s-ink);letter-spacing:-.01em;margin:0 0 12px;line-height:1.3}
+.rc-card h3 small{font-size:0.76rem;font-weight:700;color:var(--s-muted);margin-left:auto;letter-spacing:0}
+.rc-ico{display:inline-flex;width:30px;height:30px;border-radius:9px;background:var(--s-mint);color:var(--s-green-dark);align-items:center;justify-content:center;font-size:16px;flex:0 0 30px}
+
+/* Illustrated interpretation report */
+.report-lead{display:grid;grid-template-columns:112px 1fr;gap:12px;align-items:center;margin:0 0 14px}
+.report-lead img{width:112px;height:112px;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(11,18,32,.14))}
+.report-bubble{position:relative;background:var(--s-mint);border:1.5px solid #34d399;border-radius:18px 18px 18px 5px;padding:13px 15px}
+.report-bubble .rb-k{font-size:0.72rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--s-green-dark);display:block;margin-bottom:3px}
+.report-bubble b{display:block;font-size:1.16rem;color:var(--s-ink);line-height:1.3;margin-bottom:3px}
+.report-bubble span{font-size:0.92rem;font-weight:650;color:#064e3b;line-height:1.55}
+.story-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:14px}
+.story{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--s-line);border-radius:16px;padding:12px 12px 11px;background:#f8fafc}
+.story img{width:62px;height:62px;flex:0 0 62px;object-fit:contain;filter:drop-shadow(0 5px 7px rgba(11,18,32,.12))}
+.story .sk{font-size:0.68rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--s-green-dark)}
+.story .sbig{display:block;font-size:1.42rem;font-weight:900;color:var(--s-ink);line-height:1.18;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:1px 0 3px}
+.story .stxt{font-size:0.86rem;line-height:1.5;color:var(--s-text);font-weight:550}
+.story .stxt b{color:var(--s-ink);font-weight:800}
+.report-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.rstat{border:1.5px solid var(--s-line);border-radius:13px;padding:9px 11px;background:#fff}
+.rstat span{display:block;font-size:0.66rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--s-muted);margin-bottom:1px}
+.rstat b{display:block;font-size:1.14rem;font-weight:900;color:var(--s-ink);line-height:1.25;font-variant-numeric:tabular-nums}
+.rstat em{display:block;font-style:normal;font-size:0.74rem;font-weight:650;color:var(--s-muted);margin-top:1px}
+.explain-list{margin:0;padding:0;list-style:none;counter-reset:ex;display:flex;flex-direction:column;gap:8px}
+.explain-list li{counter-increment:ex;position:relative;padding:11px 12px 11px 42px;border-radius:13px;background:#f1f5f9;border:1.5px solid var(--s-line);font-size:0.92rem;line-height:1.68;color:var(--s-ink)}
+.explain-list li::before{content:counter(ex);position:absolute;left:11px;top:11px;width:22px;height:22px;border-radius:50%;background:var(--s-green);color:#fff;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.explain-list li b{color:var(--s-green-dark);font-weight:900}
+
+/* Snapshots */
+.snaps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.snap{border:1.5px solid var(--s-line);border-radius:15px;padding:12px 11px 10px;background:#f8fafc}
+.snap.s4{border-color:#34d399;background:#f0fdf9;box-shadow:0 6px 16px rgba(4,120,87,.12)}
+.snap-top{display:flex;align-items:baseline;justify-content:space-between;gap:4px;border-bottom:1px dashed var(--s-line);padding-bottom:5px;margin-bottom:6px}
+.snap-y{font-size:0.94rem;font-weight:900;color:var(--s-ink)}
+.snap-note{font-size:0.72rem;font-weight:800;color:var(--s-muted)}
+.snap-rows{margin:0}
+.snap-row{display:flex;align-items:baseline;justify-content:space-between;gap:6px;padding:2.5px 0}
+.snap-row dt{font-size:0.76rem;color:var(--s-muted);font-weight:700;white-space:nowrap}
+.snap-row dd{margin:0;font-size:0.86rem;font-weight:900;color:var(--s-ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.snap-row dd.neg{color:var(--s-red)}
+.snap-row dd.pos{color:var(--s-green-dark)}
+
+/* Chart */
+.chart-wrap{width:100%;overflow:hidden}
+.chart-wrap svg{display:block;width:100%;height:auto}
+.chart-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 0}
+.cl-item{display:flex;flex-direction:column;gap:1px;border-radius:11px;padding:7px 9px;background:#f8fafc;border:1.5px solid var(--s-line);min-width:0}
+.cl-name{font-size:0.72rem;font-weight:800;color:var(--s-text);display:flex;align-items:center;gap:5px;white-space:nowrap}
+.cl-name i{display:inline-block;width:14px;height:0;border-top:3px solid var(--s-green);border-radius:2px;flex:0 0 14px}
+.cl-item.agg .cl-name i{border-top:3px dashed #b45309}
+.cl-item.base .cl-name i{border-top:3px dotted #64748b}
+.cl-val{font-size:0.9rem;font-weight:900;color:var(--s-ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cl-item.mine{background:#f0fdf9;border-color:#34d399}
+.chart-note{font-size:0.78rem;color:var(--s-muted);line-height:1.6;margin:9px 0 0}
+
+/* Money map table */
+.money-table{width:100%;border-collapse:collapse;font-size:0.9rem}
+.money-table th,.money-table td{padding:7px 0;text-align:left;border-top:1px solid #e2e8f0}
+.money-table tr:first-child th,.money-table tr:first-child td{border-top:0}
+.money-table td:last-child,.money-table th:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.money-table th{font-weight:650;color:var(--s-text)}
+.money-table td{font-weight:800;color:var(--s-ink)}
+.money-table tr.total th,.money-table tr.total td{border-top:2px solid #94a3b8;font-weight:900;font-size:1rem;padding-top:10px}
+.money-table .neg{color:var(--s-red)}
+.money-table .pos{color:var(--s-green-dark)}
+
+/* Must-do / health / risks / not-do */
+.must-list{display:flex;flex-direction:column;gap:8px}
+.must-item{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--s-line);border-radius:13px;padding:11px 12px;background:#f8fafc;cursor:pointer}
+.must-item input{width:19px;height:19px;flex:0 0 19px;margin:2px 0 0;accent-color:var(--s-green);cursor:pointer}
+.must-item .mi-body{flex:1;min-width:0}
+.must-item .mi-tag{display:inline-block;font-size:0.66rem;font-weight:900;letter-spacing:.06em;background:var(--s-green-dark);color:#fff;border-radius:6px;padding:2px 7px;margin-right:6px;vertical-align:1px}
+.must-item .mi-text{font-size:0.92rem;line-height:1.6;color:var(--s-text);font-weight:550}
+.must-item .mi-text b{color:var(--s-ink);font-weight:900}
+.must-item:has(input:checked){background:#ecfdf5;border-color:#34d399}
+.must-item:has(input:checked) .mi-text{text-decoration:line-through;text-decoration-color:rgba(4,120,87,.5);color:var(--s-muted)}
+.health-box{display:flex;gap:12px;align-items:flex-start;background:#fffbeb;border:2px solid #f59e0b;border-radius:16px;padding:13px 14px;margin:0 0 12px}
+.health-box img{width:84px;height:84px;flex:0 0 84px;object-fit:contain}
+.health-box h4{margin:0 0 4px;font-size:0.98rem;color:#78350f;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.health-box h4 span{font-size:0.66rem;font-weight:900;background:#b45309;color:#fff;border-radius:6px;padding:2px 7px;letter-spacing:.05em}
+.health-box p{margin:0 0 7px;font-size:0.86rem;color:#78350f;font-weight:650;line-height:1.55}
+.health-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.health-list li{display:flex;gap:8px;align-items:flex-start;font-size:0.88rem;font-weight:700;color:#451a03;line-height:1.55}
+.health-list li::before{content:"✓";flex:0 0 auto;width:19px;height:19px;border-radius:50%;background:#b45309;color:#fff;font-size:11px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;margin-top:2px}
+.health-note{font-size:0.82rem;color:var(--s-muted);line-height:1.6;margin:10px 0 0;font-weight:600}
+
+.risk-list{display:flex;flex-direction:column;gap:8px}
+.risk{display:flex;gap:10px;align-items:flex-start;border:1.5px solid #fbbf24;border-radius:13px;padding:11px 12px;background:#fffbeb}
+.risk .ri{flex:0 0 auto;font-size:17px;line-height:1.35}
+.risk b.rt{display:block;font-size:0.92rem;color:#78350f;font-weight:900;margin-bottom:1px}
+.risk span{font-size:0.88rem;line-height:1.6;color:#451a03;font-weight:550}
+.risk span b{color:#78350f}
+
+.notdo-list{display:flex;flex-direction:column;gap:8px;counter-reset:nd}
+.nd{display:flex;gap:10px;align-items:flex-start;border:1.5px solid #fca5a5;border-radius:13px;padding:11px 12px;background:var(--s-red-soft)}
+.nd .ni{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--s-red);color:#fff;font-size:12px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
+.nd span{font-size:0.89rem;line-height:1.6;color:#450a0a;font-weight:600}
+.nd span b{color:var(--s-red);font-weight:900}
+
+/* Next cards */
+.next-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.next-card{display:flex;flex-direction:column;gap:4px;border:1.5px solid var(--s-line);border-radius:14px;padding:11px 12px 10px;background:#f8fafc;text-decoration:none;transition:border-color .14s ease,background .14s ease,transform .12s ease}
+.next-card:hover{border-color:var(--s-green);background:#f0fdf9;transform:translateY(-2px);text-decoration:none}
+.next-card .nc-tag{font-size:0.66rem;font-weight:900;color:var(--s-green-dark);letter-spacing:.05em;text-transform:uppercase}
+.next-card b{font-size:0.9rem;line-height:1.42;font-weight:900;color:var(--s-ink);letter-spacing:-.01em}
+.next-card span.nc-sub{font-size:0.78rem;line-height:1.5;color:var(--s-muted)}
+.next-card .nc-go{font-size:0.78rem;font-weight:900;color:var(--s-green-dark);margin-top:auto;padding-top:3px}
+.next-sub{font-size:0.94rem;font-weight:900;color:var(--s-ink);margin:16px 0 8px}
+.next-sub:first-child{margin-top:0}
+
+/* Toast */
+.toast-layer{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:80;display:flex;flex-direction:column-reverse;align-items:center;gap:5px;pointer-events:none;width:max-content;max-width:92vw}
+.toast-chip{background:rgba(11,18,32,.96);color:#fff;border:1px solid rgba(253,224,71,.5);border-radius:99px;padding:6px 14px;font-size:0.82rem;font-weight:900;box-shadow:0 8px 20px rgba(11,18,32,.32);animation:toastIn 2.4s ease forwards;white-space:nowrap}
+@keyframes toastIn{0%{opacity:0;transform:translateY(12px) scale(.92)}12%{opacity:1;transform:none}78%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8px)}}
+
+/* Info */
+.sim-info{max-width:860px;margin:30px auto 0}
+.sim-info h2{font-size:1.3rem;color:var(--s-ink);letter-spacing:-.01em;margin:0 0 12px;padding-left:14px;position:relative}
+.sim-info h2::before{content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:5px;border-radius:99px;background:linear-gradient(180deg,#047857,#34d399)}
+.info-card{background:#fff;border:1.5px solid var(--s-line);border-radius:18px;padding:18px 18px 16px;margin-bottom:12px;box-shadow:0 5px 16px rgba(11,18,32,.05)}
+.info-card p{font-size:0.92rem;line-height:1.75;color:var(--s-text);margin:0 0 10px}
+.info-card p:last-child{margin-bottom:0}
+.assume-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:0}
+.assume-list li{display:block;position:relative;padding:9px 0 9px 23px;border-top:1px dashed var(--s-line);font-size:0.9rem;line-height:1.68;color:var(--s-text)}
+.assume-list li:first-child{border-top:0;padding-top:2px}
+.assume-list li:first-child::before{top:2px}
+.assume-list li::before{content:"✓";position:absolute;left:0;top:9px;color:var(--s-green);font-weight:900}
+.assume-list b{color:var(--s-ink)}
+.faq-card h3{font-size:0.98rem;color:var(--s-ink);margin:14px 0 5px}
+.faq-card h3:first-child{margin-top:0}
+.faq-card p{font-size:0.9rem;color:var(--s-text);margin:0;line-height:1.7}
+.sim-disclaimer{font-size:0.8rem;color:var(--s-muted);line-height:1.7;margin:12px 0 0}
+
+@media (max-width:700px){
+  .sim-wrap{padding:16px 12px 22px}
+  .hud-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hud-cell .v{font-size:18px}
+  .sim-card{padding:17px 14px 15px;border-radius:18px}
+  .char-img{width:88px;height:88px;flex-basis:88px}
+  .opt-amounts{padding-left:12px}
+  .opt-amounts input{width:88px}
+  .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .story-grid{grid-template-columns:1fr}
+  .report-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .report-lead{grid-template-columns:84px 1fr}
+  .report-lead img{width:84px;height:84px}
+  .snaps{grid-template-columns:1fr}
+  .snap-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px 12px}
+  .snap-row{justify-content:space-between}
+  .chart-legend{grid-template-columns:1fr}
+  .next-grid{grid-template-columns:1fr}
+  .next-card{flex-direction:row;flex-wrap:wrap;align-items:center;gap:5px 8px}
+  .next-card .nc-tag{flex:0 0 100%}
+  .next-card b{flex:1 1 auto}
+  .next-card span.nc-sub{flex:1 1 100%}
+  .next-card .nc-go{flex:0 0 100%}
+  .rh-quick{gap:5px}
+  .rh-q .v{font-size:13px}
+  .health-box{flex-direction:column;align-items:center;text-align:left}
+  .health-box img{width:76px;height:76px;flex-basis:76px}
+}
+@media (max-width:380px){
+  .form-grid{grid-template-columns:1fr}
+  .rh-actions{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body data-analytics-category="Simulator">
+<a class="skip-link" href="#game">Skip to the simulator</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="FeeAndNet home">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="13" width="3.4" height="6" rx="1" fill="#fff" opacity=".85"/><rect x="10.3" y="9" width="3.4" height="10" rx="1" fill="#fff" opacity=".93"/><rect x="16.6" y="5" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+      </span>
+      <span class="brand-name">Fee<span>And</span>Net</span>
+    </a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    <nav class="nav" aria-label="Main">
+      <a href="/#calculators">Calculators</a>
+      <a href="/simulator" class="is-active" aria-current="page">Simulator</a>
+      <a href="/posts/">Guides</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a class="nav-cta" href="/#calculators">Open calculators</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="sim-wrap">
+
+  <nav class="sim-crumb" aria-label="Breadcrumb"><a href="/">Home</a> › <span>Margin Reset Simulator</span></nav>
+
+  <div class="sim-head">
+    <span class="sim-badge">🎮 Interactive simulator · Free · No sign-up</span>
+    <h1>The Margin Reset Simulator — <b>start with your numbers</b></h1>
+    <p>You are profitable on paper and short in the bank. Put in your sales, fees, ad spend, tax set-aside and debt — then make <b>6 story choices</b> over 4 years. Every dollar and percent is editable, and nothing leaves your browser.</p>
+  </div>
+
+  <div class="game" id="game" data-screen="intro">
+
+    <!-- ============ HUD ============ -->
+    <section class="hud" id="hud" aria-label="Live simulator status">
+      <div class="hud-top">
+        <span class="hud-q" id="hud-q">Q1 / 6</span>
+        <div class="hud-steps" id="hud-steps" aria-hidden="true"></div>
+      </div>
+      <div class="hud-grid">
+        <div class="hud-cell"><div class="k">Net Profit / mo</div><div class="v" id="hud-net">$0</div><div class="s" id="hud-net-sub">margin</div></div>
+        <div class="hud-cell"><div class="k">Effective Fee Drag</div><div class="v" id="hud-fee">0%</div><div class="s" id="hud-fee-sub">fees + ads</div></div>
+        <div class="hud-cell"><div class="k">Tax Reserve / mo</div><div class="v" id="hud-tax">$0</div><div class="s" id="hud-tax-sub">set-aside</div></div>
+        <div class="hud-cell"><div class="k">Monthly Cashflow</div><div class="v" id="hud-cf">$0</div><div class="s" id="hud-cf-sub">after pay + debt</div></div>
+        <div class="hud-cell"><div class="k">Debt-Free In</div><div class="v small" id="hud-payoff">—</div><div class="s" id="hud-payoff-sub">APR</div></div>
+        <div class="hud-cell"><div class="k">Burnout Risk</div><div class="v" id="hud-burn">0 / 100</div><div class="sbar"><i id="hud-burn-bar" style="width:50%"></i></div><div class="s" id="hud-burn-sub">Stress · Time</div></div>
+      </div>
+    </section>
+
+    <!-- ============ INTRO ============ -->
+    <section class="screen active" id="screen-intro" aria-label="Start screen">
+      <div class="sim-card intro-card">
+        <div class="intro-art" aria-hidden="true">
+          <span class="ia-glow"></span>
+          <img class="ia-side" src="/assets/simulator/pose-worried.png" alt="">
+          <img class="ia-main" src="/assets/simulator/pose-work.png" alt="Emerald-scarf masco">
+          <img class="ia-side2" src="/assets/simulator/pose-happy.png" alt="">
+        </div>
+        <div class="intro-kicker">Online seller &amp; freelancer margin reset</div>
+        <h2>Profitable on paper.<br><b>Short in the bank?</b></h2>
+        <p class="intro-desc">Start with a typical US seller example — <b>$12,500/mo in sales, 13.5% platform fees, $15,000 of card debt</b> — or type your own numbers below. Six questions, 48 months, one illustrated report.</p>
+
+        <div class="intro-form" id="intro-form">
+          <h3>Start with your numbers <small>· edit anything · defaults pre-filled</small></h3>
+          <div class="form-grid">
+            <label>Starting cash / reserves <em>($)</em><input id="in-cash" inputmode="numeric" value="4,000" aria-label="Starting cash in dollars"></label>
+            <label>Current debt / credit balance <em>($)</em><input id="in-debt" inputmode="numeric" value="15,000" aria-label="Current debt in dollars"></label>
+            <label>Debt APR <em>(%)</em><input id="in-apr" inputmode="decimal" value="22.9" aria-label="Debt APR percent"></label>
+            <label>Monthly revenue <em>($)</em><input id="in-revenue" inputmode="numeric" value="12,500" aria-label="Monthly revenue in dollars"></label>
+            <label>Monthly fixed &amp; product costs <em>($)</em><input id="in-fixed" inputmode="numeric" value="6,200" aria-label="Monthly fixed costs in dollars"></label>
+            <label>Monthly ad spend <em>($)</em><input id="in-ads" inputmode="numeric" value="900" aria-label="Monthly ad spend in dollars"></label>
+            <label>Average platform fee <em>(%)</em><input id="in-fee" inputmode="decimal" value="13.5" aria-label="Average platform fee percent"></label>
+            <label>Effective tax set-aside <em>(%)</em><input id="in-tax" inputmode="decimal" value="25" aria-label="Tax set-aside percent"></label>
+            <label>Target monthly take-home <em>($)</em><input id="in-take" inputmode="numeric" value="2,500" aria-label="Target monthly take-home in dollars"></label>
+            <label>Planned monthly debt paydown <em>($)</em><input id="in-paydown" inputmode="numeric" value="400" aria-label="Planned monthly debt paydown in dollars"></label>
+          </div>
+          <div class="preview-strip" id="preview-strip" aria-live="polite">
+            <span>Net profit <b id="pv-net">$0</b></span>
+            <span>Fee + ad drag <b id="pv-fee">0%</b></span>
+            <span id="pv-cf-box">Cashflow <b id="pv-cf">$0</b></span>
+            <span>Debt-free in <b id="pv-pay">—</b></span>
+          </div>
+        </div>
+
+        <div class="intro-actions">
+          <button type="button" id="btn-start" class="btn-main">▶ Start the reset — Question 1 →</button>
+          <button type="button" id="btn-example" class="btn-ghost">Use the $12,500 example numbers</button>
+        </div>
+        <p class="intro-note">🔒 100% in your browser · no sign-up · no email · no paid API</p>
+      </div>
+    </section>
+
+    <!-- ============ QUESTION ============ -->
+    <section class="screen" id="screen-question" aria-label="Question screen">
+      <div class="sim-card q-card" id="q-card">
+        <div class="q-progress"><span id="q-eyebrow">Q1 · Month 1 — Pricing &amp; fees</span><span id="q-count">1 / 6</span></div>
+        <div class="event-banner" id="q-event" hidden>🚨 Surprise event!</div>
+        <h2 id="q-title"></h2>
+        <p class="q-desc" id="q-desc"></p>
+        <div class="q-extra" id="q-extra" hidden></div>
+        <div class="char-row">
+          <div class="char-bubble" id="q-bubble" aria-live="polite"></div>
+          <img class="char-img" id="q-pose" src="/assets/simulator/pose-worried.png" alt="Emerald-scarf masco">
+        </div>
+        <div class="options" id="q-options"></div>
+        <div class="reaction" id="q-reaction" hidden>
+          <div class="reaction-chips" id="q-reaction-chips"></div>
+          <button type="button" class="btn-main" id="btn-next">Next: Question 2 →</button>
+          <p class="auto-note" id="auto-note">Your edits are saved as you type. Click Next when you are ready.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RESULT ============ -->
+    <section class="screen" id="screen-result" aria-label="Result report">
+      <div class="sim-card result-hero" id="r-hero">
+        <div class="rh-kicker">Your margin reset type</div>
+        <div class="rh-art"><img id="r-pose" src="/assets/simulator/pose-happy.png" alt="Reset type mascot"></div>
+        <div class="rh-badge" id="r-badge">🏗️ Margin Architect</div>
+        <h2 id="r-title">Margin Architect</h2>
+        <div class="rh-line" id="r-line"></div>
+        <p class="rh-desc" id="r-desc"></p>
+        <div class="rh-quick">
+          <div class="rh-q"><div class="k">4-Year Net Worth</div><div class="v gold" id="r-q-net">$0</div></div>
+          <div class="rh-q"><div class="k">Net Profit / mo</div><div class="v" id="r-q-profit">$0</div></div>
+          <div class="rh-q"><div class="k">Debt-Free In</div><div class="v small" id="r-q-payoff">—</div></div>
+        </div>
+        <div class="rh-actions">
+          <button type="button" id="btn-save-png" class="btn-main">📸 Save result card (PNG, 800px)</button>
+          <button type="button" id="btn-copy-link" class="btn-ghost">🔗 Copy share link</button>
+          <button type="button" id="btn-restart" class="btn-ghost">🔄 Start over</button>
+        </div>
+        <div class="png-preview-wrap" id="png-preview-wrap" hidden>
+          <p>Saved result card preview — open the download if your browser did not show it.</p>
+          <img id="png-preview" alt="Saved result card preview">
+        </div>
+      </div>
+
+      <!-- 1. Illustrated Interpretation Report -->
+      <div class="sim-card rc-card" id="r-report-card">
+        <h3><span class="rc-ico">🦉</span> Illustrated interpretation report <small>what your numbers actually mean</small></h3>
+        <div id="r-report"></div>
+      </div>
+
+      <!-- Snapshots -->
+      <div class="sim-card rc-card">
+        <h3><span class="rc-ico">📆</span> Your 4-year snapshots <small>cash − debt</small></h3>
+        <div class="snaps" id="r-snapshots"></div>
+      </div>
+
+      <!-- Chart -->
+      <div class="sim-card rc-card">
+        <h3><span class="rc-ico">📈</span> 3-path net worth chart <small>48 months</small></h3>
+        <div class="chart-wrap" id="r-chart"></div>
+        <div class="chart-legend" id="r-legend"></div>
+        <p class="chart-note" id="r-chart-note"></p>
+      </div>
+
+      <!-- Money map -->
+      <div class="sim-card rc-card">
+        <h3><span class="rc-ico">🧾</span> Monthly money map <small>steady-state month</small></h3>
+        <table class="money-table"><tbody id="r-money-map"></tbody></table>
+      </div>
+
+      <!-- 2. Must-Do Action Guide -->
+      <div class="sim-card rc-card" id="r-actions-card">
+        <h3><span class="rc-ico">✅</span> Must-do action guide <small>step by step</small></h3>
+        <div id="r-health"></div>
+        <div class="must-list" id="r-actions"></div>
+      </div>
+
+      <!-- 3. Risks -->
+      <div class="sim-card rc-card" id="r-risks-card">
+        <h3><span class="rc-ico">⚠️</span> Risks to watch <small>where the plan can break</small></h3>
+        <div class="risk-list" id="r-risks"></div>
+      </div>
+
+      <!-- 4. What NOT to Do -->
+      <div class="sim-card rc-card" id="r-notdo-card">
+        <h3><span class="rc-ico">🚫</span> What NOT to do <small>mistakes that undo the reset</small></h3>
+        <div class="notdo-list" id="r-notdo"></div>
+      </div>
+
+      <!-- Next: calculators & guides -->
+      <div class="sim-card rc-card" id="r-next">
+        <div class="next-sub">Run the exact numbers in our calculators</div>
+        <div class="next-grid" id="r-calcs"></div>
+        <div class="next-sub">3 related seller guides</div>
+        <div class="next-grid" id="r-guides"></div>
+      </div>
+    </section>
+
+    <div class="toast-layer" id="toast-layer" aria-live="polite"></div>
+  </div>
+
+  <!-- ============ INFO / ASSUMPTIONS / FAQ ============ -->
+  <section class="sim-info">
+    <h2>How the simulator works (assumptions in the open)</h2>
+    <div class="info-card">
+      <ul class="assume-list">
+        <li><b>48 monthly steps.</b> Revenue, fixed costs and ad spend stay at the level set by your inputs and choices — no seasonality or hidden growth.</li>
+        <li><b>Platform fees</b> are applied to gross revenue at your blended rate. <b>Fixed costs</b> include product cost (COGS), shipping supplies, software and rent.</li>
+        <li><b>Tax set-aside</b> is applied to positive pre-tax profit (revenue − fees − fixed costs − ads) at your chosen rate.</li>
+        <li><b>Debt</b> is charged your APR every month on the remaining balance; the monthly payment pays interest first. If cash runs short, the shortfall is added to the debt balance.</li>
+        <li><b>Owner take-home</b> is paid after the debt payment. If cash cannot cover it, the shortfall is recorded and take-home is cut — the model never lets cash go negative for personal pay.</li>
+        <li><b>Positive cash</b> earns 3.0% APY. Net worth = cash − debt.</li>
+        <li><b>Burnout risk</b> = average of stress and time-load scores (0–100) moved by your choices. It is a directional warning, not a medical measure.</li>
+        <li><b>Privacy:</b> every calculation runs in your browser. The share link only encodes your own numbers in the URL.</li>
+      </ul>
+    </div>
+
+    <h2>Frequently asked questions</h2>
+    <div class="info-card faq-card">
+      <h3>Is the Margin Reset Simulator free?</h3>
+      <p>Yes — free, no sign-up, no email, no paid API. The whole simulator is a single static page that runs in your browser.</p>
+      <h3>Can I edit the amounts inside each option?</h3>
+      <p>Yes. Questions 1 to 6 all contain editable money, percent and month inputs inside each choice. The badges, Net Profit and Cashflow in the HUD and the final report all update from your numbers.</p>
+      <h3>How is this different from the calculators on the home page?</h3>
+      <p>The calculators answer one question at a time (Etsy fees, FBA vs Shopify, reverse fees, TikTok Shop, 1099 tax). This simulator connects them over 48 months: fees, ads, costs, tax, debt, take-home and your time.</p>
+      <h3>What do “Must-do” and “What NOT to do” mean?</h3>
+      <p>They are generated from the choices you made. The must-do list is a checklist of the next moves — including meal, exercise and sleep guardrails when you take on extra hours. The what-not-to-do list calls out the common seller mistakes that would undo the reset.</p>
+      <h3>Is my data stored?</h3>
+      <p>No. Nothing you type is sent to a server. The “Copy share link” button only puts your own numbers into the URL so you can reopen or share your own result.</p>
+    </div>
+
+    <p class="sim-disclaimer">This simulator is an educational planning tool, not financial, tax, legal or medical advice. Fees, tax rules and rates change; confirm current numbers with the platform, the IRS or a licensed professional before making business decisions. If you are under financial or health stress, talk to a qualified professional.</p>
+  </section>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/">
+          <span class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="13" width="3.4" height="6" rx="1" fill="#fff" opacity=".85"/><rect x="10.3" y="9" width="3.4" height="10" rx="1" fill="#fff" opacity=".93"/><rect x="16.6" y="5" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+          </span>
+          <span class="brand-name">Fee<span>And</span>Net</span>
+        </a>
+        <p>Free profit calculators and plain-English fee guides for online sellers and freelancers.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Calculators</h4>
+        <a href="/#calc-etsy">Etsy fees</a>
+        <a href="/#calc-fba">FBA vs Shopify</a>
+        <a href="/#calc-reverse">PayPal &amp; Stripe</a>
+        <a href="/#calc-tiktok">TikTok Shop</a>
+        <a href="/#calc-tax">1099 tax</a>
+      </div>
+      <div class="footer-col">
+        <h4>Guides</h4>
+        <a href="/posts/etsy-seller-fees-2026">Etsy fees 2026</a>
+        <a href="/posts/paypal-vs-stripe-fees-freelancers">PayPal vs Stripe</a>
+        <a href="/posts/amazon-fba-vs-shopify-2026">FBA vs Shopify</a>
+        <a href="/posts/tiktok-shop-fees-break-even">TikTok Shop fees</a>
+        <a href="/posts/1099-quarterly-taxes-2026">1099 quarterly taxes</a>
+      </div>
+      <div class="footer-col">
+        <h4>Site</h4>
+        <a href="/simulator" class="footer-sim">Margin Reset Simulator</a>
+        <a href="/about">About &amp; editorial policy</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy">Privacy policy</a>
+        <a href="/terms">Terms &amp; disclaimer</a>
+        <a href="/posts/">All guides</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 FeeAndNet. Calculators are free and run in your browser.</p>
+      <p>Not affiliated with Etsy, Amazon, Shopify, TikTok, PayPal, Stripe or the IRS.</p>
+    </div>
+    <p class="footer-disclaimer">Figures are estimates provided for planning only and do not constitute financial, tax or legal advice. Platform fees and tax rules change; confirm current rates with the platform or a licensed professional before making business decisions.</p>
+  </div>
+</footer>
+
+<script src="/assets/simulator/engine.js"></script>
+<script>
+(function () {
+  'use strict';
+  var E = window.FeeNetSimEngine;
+  if (!E) return;
+  var $ = function (id) { return document.getElementById(id); };
+  var POSE = function (p) { return '/assets/simulator/pose-' + p + '.png'; };
+  var Q_KEYS = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6'];
+  var MONEY_FIELDS = [['in-cash', 'cash'], ['in-debt', 'debt'], ['in-revenue', 'revenue'], ['in-fixed', 'fixed'], ['in-ads', 'ads'], ['in-take', 'takeHome'], ['in-paydown', 'paydown']];
+  var RATE_FIELDS = [['in-apr', 'apr'], ['in-fee', 'feePct'], ['in-tax', 'taxPct']];
+
+  var state = {
+    inputs: Object.assign({}, E.DEFAULTS),
+    answers: {},
+    amounts: {},
+    qIndex: 0,
+    hud: null,
+    sim: null,
+    refs: null,
+    report: null
+  };
+
+  /* ── utils ─────────────────────────────────────────── */
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function fmtInt(v) { return String(Math.round(Number(v) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function fmtMoney(v) { return '$' + fmtInt(v); }
+  function fmtPct1(v) { return E.fmtPct1(v); }
+  function signedMoney(v) {
+    var n = Math.round(Number(v) || 0);
+    if (Math.abs(n) < 1) return '$0';
+    return (n > 0 ? '+' : '−') + '$' + fmtInt(Math.abs(n));
+  }
+  function shortMoney(v) {
+    var n = Math.round(Number(v) || 0), abs = Math.abs(n), sign = n < 0 ? '−' : '';
+    if (abs >= 1000000) return sign + '$' + (Math.round(abs / 100000) / 10) + 'M';
+    if (abs >= 10000) return sign + '$' + Math.round(abs / 1000) + 'k';
+    if (abs >= 1000) return sign + '$' + (Math.round(abs / 100) / 10) + 'k';
+    return sign + '$' + abs;
+  }
+  function signedShort(v) { var n = Math.round(Number(v) || 0); if (Math.abs(n) < 1) return '$0'; return (n > 0 ? '+' : '−') + shortMoney(Math.abs(n)).replace('−', ''); }
+  function parseMoney(str) { var v = Number(String(str || '').replace(/[^\d]/g, '')); return isFinite(v) ? v : 0; }
+  function formatMoneyInput(el) { var v = parseMoney(el.value); el.value = v ? fmtInt(v) : ''; return v; }
+  function bump(el) { if (!el) return; el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
+  function showToasts(chips) {
+    var layer = $('toast-layer'); if (!layer || !chips || !chips.length) return;
+    layer.innerHTML = '';
+    chips.slice(0, 3).forEach(function (text, i) {
+      var el = document.createElement('span'); el.className = 'toast-chip'; el.textContent = text;
+      layer.appendChild(el);
+      setTimeout(function () { el.remove(); }, 2700 + i * 130);
+    });
+  }
+
+  /* ── intro form ─────────────────────────────────────── */
+  function fillIntro(inp) {
+    MONEY_FIELDS.forEach(function (p) { $(p[0]).value = fmtInt(inp[p[1]]); });
+    RATE_FIELDS.forEach(function (p) { $(p[0]).value = inp[p[1]]; });
+    updatePreview();
+  }
+  function readIntro() {
+    var raw = {};
+    MONEY_FIELDS.forEach(function (p) {
+      var el = $(p[0]);
+      raw[p[1]] = String(el.value).trim() === '' ? E.DEFAULTS[p[1]] : parseMoney(el.value);
+    });
+    RATE_FIELDS.forEach(function (p) {
+      var el = $(p[0]);
+      var v = String(el.value).trim() === '' ? E.DEFAULTS[p[1]] : Number(String(el.value).replace(',', '.'));
+      raw[p[1]] = isFinite(v) ? v : E.DEFAULTS[p[1]];
+    });
+    return E.normalizeInputs(raw);
+  }
+  function updatePreview() {
+    var inp = readIntro();
+    var h = E.hud(inp, {}, {});
+    $('pv-net').textContent = fmtMoney(h.netProfit);
+    $('pv-fee').textContent = E.fmtPct1(h.feeDragPct) + '%';
+    $('pv-cf').textContent = signedMoney(h.cashflow);
+    $('pv-pay').textContent = h.payoffLabel;
+    $('pv-cf-box').className = h.cashflow < 0 ? 'warn' : '';
+  }
+
+  /* ── HUD ─────────────────────────────────────────────── */
+  function buildHudSteps() {
+    var box = $('hud-steps'), html = '';
+    for (var i = 0; i < 6; i++) html += '<span class="hud-step"></span>';
+    box.innerHTML = html;
+  }
+  function applyHud(h) {
+    var mo = h.sim.monthly;
+    $('hud-net').textContent = fmtMoney(h.netProfit);
+    $('hud-net-sub').textContent = E.fmtPct1(mo.marginPct) + '% margin';
+    $('hud-fee').textContent = E.fmtPct1(h.feeDragPct) + '%';
+    $('hud-fee-sub').textContent = fmtMoney(mo.fees + mo.ads) + '/mo fees+ads';
+    $('hud-tax').textContent = fmtMoney(h.taxReserve);
+    $('hud-tax-sub').textContent = E.fmtPct1(h.sim.plan.taxPct) + '% of profit';
+    var cf = $('hud-cf');
+    cf.textContent = signedMoney(h.cashflow);
+    cf.classList.toggle('pos', h.cashflow >= 0);
+    cf.classList.toggle('neg', h.cashflow < 0);
+    $('hud-cf-sub').textContent = 'after ' + fmtMoney(h.sim.plan.takeHome) + ' pay + ' + fmtMoney(h.sim.plan.paydown) + ' debt';
+    var payEl = $('hud-payoff');
+    payEl.textContent = h.payoffMonth === 0 ? 'Debt-free' : h.payoffLabel;
+    payEl.classList.toggle('small', h.payoffLabel == null || String(h.payoffLabel).length > 9);
+    $('hud-payoff-sub').textContent = E.fmtPct1(h.sim.plan.apr) + '% APR · ' + fmtMoney(h.sim.plan.paydown) + '/mo';
+    $('hud-burn').textContent = h.burnout + ' / 100';
+    $('hud-burn-sub').textContent = h.burnoutLabel + ' · Stress ' + h.stress + ' · Time ' + Math.round(h.time);
+    var bar = $('hud-burn-bar');
+    bar.style.width = Math.max(3, h.burnout) + '%';
+    bar.className = h.burnout >= 75 ? 'high' : (h.burnout >= 60 ? 'mid' : '');
+  }
+  function setHudProgress(cur, answered) {
+    $('hud-q').textContent = (cur < 6 ? 'Q' + (cur + 1) : 'Result') + ' / 6';
+    var steps = $('hud-steps').children;
+    for (var i = 0; i < steps.length; i++) {
+      steps[i].classList.toggle('done', i < answered);
+      steps[i].classList.toggle('cur', i === cur && cur < 6);
+    }
+  }
+  function setScreen(name) {
+    $('game').setAttribute('data-screen', name);
+    ['intro', 'question', 'result'].forEach(function (s) { $('screen-' + s).classList.toggle('active', s === name); });
+  }
+  function scrollToGame() {
+    var g = $('game');
+    if (!g) return;
+    var top = g.getBoundingClientRect().top + window.pageYOffset - 78;
+    try { window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' }); } catch (e) { window.scrollTo(0, Math.max(0, top)); }
+  }
+
+  /* ── game flow ───────────────────────────────────────── */
+  function startGame(inputs) {
+    state.inputs = E.normalizeInputs(inputs);
+    state.answers = {}; state.amounts = {}; state.qIndex = 0;
+    state.hud = E.hud(state.inputs, {}, {});
+    state.sim = null; state.refs = null; state.report = null;
+    applyHud(state.hud);
+    setHudProgress(0, 0);
+    setScreen('question');
+    renderQuestion();
+    scrollToGame();
+  }
+
+  /* option field inputs */
+  function parseFieldInput(input) {
+    var kind = input.getAttribute('data-amount-kind');
+    if (kind === 'money') return parseMoney(input.value);
+    var v = Number(String(input.value || '').replace(',', '.'));
+    if (!isFinite(v)) v = 0;
+    if (kind === 'rate' || kind === 'percent') return Math.round(v * 10) / 10;
+    return Math.round(v);
+  }
+  function formatFieldInput(input) {
+    var kind = input.getAttribute('data-amount-kind');
+    if (kind === 'money') { formatMoneyInput(input); return; }
+    var v = String(input.value || '').replace(/[^\d.]/g, '');
+    var parts = v.split('.');
+    if (parts.length > 2) v = parts[0] + '.' + parts.slice(1).join('');
+    if (kind === 'count') { v = v.replace(/\./g, '').slice(0, 4); }
+    else if (parts[1] && parts[1].length > 1) { v = parts[0] + '.' + parts[1].slice(0, 1); }
+    input.value = v;
+  }
+  function initialFieldText(f) {
+    var saved = state.amounts[f._key];
+    var val = saved !== undefined ? saved : f.def;
+    if (f.kind === 'money') return Number(val) ? fmtInt(val) : (Number(f.def) === 0 ? '' : '0');
+    return String(val);
+  }
+  function renderQuestionExtra(q) {
+    var box = $('q-extra');
+    if (!q.fields || !q.fields.length) { box.hidden = true; box.innerHTML = ''; return; }
+    var html = '';
+    q.fields.forEach(function (f) {
+      f._key = q.id + '.' + f.key;
+      html += '<label>' + esc(f.label) + '<input type="text" inputmode="' + (f.kind === 'money' || f.kind === 'count' ? 'numeric' : 'decimal') + '" data-q-amount-key="' + f.key + '" data-amount-kind="' + (f.kind || 'money') + '" value="' + esc(initialFieldText(f)) + '" aria-label="' + esc(f.label) + '"></label>';
+    });
+    box.innerHTML = html; box.hidden = false;
+  }
+  function renderOptionFields(q, opt) {
+    if (!opt.fields || !opt.fields.length) return '';
+    var html = '<div class="opt-amounts">';
+    opt.fields.forEach(function (f) {
+      f._key = q.id + '.' + f.key;
+      html += '<label>' + esc(f.label) + '<input type="text" inputmode="' + (f.kind === 'money' || f.kind === 'count' ? 'numeric' : 'decimal') + '" data-amount-key="' + f.key + '" data-amount-kind="' + (f.kind || 'money') + '" value="' + esc(initialFieldText(f)) + '" aria-label="' + esc(f.label) + '"></label>';
+    });
+    return html + '</div>';
+  }
+  function collectLiveAmounts(qid, optId, optEl) {
+    var map = Object.assign({}, state.amounts);
+    Array.prototype.forEach.call(document.querySelectorAll('#q-extra input[data-q-amount-key]'), function (inp) {
+      map[qid + '.' + inp.getAttribute('data-q-amount-key')] = parseFieldInput(inp);
+    });
+    var opt = optId ? E.getOption(qid, optId) : null;
+    if (opt && opt.fields && optEl) {
+      Array.prototype.forEach.call(optEl.querySelectorAll('input[data-amount-key]'), function (inp) {
+        map[qid + '.' + inp.getAttribute('data-amount-key')] = parseFieldInput(inp);
+      });
+    }
+    return map;
+  }
+  function chipClass(text) {
+    if (/penalty risk gone|revenue \+|fees −|ads −|costs −|net \+|net −|set-aside −|tax set-aside −|payoff |time −|cash \+|^\+|surplus/i.test(text)) return 'pos';
+    if (/stress \+|needs |squeeze|interest|concentration|penalty risk \+|upfront −|cashflow −|^−/i.test(text)) return 'neg';
+    return '';
+  }
+  function refreshOptionView(q, opt, optEl, map) {
+    var view = E.optionView(q.id, opt.id, map, state.inputs);
+    if (!view) return;
+    var sub = optEl.querySelector('.opt-sub'); if (sub) sub.textContent = view.sub;
+    var chipsEl = optEl.querySelector('.opt-chips');
+    if (chipsEl) chipsEl.innerHTML = view.chips.map(function (c) { return '<i class="' + chipClass(c) + '">' + esc(c) + '</i>'; }).join('');
+  }
+  function collectQuestionAmounts(qid, optId) {
+    var opt = E.getOption(qid, optId);
+    Array.prototype.forEach.call(document.querySelectorAll('#q-extra input[data-q-amount-key]'), function (inp) {
+      state.amounts[qid + '.' + inp.getAttribute('data-q-amount-key')] = parseFieldInput(inp);
+    });
+    var optEl = document.querySelector('#q-options .opt[data-opt="' + optId + '"]');
+    if (opt && opt.fields) {
+      opt.fields.forEach(function (f) {
+        var inp = optEl ? optEl.querySelector('input[data-amount-key="' + f.key + '"]') : null;
+        state.amounts[qid + '.' + f.key] = inp ? parseFieldInput(inp) : f.def;
+      });
+    }
+  }
+
+  function renderQuestion() {
+    var q = E.QUESTIONS[state.qIndex];
+    var qv = E.questionView(q.id, state.amounts, state.inputs);
+    $('q-card').classList.remove('reacted');
+    $('q-reaction').hidden = true;
+    $('q-options').style.display = '';
+    $('q-eyebrow').textContent = qv.eyebrow;
+    $('q-count').textContent = (state.qIndex + 1) + ' / 6';
+    $('q-event').hidden = true;
+    $('q-title').textContent = qv.title;
+    $('q-desc').textContent = qv.desc;
+    $('q-bubble').textContent = qv.prompt;
+    renderQuestionExtra(q);
+    setPose(q.pose, false);
+
+    var html = '';
+    q.options.forEach(function (opt) {
+      var view = E.optionView(q.id, opt.id, state.amounts, state.inputs);
+      var chips = view.chips.map(function (c) { return '<i class="' + chipClass(c) + '">' + esc(c) + '</i>'; }).join('');
+      html += '<div class="opt" data-opt="' + opt.id + '">' +
+        '<button type="button" class="opt-main" data-opt="' + opt.id + '">' +
+        '<span class="opt-emoji" aria-hidden="true">' + opt.emoji + '</span>' +
+        '<span class="opt-body"><span class="opt-label">' + esc(view.label) + '</span>' +
+        '<span class="opt-sub">' + esc(view.sub) + '</span>' +
+        '<span class="opt-chips">' + chips + '</span></span>' +
+        '<span class="opt-arrow" aria-hidden="true">›</span></button>' +
+        renderOptionFields(q, opt) + '</div>';
+    });
+    $('q-options').innerHTML = html;
+    setHudProgress(state.qIndex, state.qIndex);
+  }
+
+  function setPose(pose, animate) {
+    var img = $('q-pose');
+    var src = POSE(pose);
+    if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+    img.alt = 'Emerald-scarf masco — ' + ({ worried: 'worried', work: 'determined', happy: 'happy', family: 'resting with family' }[pose] || 'reaction') + ' pose';
+    img.classList.remove('pop');
+    if (animate) { void img.offsetWidth; img.classList.add('pop'); }
+  }
+
+  function choose(optId) {
+    var q = E.QUESTIONS[state.qIndex];
+    var opt = E.getOption(q.id, optId);
+    if (!opt) return;
+    collectQuestionAmounts(q.id, optId);
+    state.answers[q.id] = optId;
+
+    var prev = state.hud;
+    var next = E.hud(state.inputs, state.answers, state.amounts);
+    state.hud = next;
+    applyHud(next);
+    bump($('hud-net'));
+    setHudProgress(state.qIndex, state.qIndex + 1);
+
+    var view = E.optionView(q.id, optId, state.amounts, state.inputs);
+    setPose(opt.pose, true);
+    $('q-bubble').textContent = view.speech;
+
+    var chips = [];
+    view.chips.forEach(function (c) { chips.push({ text: c, cls: chipClass(c) }); });
+    var cfDelta = next.cashflow - prev.cashflow;
+    if (Math.abs(cfDelta) >= 0.5) chips.push({ text: signedMoney(cfDelta) + '/mo cashflow', cls: cfDelta >= 0 ? 'gold' : 'neg' });
+    var npDelta = next.netProfit - prev.netProfit;
+    if (Math.abs(npDelta) >= 0.5) chips.push({ text: signedMoney(npDelta) + '/mo net profit', cls: npDelta >= 0 ? 'pos' : 'neg' });
+
+    $('q-reaction-chips').innerHTML = chips.map(function (c) { return '<span class="rchip' + (c.cls ? ' ' + c.cls : '') + '">' + esc(c.text) + '</span>'; }).join('');
+    $('q-card').classList.add('reacted');
+    $('q-reaction').hidden = false;
+
+    var isLast = state.qIndex === 5;
+    $('btn-next').textContent = isLast ? 'See my 4-year reset →' : 'Next: Question ' + (state.qIndex + 2) + ' →';
+    $('auto-note').textContent = isLast ? 'Ready — one click builds your illustrated report.' : 'Your edits are saved as you type. Click Next when you are ready.';
+    showToasts(chips.slice(0, 3).map(function (c) { return c.text; }));
+  }
+
+  function goNext() {
+    if (state.qIndex < 5) {
+      state.qIndex += 1;
+      renderQuestion();
+      scrollToGame();
+    } else {
+      finish(false);
+    }
+  }
+
+  /* ── result ─────────────────────────────────────────── */
+  function shareUrl() {
+    return location.origin + location.pathname + E.encodeShare(state.inputs, state.answers, state.amounts);
+  }
+
+  function finish(fromShare) {
+    state.sim = E.simulate(state.inputs, state.answers, state.amounts);
+    state.refs = E.referencePaths(state.inputs, state.amounts);
+    state.report = E.buildReport(state.inputs, state.answers, state.amounts);
+    renderResult();
+    setScreen('result');
+    if (!fromShare) {
+      scrollToGame();
+      try { history.replaceState(null, '', shareUrl()); } catch (e) {}
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }
+
+  function renderResult() {
+    var rep = state.report, sim = rep.sim, refs = rep.refs, e = rep.ending;
+    $('r-pose').setAttribute('src', POSE(e.pose));
+    $('r-pose').alt = e.title + ' mascot';
+    $('r-badge').textContent = e.badge + ' Your Margin Reset Type';
+    $('r-title').textContent = e.title;
+    $('r-line').textContent = '“' + e.line + '”';
+    $('r-desc').textContent = e.desc;
+    $('r-q-net').textContent = signedMoney(sim.finalNetWorth);
+    $('r-q-profit').textContent = fmtMoney(sim.monthly.netProfit);
+    $('r-q-payoff').textContent = sim.payoffLabel;
+    $('r-q-payoff').classList.toggle('small', String(sim.payoffLabel).length > 8);
+    $('r-q-net').classList.toggle('is-negative', sim.finalNetWorth < 0);
+
+    /* illustrated interpretation report */
+    var storyHtml = rep.story.map(function (s) {
+      return '<div class="story"><img src="' + POSE(s.pose) + '" alt="" aria-hidden="true"><div>' +
+        '<span class="sk">' + esc(s.kicker) + '</span><span class="sbig">' + esc(s.big) + '</span>' +
+        '<div class="stxt">' + s.text + '</div></div></div>';
+    }).join('');
+    var statsHtml = rep.stats.map(function (s) {
+      return '<div class="rstat"><span>' + esc(s.k) + '</span><b>' + esc(s.v) + '</b><em>' + esc(s.s) + '</em></div>';
+    }).join('');
+    var explainHtml = rep.interpretation.map(function (t) { return '<li>' + t + '</li>'; }).join('');
+    $('r-report').innerHTML =
+      '<div class="report-lead"><img src="' + POSE(e.pose) + '" alt="' + esc(e.title) + ' mascot">' +
+      '<div class="report-bubble"><span class="rb-k">Your reset type · ' + esc(e.badge) + '</span><b>' + esc(e.title) + '</b><span>' + esc(e.line) + '</span></div></div>' +
+      '<div class="story-grid">' + storyHtml + '</div>' +
+      '<div class="report-stats">' + statsHtml + '</div>' +
+      '<ol class="explain-list">' + explainHtml + '</ol>';
+
+    /* snapshots */
+    var snapHtml = '';
+    [['y1', 'Year 1'], ['y2', 'Year 2'], ['y4', 'Year 4']].forEach(function (row) {
+      var s = sim.snapshots[row[0]];
+      snapHtml += '<div class="snap' + (row[0] === 'y4' ? ' s4' : '') + '">' +
+        '<div class="snap-top"><span class="snap-y">' + row[1] + '</span><span class="snap-note">Month ' + (row[0] === 'y1' ? 12 : row[0] === 'y2' ? 24 : 48) + '</span></div>' +
+        '<dl class="snap-rows">' +
+        '<div class="snap-row"><dt>Cash</dt><dd class="pos">' + fmtMoney(s.cash) + '</dd></div>' +
+        '<div class="snap-row"><dt>Debt</dt><dd class="' + (s.debt > 0 ? 'neg' : 'pos') + '">' + fmtMoney(s.debt) + '</dd></div>' +
+        '<div class="snap-row"><dt>Net worth</dt><dd class="' + (s.netWorth < 0 ? 'neg' : 'pos') + '">' + signedMoney(s.netWorth) + '</dd></div>' +
+        '<div class="snap-row"><dt>Net profit / mo</dt><dd>' + fmtMoney(s.netProfit) + '</dd></div>' +
+        '<div class="snap-row"><dt>Cashflow / mo</dt><dd class="' + (s.cashflow < 0 ? 'neg' : 'pos') + '">' + signedMoney(s.cashflow) + '</dd></div>' +
+        '<div class="snap-row"><dt>Burnout risk</dt><dd>' + s.burnout + ' / 100</dd></div>' +
+        '</dl></div>';
+    });
+    $('r-snapshots').innerHTML = snapHtml;
+
+    /* chart */
+    $('r-chart').innerHTML = buildChart(sim, refs);
+    var s0 = sim.series[48].netWorth;
+    $('r-legend').innerHTML =
+      '<div class="cl-item mine"><span class="cl-name"><i></i>Your reset plan</span><span class="cl-val">' + signedMoney(s0) + '</span></div>' +
+      '<div class="cl-item agg"><span class="cl-name"><i></i>Aggressive fee-cut</span><span class="cl-val">' + signedMoney(refs.aggressive.series[48].netWorth) + '</span></div>' +
+      '<div class="cl-item base"><span class="cl-name"><i></i>Baseline (no changes)</span><span class="cl-val">' + signedMoney(refs.baseline.series[48].netWorth) + '</span></div>';
+    $('r-chart-note').textContent = 'Vertical axis is net worth = cash − debt, month 0 to 48. Baseline = no choices made. Aggressive fee-cut plan = the same starting numbers with a fixed benchmark (fee cut 3 pts, ad spend −50%, cost cuts $450/mo, VA at $520/mo, extra $300/mo to debt). Your line is the plan you built.';
+
+    /* money map */
+    var mo = sim.monthly;
+    var rows = [
+      ['Revenue', fmtMoney(mo.revenue), ''],
+      ['Platform fees', '−' + fmtMoney(mo.fees), 'neg'],
+      ['Fixed &amp; product costs', '−' + fmtMoney(mo.fixed), 'neg'],
+      ['Ad spend', '−' + fmtMoney(mo.ads), 'neg'],
+      ['Pre-tax profit', fmtMoney(mo.preTax), ''],
+      ['Tax set-aside', '−' + fmtMoney(mo.tax), 'neg'],
+      ['Net profit', fmtMoney(mo.netProfit), 'pos'],
+      ['Owner take-home', '−' + fmtMoney(mo.takeHome), 'neg'],
+      ['Debt payment', '−' + fmtMoney(mo.paydown), 'neg']
+    ];
+    rows.push(['Monthly cashflow', signedMoney(mo.cashflow), mo.cashflow < 0 ? 'neg' : 'pos', 'total']);
+    $('r-money-map').innerHTML = rows.map(function (r) {
+      return '<tr' + (r[3] ? ' class="' + r[3] + '"' : '') + '><th>' + r[0] + '</th><td class="' + r[2] + '">' + r[1] + '</td></tr>';
+    }).join('');
+
+    /* Must-do + health */
+    var healthHtml = '';
+    if (rep.health.length) {
+      healthHtml = '<div class="health-box" id="health-box"><img src="' + POSE('family') + '" alt="Mascot resting with family">' +
+        '<div><h4>Health guardrails <span>MUST-DO · extra hours chosen</span></h4>' +
+        '<p>You chose a plan with extra hours or extra load. Margin gains mean nothing if you burn out — treat these as part of the plan:</p>' +
+        '<ul class="health-list">' + rep.health.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div></div>';
+    } else {
+      healthHtml = '<p class="health-note">🛡️ Even without extra hours: protect 7 hours of sleep, take one full rest day a week, and eat real meals on workdays — the reset only works if you are healthy enough to run it.</p>';
+    }
+    $('r-health').innerHTML = healthHtml;
+    $('r-actions').innerHTML = rep.actions.map(function (a, i) {
+      return '<label class="must-item"><input type="checkbox" class="must-check" data-idx="' + i + '">' +
+        '<span class="mi-body"><span class="mi-tag">' + esc(a.tag) + '</span><span class="mi-text">' + a.text + '</span></span></label>';
+    }).join('');
+
+    /* risks */
+    $('r-risks').innerHTML = rep.risks.map(function (r) {
+      return '<div class="risk"><span class="ri" aria-hidden="true">⚠️</span><div><b class="rt">' + esc(r.title) + '</b><span>' + r.text + '</span></div></div>';
+    }).join('');
+
+    /* what NOT to do */
+    $('r-notdo').innerHTML = rep.notDo.map(function (t, i) {
+      return '<div class="nd"><span class="ni">✕</span><span>' + t + '</span></div>';
+    }).join('');
+
+    /* next: calculators + guides */
+    var calcs = [
+      { href: '/#calc-etsy', tag: 'Calculator', title: 'Etsy fee & profit calculator', sub: 'Check the fee stack on one order' },
+      { href: '/#calc-fba', tag: 'Calculator', title: 'Amazon FBA vs Shopify', sub: 'Which channel nets more per order' },
+      { href: '/#calc-reverse', tag: 'Calculator', title: 'Reverse fees: what to charge', sub: 'Start from the amount you want to net' },
+      { href: '/#calc-tiktok', tag: 'Calculator', title: 'TikTok Shop fees & ROI', sub: 'Referral, affiliate cuts and break-even' },
+      { href: '/#calc-tax', tag: 'Calculator', title: '1099 quarterly tax calculator', sub: 'Self-employment tax and set-aside' }
+    ];
+    $('r-calcs').innerHTML = calcs.map(function (c) {
+      return '<a class="next-card" href="' + c.href + '"><span class="nc-tag">' + c.tag + '</span><b>' + c.title + '</b><span class="nc-sub">' + c.sub + '</span><span class="nc-go">Open →</span></a>';
+    }).join('');
+    $('r-guides').innerHTML = rep.guides.map(function (g) {
+      return '<a class="next-card" href="' + g.href + '"><span class="nc-tag">' + esc(g.tag) + '</span><b>' + esc(g.title) + '</b><span class="nc-sub">FeeAndNet guide</span><span class="nc-go">Read →</span></a>';
+    }).join('');
+
+    $('png-preview-wrap').hidden = true;
+    var btn = $('btn-save-png');
+    btn.disabled = false; btn.textContent = '📸 Save result card (PNG, 800px)';
+  }
+
+  /* ── 3-path SVG chart ────────────────────────────────── */
+  function fmtAxis(v) {
+    if (Math.abs(v) < 1) return '$0';
+    var neg = v < 0, n = Math.abs(v), s;
+    if (n >= 1000000) s = '$' + (Math.round(n / 100000) / 10) + 'M';
+    else if (n >= 1000) s = '$' + Math.round(n / 1000) + 'k';
+    else s = '$' + Math.round(n);
+    return (neg ? '−' : '') + s;
+  }
+  function niceStep(raw) {
+    var steps = [250, 500, 1000, 2000, 2500, 5000, 10000, 20000, 25000, 50000, 100000, 200000, 250000, 500000];
+    for (var i = 0; i < steps.length; i++) if (steps[i] >= raw) return steps[i];
+    return 1000000;
+  }
+  function buildChart(sim, refs) {
+    var W = 640, H = 320, L = 56, R = 20, T = 20, B = 40;
+    var mine = sim.series.map(function (p) { return p.netWorth; });
+    var base = refs.baseline.series.map(function (p) { return p.netWorth; });
+    var agg = refs.aggressive.series.map(function (p) { return p.netWorth; });
+    var all = mine.concat(base, agg, [0]);
+    var maxV = Math.max.apply(null, all), minV = Math.min.apply(null, all);
+    var pad = (maxV - minV) * 0.12 || 1000;
+    maxV += pad; minV -= pad;
+    function X(m) { return L + (W - L - R) * (m / 48); }
+    function Y(v) { return T + (H - T - B) * (1 - (v - minV) / (maxV - minV)); }
+
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="sim-chart" role="img" aria-label="3-path net worth chart. Your reset plan ends at ' + signedMoney(mine[48]) + ', aggressive fee-cut plan ' + signedMoney(agg[48]) + ', baseline ' + signedMoney(base[48]) + '">';
+    svg += '<style>.sim-chart text{font-family:"Inter","Segoe UI",Arial,sans-serif;fill:#334155;font-size:11.5px;font-weight:700}.sim-chart .ax{fill:#475569;font-size:10.5px}.sim-chart .mk{font-weight:900}.sim-chart .end{font-size:11px;font-weight:900;fill:#0b1220}</style>';
+    var step = niceStep((maxV - minV) / 5);
+    var y0 = Math.ceil(minV / step) * step;
+    for (var v = y0; v <= maxV; v += step) {
+      var yy = Y(v);
+      if (yy < T - 1 || yy > H - B + 1) continue;
+      svg += '<line x1="' + L + '" y1="' + yy.toFixed(1) + '" x2="' + (W - R) + '" y2="' + yy.toFixed(1) + '" stroke="' + (Math.abs(v) < 1 ? '#64748b' : '#e2e8f0') + '" stroke-width="' + (Math.abs(v) < 1 ? 1.3 : 1) + '"' + (Math.abs(v) < 1 ? ' stroke-dasharray="4 4"' : '') + '/>';
+      svg += '<text x="' + (L - 6) + '" y="' + (yy + 3.5).toFixed(1) + '" text-anchor="end" class="ax">' + fmtAxis(v) + '</text>';
+    }
+    for (var yr = 0; yr <= 4; yr++) {
+      var xx = X(yr * 12), anchor = yr === 0 ? 'start' : (yr === 4 ? 'end' : 'middle');
+      svg += '<line x1="' + xx.toFixed(1) + '" y1="' + (H - B) + '" x2="' + xx.toFixed(1) + '" y2="' + (H - B + 4) + '" stroke="#64748b" stroke-width="1"/>';
+      svg += '<text x="' + xx.toFixed(1) + '" y="' + (H - B + 17) + '" text-anchor="' + anchor + '">Year ' + yr + '</text>';
+    }
+    function pathD(vals) {
+      var d = '';
+      for (var i = 0; i <= 48; i++) { d += (i === 0 ? 'M' : 'L') + X(i).toFixed(1) + ',' + Y(vals[i]).toFixed(1) + ' '; }
+      return d;
+    }
+    svg += '<path d="' + pathD(base) + '" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round"/>';
+    svg += '<path d="' + pathD(agg) + '" fill="none" stroke="#b45309" stroke-width="2.4" stroke-dasharray="7 5" stroke-linecap="round"/>';
+    svg += '<path d="' + pathD(mine) + '" fill="none" stroke="#047857" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
+    /* payoff marker on your plan */
+    if (sim.payoffMonth != null && sim.payoffMonth > 0 && sim.payoffMonth <= 48) {
+      var px = X(sim.payoffMonth), py = Y(mine[sim.payoffMonth]);
+      svg += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="5.5" fill="#047857" stroke="#fff" stroke-width="2"/>';
+      var below = py < T + 30;
+      var ly = below ? py + 22 : py - 11;
+      var tw = 94, bx = Math.min(W - R - tw, Math.max(L, px - tw / 2));
+      svg += '<rect x="' + bx.toFixed(1) + '" y="' + (ly - 13).toFixed(1) + '" width="' + tw + '" height="19" rx="9.5" fill="#065f46"/>';
+      svg += '<text x="' + (bx + tw / 2).toFixed(1) + '" y="' + (ly + 0.5).toFixed(1) + '" text-anchor="middle" fill="#fff" class="mk">Debt-free · mo ' + sim.payoffMonth + '</text>';
+    }
+    /* endpoint dots */
+    [[mine, '#047857'], [agg, '#b45309'], [base, '#64748b']].forEach(function (pair) {
+      svg += '<circle cx="' + X(48).toFixed(1) + '" cy="' + Y(pair[0][48]).toFixed(1) + '" r="4.2" fill="' + pair[1] + '" stroke="#fff" stroke-width="1.6"/>';
+    });
+    svg += '</svg>';
+    return svg;
+  }
+
+  /* ── 800px share PNG (Canvas) ─────────────────────────── */
+  function rr(ctx, x, y, w, h, r) {
+    ctx.beginPath(); ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+  function wrapLines(ctx, text, maxWidth, maxLines) {
+    var words = String(text).split(' '), lines = [], cur = '';
+    for (var i = 0; i < words.length; i++) {
+      var t = cur ? cur + ' ' + words[i] : words[i];
+      if (ctx.measureText(t).width <= maxWidth) cur = t;
+      else { if (cur) lines.push(cur); cur = words[i]; }
+    }
+    if (cur) lines.push(cur);
+    if (lines.length > maxLines) {
+      lines = lines.slice(0, maxLines);
+      var last = lines[maxLines - 1];
+      while (ctx.measureText(last + '…').width > maxWidth && last.length > 0) last = last.slice(0, -1);
+      lines[maxLines - 1] = last + '…';
+    }
+    return lines;
+  }
+  var FONT_STACK = '"Segoe UI",Arial,Helvetica,sans-serif';
+
+  function renderShareCanvas(rep) {
+    var sim = rep.sim, refs = rep.refs;
+    return new Promise(function (resolve) {
+      var W = 800, H = 1250;
+      var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+      var ctx = cv.getContext('2d');
+      var pose = new Image();
+      function drawAll() {
+        var g = ctx.createLinearGradient(0, 0, W, H);
+        g.addColorStop(0, '#0b1220'); g.addColorStop(0.52, '#0f3d2e'); g.addColorStop(1, '#047857');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        ctx.save(); ctx.globalAlpha = 0.07; ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.arc(700, 40, 230, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(40, H - 60, 220, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        var rg = ctx.createRadialGradient(400, 205, 20, 400, 205, 200);
+        rg.addColorStop(0, 'rgba(253,224,71,.32)'); rg.addColorStop(1, 'rgba(253,224,71,0)');
+        ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(400, 205, 200, 0, Math.PI * 2); ctx.fill();
+
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.font = '800 19px ' + FONT_STACK;
+        var pill = 'FEEANDNET.COM  ·  MARGIN RESET SIMULATOR';
+        var pw = ctx.measureText(pill).width + 52;
+        rr(ctx, (W - pw) / 2, 40, pw, 42, 21);
+        ctx.fillStyle = 'rgba(255,255,255,.14)'; ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,.38)'; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.fillStyle = '#e6faef'; ctx.fillText(pill, W / 2, 62);
+
+        ctx.beginPath(); ctx.arc(400, 205, 116, 0, Math.PI * 2);
+        ctx.fillStyle = '#f7fbf8'; ctx.fill();
+        ctx.strokeStyle = 'rgba(253,224,71,.85)'; ctx.lineWidth = 4; ctx.stroke();
+        if (pose.complete && pose.naturalWidth) ctx.drawImage(pose, 400 - 100, 205 - 100, 200, 200);
+
+        ctx.fillStyle = '#fde047'; ctx.font = '800 20px ' + FONT_STACK;
+        ctx.fillText('YOUR MARGIN RESET TYPE', W / 2, 352);
+        ctx.fillStyle = '#ffffff'; var tSize = 48; ctx.font = '900 ' + tSize + 'px ' + FONT_STACK;
+        var titleTxt = sim.ending.title;
+        while (ctx.measureText(titleTxt).width > W - 80 && tSize > 30) { tSize -= 2; ctx.font = '900 ' + tSize + 'px ' + FONT_STACK; }
+        ctx.fillText(titleTxt, W / 2, 404);
+
+        ctx.fillStyle = '#d1fae5'; ctx.font = '600 18px ' + FONT_STACK;
+        var dl = wrapLines(ctx, sim.ending.line, W - 120, 2);
+        dl.forEach(function (line, i) { ctx.fillText(line, W / 2, 452 + i * 26); });
+
+        var mo = sim.monthly;
+        var boxes = [
+          { k: '4-YEAR NET WORTH', v: signedShort(sim.finalNetWorth), s: 'cash − debt' },
+          { k: 'NET PROFIT / MO', v: fmtMoney(mo.netProfit), s: fmtPct1(mo.marginPct) + '% margin' },
+          { k: 'CASHFLOW / MO', v: signedMoney(mo.cashflow), s: 'after pay + debt' },
+          { k: 'DEBT-FREE IN', v: sim.payoffLabel, s: fmtPct1(sim.plan.apr) + '% APR' }
+        ];
+        var bw = 166, gap = 10, by = 520, bh = 110, bx0 = (W - (bw * 4 + gap * 3)) / 2;
+        boxes.forEach(function (b, i) {
+          var bx = bx0 + i * (bw + gap);
+          rr(ctx, bx, by, bw, bh, 16);
+          ctx.fillStyle = 'rgba(255,255,255,.10)'; ctx.fill();
+          ctx.strokeStyle = 'rgba(255,255,255,.24)'; ctx.lineWidth = 1.5; ctx.stroke();
+          ctx.fillStyle = '#a7f3d0'; ctx.font = '800 13px ' + FONT_STACK; ctx.fillText(b.k, bx + bw / 2, by + 25);
+          var vs = 26; ctx.font = '900 ' + vs + 'px ' + FONT_STACK;
+          while (ctx.measureText(b.v).width > bw - 16 && vs > 15) { vs -= 2; ctx.font = '900 ' + vs + 'px ' + FONT_STACK; }
+          ctx.fillStyle = i === 0 ? '#fde047' : '#ffffff'; ctx.fillText(b.v, bx + bw / 2, by + 60);
+          ctx.fillStyle = '#cbd5e1'; ctx.font = '600 13px ' + FONT_STACK; ctx.fillText(b.s, bx + bw / 2, by + 88);
+        });
+
+        /* mini chart */
+        var cx0 = 64, cx1 = W - 64, cy0 = 690, cy1 = 900;
+        var mine = sim.series.map(function (p) { return p.netWorth; });
+        var base = refs.baseline.series.map(function (p) { return p.netWorth; });
+        var agg = refs.aggressive.series.map(function (p) { return p.netWorth; });
+        var all = mine.concat(base, agg, [0]);
+        var mx = Math.max.apply(null, all), mn = Math.min.apply(null, all);
+        var pd = (mx - mn) * 0.12 || 1; mx += pd; mn -= pd;
+        function CX(m) { return cx0 + (cx1 - cx0) * (m / 48); }
+        function CY(v) { return cy0 + (cy1 - cy0) * (1 - (v - mn) / (mx - mn)); }
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255,255,255,.3)'; ctx.lineWidth = 1.5; ctx.setLineDash([5, 5]);
+        ctx.beginPath(); ctx.moveTo(cx0, CY(0)); ctx.lineTo(cx1, CY(0)); ctx.stroke();
+        ctx.setLineDash([]);
+        function drawLine(vals, color, width, dash) {
+          ctx.beginPath();
+          for (var i = 0; i <= 48; i++) { var px = CX(i), py = CY(vals[i]); if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); }
+          ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineJoin = 'round'; ctx.setLineDash(dash || []); ctx.stroke(); ctx.setLineDash([]);
+        }
+        drawLine(base, 'rgba(203,213,225,.85)', 2.5, [3, 5]);
+        drawLine(agg, 'rgba(251,191,36,.95)', 3, [9, 6]);
+        drawLine(mine, '#6ee7b7', 5, []);
+        if (sim.payoffMonth != null && sim.payoffMonth > 0 && sim.payoffMonth <= 48) {
+          ctx.beginPath(); ctx.arc(CX(sim.payoffMonth), CY(mine[sim.payoffMonth]), 7, 0, Math.PI * 2);
+          ctx.fillStyle = '#fde047'; ctx.fill(); ctx.strokeStyle = '#0b1220'; ctx.lineWidth = 3; ctx.stroke();
+        }
+        ctx.restore();
+
+        ctx.font = '800 15px ' + FONT_STACK; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        var ly = 934, lx = 70;
+        var legend = [
+          { c: '#6ee7b7', t: 'Your reset plan' },
+          { c: '#fbbf24', t: 'Aggressive fee-cut' },
+          { c: '#cbd5e1', t: 'Baseline' }
+        ];
+        legend.forEach(function (l) {
+          ctx.fillStyle = l.c; rr(ctx, lx, ly - 3, 22, 6, 3); ctx.fill();
+          ctx.fillStyle = '#e6faef'; ctx.fillText(l.t, lx + 30, ly);
+          lx += ctx.measureText(l.t).width + 64;
+        });
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#fde047'; ctx.font = '800 20px ' + FONT_STACK;
+        ctx.fillText('Fee + ad drag ' + fmtPct1(mo.feeDragPct) + '%   ·   Tax reserve ' + fmtMoney(mo.tax) + '/mo   ·   Burnout ' + sim.burnout + '/100 (' + sim.burnoutLabel + ')', W / 2, 990);
+        ctx.fillStyle = '#e6faef'; ctx.font = '700 18px ' + FONT_STACK;
+        ctx.fillText('Must-do: ' + rep.actions.slice(0, 4).map(function (a) { return a.tag; }).join(' · ') + (rep.health.length ? ' · HEALTH' : ''), W / 2, 1026);
+
+        /* what NOT to do — concise line */
+        var ndShort = rep.health.length
+          ? '✕ No new debt · no speculative bets with tax cash · no nights/weekends without meals, exercise & sleep.'
+          : '✕ No new debt · no speculative bets with tax cash · no discount spiral or blind ad scaling.';
+        ctx.fillStyle = '#fecaca'; ctx.font = '700 15px ' + FONT_STACK;
+        var ndLines = wrapLines(ctx, ndShort, W - 100, 2);
+        ndLines.forEach(function (line, i) { ctx.fillText(line, W / 2, 1068 + i * 22); });
+
+        ctx.fillStyle = '#fde047'; ctx.font = '900 26px ' + FONT_STACK;
+        ctx.fillText('feeandnet.com/simulator', W / 2, 1148);
+        ctx.fillStyle = 'rgba(255,255,255,.72)'; ctx.font = '500 13px ' + FONT_STACK;
+        ctx.fillText('Educational planning tool · not financial, tax or medical advice', W / 2, 1186);
+        resolve(cv);
+      }
+      pose.onload = drawAll; pose.onerror = drawAll;
+      pose.src = POSE(sim.ending.pose);
+      if (pose.complete && pose.naturalWidth) drawAll();
+    });
+  }
+
+  function savePng() {
+    if (!state.report) return;
+    var btn = $('btn-save-png');
+    btn.disabled = true; btn.textContent = 'Building your result card…';
+    renderShareCanvas(state.report).then(function (cv) {
+      var dataUrl;
+      try { dataUrl = cv.toDataURL('image/png'); }
+      catch (err) { btn.disabled = false; btn.textContent = '📸 Save result card (PNG, 800px)'; showToasts(['Could not build the image']); return; }
+      $('png-preview').src = dataUrl;
+      $('png-preview-wrap').hidden = false;
+      function done() { btn.disabled = false; btn.textContent = '📸 Save result card (PNG, 800px)'; }
+      function triggerDownload(url, revoke) {
+        var a = document.createElement('a'); a.href = url; a.download = 'feeandnet-margin-reset-result.png'; a.rel = 'noopener';
+        document.body.appendChild(a); a.click(); a.remove();
+        if (revoke) setTimeout(function () { URL.revokeObjectURL(url); }, 6000);
+      }
+      try {
+        cv.toBlob(function (blob) {
+          if (blob) triggerDownload(URL.createObjectURL(blob), true); else triggerDownload(dataUrl, false);
+          done(); showToasts(['Result card saved 📸']);
+        }, 'image/png');
+      } catch (err) { triggerDownload(dataUrl, false); done(); showToasts(['Result card saved 📸']); }
+    });
+  }
+
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { resolve(true); }).catch(function () { resolve(fallbackCopy(text)); });
+      } else resolve(fallbackCopy(text));
+    });
+  }
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy'); ta.remove(); return ok;
+    } catch (e) { return false; }
+  }
+  function copyShareLink() {
+    if (!state.report) return;
+    var url = shareUrl();
+    copyText(url).then(function (ok) {
+      if (ok) {
+        showToasts(['Share link copied 🔗']);
+        var btn = $('btn-copy-link'); if (!btn) return;
+        var old = btn.textContent; btn.textContent = '✓ Copied';
+        setTimeout(function () { btn.textContent = old; }, 2000);
+      } else { showToasts(['Copy the URL from your address bar']); }
+    });
+  }
+  function restart() {
+    state.answers = {}; state.amounts = {}; state.qIndex = 0; state.sim = null; state.refs = null; state.report = null;
+    $('png-preview-wrap').hidden = true;
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    fillIntro(state.inputs);
+    applyHud(E.hud(state.inputs, {}, {}));
+    setHudProgress(0, 0);
+    setScreen('intro');
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+  }
+
+  /* ── events ─────────────────────────────────────────── */
+  buildHudSteps();
+  fillIntro(E.DEFAULTS);
+
+  MONEY_FIELDS.forEach(function (p) {
+    $(p[0]).addEventListener('input', function () { formatMoneyInput(this); updatePreview(); });
+  });
+  RATE_FIELDS.forEach(function (p) {
+    $(p[0]).addEventListener('input', function () {
+      var v = this.value.replace(/[^\d.]/g, ''); var parts = v.split('.');
+      if (parts.length > 2) v = parts[0] + '.' + parts.slice(1).join('');
+      if (parts[1] && parts[1].length > 1) v = parts[0] + '.' + parts[1].slice(0, 1);
+      this.value = v; updatePreview();
+    });
+  });
+  $('btn-start').addEventListener('click', function () { startGame(readIntro()); });
+  $('btn-example').addEventListener('click', function () {
+    fillIntro(E.DEFAULTS); startGame(E.DEFAULTS);
+  });
+
+  function onAmountInput(ev) {
+    var input = ev.target;
+    if (!input || !input.getAttribute) return;
+    ev.stopPropagation();
+    formatFieldInput(input);
+    var q = E.QUESTIONS[state.qIndex];
+    if (input.hasAttribute('data-q-amount-key')) {
+      var map = collectLiveAmounts(q.id, null, null);
+      var qv = E.questionView(q.id, map, state.inputs);
+      $('q-title').textContent = qv.title; $('q-desc').textContent = qv.desc;
+      Array.prototype.forEach.call(document.querySelectorAll('#q-options .opt'), function (el) {
+        refreshOptionView(q, E.getOption(q.id, el.getAttribute('data-opt')), el, map);
+      });
+      return;
+    }
+    if (input.hasAttribute('data-amount-key')) {
+      var optEl = input.closest('.opt');
+      if (!optEl) return;
+      var oid = optEl.getAttribute('data-opt');
+      var m2 = collectLiveAmounts(q.id, oid, optEl);
+      refreshOptionView(q, E.getOption(q.id, oid), optEl, m2);
+    }
+  }
+  $('q-options').addEventListener('input', onAmountInput);
+  $('q-extra').addEventListener('input', onAmountInput);
+
+  $('q-options').addEventListener('click', function (ev) {
+    if (ev.target.closest && ev.target.closest('.opt-amounts')) { ev.stopPropagation(); return; }
+    var btn = ev.target.closest ? ev.target.closest('.opt-main') : null;
+    if (!btn) return;
+    choose(btn.getAttribute('data-opt'));
+  });
+  ['click', 'mousedown', 'pointerdown', 'keydown'].forEach(function (t) {
+    $('q-options').addEventListener(t, function (ev) {
+      if (ev.target && ev.target.closest && ev.target.closest('.opt-amounts')) ev.stopPropagation();
+    }, true);
+    $('q-extra').addEventListener(t, function (ev) {
+      if (ev.target && ev.target.closest && ev.target.closest('label, input')) ev.stopPropagation();
+    }, true);
+  });
+  $('btn-next').addEventListener('click', goNext);
+  $('btn-save-png').addEventListener('click', savePng);
+  $('btn-copy-link').addEventListener('click', copyShareLink);
+  $('btn-restart').addEventListener('click', restart);
+
+  /* mobile menu */
+  var menuBtn = document.querySelector('.menu-btn');
+  if (menuBtn) menuBtn.addEventListener('click', function () {
+    var h = document.querySelector('.site-header');
+    var open = h.classList.toggle('is-open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  /* load shared result from ?c=... */
+  var shared = E.decodeShare(location.search);
+  if (shared) {
+    state.inputs = shared.inputs; state.answers = shared.answers; state.amounts = shared.amounts; state.qIndex = 5;
+    fillIntro(state.inputs);
+    finish(true);
+    showToasts(['Loaded your shared reset result']);
+  } else {
+    state.hud = E.hud(state.inputs, {}, {});
+    applyHud(state.hud);
+    setHudProgress(0, 0);
+  }
+})();
+</script>
+<script src="/assets/analytics.js?v=20261213" defer></script>
+</body>
+</html>
