@@ -1203,7 +1203,7 @@ body{background:var(--s-bg);color:var(--s-text)}
     var calcHtml = '<div class="sr-your">' +
       '<img src="' + st.image + '" alt="' + esc(st.name) + ' mascot">' +
       '<div><span class="sr-badge st-' + st.stage + '">' + esc(st.name) + '</span>' +
-      '<div class="sr-eq">Runway Years = ' + nwTxt + ' 4-yr net worth ÷ (<b>$' + fmtInt(st.monthlyTarget) + '</b> × 12) = <b>' + runwayTxt + '</b></div>' +
+      '<div class="sr-eq">Runway Years = 4-yr net worth (' + nwTxt + ') ÷ (<b>$' + fmtInt(st.monthlyTarget) + '</b> × 12) = <b>' + runwayTxt + '</b></div>' +
       '<div class="sr-sum">' + esc(st.summary) + ' · ' + (st.usedDefault ? 'Your target take-home was $0, so the default <b>$2,500/mo</b> is used' : 'Monthly target take-home $' + fmtInt(st.monthlyTarget) + ' → annual $' + fmtInt(st.annualTarget)) + '</div></div></div>';
     var nextHtml;
     if (st.topStage) {
@@ -1254,7 +1254,7 @@ body{background:var(--s-bg);color:var(--s-text)}
     var explainHtml = rep.interpretation.map(function (t) { return '<li>' + t + '</li>'; }).join('');
     $('r-report').innerHTML =
       '<div class="report-lead"><img src="' + st.image + '" alt="' + esc(st.name) + ' mascot">' +
-      '<div class="report-bubble"><span class="rb-k">Readiness grade · Stage ' + st.stage + ' of 5</span><b>' + esc(st.name) + ' — ' + esc(st.summary) + '</b><span>' + esc(st.desc) + '</span>' +
+      '<div class="report-bubble"><span class="rb-k">Readiness grade · Stage ' + st.stage + ' of 5</span><b>' + esc(st.name) + '</b><span>' + esc(st.summary) + '. ' + esc(st.desc) + '</span>' +
       '<span class="rb-type">Your reset type · ' + esc(e.badge) + ' ' + esc(e.title) + ' — “' + esc(e.line) + '”</span></div></div>' +
       '<div class="story-grid">' + storyHtml + '</div>' +
       '<div class="report-stats">' + statsHtml + '</div>' +

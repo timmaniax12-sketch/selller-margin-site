@@ -1092,7 +1092,7 @@
     },
     {
       n: 5, key: 'critical', label: 'Critical', image: '/assets/simulator/stage-5.png', imageFile: 'stage-5.png',
-      minRunway: null, rule: 'Negative net worth or debt trap', cushion: 'Negative net worth',
+      minRunway: null, rule: 'Negative net worth or debt trap', cushion: 'No runway · debt > cash',
       summary: 'Unprepared — must keep grinding to survive',
       desc: 'Debt is larger than cash, so there is no runway at all. The priority is stopping the bleed: fees, ad waste and debt interest.'
     }
