@@ -486,6 +486,12 @@
     near(s.plan.apr, 22.9, '0 clBorrow no APR change');
     eq(s.stress, 62, '0 clBorrow no stress');
     eq(s.payoffMonth, 67, '0 clBorrow payoff 67');
+    /* the on-card preview matches the disabled math when a field is 0 */
+    has(E.optionView('q1', 'a', { 'q1.pricePct': 0 }, D).sub, 'revenue 0%', '0 pricePct preview revenue 0%');
+    has(E.optionView('q2', 'c', { 'q2.roas': 0 }, D).chips[0], '$0', '0 roas preview no ad add');
+    has(E.optionView('q4', 'b', { 'q4.skipMonths': 0 }, D).chips[0], '+$0', '0 skipMonths preview no freed cash');
+    has(E.optionView('q6', 'b', { 'q6.newApr': 0 }, D).sub, '22.9%', '0 newApr preview keeps old APR');
+    has(E.optionView('q1', 'b', { 'q1.feeCutPts': 0 }, D).chips[1], '$0', '0 feeCutPts preview save $0');
 
     /* 9d. Credit line: amount borrowed + APR both drive the debt math */
     s = E.simulate(D, { q6: ['d'] }, {});

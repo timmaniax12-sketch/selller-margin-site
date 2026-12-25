@@ -114,6 +114,7 @@
           chips: ['Revenue {netRevPct}', '{revDelta}/mo sales', 'Stress +4'],
           speech: 'A {pricePct}% price move on the items people already buy. If {volumeLossPct}% of buyers walk away, revenue still moves {netRevPct} — and I keep more of every order.',
           computed: function (v, inp) {
+            if (v.pricePct <= 0) return { netRevPct: '0%', revDelta: '$0', volumeLossPct: '0' };
             var net = ((1 + v.pricePct / 100) * (1 - v.volumeLossPct / 100) - 1) * 100;
             return { netRevPct: fmtSignedPct(net), revDelta: signedUSD(inp.revenue * net / 100) };
           }
@@ -129,6 +130,7 @@
           chips: ['Fee {feePct}% → {feeAfter}%', 'Fees −{feeSave}/mo', 'Time +{auditHours} h/mo'],
           speech: 'Every point of fee drag is real money. Moving part of the catalog and checking the fee stack should take about {auditHours} hours a month.',
           computed: function (v, inp) {
+            if (v.feeCutPts <= 0) return { auditHours: '0', feeAfter: fmtNumTrim(inp.feePct), feeSave: '$0' };
             var after = Math.max(0, inp.feePct - v.feeCutPts);
             return { feeAfter: fmtNumTrim(after), feeSave: fmtUSD(inp.revenue * (inp.feePct - after) / 100) };
           }
@@ -144,6 +146,7 @@
           chips: ['Revenue {netRevPct}', '{revDelta}/mo sales', 'Needs {needPct} more units to break even'],
           speech: 'A {discountPct}% sale feels like growth — but it also discounts the fee and tax base. I need about {needPct} more units just to stand still.',
           computed: function (v, inp) {
+            if (v.discountPct <= 0) return { netRevPct: '0%', revDelta: '$0', needPct: '0%' };
             var net = ((1 - v.discountPct / 100) * (1 + v.volumeGainPct / 100) - 1) * 100;
             var need = (1 / (1 - v.discountPct / 100) - 1) * 100;
             return { netRevPct: fmtSignedPct(net), revDelta: signedUSD(inp.revenue * net / 100), needPct: fmtNumTrim(need) + '%' };
@@ -172,6 +175,7 @@
           chips: ['Ads −{adSave}/mo', 'Revenue −{salesDropPct}%', 'Net {netDelta}/mo'],
           speech: 'I am paying for clicks that never made an order. Cutting the bottom {adCutPct}% saves {adSave} a month and costs me about {salesDropPct}% of sales.',
           computed: function (v, inp) {
+            if (v.adCutPct <= 0) return { adSave: '$0', netDelta: '$0' };
             var adSave = inp.ads * v.adCutPct / 100;
             var revLoss = inp.revenue * v.salesDropPct / 100;
             var netDelta = adSave - revLoss * (1 - inp.feePct / 100) * (1 - inp.taxPct / 100);
@@ -204,6 +208,7 @@
           chips: ['Ads +{adAdd}/mo', 'Revenue +{revAdd}/mo', 'Stress +7'],
           speech: 'If every ad dollar returns {roas} in sales, more budget means more growth. But the reported ROAS rarely matches the bank account.',
           computed: function (v, inp) {
+            if (v.boostPct <= 0 || v.roas <= 0) return { adAdd: '$0', revAdd: '$0' };
             var adAdd = inp.ads * v.boostPct / 100;
             return { adAdd: fmtUSD(adAdd), revAdd: fmtUSD(adAdd * v.roas) };
           }
@@ -304,7 +309,7 @@
             var fees = inp.revenue * inp.feePct / 100;
             var preTax = Math.max(0, inp.revenue - fees - inp.fixed - inp.ads);
             var monthlyTax = preTax * inp.taxPct / 100;
-            var skipped = monthlyTax;
+            var skipped = v.skipMonths > 0 ? monthlyTax : 0;
             var bill = monthlyTax * v.skipMonths * (1 + v.penaltyPct / 100);
             return { skipped: fmtUSD(skipped), bill: fmtUSD(bill) };
           }
@@ -419,6 +424,7 @@
           chips: ['APR {apr}% → {newApr}%', 'Fee +{transferFee} added to debt', 'Time +2 h/mo'],
           speech: 'Refinancing from {apr}% to {newApr}% costs a {transferFeePct}% transfer fee ({transferFee}). I only win if I keep the same payment and do not run the card back up.',
           computed: function (v, inp) {
+            if (v.newApr <= 0) return { newApr: fmtNumTrim(inp.apr), transferFee: '$0' };
             return { transferFee: fmtUSD(inp.debt * v.transferFeePct / 100) };
           }
         },
