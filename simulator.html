@@ -367,6 +367,39 @@ body{background:var(--s-bg);color:var(--s-text)}
 .faq-card p{font-size:0.9rem;color:var(--s-text);margin:0;line-height:1.7}
 .sim-disclaimer{font-size:0.8rem;color:var(--s-muted);line-height:1.7;margin:12px 0 0}
 
+/* v3 upgrades: multi-select cards, step purpose, shock note, zero-note, HUD meanings, principal/interest split */
+.hud-cell .m{font-size:10px;color:#a7f3d0;margin-top:2px;line-height:1.35;font-weight:600}
+.hud-cell .s{white-space:normal;overflow:visible;text-overflow:clip}
+.hud-legend{font-size:10.5px;color:#cbd5e1;line-height:1.55;margin-top:8px;padding-top:7px;border-top:1px solid rgba(255,255,255,.16);font-weight:600}
+.hud-legend b{color:#a7f3d0;font-weight:800}
+.q-purpose{font-size:0.88rem;font-weight:700;color:#064e3b;background:var(--s-mint-2);border:1.5px solid #6ee7b7;border-left:5px solid var(--s-green);border-radius:12px;padding:8px 11px;margin:0 0 10px;line-height:1.55}
+.q-purpose b{font-weight:900;color:var(--s-green-dark)}
+.q-shock{font-size:0.86rem;font-weight:650;color:#78350f;background:#fef3c7;border:1.5px solid #f59e0b;border-radius:13px;padding:10px 12px;margin:0 0 11px;line-height:1.62}
+.q-zero{display:block;font-size:0.8rem;font-weight:800;color:var(--s-green-dark);background:#fff;border:1.5px dashed #34d399;border-radius:10px;padding:7px 10px;margin:0 0 10px;line-height:1.45}
+.opt.selected{border-color:var(--s-green);background:#ecfdf5;box-shadow:0 0 0 2px rgba(4,120,87,.28),0 8px 18px rgba(4,120,87,.14)}
+.opt.selected .opt-arrow{display:none}
+.opt-check{flex:0 0 24px;width:24px;height:24px;border-radius:7px;border:2px solid #94a3b8;background:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:#fff;line-height:1}
+.opt.selected .opt-check{background:var(--s-green);border-color:var(--s-green)}
+.opt.selected .opt-check::after{content:"✓"}
+.opt-skip{border-style:dashed;border-color:#94a3b8;background:#f8fafc}
+.opt-skip .opt-emoji{background:#e2e8f0}
+.opt-skip.selected{background:#ecfdf5;border-style:solid;border-color:var(--s-green)}
+.opt-or{display:flex;align-items:center;gap:8px;font-size:0.76rem;font-weight:800;color:var(--s-muted);margin:2px 0 0}
+.opt-or::before,.opt-or::after{content:"";flex:1;height:1px;background:var(--s-line)}
+.q-footer{margin-top:13px}
+.q-selected{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;min-height:30px;margin:0 0 9px;font-size:0.8rem;line-height:1.45}
+.sel-count{font-weight:900;color:var(--s-ink)}
+.sel-hint{font-weight:700;color:var(--s-muted)}
+.sel-chip{display:inline-flex;align-items:center;font-size:0.76rem;font-weight:800;border-radius:99px;padding:3px 9px;background:var(--s-mint);color:var(--s-green-dark);border:1px solid #34d399;max-width:100%}
+.sel-chip.skip{background:#e2e8f0;color:var(--s-ink);border-color:#94a3b8}
+.sel-delta{display:inline-flex;align-items:center;font-size:0.76rem;font-weight:900;border-radius:99px;padding:3px 9px;background:#fef9c3;color:#713f12;border:1px solid #fde047}
+.sel-delta.pos{background:var(--s-mint);color:var(--s-green-dark);border-color:#34d399}
+.sel-delta.neg{background:var(--s-red-soft);color:var(--s-red);border-color:#fca5a5}
+.q-footer .btn-main{width:100%}
+.q-footer .btn-main:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.15)}
+.debt-total{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:10px 0 0;padding:8px 10px;background:var(--s-mint-2);border:1.5px solid #6ee7b7;border-radius:10px;font-size:0.8rem;font-weight:800;color:#064e3b;line-height:1.45}
+.debt-total b{color:var(--s-green-dark);font-weight:900}
+.intro-zero{font-size:0.78rem;font-weight:700;color:var(--s-green-dark);margin:9px 0 0;line-height:1.5}
 @media (max-width:700px){
   .sim-wrap{padding:16px 12px 22px}
   .hud-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -435,7 +468,7 @@ body{background:var(--s-bg);color:var(--s-text)}
   <div class="sim-head">
     <span class="sim-badge">🎮 Interactive simulator · Free · No sign-up</span>
     <h1>The Margin Reset Simulator — <b>start with your numbers</b></h1>
-    <p>You are profitable on paper and short in the bank. Put in your sales, fees, ad spend, tax set-aside and debt — then make <b>6 story choices</b> over 4 years. Every dollar and percent is editable, and nothing leaves your browser.</p>
+    <p>You are profitable on paper and short in the bank. Put in your sales, fees, ad spend, tax set-aside and debt — then make <b>6 story choices</b> over 4 years. Pick any combination of moves at each step (or skip it), every dollar and percent is editable, and nothing leaves your browser.</p>
   </div>
 
   <div class="game" id="game" data-screen="intro">
@@ -447,13 +480,14 @@ body{background:var(--s-bg);color:var(--s-text)}
         <div class="hud-steps" id="hud-steps" aria-hidden="true"></div>
       </div>
       <div class="hud-grid">
-        <div class="hud-cell"><div class="k">Net Profit / mo</div><div class="v" id="hud-net">$0</div><div class="s" id="hud-net-sub">margin</div></div>
-        <div class="hud-cell"><div class="k">Effective Fee Drag</div><div class="v" id="hud-fee">0%</div><div class="s" id="hud-fee-sub">fees + ads</div></div>
-        <div class="hud-cell"><div class="k">Tax Reserve / mo</div><div class="v" id="hud-tax">$0</div><div class="s" id="hud-tax-sub">set-aside</div></div>
-        <div class="hud-cell"><div class="k">Monthly Cashflow</div><div class="v" id="hud-cf">$0</div><div class="s" id="hud-cf-sub">after pay + debt</div></div>
-        <div class="hud-cell"><div class="k">Debt-Free In</div><div class="v small" id="hud-payoff">—</div><div class="s" id="hud-payoff-sub">APR</div></div>
-        <div class="hud-cell"><div class="k">Burnout Risk</div><div class="v" id="hud-burn">0 / 100</div><div class="sbar"><i id="hud-burn-bar" style="width:50%"></i></div><div class="s" id="hud-burn-sub">Stress · Time</div></div>
+        <div class="hud-cell"><div class="k">Net Profit / mo</div><div class="v" id="hud-net">$0</div><div class="s" id="hud-net-sub">margin</div><div class="m">What is left after fees, costs &amp; tax</div></div>
+        <div class="hud-cell"><div class="k">Effective Fee Drag</div><div class="v" id="hud-fee">0%</div><div class="s" id="hud-fee-sub">fees + ads</div><div class="m">% of sales eaten by fees + ads · lower is better</div></div>
+        <div class="hud-cell"><div class="k">Tax Reserve / mo</div><div class="v" id="hud-tax">$0</div><div class="s" id="hud-tax-sub">set-aside</div><div class="m">Profit set aside for taxes each month</div></div>
+        <div class="hud-cell"><div class="k">Monthly Cashflow</div><div class="v" id="hud-cf">$0</div><div class="s" id="hud-cf-sub">after pay + debt</div><div class="m">After take-home pay + debt payment (0 = exactly break-even)</div></div>
+        <div class="hud-cell"><div class="k">Debt-Free In</div><div class="v small" id="hud-payoff">—</div><div class="s" id="hud-payoff-sub">APR</div><div class="m">Months until your debt balance reaches $0</div></div>
+        <div class="hud-cell"><div class="k">Burnout Risk</div><div class="v" id="hud-burn">0 / 100</div><div class="sbar"><i id="hud-burn-bar" style="width:50%"></i></div><div class="s" id="hud-burn-sub">Stress · Time</div><div class="m">0–100 · higher = more burnout risk (70+ danger)</div></div>
       </div>
+      <div class="hud-legend"><b>Burnout Risk</b> = average of <b>Stress</b> (0–100 · higher = more stressed) and <b>Time load</b> (0–100 · higher = more hours &amp; less time for family). <b>70+</b> = danger zone, <b>40–69</b> = watch it, <b>under 40</b> = healthy.</div>
     </section>
 
     <!-- ============ INTRO ============ -->
@@ -481,14 +515,17 @@ body{background:var(--s-bg);color:var(--s-text)}
             <label>Average platform fee <em>(%)</em><input id="in-fee" inputmode="decimal" value="13.5" aria-label="Average platform fee percent"></label>
             <label>Effective tax set-aside <em>(%)</em><input id="in-tax" inputmode="decimal" value="25" aria-label="Tax set-aside percent"></label>
             <label>Target monthly take-home <em>($)</em><input id="in-take" inputmode="numeric" value="2,500" aria-label="Target monthly take-home in dollars"></label>
-            <label>Planned monthly debt paydown <em>($)</em><input id="in-paydown" inputmode="numeric" value="400" aria-label="Planned monthly debt paydown in dollars"></label>
+            <label>Monthly principal payment <em>($)</em><input id="in-principal" inputmode="numeric" value="120" aria-label="Monthly debt principal payment in dollars"></label>
+            <label>Monthly interest payment <em>($)</em><input id="in-interest" inputmode="numeric" value="280" aria-label="Monthly debt interest payment in dollars"></label>
           </div>
+          <div class="debt-total" id="debt-total" aria-live="polite">Total monthly debt payment = principal + interest = <b id="pv-debt-total">$400</b> <span id="pv-debt-split">($120 principal + $280 interest)</span></div>
           <div class="preview-strip" id="preview-strip" aria-live="polite">
             <span>Net profit <b id="pv-net">$0</b></span>
             <span>Fee + ad drag <b id="pv-fee">0%</b></span>
-            <span id="pv-cf-box">Cashflow <b id="pv-cf">$0</b></span>
+            <span id="pv-cf-box">Monthly cashflow <b id="pv-cf">$0</b></span>
             <span>Debt-free in <b id="pv-pay">—</b></span>
           </div>
+          <p class="intro-zero">💡 Monthly cashflow = net profit − take-home − (principal + interest), deducted once. Enter 0 in any amount or % field to disable that item.</p>
         </div>
 
         <div class="intro-actions">
@@ -503,19 +540,21 @@ body{background:var(--s-bg);color:var(--s-text)}
     <section class="screen" id="screen-question" aria-label="Question screen">
       <div class="sim-card q-card" id="q-card">
         <div class="q-progress"><span id="q-eyebrow">Q1 · Month 1 — Pricing &amp; fees</span><span id="q-count">1 / 6</span></div>
-        <div class="event-banner" id="q-event" hidden>🚨 Surprise event!</div>
         <h2 id="q-title"></h2>
+        <div class="q-purpose" id="q-purpose"><b>What this step does:</b> <span id="q-purpose-text"></span></div>
         <p class="q-desc" id="q-desc"></p>
+        <div class="q-shock" id="q-shock" hidden></div>
         <div class="q-extra" id="q-extra" hidden></div>
         <div class="char-row">
           <div class="char-bubble" id="q-bubble" aria-live="polite"></div>
-          <img class="char-img" id="q-pose" src="/assets/simulator/pose-worried.png" alt="Emerald-scarf masco">
+          <img class="char-img" id="q-pose" src="/assets/simulator/pose-worried.png" alt="Emerald-scarf mascot">
         </div>
+        <div class="q-zero" id="q-zero">💡 Enter 0 in any amount or % field to disable that item. Select one or more cards below — or choose “Do nothing (skip this step)”.</div>
         <div class="options" id="q-options"></div>
-        <div class="reaction" id="q-reaction" hidden>
-          <div class="reaction-chips" id="q-reaction-chips"></div>
-          <button type="button" class="btn-main" id="btn-next">Next: Question 2 →</button>
-          <p class="auto-note" id="auto-note">Your edits are saved as you type. Click Next when you are ready.</p>
+        <div class="q-footer" id="q-footer">
+          <div class="q-selected" id="q-selected" aria-live="polite"></div>
+          <button type="button" class="btn-main" id="btn-next" disabled>Next: Question 2 →</button>
+          <p class="auto-note" id="auto-note">Select one or more moves — or choose “Do nothing (skip this step)” to continue.</p>
         </div>
       </div>
     </section>
@@ -608,6 +647,10 @@ body{background:var(--s-bg);color:var(--s-text)}
     <div class="info-card">
       <ul class="assume-list">
         <li><b>48 monthly steps.</b> Revenue, fixed costs and ad spend stay at the level set by your inputs and choices — no seasonality or hidden growth.</li>
+        <li><b>Multi-select steps.</b> Questions 1–6 are multi-select: tap any combination of cards, and every selected move stacks in the model. Every step also has <b>“Do nothing (skip this step)”</b> — it clears the other cards on that step and applies zero change.</li>
+        <li><b>Enter 0 to disable.</b> Enter 0 in any amount or % field and that item is not applied (the card's effect for that field becomes zero).</li>
+        <li><b>Principal + interest split.</b> Your monthly debt payment is <b>monthly principal + monthly interest</b>. Monthly cashflow = net profit − take-home − (principal + interest), deducted once — never double counted.</li>
+        <li><b>Credit line.</b> Question 6 includes “Cover a surprise cost with a credit line”: enter the <b>amount borrowed</b> and the <b>APR / interest rate</b>, and the draw is added to your debt with its APR blended into the balance interest.</li>
         <li><b>Platform fees</b> are applied to gross revenue at your blended rate. <b>Fixed costs</b> include product cost (COGS), shipping supplies, software and rent.</li>
         <li><b>Tax set-aside</b> is applied to positive pre-tax profit (revenue − fees − fixed costs − ads) at your chosen rate.</li>
         <li><b>Debt</b> is charged your APR every month on the remaining balance; the monthly payment pays interest first. If cash runs short, the shortfall is added to the debt balance.</li>
@@ -622,12 +665,18 @@ body{background:var(--s-bg);color:var(--s-text)}
     <div class="info-card faq-card">
       <h3>Is the Margin Reset Simulator free?</h3>
       <p>Yes — free, no sign-up, no email, no paid API. The whole simulator is a single static page that runs in your browser.</p>
-      <h3>Can I edit the amounts inside each option?</h3>
-      <p>Yes. Questions 1 to 6 all contain editable money, percent and month inputs inside each choice. The badges, Net Profit and Cashflow in the HUD and the final report all update from your numbers.</p>
+      <h3>Can I select more than one option, or skip a step?</h3>
+      <p>Yes. Every step (Questions 1 to 6) is multi-select — tap as many cards as fit your situation and their effects stack in the simulation, report and share link. Each step also has a <b>“Do nothing (skip this step)”</b> card at the bottom: it clears the other cards on that step and applies zero change. You can also enter 0 in any amount or % field to disable that item.</p>
+      <h3>What is the credit-line option, and can I edit the amount and interest rate?</h3>
+      <p>In Question 6 (Debt &amp; buffer) you can choose “Cover a surprise cost with a credit line”. Both the <b>Amount borrowed ($)</b> and the <b>APR / Interest rate (%)</b> are editable. The borrowed amount is added to your debt and its interest rate is blended into the APR on your balance, so you can see the real monthly interest cost. Enter 0 as the amount and the item is not applied — and you never have to pick a fix if the scenario does not apply to you.</p>
+      <h3>Why are principal and interest separate in the start form?</h3>
+      <p>Your monthly debt payment is split into <b>Monthly principal payment</b> and <b>Monthly interest payment</b>. The form shows <b>Total monthly debt payment = principal + interest</b>, and Monthly cashflow subtracts that total once (net profit − take-home − principal − interest), so the same dollar is never counted twice.</p>
       <h3>How is this different from the calculators on the home page?</h3>
       <p>The calculators answer one question at a time (Etsy fees, FBA vs Shopify, reverse fees, TikTok Shop, 1099 tax). This simulator connects them over 48 months: fees, ads, costs, tax, debt, take-home and your time.</p>
       <h3>What do “Must-do” and “What NOT to do” mean?</h3>
       <p>They are generated from the choices you made. The must-do list is a checklist of the next moves — including meal, exercise and sleep guardrails when you take on extra hours. The what-not-to-do list calls out the common seller mistakes that would undo the reset.</p>
+      <h3>What does the Burnout Risk score mean?</h3>
+      <p>Burnout Risk is a 0–100 score: the average of <b>Stress</b> (0–100 · higher = more stressed) and <b>Time load</b> (0–100 · higher = more hours and less time for family). 70+ is the danger zone, 40–69 is worth watching, and under 40 is healthy. It is a directional warning from your choices, not a medical measure.</p>
       <h3>Is my data stored?</h3>
       <p>No. Nothing you type is sent to a server. The “Copy share link” button only puts your own numbers into the URL so you can reopen or share your own result.</p>
     </div>
@@ -683,7 +732,7 @@ body{background:var(--s-bg);color:var(--s-text)}
   </div>
 </footer>
 
-<script src="/assets/simulator/engine.js?v=20261225b"></script>
+<script src="/assets/simulator/engine.js?v=20261225v3"></script>
 <script>
 (function () {
   'use strict';
@@ -692,7 +741,7 @@ body{background:var(--s-bg);color:var(--s-text)}
   var $ = function (id) { return document.getElementById(id); };
   var POSE = function (p) { return '/assets/simulator/pose-' + p + '.png'; };
   var Q_KEYS = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6'];
-  var MONEY_FIELDS = [['in-cash', 'cash'], ['in-debt', 'debt'], ['in-revenue', 'revenue'], ['in-fixed', 'fixed'], ['in-ads', 'ads'], ['in-take', 'takeHome'], ['in-paydown', 'paydown']];
+  var MONEY_FIELDS = [['in-cash', 'cash'], ['in-debt', 'debt'], ['in-revenue', 'revenue'], ['in-fixed', 'fixed'], ['in-ads', 'ads'], ['in-take', 'takeHome'], ['in-principal', 'principal'], ['in-interest', 'interest']];
   var RATE_FIELDS = [['in-apr', 'apr'], ['in-fee', 'feePct'], ['in-tax', 'taxPct']];
 
   var state = {
@@ -700,6 +749,7 @@ body{background:var(--s-bg);color:var(--s-text)}
     answers: {},
     amounts: {},
     qIndex: 0,
+    lastPick: null,
     hud: null,
     sim: null,
     refs: null,
@@ -768,6 +818,8 @@ body{background:var(--s-bg);color:var(--s-text)}
     $('pv-cf').textContent = signedMoney(h.cashflow);
     $('pv-pay').textContent = h.payoffLabel;
     $('pv-cf-box').className = h.cashflow < 0 ? 'warn' : '';
+    $('pv-debt-total').textContent = fmtMoney(inp.paydown);
+    $('pv-debt-split').textContent = '(' + fmtMoney(inp.principal) + ' principal + ' + fmtMoney(inp.interest) + ' interest)';
   }
 
   /* ── HUD ─────────────────────────────────────────────── */
@@ -821,7 +873,7 @@ body{background:var(--s-bg);color:var(--s-text)}
   /* ── game flow ───────────────────────────────────────── */
   function startGame(inputs) {
     state.inputs = E.normalizeInputs(inputs);
-    state.answers = {}; state.amounts = {}; state.qIndex = 0;
+    state.answers = {}; state.amounts = {}; state.qIndex = 0; state.lastPick = null;
     state.hud = E.hud(state.inputs, {}, {});
     state.sim = null; state.refs = null; state.report = null;
     applyHud(state.hud);
@@ -870,61 +922,53 @@ body{background:var(--s-bg);color:var(--s-text)}
     if (!opt.fields || !opt.fields.length) return '';
     var html = '<div class="opt-amounts">';
     opt.fields.forEach(function (f) {
-      f._key = q.id + '.' + f.key;
+      f._key = q.id + '.' + opt.id + '.' + f.key; /* per-card key so multi-select cards keep their own numbers */
       html += '<label>' + esc(f.label) + '<input type="text" inputmode="' + (f.kind === 'money' || f.kind === 'count' ? 'numeric' : 'decimal') + '" data-amount-key="' + f.key + '" data-amount-kind="' + (f.kind || 'money') + '" value="' + esc(initialFieldText(f)) + '" aria-label="' + esc(f.label) + '"></label>';
     });
     return html + '</div>';
-  }
-  function collectLiveAmounts(qid, optId, optEl) {
-    var map = Object.assign({}, state.amounts);
-    Array.prototype.forEach.call(document.querySelectorAll('#q-extra input[data-q-amount-key]'), function (inp) {
-      map[qid + '.' + inp.getAttribute('data-q-amount-key')] = parseFieldInput(inp);
-    });
-    var opt = optId ? E.getOption(qid, optId) : null;
-    if (opt && opt.fields && optEl) {
-      Array.prototype.forEach.call(optEl.querySelectorAll('input[data-amount-key]'), function (inp) {
-        map[qid + '.' + inp.getAttribute('data-amount-key')] = parseFieldInput(inp);
-      });
-    }
-    return map;
   }
   function chipClass(text) {
     if (/penalty risk gone|revenue \+|fees −|ads −|costs −|net \+|net −|set-aside −|tax set-aside −|payoff |time −|cash \+|^\+|surplus/i.test(text)) return 'pos';
     if (/stress \+|needs |squeeze|interest|concentration|penalty risk \+|upfront −|cashflow −|^−/i.test(text)) return 'neg';
     return '';
   }
-  function refreshOptionView(q, opt, optEl, map) {
-    var view = E.optionView(q.id, opt.id, map, state.inputs);
+  function refreshOptionView(q, optId, optEl) {
+    var opt = E.getOption(q.id, optId);
+    if (!opt || !optEl) return;
+    var view = E.optionView(q.id, optId, state.amounts, state.inputs);
     if (!view) return;
     var sub = optEl.querySelector('.opt-sub'); if (sub) sub.textContent = view.sub;
+    var lbl = optEl.querySelector('.opt-label'); if (lbl) lbl.textContent = view.label;
     var chipsEl = optEl.querySelector('.opt-chips');
     if (chipsEl) chipsEl.innerHTML = view.chips.map(function (c) { return '<i class="' + chipClass(c) + '">' + esc(c) + '</i>'; }).join('');
   }
-  function collectQuestionAmounts(qid, optId) {
-    var opt = E.getOption(qid, optId);
+  function refreshAllOptionViews(q) {
+    Array.prototype.forEach.call(document.querySelectorAll('#q-options .opt'), function (el) {
+      refreshOptionView(q, el.getAttribute('data-opt'), el);
+    });
+  }
+  /* Save every visible amount input of this question (per-card keys: q1.a.pricePct). */
+  function collectQuestionAmounts(qid) {
     Array.prototype.forEach.call(document.querySelectorAll('#q-extra input[data-q-amount-key]'), function (inp) {
       state.amounts[qid + '.' + inp.getAttribute('data-q-amount-key')] = parseFieldInput(inp);
     });
-    var optEl = document.querySelector('#q-options .opt[data-opt="' + optId + '"]');
-    if (opt && opt.fields) {
-      opt.fields.forEach(function (f) {
-        var inp = optEl ? optEl.querySelector('input[data-amount-key="' + f.key + '"]') : null;
-        state.amounts[qid + '.' + f.key] = inp ? parseFieldInput(inp) : f.def;
-      });
-    }
+    Array.prototype.forEach.call(document.querySelectorAll('#q-options .opt input[data-amount-key]'), function (inp) {
+      var optEl = inp.closest ? inp.closest('.opt') : null;
+      if (!optEl) return;
+      state.amounts[qid + '.' + optEl.getAttribute('data-opt') + '.' + inp.getAttribute('data-amount-key')] = parseFieldInput(inp);
+    });
   }
 
   function renderQuestion() {
     var q = E.QUESTIONS[state.qIndex];
     var qv = E.questionView(q.id, state.amounts, state.inputs);
-    $('q-card').classList.remove('reacted');
-    $('q-reaction').hidden = true;
-    $('q-options').style.display = '';
     $('q-eyebrow').textContent = qv.eyebrow;
     $('q-count').textContent = (state.qIndex + 1) + ' / 6';
-    $('q-event').hidden = true;
     $('q-title').textContent = qv.title;
+    $('q-purpose-text').textContent = qv.purpose;
     $('q-desc').textContent = qv.desc;
+    var shock = $('q-shock');
+    if (qv.shockNote) { shock.textContent = qv.shockNote; shock.hidden = false; } else { shock.hidden = true; shock.textContent = ''; }
     $('q-bubble').textContent = qv.prompt;
     renderQuestionExtra(q);
     setPose(q.pose, false);
@@ -933,9 +977,11 @@ body{background:var(--s-bg);color:var(--s-text)}
     q.options.forEach(function (opt) {
       var view = E.optionView(q.id, opt.id, state.amounts, state.inputs);
       var chips = view.chips.map(function (c) { return '<i class="' + chipClass(c) + '">' + esc(c) + '</i>'; }).join('');
-      html += '<div class="opt" data-opt="' + opt.id + '">' +
-        '<button type="button" class="opt-main" data-opt="' + opt.id + '">' +
-        '<span class="opt-emoji" aria-hidden="true">' + opt.emoji + '</span>' +
+      if (opt.doNothing) html += '<div class="opt-or" aria-hidden="true"><span>or</span></div>';
+      html += '<div class="opt' + (opt.doNothing ? ' opt-skip' : '') + '" data-opt="' + opt.id + '">' +
+        '<button type="button" class="opt-main" data-opt="' + opt.id + '" aria-pressed="false">' +
+        '<span class="opt-check" aria-hidden="true"></span>' +
+        (opt.doNothing ? '' : '<span class="opt-emoji" aria-hidden="true">' + opt.emoji + '</span>') +
         '<span class="opt-body"><span class="opt-label">' + esc(view.label) + '</span>' +
         '<span class="opt-sub">' + esc(view.sub) + '</span>' +
         '<span class="opt-chips">' + chips + '</span></span>' +
@@ -943,59 +989,113 @@ body{background:var(--s-bg);color:var(--s-text)}
         renderOptionFields(q, opt) + '</div>';
     });
     $('q-options').innerHTML = html;
+    state.lastPick = null;
+    renderSelectionUi(true);
     setHudProgress(state.qIndex, state.qIndex);
   }
 
   function setPose(pose, animate) {
     var img = $('q-pose');
-    var src = POSE(pose);
+    var src = POSE(pose || 'worried');
     if (img.getAttribute('src') !== src) img.setAttribute('src', src);
-    img.alt = 'Emerald-scarf masco — ' + ({ worried: 'worried', work: 'determined', happy: 'happy', family: 'resting with family' }[pose] || 'reaction') + ' pose';
+    img.alt = 'Emerald-scarf mascot — ' + ({ worried: 'worried', work: 'determined', happy: 'happy', family: 'resting with family' }[pose] || 'reaction') + ' pose';
     img.classList.remove('pop');
     if (animate) { void img.offsetWidth; img.classList.add('pop'); }
   }
 
-  function choose(optId) {
+  /* Multi-select toggle: cards toggle on/off; "Do nothing" is exclusive and zeroes the step. */
+  function toggleOption(optId) {
     var q = E.QUESTIONS[state.qIndex];
     var opt = E.getOption(q.id, optId);
     if (!opt) return;
-    collectQuestionAmounts(q.id, optId);
-    state.answers[q.id] = optId;
-
-    var prev = state.hud;
-    var next = E.hud(state.inputs, state.answers, state.amounts);
-    state.hud = next;
-    applyHud(next);
+    collectQuestionAmounts(q.id);
+    var cur = (state.answers[q.id] || []).slice();
+    if (opt.doNothing) {
+      cur = (cur.length === 1 && cur[0] === 'x') ? [] : ['x'];
+    } else {
+      cur = cur.filter(function (id) { return id !== 'x'; });
+      var at = cur.indexOf(optId);
+      if (at >= 0) cur.splice(at, 1); else cur.push(optId);
+    }
+    state.answers[q.id] = cur;
+    state.lastPick = optId;
+    state.hud = E.hud(state.inputs, state.answers, state.amounts);
+    applyHud(state.hud);
     bump($('hud-net'));
-    setHudProgress(state.qIndex, state.qIndex + 1);
+    refreshAllOptionViews(q);
+    renderSelectionUi(false);
+  }
 
-    var view = E.optionView(q.id, optId, state.amounts, state.inputs);
-    setPose(opt.pose, true);
-    $('q-bubble').textContent = view.speech;
-
-    var chips = [];
-    view.chips.forEach(function (c) { chips.push({ text: c, cls: chipClass(c) }); });
-    var cfDelta = next.cashflow - prev.cashflow;
-    if (Math.abs(cfDelta) >= 0.5) chips.push({ text: signedMoney(cfDelta) + '/mo cashflow', cls: cfDelta >= 0 ? 'gold' : 'neg' });
-    var npDelta = next.netProfit - prev.netProfit;
-    if (Math.abs(npDelta) >= 0.5) chips.push({ text: signedMoney(npDelta) + '/mo net profit', cls: npDelta >= 0 ? 'pos' : 'neg' });
-
-    $('q-reaction-chips').innerHTML = chips.map(function (c) { return '<span class="rchip' + (c.cls ? ' ' + c.cls : '') + '">' + esc(c.text) + '</span>'; }).join('');
-    $('q-card').classList.add('reacted');
-    $('q-reaction').hidden = false;
-
+  function renderSelectionUi(resetBubble) {
+    var q = E.QUESTIONS[state.qIndex];
+    var selected = state.answers[q.id] || [];
+    Array.prototype.forEach.call(document.querySelectorAll('#q-options .opt'), function (el) {
+      var id = el.getAttribute('data-opt');
+      var on = selected.indexOf(id) >= 0;
+      el.classList.toggle('selected', on);
+      var btn = el.querySelector('.opt-main');
+      if (btn) btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
     var isLast = state.qIndex === 5;
-    $('btn-next').textContent = isLast ? 'See my 4-year reset →' : 'Next: Question ' + (state.qIndex + 2) + ' →';
-    $('auto-note').textContent = isLast ? 'Ready — one click builds your illustrated report.' : 'Your edits are saved as you type. Click Next when you are ready.';
-    showToasts(chips.slice(0, 3).map(function (c) { return c.text; }));
+    var nextBtn = $('btn-next');
+    nextBtn.disabled = selected.length === 0;
+    nextBtn.textContent = isLast ? 'See my 4-year reset →' : 'Next: Question ' + (state.qIndex + 2) + ' →';
+    if (selected.length === 0) {
+      var qv = E.questionView(q.id, state.amounts, state.inputs);
+      $('q-bubble').textContent = qv.prompt;
+      setPose(q.pose, false);
+      $('auto-note').textContent = 'Select one or more moves — or choose “Do nothing (skip this step)” to continue.';
+    } else {
+      var pick = (state.lastPick && selected.indexOf(state.lastPick) >= 0) ? state.lastPick : selected[0];
+      var view = E.optionView(q.id, pick, state.amounts, state.inputs);
+      var opt = E.getOption(q.id, pick);
+      $('q-bubble').textContent = view ? view.speech : '';
+      if (opt && opt.pose) setPose(opt.pose, !resetBubble); else setPose(q.pose, !resetBubble);
+      $('auto-note').textContent = isLast ? 'Ready — one click builds your illustrated report.' : 'Your edits are saved as you type — tap Next when you are ready.';
+    }
+    updateStepDelta();
+  }
+
+  function updateStepDelta() {
+    var q = E.QUESTIONS[state.qIndex];
+    var selected = state.answers[q.id] || [];
+    var box = $('q-selected');
+    if (!box) return;
+    if (!selected.length) {
+      box.innerHTML = '<span class="sel-hint">Nothing selected yet — pick any moves that apply (you can pick several) or choose “Do nothing (skip this step)”.</span>';
+      return;
+    }
+    var chips = selected.map(function (id) {
+      var v = E.optionView(q.id, id, state.amounts, state.inputs);
+      return '<span class="sel-chip' + (id === 'x' ? ' skip' : '') + '">' + esc(v ? v.label : id) + '</span>';
+    }).join('');
+    var without = {};
+    Object.keys(state.answers).forEach(function (k) { if (k !== q.id) without[k] = state.answers[k]; });
+    var before = E.hud(state.inputs, without, state.amounts);
+    var cur = E.hud(state.inputs, state.answers, state.amounts);
+    var np = cur.netProfit - before.netProfit;
+    var cf = cur.cashflow - before.cashflow;
+    var d = '';
+    if (Math.abs(np) >= 0.5) d += '<span class="sel-delta ' + (np >= 0 ? 'pos' : 'neg') + '">Net profit ' + signedMoney(np) + '/mo</span>';
+    if (Math.abs(cf) >= 0.5) d += '<span class="sel-delta ' + (cf >= 0 ? 'pos' : 'neg') + '">Cashflow ' + signedMoney(cf) + '/mo</span>';
+    if (selected.indexOf('x') >= 0) d += '<span class="sel-delta">This step: no change</span>';
+    box.innerHTML = '<span class="sel-count">' + selected.length + ' selected:</span> ' + chips + d;
   }
 
   function goNext() {
+    var q = E.QUESTIONS[state.qIndex];
+    var selected = state.answers[q.id] || [];
+    if (!selected.length) return;
+    collectQuestionAmounts(q.id);
+    state.hud = E.hud(state.inputs, state.answers, state.amounts);
+    applyHud(state.hud);
     if (state.qIndex < 5) {
       state.qIndex += 1;
+      setHudProgress(state.qIndex, state.qIndex);
       renderQuestion();
       scrollToGame();
     } else {
+      setHudProgress(6, 6);
       finish(false);
     }
   }
@@ -1414,7 +1514,7 @@ body{background:var(--s-bg);color:var(--s-text)}
     });
   }
   function restart() {
-    state.answers = {}; state.amounts = {}; state.qIndex = 0; state.sim = null; state.refs = null; state.report = null;
+    state.answers = {}; state.amounts = {}; state.qIndex = 0; state.lastPick = null; state.sim = null; state.refs = null; state.report = null;
     $('png-preview-wrap').hidden = true;
     try { history.replaceState(null, '', location.pathname); } catch (e) {}
     fillIntro(state.inputs);
@@ -1451,21 +1551,20 @@ body{background:var(--s-bg);color:var(--s-text)}
     formatFieldInput(input);
     var q = E.QUESTIONS[state.qIndex];
     if (input.hasAttribute('data-q-amount-key')) {
-      var map = collectLiveAmounts(q.id, null, null);
-      var qv = E.questionView(q.id, map, state.inputs);
+      state.amounts[q.id + '.' + input.getAttribute('data-q-amount-key')] = parseFieldInput(input);
+      var qv = E.questionView(q.id, state.amounts, state.inputs);
       $('q-title').textContent = qv.title; $('q-desc').textContent = qv.desc;
-      Array.prototype.forEach.call(document.querySelectorAll('#q-options .opt'), function (el) {
-        refreshOptionView(q, E.getOption(q.id, el.getAttribute('data-opt')), el, map);
-      });
-      return;
-    }
-    if (input.hasAttribute('data-amount-key')) {
-      var optEl = input.closest('.opt');
+      refreshAllOptionViews(q);
+    } else if (input.hasAttribute('data-amount-key')) {
+      var optEl = input.closest ? input.closest('.opt') : null;
       if (!optEl) return;
       var oid = optEl.getAttribute('data-opt');
-      var m2 = collectLiveAmounts(q.id, oid, optEl);
-      refreshOptionView(q, E.getOption(q.id, oid), optEl, m2);
+      state.amounts[q.id + '.' + oid + '.' + input.getAttribute('data-amount-key')] = parseFieldInput(input);
+      refreshOptionView(q, oid, optEl);
     }
+    state.hud = E.hud(state.inputs, state.answers, state.amounts);
+    applyHud(state.hud);
+    updateStepDelta();
   }
   $('q-options').addEventListener('input', onAmountInput);
   $('q-extra').addEventListener('input', onAmountInput);
@@ -1474,7 +1573,7 @@ body{background:var(--s-bg);color:var(--s-text)}
     if (ev.target.closest && ev.target.closest('.opt-amounts')) { ev.stopPropagation(); return; }
     var btn = ev.target.closest ? ev.target.closest('.opt-main') : null;
     if (!btn) return;
-    choose(btn.getAttribute('data-opt'));
+    toggleOption(btn.getAttribute('data-opt'));
   });
   ['click', 'mousedown', 'pointerdown', 'keydown'].forEach(function (t) {
     $('q-options').addEventListener(t, function (ev) {
@@ -1511,6 +1610,6 @@ body{background:var(--s-bg);color:var(--s-text)}
   }
 })();
 </script>
-<script src="/assets/analytics.js?v=20261225" defer></script>
+<script src="/assets/analytics.js?v=20261225v3" defer></script>
 </body>
 </html>

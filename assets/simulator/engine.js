@@ -20,7 +20,9 @@
     feePct: 13.5,      // average platform fee % of revenue
     taxPct: 25,        // effective tax set-aside % of pre-tax profit
     takeHome: 2500,    // target monthly owner take-home
-    paydown: 400       // planned monthly debt payment (principal + interest)
+    principal: 120,    // planned monthly debt PRINCIPAL payment
+    interest: 280      // planned monthly debt INTEREST payment
+    // total monthly debt payment = principal + interest ($400 by default)
   };
 
   var LIMITS = {
@@ -33,7 +35,8 @@
     feePct: [0, 60],
     taxPct: [0, 60],
     takeHome: [0, 1000000],
-    paydown: [0, 1000000]
+    principal: [0, 1000000],
+    interest: [0, 1000000]
   };
 
   var MONTHS = 48;
@@ -95,8 +98,9 @@
       short: 'Q1',
       eyebrow: 'Q1 · Month 1 — Pricing & fees',
       title: 'Your payout grew 18%. Your bank account did not.',
+      purpose: 'Set this month\'s pricing and fee plan: tap any moves that fit — you can pick more than one — or choose “Do nothing” to skip this step with no change.',
       desc: 'You open this month\'s payout statement: sales are up, but the platform took its cut before the money reached you. After {mFixed} in fixed costs and {mAds} in ads, you are still short of the {mTakeHome} you want to pay yourself.',
-      prompt: 'Look at the numbers, then pick your first move. Every dollar and percent below is editable.',
+      prompt: 'Look at the numbers, then tap one or more moves below. Every dollar and percent is editable — enter 0 in a field to disable that item.',
       pose: 'worried',
       options: [
         {
@@ -152,8 +156,9 @@
       short: 'Q2',
       eyebrow: 'Q2 · Month 2 — Ad spend',
       title: 'The {mAds} ads bill arrived. A third of the clicks converted.',
+      purpose: 'Decide what to do with your monthly ad budget at month 2: cut weak ads, move budget to organic, add budget — in any combination — or do nothing.',
       desc: 'Platform fees plus ads now take {feeDragPct}% of every sales dollar. Before you pay next month\'s bill, you pull up the campaign report and see which clicks actually paid for themselves.',
-      prompt: 'What do you do with the ad budget?',
+      prompt: 'Pick one or more ad moves — or choose “Do nothing” to leave the ad budget exactly as it is.',
       pose: 'worried',
       options: [
         {
@@ -210,8 +215,9 @@
       short: 'Q3',
       eyebrow: 'Q3 · Month 4 — Cost stack',
       title: 'You list every subscription and supplier invoice. Three lines do not earn their keep.',
+      purpose: 'Choose which fixed costs to trim at month 4: cancel dead tools, renegotiate supplier rates, switch annual plans — any combination — or do nothing.',
       desc: 'Fixed costs are {mFixed} a month. Some of it buys real capacity; some of it just renews quietly on a card you stopped checking.',
-      prompt: 'Where do you cut?',
+      prompt: 'Pick one or more cost cuts — or choose “Do nothing” to keep your costs as they are.',
       pose: 'work',
       options: [
         {
@@ -263,8 +269,10 @@
       short: 'Q4',
       eyebrow: 'Q4 · Month 6 — Taxes',
       title: 'Quarterly taxes are due. The set-aside account does not add up.',
+      purpose: 'Fix the quarterly tax shortfall at month 6: automate a new set-aside, delay it, elect an S-corp — in any combination — or do nothing.',
+      shockNote: '💡 What is this? A quarterly tax bill is the classic “surprise” expense for a seller — the money you meant to set aside is not all there, and the due date is already on the calendar. You do not have to pick a fix: choose “Do nothing (skip this step)”, or enter 0 in an amount or % field, and that item is simply not applied.',
       desc: 'You are supposed to set aside {taxPct}% of profit from every payout. A slow quarter drained the tax account, and the next due date is already on the calendar.',
-      prompt: 'How do you fix the tax problem?',
+      prompt: 'Pick one or more tax fixes — or choose “Do nothing” if this tax gap does not apply to you.',
       pose: 'worried',
       options: [
         {
@@ -287,7 +295,7 @@
           label: 'Skip {skipMonths} months of set-aside to free up cash',
           sub: 'Spend the reserve now, catch up at month 13 with a {penaltyPct}% penalty',
           fields: [
-            { key: 'skipMonths', label: 'Months skipped', def: 3, min: 1, max: 12, kind: 'count' },
+            { key: 'skipMonths', label: 'Months skipped', def: 3, min: 0, max: 12, kind: 'count' },
             { key: 'penaltyPct', label: 'Penalty rate (%)', def: 8, min: 0, max: 50, kind: 'rate' }
           ],
           chips: ['Cash now +{skipped}/mo', 'Catch-up bill at month 13: {bill}', 'Underpayment penalty risk +{penaltyPct}%'],
@@ -323,8 +331,9 @@
       short: 'Q5',
       eyebrow: 'Q5 · Month 12 — Capacity',
       title: 'You are packing orders until 11 pm. Something has to give.',
+      purpose: 'Handle the capacity crunch at month 12: hire help, take the wholesale order, launch a second channel — any combination — or do nothing.',
       desc: 'Revenue is steady and reviews are good, but {timeLoad} hours a week is your ceiling. A wholesale buyer and a freelancer both left proposals on your desk.',
-      prompt: 'How do you handle capacity?',
+      prompt: 'Pick one or more capacity moves — or choose “Do nothing” to keep running the business the same way.',
       pose: 'worried',
       options: [
         {
@@ -378,8 +387,10 @@
       short: 'Q6',
       eyebrow: 'Q6 · Month 18 — Debt & buffer',
       title: 'The statement shows how much of your payment goes to interest.',
+      purpose: 'Decide how to handle debt and a surprise cost at month 18: pay extra, refinance, pause payments, draw a credit line — in any combination — or do nothing.',
+      shockNote: '💡 What is a surprise cost? An unexpected bill — a repair, a chargeback, a slow month — that lands on the card. It is only a scenario you can test: if it does not apply to you, choose “Do nothing (skip this step)”, or enter 0 as the amount borrowed, and nothing is added.',
       desc: 'You owe {mDebt} at {apr}% APR. Every month a big slice of the payment is interest, and one surprise expense puts the balance right back on the card.',
-      prompt: 'What is your debt move?',
+      prompt: 'Pick one or more debt moves — or choose “Do nothing” to keep paying the balance exactly as planned.',
       pose: 'worried',
       options: [
         {
@@ -416,17 +427,43 @@
           label: 'Pause debt payments for {holdMonths} months to build a cash buffer',
           sub: 'Keep {freedTotal} in cash instead of paying the card · interest keeps growing',
           fields: [
-            { key: 'holdMonths', label: 'Months paused', def: 6, min: 1, max: 24, kind: 'count' }
+            { key: 'holdMonths', label: 'Months paused', def: 6, min: 0, max: 24, kind: 'count' }
           ],
           chips: ['Payment paused {holdMonths} mo', 'Cash +{freedTotal}', 'Interest still compounds'],
           speech: 'No payment for {holdMonths} months keeps about {freedTotal} in cash for a buffer. The card keeps charging interest the whole time, so this only works if I restart on schedule.',
           computed: function (v, inp) {
             return { freedTotal: fmtUSD(inp.paydown * v.holdMonths) };
           }
+        },
+        {
+          id: 'd', emoji: '💳', pose: 'worried',
+          label: 'Cover a surprise cost with a credit line',
+          sub: 'Borrow ${clBorrow} at {clApr}% APR · about {clInterest}/mo interest · debt {mDebt} → {debtAfter}',
+          fields: [
+            { key: 'clBorrow', label: 'Amount borrowed ($)', def: 3000, min: 0, max: 1000000, kind: 'money' },
+            { key: 'clApr', label: 'APR / Interest rate (%)', def: 19.9, min: 0, max: 60, kind: 'rate' }
+          ],
+          chips: ['Debt +${clBorrow}', 'Interest +{clInterest}/mo', 'Stress +6'],
+          speech: 'A surprise bill goes on the credit line: ${clBorrow} at {clApr}% APR adds about {clInterest} a month in interest on top of my current debt. The amount borrowed and the interest rate are both editable — enter 0 in either field and this item is not applied.',
+          computed: function (v, inp) {
+            var int = v.clBorrow * v.clApr / 100 / 12;
+            return { clInterest: fmtUSD(int), debtAfter: fmtUSD(inp.debt + v.clBorrow) };
+          }
         }
       ]
     }
   ];
+
+  /* ── "Do nothing (skip this step)" option on EVERY question ───── */
+  QUESTIONS.forEach(function (q) {
+    q.options.push({
+      id: 'x', emoji: '⏭️', doNothing: true, pose: null,
+      label: 'Do nothing (skip this step)',
+      sub: 'No change from this step — nothing is applied',
+      chips: ['No change', '$0 effect'],
+      speech: 'Nothing changes on this step — I skip it and keep my current numbers.'
+    });
+  });
 
   /* ── Index lookups ────────────────────────────────────────────── */
   var Q_MAP = {}, OPT_MAP = {};
@@ -453,7 +490,12 @@
   function readAmount(rawAmounts, qid, oid, key) {
     var f = findField(qid, oid, key);
     if (!f) return null;
-    var raw = rawAmounts ? rawAmounts[qid + '.' + key] : undefined;
+    var raw;
+    if (rawAmounts) {
+      /* Per-option key first (q2.a.adCutPct) so multi-select cards keep their own numbers; legacy q2.adCutPct still works. */
+      if (oid) raw = rawAmounts[qid + '.' + oid + '.' + key];
+      if (raw === undefined) raw = rawAmounts[qid + '.' + key];
+    }
     var v = (raw === undefined || raw === null || raw === '') ? f.def : Number(raw);
     if (!isFinite(v)) v = f.def;
     v = clamp(v, f.min, f.max);
@@ -478,7 +520,7 @@
     return {
       mRevenue: fmtUSD(inp.revenue), mFixed: fmtUSD(inp.fixed), mAds: fmtUSD(inp.ads),
       mDebt: fmtUSD(inp.debt), mCash: fmtUSD(inp.cash), mTakeHome: fmtUSD(inp.takeHome),
-      mPaydown: fmtUSD(inp.paydown),
+      mPaydown: fmtUSD(inp.paydown), mPrincipal: fmtUSD(inp.principal), mInterest: fmtUSD(inp.interest),
       feePct: fmtNumTrim(inp.feePct), taxPct: fmtNumTrim(inp.taxPct), apr: fmtNumTrim(inp.apr),
       feeDragPct: fmtPct1(feeDrag), timeLoad: String(START_TIME),
       netProfit: fmtUSD(netProfit), cashflow: signedUSD(cashflow)
@@ -512,6 +554,8 @@
     return {
       eyebrow: q.eyebrow,
       title: tokenize(q.title, c.tokens),
+      purpose: tokenize(q.purpose || '', c.tokens),
+      shockNote: q.shockNote ? tokenize(q.shockNote, c.tokens) : '',
       desc: tokenize(q.desc, c.tokens),
       prompt: tokenize(q.prompt, c.tokens)
     };
@@ -524,7 +568,8 @@
       label: tokenize(c.opt.label, c.tokens),
       sub: tokenize(c.opt.sub, c.tokens),
       chips: (c.opt.chips || []).map(function (s) { return tokenize(s, c.tokens); }),
-      speech: tokenize(c.opt.speech, c.tokens)
+      speech: tokenize(c.opt.speech, c.tokens),
+      doNothing: !!c.opt.doNothing
     };
   }
 
@@ -537,20 +582,44 @@
       var lim = LIMITS[k];
       out[k] = clamp(v, lim[0], lim[1]);
     });
-    ['cash', 'debt', 'revenue', 'fixed', 'ads', 'takeHome', 'paydown'].forEach(function (k) { out[k] = Math.round(out[k]); });
+    /* Backward compatibility: an older link with a single paydown total (py=) is read as principal. */
+    var hasSplit = (src.principal !== undefined && src.principal !== null && src.principal !== '') ||
+      (src.interest !== undefined && src.interest !== null && src.interest !== '');
+    if (!hasSplit && src.paydown !== undefined && src.paydown !== null && src.paydown !== '') {
+      var py = Number(src.paydown);
+      out.principal = clamp(isFinite(py) ? py : DEFAULTS.principal, LIMITS.principal[0], LIMITS.principal[1]);
+      out.interest = 0;
+    }
+    ['cash', 'debt', 'revenue', 'fixed', 'ads', 'takeHome', 'principal', 'interest'].forEach(function (k) { out[k] = Math.round(out[k]); });
     out.apr = Math.round(out.apr * 10) / 10;
     out.feePct = Math.round(out.feePct * 10) / 10;
     out.taxPct = Math.round(out.taxPct * 10) / 10;
+    /* Single source of truth: total monthly debt payment = principal + interest (never double counted). */
+    out.paydown = out.principal + out.interest;
     return out;
   }
 
+  /* Answers are stored as arrays per question: multi-select + the mutual-exclusive 'x' (Do nothing). */
   function normalizeAnswers(raw) {
     var src = raw || {}, out = {};
     QUESTIONS.forEach(function (q) {
       var v = src[q.id];
-      out[q.id] = (typeof v === 'string' && OPT_MAP[q.id][v]) ? v : null;
+      var list = [];
+      if (Array.isArray(v)) list = v.slice();
+      else if (typeof v === 'string' && v.length > 1 && /^[abcdx]+$/.test(v)) list = v.split('');
+      else if (typeof v === 'string' && v) list = [v];
+      var clean = [];
+      list.forEach(function (id) {
+        if (OPT_MAP[q.id][id] && clean.indexOf(id) < 0) clean.push(id);
+      });
+      if (clean.indexOf('x') >= 0) clean = ['x']; // Do nothing is mutually exclusive with every other card
+      out[q.id] = clean;
     });
     return out;
+  }
+
+  function hasAns(answers, qid, oid) {
+    return !!(answers && answers[qid] && answers[qid].indexOf(oid) >= 0);
   }
 
   /* ── Debt payoff helpers ──────────────────────────────────────── */
@@ -589,11 +658,32 @@
       var r = readAmount(rawAmounts, qid, oid, key);
       return r ? r.value : 0;
     };
-    var principal = inputs.debt, apr = inputs.apr, pay = inputs.paydown, hold = 0, feePct = 0;
-    if (answers.q6 === 'a') pay += amount('q6', 'a', 'extraPay');
-    if (answers.q6 === 'b') { apr = amount('q6', 'b', 'newApr'); feePct = amount('q6', 'b', 'transferFeePct'); }
-    if (answers.q6 === 'c') hold = Math.round(amount('q6', 'c', 'holdMonths'));
-    return { principal: principal, apr: apr, payment: pay, holdMonths: hold, feePct: feePct };
+    var principal = inputs.debt, apr = inputs.apr, pay = inputs.paydown, hold = 0;
+    if (hasAns(answers, 'q6', 'a')) {
+      var extra = amount('q6', 'a', 'extraPay');
+      if (extra > 0) pay += extra;
+    }
+    if (hasAns(answers, 'q6', 'b')) {
+      var newApr = amount('q6', 'b', 'newApr');
+      if (newApr > 0) {
+        apr = newApr;
+        var tf = amount('q6', 'b', 'transferFeePct');
+        if (tf > 0) principal = principal * (1 + tf / 100);
+      }
+    }
+    if (hasAns(answers, 'q6', 'c')) {
+      var holdM = Math.round(amount('q6', 'c', 'holdMonths'));
+      if (holdM > 0) hold = holdM;
+    }
+    if (hasAns(answers, 'q6', 'd')) {
+      var borrow = amount('q6', 'd', 'clBorrow'), clApr = amount('q6', 'd', 'clApr');
+      if (borrow > 0) {
+        var total = principal + borrow;
+        apr = (principal * apr + borrow * clApr) / total;
+        principal = total;
+      }
+    }
+    return { principal: principal, apr: apr, payment: pay, holdMonths: hold, feePct: 0 };
   }
 
   function payoffMonths(rawInputs, rawAnswers, rawAmounts) {
@@ -602,12 +692,13 @@
     return payoffMonthsForDebt(dp.principal, dp.apr, dp.payment, dp.holdMonths, dp.feePct);
   }
 
-  /* ── Build monthly plan from the six choices ──────────────────── */
+  /* ── Build monthly plan from the six choices (multi-select aware) ─ */
   function buildPlan(inputs, answers, rawAmounts) {
     var amount = function (qid, oid, key) {
       var r = readAmount(rawAmounts, qid, oid, key);
       return r ? r.value : 0;
     };
+    var sel = function (qid, oid) { return hasAns(answers, qid, oid); };
     var p = {
       revenueMult: 1, revenueAdd: 0,
       feeCut: 0, fixedDelta: 0, adsMult: 1,
@@ -619,95 +710,153 @@
       order: null, extraPay: 0, notes: {}
     };
 
-    if (answers.q1 === 'a') {
+    /* Q1 — every selected move stacks; an amount or % of 0 disables that item. */
+    if (sel('q1', 'a')) {
       var pricePct = amount('q1', 'a', 'pricePct'), lossPct = amount('q1', 'a', 'volumeLossPct');
-      p.revenueMult *= (1 + pricePct / 100) * (1 - lossPct / 100);
-      p.stress += 4;
-    } else if (answers.q1 === 'b') {
+      if (pricePct > 0) {
+        p.revenueMult *= (1 + pricePct / 100) * (1 - lossPct / 100);
+        p.stress += 4;
+      }
+    }
+    if (sel('q1', 'b')) {
       var feeCutPts = amount('q1', 'b', 'feeCutPts'), auditHours = amount('q1', 'b', 'auditHours');
-      p.feeCut += feeCutPts;
-      p.time += auditHours * 2;
-      p.stress += 2;
-    } else if (answers.q1 === 'c') {
+      if (feeCutPts > 0) {
+        p.feeCut += feeCutPts;
+        p.time += auditHours * 2;
+        p.stress += 2;
+      }
+    }
+    if (sel('q1', 'c')) {
       var disc = amount('q1', 'c', 'discountPct'), gain = amount('q1', 'c', 'volumeGainPct');
-      p.revenueMult *= (1 - disc / 100) * (1 + gain / 100);
-      p.stress += 5; p.time += 6;
+      if (disc > 0) {
+        p.revenueMult *= (1 - disc / 100) * (1 + gain / 100);
+        p.stress += 5; p.time += 6;
+      }
     }
 
-    if (answers.q2 === 'a') {
-      p.adsMult *= (1 - amount('q2', 'a', 'adCutPct') / 100);
-      p.revenueMult *= (1 - amount('q2', 'a', 'salesDropPct') / 100);
-      p.stress -= 3;
-    } else if (answers.q2 === 'b') {
-      p.adsMult *= (1 - amount('q2', 'b', 'adCutPct') / 100);
-      p.revenueMult *= (1 - amount('q2', 'b', 'salesDropPct') / 100);
+    if (sel('q2', 'a')) {
+      var adCutA = amount('q2', 'a', 'adCutPct');
+      if (adCutA > 0) {
+        p.adsMult *= (1 - adCutA / 100);
+        p.revenueMult *= (1 - amount('q2', 'a', 'salesDropPct') / 100);
+        p.stress -= 3;
+      }
+    }
+    if (sel('q2', 'b')) {
+      var adCutB = amount('q2', 'b', 'adCutPct');
+      if (adCutB > 0) {
+        p.adsMult *= (1 - adCutB / 100);
+        p.revenueMult *= (1 - amount('q2', 'b', 'salesDropPct') / 100);
+        p.stress -= 2;
+      }
       p.time += amount('q2', 'b', 'contentHours') * 2;
-      p.stress -= 2;
-    } else if (answers.q2 === 'c') {
+    }
+    if (sel('q2', 'c')) {
       var boost = amount('q2', 'c', 'boostPct'), roas = amount('q2', 'c', 'roas');
-      p.adsMult *= (1 + boost / 100);
-      p.revenueAdd += inputs.ads * (boost / 100) * roas;
-      p.stress += 7; p.time += 4;
+      if (boost > 0 && roas > 0) {
+        p.adsMult *= (1 + boost / 100);
+        p.revenueAdd += inputs.ads * (boost / 100) * roas;
+        p.stress += 7; p.time += 4;
+      }
     }
 
-    if (answers.q3 === 'a') {
-      p.fixedDelta -= amount('q3', 'a', 'monthlyCut');
-      p.time += 4; p.stress -= 2;
-    } else if (answers.q3 === 'b') {
-      p.fixedDelta -= amount('q3', 'b', 'monthlyCut');
-      p.time += amount('q3', 'b', 'negotiationHours') * 2;
-    } else if (answers.q3 === 'c') {
-      p.startCashDelta -= amount('q3', 'c', 'upfront');
-      p.fixedDelta -= amount('q3', 'c', 'monthlySaved');
-      p.stress -= 1;
+    if (sel('q3', 'a')) {
+      var cutA = amount('q3', 'a', 'monthlyCut');
+      if (cutA > 0) { p.fixedDelta -= cutA; p.time += 4; p.stress -= 2; }
+    }
+    if (sel('q3', 'b')) {
+      var cutB = amount('q3', 'b', 'monthlyCut');
+      if (cutB > 0) { p.fixedDelta -= cutB; p.time += amount('q3', 'b', 'negotiationHours') * 2; }
+    }
+    if (sel('q3', 'c')) {
+      var savedC = amount('q3', 'c', 'monthlySaved');
+      if (savedC > 0) {
+        p.startCashDelta -= amount('q3', 'c', 'upfront');
+        p.fixedDelta -= savedC;
+        p.stress -= 1;
+      }
     }
 
-    if (answers.q4 === 'a') {
-      p.taxOverride = amount('q4', 'a', 'newTaxPct');
-      p.stress -= 6;
-    } else if (answers.q4 === 'b') {
-      p.skipMonths = Math.round(amount('q4', 'b', 'skipMonths'));
-      p.skipPenaltyPct = amount('q4', 'b', 'penaltyPct');
-      p.stress += 10;
-    } else if (answers.q4 === 'c') {
-      p.startCashDelta -= amount('q4', 'c', 'setupCost');
-      p.fixedDelta += amount('q4', 'c', 'payrollMonthly');
-      p.taxCut += amount('q4', 'c', 'taxSavingPts');
-      p.stress += 5; p.time += 6;
+    if (sel('q4', 'a')) {
+      var newTaxPct = amount('q4', 'a', 'newTaxPct');
+      if (newTaxPct > 0) { p.taxOverride = newTaxPct; p.stress -= 6; }
+    }
+    if (sel('q4', 'b')) {
+      var skipM = Math.round(amount('q4', 'b', 'skipMonths'));
+      if (skipM > 0) {
+        p.skipMonths = skipM;
+        p.skipPenaltyPct = amount('q4', 'b', 'penaltyPct');
+        p.stress += 10;
+      }
+    }
+    if (sel('q4', 'c')) {
+      var taxSavePts = amount('q4', 'c', 'taxSavingPts');
+      if (taxSavePts > 0) {
+        p.startCashDelta -= amount('q4', 'c', 'setupCost');
+        p.fixedDelta += amount('q4', 'c', 'payrollMonthly');
+        p.taxCut += taxSavePts;
+        p.stress += 5; p.time += 6;
+      }
     }
 
-    if (answers.q5 === 'a') {
-      p.fixedDelta += amount('q5', 'a', 'monthlyCost');
-      p.time -= amount('q5', 'a', 'hoursBack') * 0.72;
-      p.stress -= 6;
-    } else if (answers.q5 === 'b') {
-      p.order = {
-        revenue: amount('q5', 'b', 'orderRevenue'),
-        marginPct: amount('q5', 'b', 'marginPct'),
-        month: clamp(Math.round(amount('q5', 'b', 'orderMonth')), 1, MONTHS)
-      };
-      p.stress += 7; p.time += 8;
-    } else if (answers.q5 === 'c') {
-      p.startCashDelta -= amount('q5', 'c', 'setupCost');
-      p.fixedDelta += amount('q5', 'c', 'monthlyFee');
-      p.revenueMult *= (1 + amount('q5', 'c', 'revenueGainPct') / 100);
-      p.stress += 4; p.time += 12;
+    if (sel('q5', 'a')) {
+      var hoursBack = amount('q5', 'a', 'hoursBack');
+      if (hoursBack > 0) {
+        p.fixedDelta += amount('q5', 'a', 'monthlyCost');
+        p.time -= hoursBack * 0.72;
+        p.stress -= 6;
+      }
+    }
+    if (sel('q5', 'b')) {
+      var oRev = amount('q5', 'b', 'orderRevenue'), oMargin = amount('q5', 'b', 'marginPct');
+      if (oRev > 0 && oMargin > 0) {
+        p.order = {
+          revenue: oRev,
+          marginPct: oMargin,
+          month: clamp(Math.round(amount('q5', 'b', 'orderMonth')), 1, MONTHS)
+        };
+        p.stress += 7; p.time += 8;
+      }
+    }
+    if (sel('q5', 'c')) {
+      var gainC = amount('q5', 'c', 'revenueGainPct');
+      if (gainC > 0) {
+        p.startCashDelta -= amount('q5', 'c', 'setupCost');
+        p.fixedDelta += amount('q5', 'c', 'monthlyFee');
+        p.revenueMult *= (1 + gainC / 100);
+        p.stress += 4; p.time += 12;
+      }
     }
 
-    if (answers.q6 === 'a') {
-      p.extraPay = amount('q6', 'a', 'extraPay');
-      p.paydown += p.extraPay;
-      p.stress += 3;
-    } else if (answers.q6 === 'b') {
-      p.apr = amount('q6', 'b', 'newApr');
-      p.startDebtDelta += inputs.debt * amount('q6', 'b', 'transferFeePct') / 100;
-      p.stress -= 3; p.time += 2;
-    } else if (answers.q6 === 'c') {
-      p.holdMonths = Math.round(amount('q6', 'c', 'holdMonths'));
-      p.stress -= 5;
+    if (sel('q6', 'a')) {
+      var extraPay = amount('q6', 'a', 'extraPay');
+      if (extraPay > 0) { p.extraPay = extraPay; p.paydown += extraPay; p.stress += 3; }
+    }
+    if (sel('q6', 'b')) {
+      var newApr2 = amount('q6', 'b', 'newApr');
+      if (newApr2 > 0) {
+        p.apr = newApr2;
+        p.startDebtDelta += inputs.debt * amount('q6', 'b', 'transferFeePct') / 100;
+        p.stress -= 3; p.time += 2;
+      }
+    }
+    if (sel('q6', 'c')) {
+      var holdM2 = Math.round(amount('q6', 'c', 'holdMonths'));
+      if (holdM2 > 0) { p.holdMonths = holdM2; p.stress -= 5; }
+    }
+    if (sel('q6', 'd')) {
+      var clBorrow = amount('q6', 'd', 'clBorrow'), clApr = amount('q6', 'd', 'clApr');
+      if (clBorrow > 0) {
+        var baseDebt = inputs.debt + p.startDebtDelta;
+        var totalDebt = baseDebt + clBorrow;
+        /* Blend the credit-line APR into the debt balance interest (weighted average). */
+        p.apr = (baseDebt * p.apr + clBorrow * clApr) / totalDebt;
+        p.startDebtDelta += clBorrow;
+        p.stress += 6;
+      }
     }
 
-    p.taxPct = p.taxOverride != null ? p.taxOverride : Math.max(0, inputs.taxPct - p.taxCut);
+    p.taxPct = p.taxOverride != null ? Math.max(0, p.taxOverride - p.taxCut) : Math.max(0, inputs.taxPct - p.taxCut);
     p.taxPct = clamp(p.taxPct, 0, 60);
     p.stress = clamp(p.stress, 0, 100);
     p.time = clamp(p.time, 0, 100);
@@ -894,14 +1043,14 @@
     var key;
     if (sim.finalNetWorth < 0 || (y4 && y4.cash <= 0.01 && y4.cashflow < 0)) key = 'survivor';
     else if (sim.burnout >= 68) key = 'grower';
-    else if (answers.q5 === 'a' || sim.time <= 42) key = 'operator';
-    else if (answers.q1 === 'b' || answers.q2 === 'a' || answers.q2 === 'b') key = 'feeauditor';
+    else if (hasAns(answers, 'q5', 'a') || sim.time <= 42) key = 'operator';
+    else if (hasAns(answers, 'q1', 'b') || hasAns(answers, 'q2', 'a') || hasAns(answers, 'q2', 'b')) key = 'feeauditor';
     else key = 'architect';
     return endingCopy(ENDINGS[key]);
   }
 
   /* ── Reference paths: Baseline vs Aggressive fee-cut plan ─────── */
-  var AGGRESSIVE_ANSWERS = { q1: 'b', q2: 'a', q3: 'b', q4: 'a', q5: 'a', q6: 'a' };
+  var AGGRESSIVE_ANSWERS = { q1: ['b'], q2: ['a'], q3: ['b'], q4: ['a'], q5: ['a'], q6: ['a'] };
   var AGGRESSIVE_AMOUNTS = {
     'q1.feeCutPts': 3.0, 'q1.auditHours': 4,
     'q2.adCutPct': 50, 'q2.salesDropPct': 1,
@@ -979,20 +1128,20 @@
     var keys = [];
     function add(k) { if (GUIDE_CATALOG[k] && keys.indexOf(k) < 0) keys.push(k); }
     add('etsy-seller-fees-2026');
-    if (a.q1 === 'a') { add('bundle-pricing-strategy-increase-aov'); add('gross-margin-vs-markup-formula'); }
-    if (a.q1 === 'b') add('etsy-offsite-ads-fee-guide-2026');
-    if (a.q1 === 'c') add('etsy-free-shipping-pricing-math');
-    if (a.q2 === 'a' || a.q2 === 'b') add('etsy-ads-roas-break-even-2026');
-    if (a.q2 === 'c') add('break-even-roas-formula-ecommerce');
-    if (a.q3) add('schedule-c-deductions-online-sellers');
-    if (a.q4 === 'a') add('1099-quarterly-taxes-2026');
-    if (a.q4 === 'b') add('irs-underpayment-penalty-2026');
-    if (a.q4 === 'c') add('llc-vs-sole-proprietor-tax-math');
-    if (a.q5 === 'a') add('bookkeeping-monthly-close-1099-sellers');
-    if (a.q5 === 'b') add('etsy-payout-schedule-reserve-2026');
-    if (a.q5 === 'c') add('shopify-vs-etsy-fees-2026');
-    if (a.q6 === 'a') add('etsy-payout-schedule-reserve-2026');
-    if (a.q6 === 'c') add('bookkeeping-monthly-close-1099-sellers');
+    if (hasAns(a, 'q1', 'a')) { add('bundle-pricing-strategy-increase-aov'); add('gross-margin-vs-markup-formula'); }
+    if (hasAns(a, 'q1', 'b')) add('etsy-offsite-ads-fee-guide-2026');
+    if (hasAns(a, 'q1', 'c')) add('etsy-free-shipping-pricing-math');
+    if (hasAns(a, 'q2', 'a') || hasAns(a, 'q2', 'b')) add('etsy-ads-roas-break-even-2026');
+    if (hasAns(a, 'q2', 'c')) add('break-even-roas-formula-ecommerce');
+    if (a.q3 && a.q3.length && a.q3[0] !== 'x') add('schedule-c-deductions-online-sellers');
+    if (hasAns(a, 'q4', 'a')) add('1099-quarterly-taxes-2026');
+    if (hasAns(a, 'q4', 'b')) add('irs-underpayment-penalty-2026');
+    if (hasAns(a, 'q4', 'c')) add('llc-vs-sole-proprietor-tax-math');
+    if (hasAns(a, 'q5', 'a')) add('bookkeeping-monthly-close-1099-sellers');
+    if (hasAns(a, 'q5', 'b')) add('etsy-payout-schedule-reserve-2026');
+    if (hasAns(a, 'q5', 'c')) add('shopify-vs-etsy-fees-2026');
+    if (hasAns(a, 'q6', 'a')) add('etsy-payout-schedule-reserve-2026');
+    if (hasAns(a, 'q6', 'c') || hasAns(a, 'q6', 'd')) add('bookkeeping-monthly-close-1099-sellers');
     ['1099-quarterly-taxes-2026', 'etsy-ads-roas-break-even-2026', 'schedule-c-deductions-online-sellers', 'etsy-offsite-ads-fee-guide-2026', 'product-return-rate-hidden-margin-killer'].forEach(add);
     return keys.slice(0, 3).map(function (k) {
       return { slug: k, href: '/posts/' + k, tag: GUIDE_CATALOG[k].tag, title: GUIDE_CATALOG[k].title };
@@ -1001,15 +1150,23 @@
 
   /* ── Share link encode / decode ───────────────────────────────── */
   var Q_KEYS = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6'];
-  var INPUT_KEYS = [['cs', 'cash'], ['dt', 'debt'], ['ap', 'apr'], ['rv', 'revenue'], ['fx', 'fixed'], ['ad', 'ads'], ['fe', 'feePct'], ['tx', 'taxPct'], ['th', 'takeHome'], ['py', 'paydown']];
+  var INPUT_KEYS = [['cs', 'cash'], ['dt', 'debt'], ['ap', 'apr'], ['rv', 'revenue'], ['fx', 'fixed'], ['ad', 'ads'], ['fe', 'feePct'], ['tx', 'taxPct'], ['th', 'takeHome'], ['pr', 'principal'], ['it', 'interest']];
+
+  function encodeAnswersCode(ans) {
+    return Q_KEYS.map(function (k) {
+      var arr = ans[k] || [];
+      if (!arr.length) return 'n';
+      if (arr.indexOf('x') >= 0) return 'x';
+      return arr.slice().sort().join('');
+    }).join('.');
+  }
 
   function encodeShare(rawInputs, rawAnswers, rawAmounts) {
     var inp = normalizeInputs(rawInputs), ans = normalizeAnswers(rawAnswers);
     var params = [];
-    var c = Q_KEYS.map(function (k) { return ans[k] || 'x'; }).join('');
-    params.push('c=' + c);
+    params.push('c=' + encodeAnswersCode(ans));
     INPUT_KEYS.forEach(function (pair) { params.push(pair[0] + '=' + encodeURIComponent(String(inp[pair[1]]))); });
-    var am = Object.keys(rawAmounts || {}).filter(function (k) { return /^q[1-6]\.[A-Za-z]+$/.test(k) && isFinite(Number(rawAmounts[k])); })
+    var am = Object.keys(rawAmounts || {}).filter(function (k) { return /^q[1-6](\.[a-d])?\.[A-Za-z]+$/.test(k) && isFinite(Number(rawAmounts[k])); })
       .map(function (k) { return k + ':' + rawAmounts[k]; }).join('_');
     if (am) params.push('am=' + encodeURIComponent(am));
     return '?' + params.join('&');
@@ -1026,7 +1183,26 @@
       catch (e) { sp[pair.slice(0, i)] = pair.slice(i + 1); }
     });
     var c = sp.c;
-    if (!c || !/^[abcx]{6}$/.test(c)) return null;
+    if (!c) return null;
+    var answers = {};
+    if (c.indexOf('.') >= 0) {
+      /* New multi-select code: q1.q2.q3.q4.q5.q6, each 'n' (unanswered), 'x' (Do nothing), or letters like 'ab'. */
+      var segs = c.split('.');
+      if (segs.length !== 6) return null;
+      for (var i = 0; i < 6; i++) {
+        if (!/^(n|x|[abcd]{1,4})$/.test(segs[i])) return null;
+        var seg = segs[i];
+        if (seg === 'n') answers[Q_KEYS[i]] = [];
+        else if (seg === 'x') answers[Q_KEYS[i]] = ['x'];
+        else answers[Q_KEYS[i]] = seg.split('').sort();
+      }
+    } else if (/^[abcdx]{6}$/.test(c)) {
+      /* Legacy single-choice link: one letter per question, 'x' = unanswered. */
+      Q_KEYS.forEach(function (k, idx) {
+        var ch = c[idx];
+        answers[k] = ch === 'x' ? [] : [ch];
+      });
+    } else return null;
     var raw = {};
     INPUT_KEYS.forEach(function (pair) {
       if (sp[pair[0]] != null && sp[pair[0]] !== '') {
@@ -1034,12 +1210,16 @@
         if (isFinite(n)) raw[pair[1]] = n;
       }
     });
-    var answers = {}, amounts = {};
-    Q_KEYS.forEach(function (k, idx) { answers[k] = c[idx] === 'x' ? null : c[idx]; });
+    /* Legacy single paydown total (py=) from links shared before the principal/interest split. */
+    if (sp.py != null && sp.py !== '') {
+      var pyv = Number(String(sp.py).replace(',', '.'));
+      if (isFinite(pyv)) raw.paydown = pyv;
+    }
+    var amounts = {};
     if (sp.am) {
       sp.am.split('_').forEach(function (kv) {
         var p = kv.split(':');
-        if (p.length === 2 && /^q[1-6]\.[A-Za-z]+$/.test(p[0]) && isFinite(Number(p[1]))) amounts[p[0]] = Number(p[1]);
+        if (p.length === 2 && /^q[1-6](\.[a-d])?\.[A-Za-z]+$/.test(p[0]) && isFinite(Number(p[1]))) amounts[p[0]] = Number(p[1]);
       });
     }
     return { inputs: normalizeInputs(raw), answers: normalizeAnswers(answers), amounts: amounts };
@@ -1072,7 +1252,7 @@
       pose: mo.cashflow < 0 ? 'worried' : 'happy',
       kicker: 'MONTHLY CASHFLOW',
       big: signedUSD(mo.cashflow),
-      text: 'You pay yourself ' + fmtUSD(sim.inputs.takeHome) + ' and send ' + fmtUSD(mo.paydown) + ' to debt. ' +
+      text: 'You pay yourself ' + fmtUSD(sim.inputs.takeHome) + ' and send ' + fmtUSD(mo.paydown) + ' to debt (' + fmtUSD(sim.inputs.principal) + ' principal + ' + fmtUSD(sim.inputs.interest) + ' interest). ' +
         (mo.cashflow < 0
           ? 'Your ' + fmtUSD(sim.inputs.cash) + ' cash covers about <b>' + (runway == null ? '0' : runway) + ' months</b> before the take-home target gets cut.'
           : 'The surplus <b>rebuilds your cash buffer</b> every month.')
@@ -1102,7 +1282,7 @@
     var rev1pt = inputs.revenue * 0.01;
     var interest = interestMonthly(inputs.debt, inputs.apr);
     var beRoas = mo.marginPct > 0 ? Math.round((100 / mo.marginPct) * 10) / 10 : null;
-    var extraHours = sim.time > START_TIME + 2 || sim.stress >= 66 || ans.q2 === 'b' || ans.q5 === 'b' || ans.q5 === 'c' || ans.q1 === 'c' || ans.q2 === 'c' || ans.q4 === 'c';
+    var extraHours = sim.time > START_TIME + 2 || sim.stress >= 66 || hasAns(ans, 'q2', 'b') || hasAns(ans, 'q5', 'b') || hasAns(ans, 'q5', 'c') || hasAns(ans, 'q1', 'c') || hasAns(ans, 'q2', 'c') || hasAns(ans, 'q4', 'c');
     var basePay = refs.baseline.payoffLabel;
     var f = fmtUSD;
 
@@ -1111,7 +1291,7 @@
 
     var interpretation = [];
     interpretation.push('On <b>' + f(mo.revenue) + '</b> in monthly sales, platform fees take <b>' + f(mo.fees) + '</b> and ads take <b>' + f(mo.ads) + '</b> — a <b>' + fmtPct1(mo.feeDragPct) + '% effective fee drag</b>. After ' + f(mo.fixed) + ' in fixed costs and a ' + fmtNumTrim(sim.plan.taxPct) + '% tax reserve, monthly net profit is <b>' + f(mo.netProfit) + '</b> (' + fmtPct1(mo.marginPct) + '% of revenue).');
-    interpretation.push('You want to pay yourself <b>' + f(inputs.takeHome) + '</b> and send <b>' + f(mo.paydown) + '</b> to debt every month. That leaves a monthly cashflow of <b>' + signedUSD(mo.cashflow) + '</b>. ' +
+    interpretation.push('You want to pay yourself <b>' + f(inputs.takeHome) + '</b> and send <b>' + f(mo.paydown) + '</b> to debt every month (' + f(inputs.principal) + ' principal + ' + f(inputs.interest) + ' interest). That leaves a monthly cashflow of <b>' + signedUSD(mo.cashflow) + '</b>. ' +
       (mo.cashflow < 0
         ? 'At that rate your ' + f(inputs.cash) + ' cash cushion lasts about <b>' + (runway == null ? 0 : runway) + ' months</b> before the take-home target has to be cut.'
         : 'That surplus rebuilds your cash buffer — month 48 ends with <b>' + f(sim.finalCash) + '</b> in cash.'));
@@ -1120,14 +1300,16 @@
     /* 2. Must-do action guide (dynamic) */
     var actions = [];
     actions.push({ tag: 'FEES', text: 'Check the fee stack before your next payout. Every <b>1 point</b> of fee drag is <b>' + fmtUSD(rev1pt) + '/mo</b> (' + fmtUSD(rev1pt * 12) + '/yr) on ' + f(inputs.revenue) + ' in sales — read the payout breakdown line by line.' });
-    if (ans.q1 === 'a') actions.push({ tag: 'PRICING', text: 'Keep the price move: your top 10 SKUs added <b>' + signedUSD(mo.revenue - inputs.revenue) + '/mo</b> in sales. Re-check units after 2 weeks before touching the rest.' });
+    if (hasAns(ans, 'q1', 'a')) actions.push({ tag: 'PRICING', text: 'Keep the price move: your top 10 SKUs added <b>' + signedUSD(mo.revenue - inputs.revenue) + '/mo</b> in sales. Re-check units after 2 weeks before touching the rest.' });
     else actions.push({ tag: 'PRICING', text: 'Raise the 10 SKUs that sell fastest — even +5% on your best sellers adds <b>' + fmtUSD(inputs.revenue * 0.04) + '/mo</b> after fees. Watch units for 2 weeks.' });
     actions.push({ tag: 'ADS', text: 'Set a break-even ROAS floor at about <b>' + (beRoas == null ? '4.5' : beRoas) + 'x</b> at your ' + fmtPct1(mo.marginPct) + '% net margin. Pause any campaign below it every Friday — ads this month: <b>' + f(mo.ads) + '</b>.' });
     actions.push({ tag: 'TAX', text: 'Move <b>' + fmtNumTrim(sim.plan.taxPct) + '%</b> of every payout to a separate tax account the day it lands — about <b>' + f(mo.tax) + '/mo</b>. Do not touch it for inventory.' });
-    if (ans.q6 === 'a') actions.push({ tag: 'DEBT', text: 'Automate the extra <b>' + fmtUSD(sim.plan.paydown - inputs.paydown) + '/mo</b> payment the same day every month. At ' + fmtNumTrim(sim.plan.apr) + '% APR you clear the balance about ' + sim.payoffLabel + '.' });
-    else if (ans.q6 === 'b') actions.push({ tag: 'DEBT', text: 'After refinancing to <b>' + fmtNumTrim(sim.plan.apr) + '% APR</b>, keep the payment where it was and stop using the card — the saving only exists if the payment stays the same.' });
-    else if (ans.q6 === 'c') actions.push({ tag: 'DEBT', text: 'Put the paused payment back on month <b>' + (sim.plan.holdMonths + 1) + '</b> and keep the buffer untouched. Interest kept compounding while you paused.' });
-    else actions.push({ tag: 'DEBT', text: 'Set a payment above the monthly interest (<b>' + fmtUSD(interest) + '/mo</b>) so the principal actually falls. Right now ' + fmtNumTrim(inputs.apr) + '% APR is working against you.' });
+    var q6Any = false;
+    if (hasAns(ans, 'q6', 'a')) { q6Any = true; actions.push({ tag: 'DEBT', text: 'Automate the extra <b>' + fmtUSD(sim.plan.paydown - inputs.paydown) + '/mo</b> payment the same day every month. At ' + fmtNumTrim(sim.plan.apr) + '% APR you clear the balance about ' + sim.payoffLabel + '.' }); }
+    if (hasAns(ans, 'q6', 'b')) { q6Any = true; actions.push({ tag: 'DEBT', text: 'After refinancing to <b>' + fmtNumTrim(sim.plan.apr) + '% APR</b>, keep the payment where it was and stop using the card — the saving only exists if the payment stays the same.' }); }
+    if (hasAns(ans, 'q6', 'c')) { q6Any = true; actions.push({ tag: 'DEBT', text: 'Put the paused payment back on month <b>' + (sim.plan.holdMonths + 1) + '</b> and keep the buffer untouched. Interest kept compounding while you paused.' }); }
+    if (hasAns(ans, 'q6', 'd')) { q6Any = true; actions.push({ tag: 'CREDIT LINE', text: 'Pay the credit-line draw of <b>' + fmtUSD(amountOf(rawAmounts, 'q6', 'd', 'clBorrow')) + '</b> at ' + fmtNumTrim(amountOf(rawAmounts, 'q6', 'd', 'clApr')) + '% APR first — it is your most expensive balance. The interest alone is about <b>' + fmtUSD(interestMonthly(amountOf(rawAmounts, 'q6', 'd', 'clBorrow'), amountOf(rawAmounts, 'q6', 'd', 'clApr'))) + '/mo</b>.' }); }
+    if (!q6Any) actions.push({ tag: 'DEBT', text: 'Set a payment above the monthly interest (<b>' + fmtUSD(interest) + '/mo</b>) so the principal actually falls. Right now ' + fmtNumTrim(inputs.apr) + '% APR is working against you.' });
     actions.push({ tag: 'PAY YOURSELF', text: 'Pay yourself <b>' + f(inputs.takeHome) + '</b> on the same date every month. Owner pay is a bill, not what is left over at the end.' });
 
     /* 3. Health guardrails — shown prominently, mandatory when extra hours are chosen */
@@ -1146,15 +1328,16 @@
       ? 'Monthly cashflow is <b>' + signedUSD(mo.cashflow) + '</b>. At that rate your ' + f(inputs.cash) + ' cash cushion covers about <b>' + (runway == null ? 0 : runway) + ' months</b> before the take-home target gets cut.'
       : 'Your ' + f(inputs.cash) + ' cash cushion is thin — one slow month, a payout reserve or a chargeback can wipe out a quarter of profit.' });
     risks.push({ title: 'Fee creep', text: 'Fees + ads take <b>' + fmtPct1(mo.feeDragPct) + '%</b> of revenue. Offsite Ads (12–15%), payment processing, currency conversion (~2.5%) and promoted listings creep up quietly — every 1 point is ' + fmtUSD(rev1pt) + '/mo.' });
-    risks.push({ title: 'Tax penalties', text: ans.q4 === 'b'
+    risks.push({ title: 'Tax penalties', text: hasAns(ans, 'q4', 'b')
       ? 'Skipping the set-aside creates a <b>' + fmtUSD(sim.catchUpBill) + '</b> catch-up bill at month 13 plus an underpayment penalty (~' + fmtNumTrim(amountOf(rawAmounts, 'q4', 'b', 'penaltyPct')) + '%).'
       : 'Setting aside less than ' + fmtNumTrim(sim.plan.taxPct) + '% leaves a bill at filing time; IRS underpayment penalties run about 8%/yr and compound quarterly.' });
     risks.push({ title: 'Ad spend bleed', text: 'Ads are <b>' + f(mo.ads) + '/mo</b>' + (mo.revenue > 0 ? ' (' + fmtPct1(mo.ads / mo.revenue * 100) + '% of revenue)' : '') + '. If ad spend grows faster than gross profit, ROAS can look fine while your bank account shrinks.' });
     risks.push({ title: 'Debt interest', text: 'At <b>' + fmtNumTrim(sim.plan.apr) + '% APR</b>, the interest on your ' + f(inputs.debt) + ' balance starts at about <b>' + fmtUSD(interestMonthly(inputs.debt, sim.plan.apr)) + '/mo</b> before a dollar reduces the principal. Balance after 48 months: ' + f(sim.finalDebt) + '.' });
     risks.push({ title: 'Platform dependency', text: 'One policy change — a fee hike, a payout reserve or a suspension — can remove a fifth of your margin overnight. Etsy holds payouts for 14 days and reserves can run longer.' });
     var specificRisks = [];
-    if (ans.q1 === 'c') specificRisks.push({ title: 'Discount spiral', text: 'A ' + fmtNumTrim(amountOf(rawAmounts, 'q1', 'c', 'discountPct')) + '% discount needs <b>' + fmtNumTrim((1 / (1 - amountOf(rawAmounts, 'q1', 'c', 'discountPct') / 100) - 1) * 100) + '% more units</b> just to stand still — you assumed ' + fmtNumTrim(amountOf(rawAmounts, 'q1', 'c', 'volumeGainPct')) + '%.' });
-    if (ans.q2 === 'c') specificRisks.push({ title: 'Paid-growth bet', text: 'Doubling down assumes ' + fmtNumTrim(amountOf(rawAmounts, 'q2', 'c', 'roas')) + 'x return on every ad dollar. Reported ROAS is not profit: fees, returns and tax still come out of the sales it brings.' });
+    if (hasAns(ans, 'q1', 'c')) specificRisks.push({ title: 'Discount spiral', text: 'A ' + fmtNumTrim(amountOf(rawAmounts, 'q1', 'c', 'discountPct')) + '% discount needs <b>' + fmtNumTrim((1 / (1 - amountOf(rawAmounts, 'q1', 'c', 'discountPct') / 100) - 1) * 100) + '% more units</b> just to stand still — you assumed ' + fmtNumTrim(amountOf(rawAmounts, 'q1', 'c', 'volumeGainPct')) + '%.' });
+    if (hasAns(ans, 'q2', 'c')) specificRisks.push({ title: 'Paid-growth bet', text: 'Doubling down assumes ' + fmtNumTrim(amountOf(rawAmounts, 'q2', 'c', 'roas')) + 'x return on every ad dollar. Reported ROAS is not profit: fees, returns and tax still come out of the sales it brings.' });
+    if (hasAns(ans, 'q6', 'd') && amountOf(rawAmounts, 'q6', 'd', 'clBorrow') > 0) specificRisks.push({ title: 'Credit-line interest', text: 'The <b>' + fmtUSD(amountOf(rawAmounts, 'q6', 'd', 'clBorrow')) + '</b> credit-line draw at ' + fmtNumTrim(amountOf(rawAmounts, 'q6', 'd', 'clApr')) + '% APR adds about <b>' + fmtUSD(interestMonthly(amountOf(rawAmounts, 'q6', 'd', 'clBorrow'), amountOf(rawAmounts, 'q6', 'd', 'clApr'))) + '/mo</b> in interest and pushes the blended APR on your whole balance to <b>' + fmtNumTrim(sim.plan.apr) + '%</b>. Pay it back first.' });
     if (extraHours) specificRisks.push({ title: 'Burnout / health', text: 'Extra hours push your stress/time score to <b>' + sim.burnout + '/100 (' + sim.burnoutLabel + ')</b>. Skipped meals, no exercise and short sleep are how a profitable year ends in a sick month.' });
     risks = specificRisks.concat(risks).slice(0, 6);
 
@@ -1163,14 +1346,15 @@
     notDo.push('Do not take a new loan, a bigger credit line or a "buy now, pay later" business loan while you still owe <b>' + f(inputs.debt) + ' at ' + fmtNumTrim(inputs.apr) + '% APR</b>. More leverage does not fix a margin problem — it makes the minimum payment the boss.');
     notDo.push('Do not put tax money or your cash buffer into speculative stocks, crypto or a big bulk-inventory bet. If it can drop 50% in a month, it is not a cash buffer.');
     if (extraHours) notDo.push('Do not work nights and weekends without meals, exercise and sleep. Skipping lunch to pack orders and grinding 7 days a week is how sellers get sick and quit — a 20-minute walk and 7 hours of sleep are cheaper than a hospital bill.');
-    notDo.push(ans.q4 === 'b'
+    notDo.push(hasAns(ans, 'q4', 'b')
       ? 'Do not skip the tax set-aside again — you took that deal here, and it adds a <b>' + fmtUSD(sim.catchUpBill) + '</b> bill plus penalty at month 13.'
       : 'Do not skip the tax set-aside because a quarter is slow. The bill does not shrink — it arrives with an 8%+ penalty at the worst possible moment.');
     notDo.push('Do not discount to chase volume. A 15% cut needs <b>17.6% more units</b> just to stand still, and it discounts every fee you pay on the way.');
     notDo.push('Do not scale ads without a break-even ROAS. At your ' + fmtPct1(mo.marginPct) + '% net margin the floor is about <b>' + (beRoas == null ? 4.5 : beRoas) + 'x</b> — below that, every extra $1 of ads loses money.');
     notDo.push('Do not prepay annual plans or bulk inventory before a 3-month cash buffer is funded (<b>' + f(sixMonthsFixed) + '</b> = 3 × ' + f(inputs.fixed) + ').');
     notDo.push('Do not pay yourself last. If the ' + f(inputs.takeHome) + ' take-home does not fit, fix price or costs — do not quietly pay yourself less for a year.');
-    if (ans.q6 === 'b') notDo.push('Do not refinance the card and keep spending on it. The only reason the refinance works is keeping the payment the same.');
+    if (hasAns(ans, 'q6', 'b')) notDo.push('Do not refinance the card and keep spending on it. The only reason the refinance works is keeping the payment the same.');
+    if (hasAns(ans, 'q6', 'd')) notDo.push('Do not treat the credit line as income. A draw at ' + fmtNumTrim(amountOf(rawAmounts, 'q6', 'd', 'clApr')) + '% APR is borrowed money with interest — pay it down before taking on any new expense.');
     notDo = notDo.slice(0, 6);
 
     return {
@@ -1181,8 +1365,8 @@
         { k: 'Fee + ad drag', v: fmtPct1(mo.feeDragPct) + '%', s: f(feesAds) + '/mo' },
         { k: 'Tax reserve / mo', v: f(mo.tax), s: fmtNumTrim(sim.plan.taxPct) + '% of profit' },
         { k: 'Monthly cashflow', v: signedUSD(mo.cashflow), s: (mo.cashflow < 0 ? 'short of target' : 'surplus') },
-        { k: 'Debt-free in', v: sim.payoffLabel, s: fmtNumTrim(sim.plan.apr) + '% APR' },
-        { k: 'Burnout risk', v: sim.burnout + '/100', s: 'Stress ' + sim.stress + ' · Time ' + sim.time }
+        { k: 'Debt-free in', v: sim.payoffLabel, s: fmtNumTrim(sim.plan.apr) + '% APR · ' + fmtUSD(sim.inputs.principal) + ' + ' + fmtUSD(sim.inputs.interest) + '/mo' },
+        { k: 'Burnout risk', v: sim.burnout + '/100', s: 'Stress ' + sim.stress + ' · Time ' + sim.time + ' · 70+ danger' }
       ],
       interpretation: interpretation,
       actions: actions,
@@ -1220,6 +1404,7 @@
     optionView: optionView,
     normalizeInputs: normalizeInputs,
     normalizeAnswers: normalizeAnswers,
+    hasAns: hasAns,
     simulate: simulate,
     referencePaths: referencePaths,
     hud: hud,

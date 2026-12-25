@@ -28,13 +28,30 @@
   (function () {
     var inp = E.normalizeInputs({});
     Object.keys(D).forEach(function (k) { eq(inp[k], D[k], 'default ' + k); });
+    eq(inp.principal, 120, 'default principal 120');
+    eq(inp.interest, 280, 'default interest 280');
+    eq(inp.paydown, 400, 'total monthly debt payment = principal + interest');
     eq(E.normalizeInputs({ revenue: 999999999999 }).revenue, E.LIMITS.revenue[1], 'clamp revenue max');
     eq(E.normalizeInputs({ cash: -500 }).cash, 0, 'clamp cash min');
     eq(E.normalizeInputs({ apr: 22.94 }).apr, 22.9, 'apr 1 decimal');
+    /* principal / interest split */
+    var sp = E.normalizeInputs({ principal: 100, interest: 50 });
+    eq(sp.paydown, 150, 'split paydown = principal + interest');
+    eq(E.normalizeInputs({ principal: 300, interest: 0 }).paydown, 300, 'interest 0 allowed');
+    /* legacy single paydown link (py=) */
+    eq(E.normalizeInputs({ paydown: 500 }).paydown, 500, 'legacy paydown preserved');
+    eq(E.normalizeInputs({ paydown: 500 }).principal, 500, 'legacy paydown -> principal');
+    eq(E.normalizeInputs({ paydown: 500 }).interest, 0, 'legacy paydown -> interest 0');
+    /* answers: arrays, multi-select, Do nothing exclusive */
     var a = E.normalizeAnswers({ q1: 'a', q2: 'zzz' });
-    eq(a.q1, 'a', 'answer valid');
-    eq(a.q2, null, 'answer invalid -> null');
-    eq(a.q6, null, 'answer missing -> null');
+    eq(a.q1.join(','), 'a', 'answer single string -> array');
+    eq(a.q2.length, 0, 'answer invalid -> empty');
+    eq(a.q6.length, 0, 'answer missing -> empty');
+    var m = E.normalizeAnswers({ q1: ['a', 'c', 'zzz', 'a'] });
+    eq(m.q1.join(','), 'a,c', 'multi-select keeps valid unique ids');
+    eq(E.normalizeAnswers({ q1: ['a', 'x'] }).q1.join(','), 'x', 'Do nothing is mutually exclusive');
+    eq(E.normalizeAnswers({ q1: 'x' }).q1.join(','), 'x', 'Do nothing string -> x');
+    eq(E.normalizeAnswers({ q1: 'ab' }).q1.join(','), 'a,b', 'compact multi code accepted');
   })();
 
   /* 2. default month math */
@@ -67,14 +84,28 @@
     E.QUESTIONS.forEach(function (q) {
       var qv = E.questionView(q.id, {}, D);
       noToken(qv.title, q.id + ' title'); noToken(qv.desc, q.id + ' desc'); noToken(qv.prompt, q.id + ' prompt');
+      ok(qv.purpose && qv.purpose.length > 20, q.id + ' has a purpose line');
+      noToken(qv.purpose, q.id + ' purpose tokens');
+      var hasSkip = q.options.some(function (o) { return o.id === 'x' && o.doNothing; });
+      ok(hasSkip, q.id + ' has Do nothing option x');
       q.options.forEach(function (opt) {
         var v = E.optionView(q.id, opt.id, {}, D);
         noToken(v.label, q.id + opt.id + ' label'); noToken(v.sub, q.id + opt.id + ' sub'); noToken(v.speech, q.id + opt.id + ' speech');
         ok(v.chips.length >= 2, q.id + opt.id + ' chips >=2');
         v.chips.forEach(function (c) { noToken(c, q.id + opt.id + ' chip'); });
+        if (opt.doNothing) return;
         ok(opt.fields && opt.fields.length >= 1, q.id + opt.id + ' has editable fields');
       });
     });
+    /* shock-step explanation on Q4 and Q6 */
+    has(E.questionView('q4', {}, D).shockNote, 'surprise', 'q4 shock note explains surprise bill');
+    has(E.questionView('q4', {}, D).shockNote, 'Do nothing', 'q4 shock note mentions Do nothing');
+    has(E.questionView('q6', {}, D).shockNote, 'surprise cost', 'q6 shock note explains surprise cost');
+    has(E.questionView('q6', {}, D).shockNote, '0', 'q6 shock note mentions 0');
+    var skipView = E.optionView('q1', 'x', {}, D);
+    eq(skipView.doNothing, true, 'do-nothing view flag');
+    has(skipView.label, 'Do nothing', 'do-nothing label');
+
     var v1a = E.optionView('q1', 'a', {}, D);
     has(v1a.sub, '+4.8%', 'q1a default revenue +4.8%');
     var v1a2 = E.optionView('q1', 'a', { 'q1.pricePct': 12, 'q1.volumeLossPct': 0 }, D);
@@ -97,6 +128,18 @@
     var v6a = E.optionView('q6', 'a', {}, D);
     has(v6a.chips[1], '5 yr 7 mo', 'q6a payoff before');
     has(v6a.chips[1], '2 yr 7 mo', 'q6a payoff after 31 mo');
+    /* credit line option: editable amount + APR */
+    var v6d = E.optionView('q6', 'd', {}, D);
+    has(v6d.label, 'credit line', 'q6d credit line label');
+    has(v6d.sub, '$3,000', 'q6d default amount borrowed $3,000');
+    has(v6d.sub, '19.9%', 'q6d default APR 19.9%');
+    has(v6d.chips[1], '$50', 'q6d default interest $50/mo (3000*19.9%/12)');
+    var v6d2 = E.optionView('q6', 'd', { 'q6.clBorrow': 5000, 'q6.clApr': 10 }, D);
+    has(v6d2.sub, '$5,000', 'q6d edited amount');
+    has(v6d2.sub, '10%', 'q6d edited APR');
+    has(v6d2.chips[1], '$42', 'q6d edited interest $42/mo');
+    eq(E.findField('q6', 'd', 'clBorrow').kind, 'money', 'q6d clBorrow field');
+    eq(E.findField('q6', 'd', 'clApr').kind, 'rate', 'q6d clApr field');
     var clamped = E.readAmount({ 'q1.pricePct': 999 }, 'q1', 'a', 'pricePct');
     eq(clamped.value, 100, 'field clamp max');
     eq(E.readAmount({ 'q1.volumeLossPct': -5 }, 'q1', 'a', 'volumeLossPct').value, 0, 'field clamp min');
@@ -257,23 +300,44 @@
     eq(g[0].slug, 'etsy-seller-fees-2026', 'first guide etsy fees');
     has(g.map(function (x) { return x.slug; }).join(','), 'irs-underpayment-penalty-2026', 'q4b guide');
 
-    var inp = E.normalizeInputs({ revenue: 14400, feePct: 12.5, debt: 9000 });
-    var ans = { q1: 'a', q2: 'a', q3: 'b', q4: 'a', q5: 'a', q6: 'b' };
-    var am = { 'q1.pricePct': 11, 'q2.adCutPct': 45, 'q6.transferFeePct': 4 };
+    var inp = E.normalizeInputs({ revenue: 14400, feePct: 12.5, debt: 9000, principal: 250, interest: 150 });
+    var ans = { q1: ['a', 'b'], q2: ['a'], q3: ['b'], q4: ['a'], q5: ['a'], q6: ['b', 'd'] };
+    var am = { 'q1.pricePct': 11, 'q2.adCutPct': 45, 'q6.transferFeePct': 4, 'q6.clBorrow': 2500, 'q6.clApr': 15.5 };
     var qs = E.encodeShare(inp, ans, am);
-    has(qs, 'c=aab aab'.replace(/ /g, ''), 'share c code');
-    ok(qs.indexOf('c=aab' + 'aab'.slice(0, 0)) >= 0 || qs.indexOf('c=aabaab') >= 0, 'share answers encoded: ' + qs.slice(0, 20));
+    has(qs, 'c=ab.a.b.a.a.bd', 'share multi answers encoded');
+    has(qs, 'pr=250', 'share principal param');
+    has(qs, 'it=150', 'share interest param');
     var d = E.decodeShare(qs);
     ok(!!d, 'decode returns object');
     eq(d.inputs.revenue, 14400, 'roundtrip revenue');
     eq(d.inputs.feePct, 12.5, 'roundtrip feePct');
-    eq(d.answers.q1, 'a', 'roundtrip answer q1');
-    eq(d.answers.q6, 'b', 'roundtrip answer q6');
+    eq(d.inputs.principal, 250, 'roundtrip principal');
+    eq(d.inputs.interest, 150, 'roundtrip interest');
+    eq(d.inputs.paydown, 400, 'roundtrip total paydown');
+    eq(d.answers.q1.join(','), 'a,b', 'roundtrip multi answer q1');
+    eq(d.answers.q6.join(','), 'b,d', 'roundtrip multi answer q6');
+    eq(d.answers.q3.join(','), 'b', 'roundtrip answer q3');
     eq(d.amounts['q1.pricePct'], 11, 'roundtrip amount q1.pricePct');
     eq(d.amounts['q2.adCutPct'], 45, 'roundtrip amount q2.adCutPct');
     eq(d.amounts['q6.transferFeePct'], 4, 'roundtrip amount q6.transferFeePct');
+    eq(d.amounts['q6.clBorrow'], 2500, 'roundtrip amount q6.clBorrow');
+    eq(d.amounts['q6.clApr'], 15.5, 'roundtrip amount q6.clApr');
+    /* Do nothing / unanswered roundtrip */
+    var qsX = E.encodeShare(inp, { q1: ['x'], q2: ['x'], q3: [], q4: ['a', 'c'], q5: ['x'], q6: [] }, {});
+    has(qsX, 'c=x.x.n.ac.x.n', 'share do-nothing + unanswered code');
+    var dx = E.decodeShare(qsX);
+    eq(dx.answers.q1.join(','), 'x', 'roundtrip do-nothing q1');
+    eq(dx.answers.q3.length, 0, 'roundtrip unanswered q3');
+    eq(dx.answers.q4.join(','), 'a,c', 'roundtrip multi q4');
+    /* legacy single-choice link */
+    var legacy = E.decodeShare('?c=aabaab&rv=12500&py=500');
+    ok(!!legacy, 'legacy link decodes');
+    eq(legacy.answers.q1.join(','), 'a', 'legacy q1');
+    eq(legacy.answers.q6.join(','), 'b', 'legacy q6');
+    eq(legacy.inputs.paydown, 500, 'legacy py total kept');
     eq(E.decodeShare(''), null, 'decode empty');
     eq(E.decodeShare('?c=zzzzzz'), null, 'decode invalid answers');
+    eq(E.decodeShare('?c=ab.a'), null, 'decode wrong segment count');
     eq(E.decodeShare('?foo=bar'), null, 'decode no c');
   })();
 
@@ -293,6 +357,168 @@
     eq(E.burnoutLabel(55), 'Moderate', 'burnout Moderate');
     eq(E.burnoutLabel(68), 'Elevated', 'burnout Elevated');
     eq(E.burnoutLabel(80), 'High', 'burnout High');
+  })();
+
+  /* 9. v3 upgrades: multi-select, Do nothing, 0 disables, credit line, principal/interest split */
+  (function () {
+    /* 9a. multi-select stacks effects in every part of the model */
+    var s = E.simulate(D, { q1: ['a', 'b'] }, {});
+    near(s.monthly.revenue, 12500 * 1.08 * 0.97, 'multi q1 a+b revenue stacks');
+    near(s.plan.feePct, 11.5, 'multi q1 a+b fee cut stacks');
+    near(s.monthly.fees, 12500 * 1.08 * 0.97 * 0.115, 'multi q1 a+b fees on new revenue', 0.05);
+    eq(s.stress, 68, 'multi q1 a+b stress 62+4+2');
+    eq(s.time, 66, 'multi q1 a+b time 58+8');
+    var s123 = E.simulate(D, { q1: ['a', 'b', 'c'] }, {});
+    near(s123.monthly.revenue, 12500 * (1.08 * 0.97) * (0.85 * 1.10), 'multi q1 a+b+c revenue', 0.01);
+    eq(s123.stress, 73, 'multi q1 a+b+c stress');
+    eq(s123.time, 72, 'multi q1 a+b+c time');
+    s = E.simulate(D, { q2: ['a', 'c'] }, {});
+    near(s.monthly.ads, 900 * 0.6 * 1.3, 'multi q2 a+c ads');
+    near(s.monthly.revenue, 12500 * 0.98 + 594, 'multi q2 a+c revenue');
+    eq(s.stress, 66, 'multi q2 a+c stress');
+    eq(s.time, 62, 'multi q2 a+c time');
+    s = E.simulate(D, { q3: ['a', 'b'] }, {});
+    near(s.monthly.fixed, 6200 - 180 - 320, 'multi q3 a+b fixed');
+    eq(s.time, 58 + 4 + 6, 'multi q3 a+b time');
+    eq(s.stress, 60, 'multi q3 a+b stress');
+    s = E.simulate(D, { q4: ['a', 'c'] }, {});
+    near(s.plan.taxPct, 28 - 4.5, 'multi q4 a+c new set-aside minus S-corp cut');
+    s = E.simulate(D, { q6: ['a', 'b'] }, {});
+    near(s.plan.paydown, 650, 'multi q6 a+b paydown');
+    near(s.plan.apr, 11.9, 'multi q6 a+b apr');
+    near(s.plan.startDebtDelta, 450, 'multi q6 a+b transfer fee');
+    ok(s.payoffMonth < 49, 'multi q6 a+b payoff faster than refinance alone (' + s.payoffMonth + ')');
+    var s6 = E.simulate(D, { q6: ['a', 'b', 'd'] }, {});
+    near(s6.plan.startDebtDelta, 450 + 3000, 'multi q6 a+b+d debt delta');
+    var mixed = E.buildReport(D, { q1: ['a', 'b'], q2: ['a', 'c'], q3: ['b'], q4: ['a', 'c'], q5: ['a'], q6: ['b', 'd'] }, {});
+    eq(mixed.story.length, 4, 'multi report still builds 4 story cards');
+    near(mixed.sim.monthly.revenue, 12500 * 1.08 * 0.97 * 0.98 + 594, 'multi report revenue combines q1+q2', 0.05);
+    ok(mixed.actions.some(function (a) { return a.tag === 'CREDIT LINE'; }), 'multi report credit-line action');
+    ok(mixed.risks.some(function (r) { return r.title === 'Credit-line interest'; }), 'multi report credit-line risk');
+    ok(mixed.risks.some(function (r) { return r.title === 'Paid-growth bet'; }), 'multi report paid-growth risk');
+    /* per-card amount keys keep each multi-selected card's own numbers (q2 a and b both use adCutPct) */
+    s = E.simulate(D, { q2: ['a', 'b'] }, { 'q2.a.adCutPct': 50, 'q2.a.salesDropPct': 0, 'q2.b.adCutPct': 90, 'q2.b.salesDropPct': 0, 'q2.b.contentHours': 0 });
+    near(s.monthly.ads, 900 * 0.5 * 0.1, 'per-card keys: q2 a+b own adCutPct', 0.01);
+    near(s.monthly.revenue, 12500, 'per-card keys: q2 a+b own salesDropPct 0');
+    var qsP = E.encodeShare(D, { q1: ['a', 'b'] }, { 'q1.a.pricePct': 9, 'q1.b.feeCutPts': 1.5 });
+    var dP = E.decodeShare(qsP);
+    eq(dP.amounts['q1.a.pricePct'], 9, 'share per-card amount q1.a.pricePct');
+    eq(dP.amounts['q1.b.feeCutPts'], 1.5, 'share per-card amount q1.b.feeCutPts');
+
+    /* 9b. Do nothing on every step = zero effect */
+    var base = E.simulate(D, {}, {});
+    var allSkip = { q1: ['x'], q2: ['x'], q3: ['x'], q4: ['x'], q5: ['x'], q6: ['x'] };
+    var skipped = E.simulate(D, allSkip, {});
+    near(skipped.finalNetWorth, base.finalNetWorth, 'do nothing all: final net worth = baseline');
+    near(skipped.monthly.netProfit, base.monthly.netProfit, 'do nothing all: net profit = baseline');
+    near(skipped.monthly.cashflow, base.monthly.cashflow, 'do nothing all: cashflow = baseline');
+    eq(skipped.stress, 62, 'do nothing: stress unchanged');
+    eq(skipped.time, 58, 'do nothing: time unchanged');
+    eq(skipped.ending.key, 'survivor', 'do nothing: ending same as no choices');
+    ['q1', 'q2', 'q3', 'q4', 'q5', 'q6'].forEach(function (qid) {
+      var one = {}; one[qid] = ['x'];
+      near(E.simulate(D, one, {}).finalNetWorth, base.finalNetWorth, 'do nothing ' + qid + ' zero effect');
+    });
+    /* Do nothing overrides a previously picked card in the same step */
+    var xWins = E.simulate(D, { q1: ['a', 'x'] }, {});
+    near(xWins.monthly.revenue, 12500, 'do nothing beats card a in same step');
+    eq(xWins.stress, 62, 'do nothing beats card a stress');
+
+    /* 9c. Enter 0 in any amount or % field = that item is not applied */
+    s = E.simulate(D, { q1: ['a'] }, { 'q1.pricePct': 0 });
+    near(s.monthly.revenue, 12500, '0 pricePct disables q1a');
+    eq(s.stress, 62, '0 pricePct no stress');
+    s = E.simulate(D, { q1: ['a'] }, { 'q1.pricePct': 8, 'q1.volumeLossPct': 0 });
+    near(s.monthly.revenue, 12500 * 1.08, '0 volumeLossPct no unit loss');
+    s = E.simulate(D, { q1: ['b'] }, { 'q1.feeCutPts': 0 });
+    near(s.plan.feePct, 13.5, '0 feeCutPts disables q1b');
+    eq(s.time, 58, '0 feeCutPts no time');
+    s = E.simulate(D, { q1: ['c'] }, { 'q1.discountPct': 0 });
+    near(s.monthly.revenue, 12500, '0 discountPct disables q1c');
+    eq(s.stress, 62, '0 discountPct no stress');
+    s = E.simulate(D, { q2: ['a'] }, { 'q2.adCutPct': 0 });
+    near(s.monthly.ads, 900, '0 adCutPct disables q2a');
+    near(s.monthly.revenue, 12500, '0 adCutPct no sales drop');
+    s = E.simulate(D, { q2: ['b'] }, { 'q2.adCutPct': 0, 'q2.contentHours': 0 });
+    near(s.monthly.ads, 900, '0 adCutPct disables q2b ad cut');
+    eq(s.time, 58, '0 contentHours no time');
+    s = E.simulate(D, { q2: ['c'] }, { 'q2.boostPct': 0 });
+    near(s.monthly.ads, 900, '0 boostPct disables q2c ads change');
+    near(s.monthly.revenue, 12500, '0 boostPct no revenue add');
+    eq(s.stress, 62, '0 boostPct no stress');
+    s = E.simulate(D, { q2: ['c'] }, { 'q2.boostPct': 30, 'q2.roas': 0 });
+    near(s.monthly.ads, 900, '0 roas disables q2c');
+    near(s.monthly.revenue, 12500, '0 roas no revenue add');
+    s = E.simulate(D, { q3: ['a'] }, { 'q3.monthlyCut': 0 });
+    near(s.monthly.fixed, 6200, '0 monthlyCut disables q3a');
+    eq(s.time, 58, '0 monthlyCut no time');
+    s = E.simulate(D, { q3: ['c'] }, { 'q3.monthlySaved': 0 });
+    near(s.monthly.fixed, 6200, '0 monthlySaved disables q3c');
+    near(s.series[0].netWorth, D.cash - D.debt, '0 monthlySaved no upfront cash hit');
+    s = E.simulate(D, { q4: ['a'] }, { 'q4.newTaxPct': 0 });
+    near(s.plan.taxPct, 25, '0 newTaxPct disables q4a');
+    s = E.simulate(D, { q4: ['b'] }, { 'q4.skipMonths': 0 });
+    eq(s.plan.skipMonths, 0, '0 skipMonths disables q4b');
+    eq(s.stress, 62, '0 skipMonths no stress');
+    s = E.simulate(D, { q4: ['c'] }, { 'q4.taxSavingPts': 0 });
+    near(s.plan.taxPct, 25, '0 taxSavingPts disables q4c');
+    near(s.monthly.fixed, 6200, '0 taxSavingPts no payroll');
+    near(s.series[0].netWorth, D.cash - D.debt, '0 taxSavingPts no setup cost');
+    s = E.simulate(D, { q5: ['a'] }, { 'q5.hoursBack': 0 });
+    near(s.monthly.fixed, 6200, '0 hoursBack disables q5a');
+    eq(s.time, 58, '0 hoursBack no time relief');
+    s = E.simulate(D, { q5: ['b'] }, { 'q5.marginPct': 0 });
+    near(s.orderNet, 0, '0 marginPct disables q5b order');
+    s = E.simulate(D, { q5: ['c'] }, { 'q5.revenueGainPct': 0 });
+    near(s.monthly.revenue, 12500, '0 revenueGainPct disables q5c');
+    eq(s.time, 58, '0 revenueGainPct no time');
+    s = E.simulate(D, { q6: ['a'] }, { 'q6.extraPay': 0 });
+    near(s.plan.paydown, 400, '0 extraPay disables q6a');
+    eq(s.payoffMonth, 67, '0 extraPay payoff back to 67');
+    s = E.simulate(D, { q6: ['b'] }, { 'q6.newApr': 0 });
+    near(s.plan.apr, 22.9, '0 newApr disables q6b');
+    near(s.plan.startDebtDelta, 0, '0 newApr no transfer fee');
+    s = E.simulate(D, { q6: ['c'] }, { 'q6.holdMonths': 0 });
+    eq(s.plan.holdMonths, 0, '0 holdMonths disables q6c');
+    eq(s.payoffMonth, 67, '0 holdMonths payoff 67');
+    s = E.simulate(D, { q6: ['d'] }, { 'q6.clBorrow': 0 });
+    near(s.plan.startDebtDelta, 0, '0 clBorrow disables credit line');
+    near(s.plan.apr, 22.9, '0 clBorrow no APR change');
+    eq(s.stress, 62, '0 clBorrow no stress');
+    eq(s.payoffMonth, 67, '0 clBorrow payoff 67');
+
+    /* 9d. Credit line: amount borrowed + APR both drive the debt math */
+    s = E.simulate(D, { q6: ['d'] }, {});
+    near(s.plan.startDebtDelta, 3000, 'credit line default adds $3,000 to debt');
+    near(s.plan.apr, (15000 * 22.9 + 3000 * 19.9) / 18000, 'credit line blended APR 22.4', 0.02);
+    eq(s.stress, 68, 'credit line stress +6');
+    ok(s.payoffMonth > 67, 'credit line payoff longer than 67 (' + s.payoffMonth + ')');
+    ok(s.finalNetWorth < base.finalNetWorth, 'credit line lowers 4-year net worth');
+    s = E.simulate(D, { q6: ['d'] }, { 'q6.clBorrow': 5000, 'q6.clApr': 10 });
+    near(s.plan.startDebtDelta, 5000, 'credit line edited amount $5,000');
+    near(s.plan.apr, (15000 * 22.9 + 5000 * 10) / 20000, 'credit line edited APR 19.68', 0.02);
+    ok(s.payoffMonth > 100, 'credit line edited payoff > 100 months (' + s.payoffMonth + ')');
+    s = E.simulate(D, { q6: ['d'] }, { 'q6.clBorrow': 3000, 'q6.clApr': 0 });
+    near(s.plan.apr, 15000 * 22.9 / 18000, 'credit line 0% APR blends down', 0.02);
+    s = E.simulate(D, { q6: ['b', 'd'] }, {});
+    near(s.plan.startDebtDelta, 450 + 3000, 'refinance + credit line debt delta');
+    near(s.plan.apr, (15450 * 11.9 + 3000 * 19.9) / 18450, 'refinance + credit line blended APR', 0.02);
+    eq(E.payoffMonths(D, { q6: ['b', 'd'] }, {}), s.payoffMonth, 'payoffMonths matches simulate for multi q6');
+
+    /* 9e. Principal / interest split: total = principal + interest, no double counting */
+    s = E.simulate({ principal: 100, interest: 50 }, {}, {});
+    near(s.plan.paydown, 150, 'split: plan paydown = 100 + 50');
+    near(s.monthly.cashflow, 2784.375 - 2500 - 150, 'split: cashflow deducts total once', 0.02);
+    var h = E.hud({ principal: 100, interest: 50 }, {}, {});
+    near(h.cashflow, 134.38, 'split: hud cashflow same', 0.02);
+    s = E.simulate({ principal: 120, interest: 0 }, {}, {});
+    near(s.plan.paydown, 120, 'split: interest 0 -> paydown principal only');
+    near(s.monthly.cashflow, 2784.375 - 2500 - 120, 'split: cashflow with no interest', 0.02);
+    s = E.simulate(D, {}, {});
+    near(s.plan.paydown, 400, 'split: default total 400');
+    near(s.monthly.cashflow, -115.62, 'split: default cashflow unchanged', 0.02);
+    var spInp = E.normalizeInputs({ principal: 100, interest: 50, paydown: 999 });
+    near(spInp.paydown, 150, 'split: principal+interest wins over legacy paydown');
   })();
 
   var summary = { pass: pass, fail: fail, failures: failures };
