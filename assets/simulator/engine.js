@@ -217,12 +217,12 @@
         {
           id: 'a', emoji: '🧹', pose: 'happy',
           label: 'Cancel dead tools, downgrade the rest',
-          sub: 'Software, subscriptions and packaging → costs −{monthlyCut}/mo',
+          sub: 'Software, subscriptions and packaging → costs −${monthlyCut}/mo',
           fields: [
             { key: 'monthlyCut', label: 'Monthly cut ($)', def: 180, min: 0, max: 100000, kind: 'money' }
           ],
-          chips: ['Costs −{monthlyCut}/mo', 'Net +{netGain}/mo after tax', 'Time +2 h/mo'],
-          speech: 'Two tools I never open, a plan I do not need. That is {monthlyCut} back every month for an afternoon of clicking cancel.',
+          chips: ['Costs −${monthlyCut}/mo', 'Net +${netGain}/mo after tax', 'Time +2 h/mo'],
+          speech: 'Two tools I never open, a plan I do not need. That is ${monthlyCut} back every month for an afternoon of clicking cancel.',
           computed: function (v, inp) {
             return { netGain: fmtInt(v.monthlyCut * (1 - inp.taxPct / 100)) };
           }
@@ -230,13 +230,13 @@
         {
           id: 'b', emoji: '🤝', pose: 'work',
           label: 'Renegotiate supplier & packaging rates',
-          sub: 'Call the supplier and the shipping rep → costs −{monthlyCut}/mo · {negotiationHours} h/mo',
+          sub: 'Call the supplier and the shipping rep → costs −${monthlyCut}/mo · {negotiationHours} h/mo',
           fields: [
             { key: 'monthlyCut', label: 'Monthly cut ($)', def: 320, min: 0, max: 100000, kind: 'money' },
             { key: 'negotiationHours', label: 'Hours per month', def: 3, min: 0, max: 60, kind: 'count' }
           ],
-          chips: ['Costs −{monthlyCut}/mo', 'Net +{netGain}/mo after tax', 'Time +{negotiationHours} h/mo'],
-          speech: 'A supplier call and a packaging quote took {negotiationHours} hours — and cut {monthlyCut} a month off my costs.',
+          chips: ['Costs −${monthlyCut}/mo', 'Net +${netGain}/mo after tax', 'Time +{negotiationHours} h/mo'],
+          speech: 'A supplier call and a packaging quote took {negotiationHours} hours — and cut ${monthlyCut} a month off my costs.',
           computed: function (v, inp) {
             return { netGain: fmtInt(v.monthlyCut * (1 - inp.taxPct / 100)) };
           }
@@ -244,13 +244,13 @@
         {
           id: 'c', emoji: '🗓️', pose: 'worried',
           label: 'Switch tools to annual plans (pay upfront)',
-          sub: 'Pay {upfront} today to save {monthlySaved}/mo · payback in {payback} months',
+          sub: 'Pay ${upfront} today to save ${monthlySaved}/mo · payback in {payback} months',
           fields: [
             { key: 'upfront', label: 'Upfront cost ($)', def: 1200, min: 0, max: 100000, kind: 'money' },
             { key: 'monthlySaved', label: 'Monthly saving ($)', def: 95, min: 0, max: 100000, kind: 'money' }
           ],
-          chips: ['Upfront −{upfront} today', 'Costs −{monthlySaved}/mo', 'Payback {payback} mo'],
-          speech: 'Annual pricing saves {monthlySaved} a month, but it takes {upfront} out of my cash today and pays back in {payback} months. That is cash I might need for inventory.',
+          chips: ['Upfront −${upfront} today', 'Costs −${monthlySaved}/mo', 'Payback {payback} mo'],
+          speech: 'Annual pricing saves ${monthlySaved} a month, but it takes ${upfront} out of my cash today and pays back in {payback} months. That is cash I might need for inventory.',
           computed: function (v) {
             var pb = v.monthlySaved > 0 ? Math.ceil(v.upfront / v.monthlySaved) : 0;
             return { payback: String(pb) };
@@ -304,14 +304,14 @@
         {
           id: 'c', emoji: '🏛️', pose: 'work',
           label: 'Elect S-corp: payroll + distributions',
-          sub: 'Setup −{setupCost} · payroll +{payrollMonthly}/mo · set-aside drops {taxSavingPts} pts',
+          sub: 'Setup −${setupCost} · payroll +${payrollMonthly}/mo · set-aside drops {taxSavingPts} pts',
           fields: [
             { key: 'setupCost', label: 'Setup cost ($)', def: 1200, min: 0, max: 100000, kind: 'money' },
             { key: 'payrollMonthly', label: 'Payroll cost ($/mo)', def: 180, min: 0, max: 100000, kind: 'money' },
             { key: 'taxSavingPts', label: 'Tax saving (pts)', def: 4.5, min: 0, max: 30, kind: 'rate' }
           ],
-          chips: ['Setup −{setupCost} today', 'Payroll +{payrollMonthly}/mo', 'Set-aside −{taxSavingPts} pts'],
-          speech: 'An S-corp could cut about {taxSavingPts} points off my tax rate on the same profit — after {setupCost} to set up and {payrollMonthly} a month in payroll.',
+          chips: ['Setup −${setupCost} today', 'Payroll +${payrollMonthly}/mo', 'Set-aside −{taxSavingPts} pts'],
+          speech: 'An S-corp could cut about {taxSavingPts} points off my tax rate on the same profit — after ${setupCost} to set up and ${payrollMonthly} a month in payroll.',
           computed: function (v, inp) {
             return { newTax: fmtNumTrim(Math.max(0, inp.taxPct - v.taxSavingPts)) };
           }
@@ -330,26 +330,26 @@
         {
           id: 'a', emoji: '🤸', pose: 'family',
           label: 'Hire a freelance packer / VA',
-          sub: 'Pay {monthlyCost}/mo to get {hoursBack} h/mo back',
+          sub: 'Pay ${monthlyCost}/mo to get {hoursBack} h/mo back',
           fields: [
             { key: 'monthlyCost', label: 'Monthly cost ($)', def: 520, min: 0, max: 100000, kind: 'money' },
             { key: 'hoursBack', label: 'Hours back (h/mo)', def: 20, min: 0, max: 200, kind: 'count' }
           ],
-          chips: ['Costs +{monthlyCost}/mo', 'Time −{hoursBack} h/mo', 'Stress −6'],
-          speech: 'Packing until 11 pm is not a growth strategy. Handing it off costs {monthlyCost} a month and gives me {hoursBack} hours back — time for rest, exercise and actually running the business.',
+          chips: ['Costs +${monthlyCost}/mo', 'Time −{hoursBack} h/mo', 'Stress −6'],
+          speech: 'Packing until 11 pm is not a growth strategy. Handing it off costs ${monthlyCost} a month and gives me {hoursBack} hours back — time for rest, exercise and actually running the business.',
           computed: function (v) { return {}; }
         },
         {
           id: 'b', emoji: '📦', pose: 'work',
           label: 'Take the wholesale bulk order',
-          sub: '{orderRevenue} order at {marginPct}% margin → {netOnce} once at month {orderMonth}',
+          sub: '${orderRevenue} order at {marginPct}% margin → {netOnce} once at month {orderMonth}',
           fields: [
             { key: 'orderRevenue', label: 'Order revenue ($)', def: 6000, min: 0, max: 1000000, kind: 'money' },
             { key: 'marginPct', label: 'Margin (%)', def: 22, min: 0, max: 100, kind: 'percent' },
             { key: 'orderMonth', label: 'Month it lands', def: 14, min: 1, max: 48, kind: 'count' }
           ],
           chips: ['+{netOnce} once at month {orderMonth}', 'Stress +7', 'One buyer = concentration risk'],
-          speech: 'A {orderRevenue} wholesale order at {marginPct}% margin puts about {netOnce} after tax in the bank. One buyer that size is also a risk — if they leave, so does the revenue.',
+          speech: 'A ${orderRevenue} wholesale order at {marginPct}% margin puts about {netOnce} after tax in the bank. One buyer that size is also a risk — if they leave, so does the revenue.',
           computed: function (v, inp) {
             var profit = v.orderRevenue * v.marginPct / 100;
             var net = profit * (1 - inp.taxPct / 100);
@@ -359,14 +359,14 @@
         {
           id: 'c', emoji: '🌐', pose: 'work',
           label: 'Launch a second sales channel',
-          sub: 'Setup {setupCost} · {monthlyFee}/mo · revenue +{revenueGainPct}% · time +12 h/mo',
+          sub: 'Setup ${setupCost} · ${monthlyFee}/mo · revenue +{revenueGainPct}% · time +12 h/mo',
           fields: [
             { key: 'setupCost', label: 'Setup cost ($)', def: 300, min: 0, max: 100000, kind: 'money' },
             { key: 'monthlyFee', label: 'Monthly fee ($)', def: 39, min: 0, max: 100000, kind: 'money' },
             { key: 'revenueGainPct', label: 'Revenue gain (%)', def: 8, min: 0, max: 200, kind: 'percent' }
           ],
-          chips: ['Revenue +{revenueGainPct}%', 'Cost +{monthlyFee}/mo', 'Time +12 h/mo'],
-          speech: 'A second channel spreads platform risk and adds {revenueGainPct}% in sales for {monthlyFee} a month — but it is 12 more hours a month of work I do not have yet.',
+          chips: ['Revenue +{revenueGainPct}%', 'Cost +${monthlyFee}/mo', 'Time +12 h/mo'],
+          speech: 'A second channel spreads platform risk and adds {revenueGainPct}% in sales for ${monthlyFee} a month — but it is 12 more hours a month of work I do not have yet.',
           computed: function (v, inp) {
             return { revGain: fmtUSD(inp.revenue * v.revenueGainPct / 100) };
           }
@@ -384,13 +384,13 @@
       options: [
         {
           id: 'a', emoji: '🔥', pose: 'work',
-          label: 'Add {extraPay}/mo to crush the balance',
+          label: 'Add ${extraPay}/mo to crush the balance',
           sub: 'Payment {paydownBefore} → {paydownAfter}/mo · payoff {payoffBefore} → {payoffAfter}',
           fields: [
             { key: 'extraPay', label: 'Extra payment ($/mo)', def: 250, min: 0, max: 100000, kind: 'money' }
           ],
-          chips: ['Debt payment +{extraPay}/mo', 'Payoff {payoffBefore} → {payoffAfter}', 'Cashflow −{extraPay}/mo'],
-          speech: 'At {apr}% APR, an extra {extraPay} a month goes straight at the principal. It tightens cashflow now — but it stops the interest from eating my profit.',
+          chips: ['Debt payment +${extraPay}/mo', 'Payoff {payoffBefore} → {payoffAfter}', 'Cashflow −${extraPay}/mo'],
+          speech: 'At {apr}% APR, an extra ${extraPay} a month goes straight at the principal. It tightens cashflow now — but it stops the interest from eating my profit.',
           computed: function (v, inp) {
             var before = payoffMonthsForDebt(inp.debt, inp.apr, inp.paydown, 0, 0);
             var after = payoffMonthsForDebt(inp.debt, inp.apr, inp.paydown + v.extraPay, 0, 0);
@@ -1150,7 +1150,7 @@
       ? 'Skipping the set-aside creates a <b>' + fmtUSD(sim.catchUpBill) + '</b> catch-up bill at month 13 plus an underpayment penalty (~' + fmtNumTrim(amountOf(rawAmounts, 'q4', 'b', 'penaltyPct')) + '%).'
       : 'Setting aside less than ' + fmtNumTrim(sim.plan.taxPct) + '% leaves a bill at filing time; IRS underpayment penalties run about 8%/yr and compound quarterly.' });
     risks.push({ title: 'Ad spend bleed', text: 'Ads are <b>' + f(mo.ads) + '/mo</b>' + (mo.revenue > 0 ? ' (' + fmtPct1(mo.ads / mo.revenue * 100) + '% of revenue)' : '') + '. If ad spend grows faster than gross profit, ROAS can look fine while your bank account shrinks.' });
-    risks.push({ title: 'Debt interest', text: 'At <b>' + fmtNumTrim(sim.plan.apr) + '% APR</b>, about <b>' + fmtUSD(interestMonthly(sim.finalDebt > 0 ? sim.finalDebt : inputs.debt, sim.plan.apr)) + '/mo</b> goes to interest before a dollar reduces the balance. The balance is ' + f(sim.finalDebt) + ' after 48 months.' });
+    risks.push({ title: 'Debt interest', text: 'At <b>' + fmtNumTrim(sim.plan.apr) + '% APR</b>, the interest on your ' + f(inputs.debt) + ' balance starts at about <b>' + fmtUSD(interestMonthly(inputs.debt, sim.plan.apr)) + '/mo</b> before a dollar reduces the principal. Balance after 48 months: ' + f(sim.finalDebt) + '.' });
     risks.push({ title: 'Platform dependency', text: 'One policy change — a fee hike, a payout reserve or a suspension — can remove a fifth of your margin overnight. Etsy holds payouts for 14 days and reserves can run longer.' });
     var specificRisks = [];
     if (ans.q1 === 'c') specificRisks.push({ title: 'Discount spiral', text: 'A ' + fmtNumTrim(amountOf(rawAmounts, 'q1', 'c', 'discountPct')) + '% discount needs <b>' + fmtNumTrim((1 / (1 - amountOf(rawAmounts, 'q1', 'c', 'discountPct') / 100) - 1) * 100) + '% more units</b> just to stand still — you assumed ' + fmtNumTrim(amountOf(rawAmounts, 'q1', 'c', 'volumeGainPct')) + '%.' });
