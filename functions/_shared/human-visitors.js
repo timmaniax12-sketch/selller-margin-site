@@ -35,7 +35,15 @@ const BOT_UA = new RegExp(
     'httpx', 'node-fetch', 'axios', 'go-http-client', 'java/', 'okhttp', 'jakarta',
     'postmanruntime', 'insomnia', 'lighthouse', 'pagespeed', 'googleweblight',
     'mj12bot', 'dotbot', 'baiduspider', 'uptimerobot', 'pingdom', 'statuscake',
-    'site24x7', 'datadog', 'newrelic', 'zgrab', 'masscan', 'nmap', 'censys', 'expanse'
+    'site24x7', 'datadog', 'newrelic', 'zgrab', 'masscan', 'nmap', 'censys', 'expanse',
+    /* 2026-12-25 보강: 이름이 'bot'으로 끝나지 않아 경계 검사에 걸리지 않던 크롤러·AI 수집기·도구 */
+    'googleother', 'google-inspectiontool', 'google-extended', 'feedfetcher', 'storebot',
+    'ccbot', 'duckassistbot', 'seznambot', 'exabot', 'blexbot', 'dataforseobot', 'sogou',
+    'meta-externalagent', 'meta-externalfetcher', 'facebookexternalagent',
+    'chatgpt-user', 'perplexity-user', 'claude-user', 'claude-searchbot', 'claude-web',
+    'anthropic-ai', 'deepseekbot', 'mistralai', 'cohere-ai',
+    'linkedinbot', 'redditbot', 'pinterestbot', 'slackbot', 'discordbot',
+    'undici', 'scrapy', 'guzzlehttp', 'libwww-perl', 'prefetch proxy'
   ].join('|'),
   'i'
 );
@@ -61,7 +69,9 @@ const HOSTING_ASN = new Set([
   51167, 197540, 8560, 210644,   // Contabo / netcup / IONOS / Aeza
   49505, 9123,                   // Selectel / TimeWeb
   53667, 29802, 25820, 46844, 62240, // BuyVM / Hivelocity / IT7 / Sharktech / Clouvider
-  32244, 26347, 55293, 46606, 19871, 32475 // Liquid Web / DreamHost / A2 / Bluehost / Network Solutions / SingleHop
+  32244, 26347, 55293, 46606, 19871, 32475, // Liquid Web / DreamHost / A2 / Bluehost / Network Solutions / SingleHop
+  63949, 12876, 27357, 25697,        // Linode(Akamai) / Scaleway / Rackspace / UpCloud
+  64999                               // IBM Cloud
 ]);
 
 /* Hosting words in the AS organization name (fallback when ASN is missing) */

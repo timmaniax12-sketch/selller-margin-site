@@ -104,6 +104,9 @@
   const dnt = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
   if (dnt === '1' || dnt === 'yes') return;
 
+  /* Chrome 사전 렌더링(prefetch/prerender)은 사용자가 실제로 열지 않은 페이지다.
+     prerendering 중에는 아무것도 보내지 않고, 실제로 열린 뒤에 시작한다. */
+  const startTracking = () => {
   const makeId = () => (crypto.randomUUID
     ? crypto.randomUUID().replace(/-/g, '')
     : `${Date.now()}${Math.random().toString(36).slice(2)}${Math.random().toString(36).slice(2)}`);
@@ -249,4 +252,11 @@
     const form = input.form;
     if (form) form.addEventListener('submit', () => { clearTimeout(timer); report(); });
   });
+  };
+
+  if (document.prerendering) {
+    document.addEventListener('prerenderingchange', () => { if (!document.prerendering) startTracking(); }, { once: true });
+  } else {
+    startTracking();
+  }
 })();

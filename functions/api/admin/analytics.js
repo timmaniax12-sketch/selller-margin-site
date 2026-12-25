@@ -120,11 +120,19 @@ export async function onRequestGet({ request, env }) {
   const days = def.days;
   const since = new Date(buckets[0].from).toISOString();
   const nowK = kst(Date.now());
+  /* 오늘·어제는 선택 기간(range)과 무관하게 KST 00:00~23:59:59 경계로 따로 셉니다.
+     (range=1d '최근 24시간' 구간에서 어제 하루가 일부만 잡히던 오차를 막습니다.) */
+  const todayStartMs = Date.UTC(nowK.getUTCFullYear(), nowK.getUTCMonth(), nowK.getUTCDate()) - KST_MS;
+  const todaySince = new Date(todayStartMs).toISOString();
+  const yesterdaySince = new Date(todayStartMs - 86400000).toISOString();
+  const tomorrowSince = new Date(todayStartMs + 86400000).toISOString();
+  /* 자기 사이트를 거쳐 다시 연 페이지(내부 이동)를 유입 경로에서 구분하기 위한 호스트 */
+  const selfHost = new URL(request.url).hostname.toLowerCase().replace(/^www\./, '');
   const q = async (sql,...args) => (await env.DB.prepare(sql).bind(...args).all()).results || [];
 
   /* track.js stores people (is_bot=0) and automated traffic (is_bot=1) alike, so
      every figure below is aggregated for both and shown side by side. */
-  const [rangeTotals, allTime, daily, topPages, searches, categories, devices, countries, regions, engagement, categoryBehavior, clickTargets, sources, calculatorUsage, trendRows, visitRows, active] = await Promise.all([
+  const [rangeTotals, allTime, daily, topPages, searches, categories, devices, countries, regions, engagement, categoryBehavior, clickTargets, sources, calculatorUsage, trendRows, visitRows, active, dayTotals] = await Promise.all([
     q(`SELECT
          SUM(CASE is_bot WHEN 0 THEN 1 ELSE 0 END) h_pageviews,
          COUNT(DISTINCT CASE WHEN is_bot=0 THEN visitor_id END) h_visitors,
@@ -168,7 +176,8 @@ export async function onRequestGet({ request, env }) {
     q(`SELECT COUNT(*) heartbeats, SUM(duration_seconds) active_seconds FROM analytics_events WHERE event_type='heartbeat' AND is_bot=0 AND created_at>=?`,since),
     q(`SELECT category, SUM(CASE WHEN event_type='pageview' THEN 1 ELSE 0 END) views, SUM(CASE WHEN event_type='click' THEN 1 ELSE 0 END) clicks, SUM(CASE WHEN event_type='heartbeat' THEN duration_seconds ELSE 0 END) active_seconds FROM analytics_events WHERE is_bot=0 AND created_at>=? AND category<>'' GROUP BY category`,since),
     q(`SELECT target, COUNT(*) clicks, MAX(category) category FROM analytics_events WHERE event_type='click' AND is_bot=0 AND target<>'' AND created_at>=? GROUP BY target ORDER BY clicks DESC LIMIT 20`,since),
-    q(`SELECT CASE WHEN referrer_host IS NULL OR referrer_host='' THEN '직접 방문' WHEN lower(referrer_host) LIKE '%google.%' THEN 'Google' WHEN lower(referrer_host) LIKE '%bing.%' THEN 'Bing' WHEN lower(referrer_host) LIKE '%duckduckgo.%' THEN 'DuckDuckGo' WHEN lower(referrer_host) LIKE '%yahoo.%' THEN 'Yahoo' WHEN lower(referrer_host) LIKE '%naver.%' THEN 'Naver' WHEN lower(referrer_host) LIKE '%chatgpt.%' OR lower(referrer_host) LIKE '%openai.%' THEN 'ChatGPT' WHEN lower(referrer_host) LIKE '%perplexity%' THEN 'Perplexity' WHEN lower(referrer_host) LIKE '%pinterest.%' THEN 'Pinterest' WHEN lower(referrer_host) LIKE '%facebook.%' THEN 'Facebook' WHEN lower(referrer_host) LIKE '%reddit.%' THEN 'Reddit' WHEN lower(referrer_host) LIKE '%x.com' OR lower(referrer_host) LIKE '%twitter.%' THEN 'X (Twitter)' ELSE referrer_host END source, COUNT(*) visits FROM analytics_events WHERE event_type='pageview' AND is_bot=0 AND created_at>=? GROUP BY source ORDER BY visits DESC LIMIT 20`,since),
+    /* 유입 경로 = 세션(방문)의 첫 페이지 조회 기준. 같은 사이트 안 이동은 '내부 이동'으로 묶습니다. */
+    q(`SELECT CASE WHEN referrer_host IS NULL OR referrer_host='' THEN '직접 방문' WHEN replace(lower(referrer_host),'www.','') = ? THEN '내부 이동' WHEN lower(referrer_host) LIKE '%google.%' THEN 'Google' WHEN lower(referrer_host) LIKE '%bing.%' THEN 'Bing' WHEN lower(referrer_host) LIKE '%duckduckgo.%' THEN 'DuckDuckGo' WHEN lower(referrer_host) LIKE '%yahoo.%' THEN 'Yahoo' WHEN lower(referrer_host) LIKE '%naver.%' THEN 'Naver' WHEN lower(referrer_host) LIKE '%chatgpt.%' OR lower(referrer_host) LIKE '%openai.%' THEN 'ChatGPT' WHEN lower(referrer_host) LIKE '%perplexity%' THEN 'Perplexity' WHEN lower(referrer_host) LIKE '%pinterest.%' THEN 'Pinterest' WHEN lower(referrer_host) LIKE '%facebook.%' THEN 'Facebook' WHEN lower(referrer_host) LIKE '%reddit.%' THEN 'Reddit' WHEN lower(referrer_host) LIKE '%x.com' OR lower(referrer_host) LIKE '%twitter.%' THEN 'X (Twitter)' ELSE referrer_host END source, COUNT(*) visits FROM (SELECT referrer_host, ROW_NUMBER() OVER (PARTITION BY session_id ORDER BY created_at, id) rn FROM analytics_events WHERE event_type='pageview' AND is_bot=0 AND created_at>=?) e WHERE rn=1 GROUP BY source ORDER BY visits DESC LIMIT 20`,selfHost,since),
     q(`SELECT target, COUNT(*) uses FROM analytics_events WHERE event_type='calculator' AND is_bot=0 AND created_at>=? GROUP BY target ORDER BY uses DESC LIMIT 15`,since),
     /* Four chart lines: guide views (people) · calculator uses (people) · visitors (people) · computer views (all pages) */
     q(`SELECT ${keyExpr} AS k,
@@ -185,7 +194,16 @@ export async function onRequestGet({ request, env }) {
          SUM(CASE is_bot WHEN 1 THEN 1 ELSE 0 END) b_pageviews,
          COUNT(DISTINCT CASE WHEN is_bot=1 THEN visitor_id END) b_visitors
        FROM analytics_events WHERE event_type='pageview' AND created_at>=? GROUP BY k`,since),
-    q(`SELECT COUNT(DISTINCT visitor_id) active FROM analytics_events WHERE is_bot=0 AND created_at>=?`,new Date(Date.now()-5*60000).toISOString())
+    q(`SELECT COUNT(DISTINCT visitor_id) active FROM analytics_events WHERE is_bot=0 AND created_at>=?`,new Date(Date.now()-5*60000).toISOString()),
+    /* 오늘·어제 하루 합계 — KST 자정 경계(00:00~다음 00:00)로 따로 셉니다. */
+    q(`SELECT strftime('%Y-%m-%d', created_at, '+9 hours') day,
+         SUM(CASE is_bot WHEN 0 THEN 1 ELSE 0 END) h_pageviews,
+         COUNT(DISTINCT CASE WHEN is_bot=0 THEN visitor_id END) h_visitors,
+         SUM(CASE is_bot WHEN 1 THEN 1 ELSE 0 END) b_pageviews,
+         COUNT(DISTINCT CASE WHEN is_bot=1 THEN visitor_id END) b_visitors
+       FROM analytics_events
+       WHERE event_type='pageview' AND created_at>=? AND created_at<?
+       GROUP BY day`, yesterdaySince, tomorrowSince)
   ]);
 
   /* ── Weekly visitors for the 6m range ────────────────────────────────────
@@ -271,8 +289,9 @@ export async function onRequestGet({ request, env }) {
   const today = kstDay(Date.now());
   const yesterday = kstDay(Date.now() - 86400000);
   const splitOfDay = (row, day) => ({ day, ...splitRow(row) });
-  const todayRow = splitOfDay(daily.find(x=>x.day===today), today);
-  const yesterdayRow = splitOfDay(daily.find(x=>x.day===yesterday), yesterday);
+  /* today / yesterday 는 기간과 무관한 KST 하루 경계 집계(dayTotals)에서 가져옵니다. */
+  const todayRow = splitOfDay(dayTotals.find(x=>x.day===today), today);
+  const yesterdayRow = splitOfDay(dayTotals.find(x=>x.day===yesterday), yesterday);
 
   const fallbackCategory = categoryBehavior.slice().sort((a,b)=>(b.clicks+b.views*0.25+b.active_seconds/60)-(a.clicks+a.views*0.25+a.active_seconds/60))[0]?.category || 'Calculators';
   const recommendations = [];

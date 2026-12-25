@@ -62,15 +62,24 @@
 - `curl -s -o /dev/null -w '%{http_code}\n' https://feeandnet.com/api/track -X POST -H 'Content-Type: application/json' -d '{}'` → 200/403/400 계열이면 함수가 살아 있음(503은 D1 미연결).
 - `curl -s https://feeandnet.com/api/admin/analytics` → 401이면 정상(토큰 없음).
 
+## 날짜·시간 기준 — 한국시간(KST) 밤 12시 리셋
+
+- 모든 집계의 하루 경계는 **한국시간(KST, UTC+9) 00:00~23:59:59**입니다. D1에는 UTC ISO 시각(`created_at`)으로 저장하고, 조회할 때 `strftime(..., '+9 hours')`와 KST 자정 경계로 잘라 셉니다.
+- '오늘 방문자'·'어제 방문자'는 선택한 기간(하루·일주일·한달·6개월)과 무관하게 **KST 하루 경계**로 따로 집계합니다.
+  - 2026-12-25 수정: 예전에는 어제 합계를 선택 기간의 `daily` 결과에서 꺼내 썼기 때문에, '하루'(최근 24시간) 탭에서는 어제가 그 24시간 창 안의 기록만 세어 일부만 나왔습니다(예: 어제 7명→5명). 이제 `dayTotals`(어제 00:00~다음 00:00 KST)에서 가져옵니다.
+- 하루(시간대 24개)·일주일·한달·6개월(7일 묶음 26주) 그래프의 구간 경계와 주별 고유 방문자도 모두 KST 자정 기준입니다.
+- 유입 경로는 페이지 조회 수가 아니라 **세션(방문)의 첫 페이지 조회 기준**으로 세고, 같은 사이트 안 이동은 `내부 이동`으로 묶습니다(예전에는 `feeandnet.com`이 유입 경로에 별도로 잡혔습니다).
+- `tests/analytics-kst.test.mjs`가 KST 자정 전후(23:59:59.999 / 00:00:00.000) 표본으로 이 경계를 검증합니다: `node --experimental-sqlite tests/analytics-kst.test.mjs`
+
 ## 인간 / 컴 분리 (`is_bot`)
 
 People and automated traffic are both stored, and every figure is shown split into 인간 (people, `is_bot=0`) and 컴 (bots, `is_bot=1`).
 
 **1) At collection — both are stored, only labelled**
 - `functions/_shared/human-visitors.js` decides whether each request is a person; `functions/api/track.js` writes the event either way with `is_bot=0` (person) or `is_bot=1` (automated). Nothing is thrown away.
-- Signals: crawler/script/headless User-Agent (Googlebot, Bingbot, AhrefsBot, SemrushBot, GPTBot, ClaudeBot, OAI-SearchBot, PerplexityBot, Bytespider, Yandex, Baiduspider, DuckDuckBot, Applebot, facebookexternalhit, Naver Yeti, curl, wget, python, HeadlessChrome, Playwright, Puppeteer, Selenium, Lighthouse, uptime monitors…), a missing `Accept-Language` header, Cloudflare `request.cf.asn`/`asOrganization` (AWS, GCP, Azure, Oracle, DigitalOcean, Hetzner, OVH, Vultr, Alibaba, Tencent, Huawei, Fastly, Leaseweb, Contabo, ColoCrossing…), and Cloudflare `request.cf.city` inside cloud-region towns (Ashburn, Council Bluffs, Boardman, The Dalles, Prineville, Forest City, Lenoir, Boydton, Altoona, Moncks Corner, Quincy, Moses Lake…).
+- Signals: crawler/script/headless User-Agent (Googlebot, Bingbot, AhrefsBot, SemrushBot, GPTBot, ClaudeBot, OAI-SearchBot, PerplexityBot, Bytespider, Yandex, Baiduspider, DuckDuckBot, Applebot, facebookexternalhit, Naver Yeti, curl, wget, python, HeadlessChrome, Playwright, Puppeteer, Selenium, Lighthouse, uptime monitors…; added 2026-12-25: GoogleOther, Google-InspectionTool, CCBot, meta-externalagent, Claude-User, ChatGPT-User, Perplexity-User, DeepSeekBot, undici, Chrome Prefetch Proxy — names that do not end in `bot` and were missed), a missing `Accept-Language` header, Cloudflare `request.cf.asn`/`asOrganization` (AWS, GCP, Azure, Oracle, DigitalOcean, Hetzner, OVH, Vultr, Alibaba, Tencent, Huawei, Fastly, Leaseweb, Contabo, ColoCrossing…; added 2026-12-25: Linode/Akamai 63949, Scaleway 12876, Rackspace 27357, UpCloud 25697, IBM Cloud 64999), and Cloudflare `request.cf.city` inside cloud-region towns (Ashburn, Council Bluffs, Boardman, The Dalles, Prineville, Forest City, Lenoir, Boydton, Altoona, Moncks Corner, Quincy, Moses Lake…).
 - **Never counted as a bot on purpose**: consumer ISPs worldwide (SK Broadband, KT, LG U+, and every home/mobile carrier), Cloudflare WARP (AS13335), Apple iCloud Private Relay (AS20940), AS15169 which includes Google Fiber, and Naver's in-app browser (its UA contains `NAVER`).
-- `assets/analytics.js` also stops sending anything when `navigator.webdriver` is true or the UA says HeadlessChrome/Playwright/Puppeteer.
+- `assets/analytics.js` also stops sending anything when `navigator.webdriver` is true or the UA says HeadlessChrome/Playwright/Puppeteer. Chrome prerendering (`document.prerendering`) sends nothing and starts only after `prerenderingchange`.
 
 **2) At read time — two different rules**
 - `/admin/stats` and `/api/admin/analytics`: visitors, pageviews, sessions and guide views come back both as people (`human`) and as computers (`bot`) for today, the selected range and all time; the top-guides table carries `human_views` and `bot_views`; the chart draws a third line for computer pageviews.
