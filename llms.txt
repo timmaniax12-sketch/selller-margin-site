@@ -25,6 +25,11 @@ All five calculators live on the home page, one tab each; the anchors below open
 
 - [Margin Reset Simulator](https://feeandnet.com/simulator): Free interactive simulator. Enter sales, platform fees, ad spend, tax set-aside and debt, make 6 story choices, and get a 4-year net worth chart, cashflow, debt-free date, illustrated diagnosis, must-do checklist and what NOT to do. Every amount is editable, no sign-up, runs in your browser.
 
+## Interactive tools
+
+- [Hidden Fee Quiz](https://feeandnet.com/quiz): Free 7-question interactive quiz on hidden online seller fees (Etsy Offsite Ads 15%/12% and the $100 cap, Amazon FBA placement, referral and Q4 storage, TikTok Shop referral and affiliate commission, PayPal vs Stripe dispute fees, Shopify's 2% third-party gateway fee). Each answer shows the explanation, what the mistake costs, and the matching guide and calculator; the result gives a seller grade.
+- [Platform Fee Battle](https://feeandnet.com/battle): Free 1-click profit showdown. Enter sale price, COGS, shipping, ad % and monthly orders once and compare Etsy, Amazon FBA, TikTok Shop and Shopify Basic on net profit, fees and margin in live animated bars, with a Winner badge and the per-order and monthly profit difference.
+
 ## Etsy guides (10)
 
 - [Etsy Share & Save: 6.5% Refund Deadline January 4th, 2027](https://feeandnet.com/posts/etsy-share-save-2027-refund-deadline): Etsy's Share & Save refund is 6.5% through January 4, 2027 at 9 AM ET, then 4%. Which links count, what gets refunded, and the Offsite Ads trap.
@@ -176,7 +181,7 @@ All five calculators live on the home page, one tab each; the anchors below open
 
 ## Feeds and sitemap
 
-- [Sitemap](https://feeandnet.com/sitemap.xml): XML sitemap of every page on FeeAndNet (122 URLs).
+- [Sitemap](https://feeandnet.com/sitemap.xml): XML sitemap of every page on FeeAndNet (124 URLs).
 - [RSS feed](https://feeandnet.com/rss.xml): RSS 2.0 feed of all 115 guides, newest first.
 - [Guide index](https://feeandnet.com/posts/): Searchable, filterable index of all 115 guides.
 - [llms.txt](https://feeandnet.com/llms.txt): This file.

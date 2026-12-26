@@ -96,6 +96,19 @@ SIMULATOR_LINE = (
     "what NOT to do. Every amount is editable, no sign-up, runs in your browser."
 )
 
+QUIZ_LINE = (
+    "- [Hidden Fee Quiz](https://feeandnet.com/quiz): Free 7-question interactive quiz on hidden online seller fees "
+    "(Etsy Offsite Ads 15%/12% and the $100 cap, Amazon FBA placement, referral and Q4 storage, TikTok Shop referral "
+    "and affiliate commission, PayPal vs Stripe dispute fees, Shopify's 2% third-party gateway fee). Each answer shows "
+    "the explanation, what the mistake costs, and the matching guide and calculator; the result gives a seller grade."
+)
+
+BATTLE_LINE = (
+    "- [Platform Fee Battle](https://feeandnet.com/battle): Free 1-click profit showdown. Enter sale price, COGS, "
+    "shipping, ad % and monthly orders once and compare Etsy, Amazon FBA, TikTok Shop and Shopify Basic on net profit, "
+    "fees and margin in live animated bars, with a Winner badge and the per-order and monthly profit difference."
+)
+
 TRUST_PAGES = [
     (
         "About & Editorial Policy",
@@ -344,6 +357,11 @@ def build_llms(posts: list[dict]) -> str:
     out.append("## Simulator")
     out.append("")
     out.append(SIMULATOR_LINE)
+    out.append("")
+    out.append("## Interactive tools")
+    out.append("")
+    out.append(QUIZ_LINE)
+    out.append(BATTLE_LINE)
     out.append("")
 
     groups: dict[str, list[dict]] = {}
