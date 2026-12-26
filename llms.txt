@@ -1,11 +1,11 @@
 # FeeAndNet
 
-> FeeAndNet — Free Seller Fee & Profit Calculators: five free, browser-based calculators (Etsy fees, Amazon FBA vs Shopify, PayPal & Stripe reverse fees, TikTok Shop, US 1099 quarterly tax) plus 115 in-depth guides on seller fees, payments, shipping and taxes for online sellers and freelancers.
+> FeeAndNet — Free Seller Fee & Profit Calculators: five free, browser-based calculators (Etsy fees, Amazon FBA vs Shopify, PayPal & Stripe reverse fees, TikTok Shop, US 1099 quarterly tax) plus 116 in-depth guides on seller fees, payments, shipping and taxes for online sellers and freelancers.
 
 FeeAndNet is an independent, ad-supported reference site for people who sell online or work for themselves. Every calculator shows its formula, runs entirely in your browser with no sign-up (nothing you type is sent anywhere), and ends with a plain-English diagnosis, a next step and matching guides. Rates come from platform fee schedules and IRS publications and are re-checked quarterly. Not affiliated with Etsy, Amazon, Shopify, TikTok, PayPal, Stripe or the IRS. Figures are estimates for planning only and are not financial, tax or legal advice.
 
 - Language: English (en-US)
-- Guides: 115 (newest: 2026-12-26)
+- Guides: 116 (newest: 2026-12-26)
 - Last updated: 2026-12-26
 - This file: https://feeandnet.com/llms.txt
 - Contact: https://feeandnet.com/contact
@@ -122,8 +122,9 @@ All five calculators live on the home page, one tab each; the anchors below open
 - [Wise vs PayPal Payouts: 3% Lost Inside FX Markup](https://feeandnet.com/posts/wise-vs-paypal-international-payouts): Wise charges a visible fee from 0.23% at the mid-market rate. PayPal charges less up front and 3-4% inside the exchange rate. The difference on $10,000.
 - [PayPal vs Stripe for Freelancers: 2.9% Is Never 2.9%](https://feeandnet.com/posts/paypal-vs-stripe-fees-freelancers): Compare PayPal and Stripe fees in 2026, learn the reverse-fee formula that tells you exactly what to invoice, and avoid the fixed-fee trap that quietly costs freelancers 4% or more.
 
-## Taxes guides (25)
+## Taxes guides (26)
 
+- [Virginia Estimated Tax Penalty 2026: 10% Rate, $1,000 Floor](https://feeandnet.com/posts/virginia-estimated-tax-penalty-2026): Virginia's Form 760C charges interest, not a penalty: 8% through June 30, 9% through December 31 and 10% through May 1, 2027, with a new $1,000 floor and a May 1 first installment.
 - [Georgia 500 UET Penalty: 9% Annual Interest, 70% Harbor](https://feeandnet.com/posts/georgia-estimated-tax-penalty-2026): Georgia's 500 UET charges 9% simple interest a year on late installments: a 70% current-year harbor, a 100% prior-year harbor, four equal dates and 365/304/212/90 days. Form 500 UET line by line.
 - [Ohio IT/SD 2210 Penalty: 7% Interest on Unpaid Estimates](https://feeandnet.com/posts/ohio-estimated-tax-penalty-2026): Ohio charges 7% simple interest on underpaid estimated tax: four cumulative columns, a $500 floor, 90%/100% harbors and a $250,000 business income deduction. Form IT/SD 2210 line by line.
 - [Michigan Estimated Tax Penalty: 25% or 10% Plus Interest](https://feeandnet.com/posts/michigan-estimated-tax-penalty-2026): Michigan estimated tax penalty 2026: 25% or 10% penalty plus daily interest at 8.48%, 7.85% and 7.77%. Form MI-2210 line by line.
@@ -181,7 +182,7 @@ All five calculators live on the home page, one tab each; the anchors below open
 
 ## Feeds and sitemap
 
-- [Sitemap](https://feeandnet.com/sitemap.xml): XML sitemap of every page on FeeAndNet (124 URLs).
-- [RSS feed](https://feeandnet.com/rss.xml): RSS 2.0 feed of all 115 guides, newest first.
-- [Guide index](https://feeandnet.com/posts/): Searchable, filterable index of all 115 guides.
+- [Sitemap](https://feeandnet.com/sitemap.xml): XML sitemap of every page on FeeAndNet (125 URLs).
+- [RSS feed](https://feeandnet.com/rss.xml): RSS 2.0 feed of all 116 guides, newest first.
+- [Guide index](https://feeandnet.com/posts/): Searchable, filterable index of all 116 guides.
 - [llms.txt](https://feeandnet.com/llms.txt): This file.

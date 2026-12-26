@@ -3,12 +3,20 @@
   <channel>
     <title>FeeAndNet — Free Seller Fee &amp; Profit Calculators</title>
     <link>https://feeandnet.com/</link>
-    <description>Free fee and profit calculators and 115 in-depth guides for online sellers and freelancers: Etsy, Amazon FBA, Shopify, TikTok Shop, eBay, Poshmark, PayPal, Stripe, shipping rates and US 1099 taxes.</description>
+    <description>Free fee and profit calculators and 116 in-depth guides for online sellers and freelancers: Etsy, Amazon FBA, Shopify, TikTok Shop, eBay, Poshmark, PayPal, Stripe, shipping rates and US 1099 taxes.</description>
     <language>en-us</language>
     <copyright>© 2026 FeeAndNet</copyright>
     <generator>FeeAndNet scripts/generate-feeds.py</generator>
     <lastBuildDate>Sat, 26 Dec 2026 12:00:00 +0000</lastBuildDate>
     <atom:link href="https://feeandnet.com/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Virginia Estimated Tax Penalty 2026: 10% Rate, $1,000 Floor</title>
+      <link>https://feeandnet.com/posts/virginia-estimated-tax-penalty-2026</link>
+      <guid isPermaLink="true">https://feeandnet.com/posts/virginia-estimated-tax-penalty-2026</guid>
+      <pubDate>Sat, 26 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Taxes</category>
+      <description>Virginia's Form 760C charges interest, not a penalty: 8% through June 30, 9% through December 31 and 10% through May 1, 2027, with a new $1,000 floor and a May 1 first installment.</description>
+    </item>
     <item>
       <title>Georgia 500 UET Penalty: 9% Annual Interest, 70% Harbor</title>
       <link>https://feeandnet.com/posts/georgia-estimated-tax-penalty-2026</link>
