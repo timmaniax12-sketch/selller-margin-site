@@ -1,3 +1,108 @@
+# FeeAndNet (https://feeandnet.com)
+# Search engines and AI search / answer engines may crawl and cite every public page.
+# Only the private admin screen (/admin/) is excluded.
+
+# Google Search
+User-agent: Googlebot
+Allow: /
+Disallow: /admin/
+
+# Google Images
+User-agent: Googlebot-Image
+Allow: /
+Disallow: /admin/
+
+# Google Gemini / AI training
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin/
+
+# Bing Search
+User-agent: Bingbot
+Allow: /
+Disallow: /admin/
+
+# Apple / Siri Search
+User-agent: Applebot
+Allow: /
+Disallow: /admin/
+
+# Apple AI
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /admin/
+
+# Naver Search
+User-agent: Yeti
+Allow: /
+Disallow: /admin/
+
+# Daum / Kakao Search
+User-agent: Daumoa
+Allow: /
+Disallow: /admin/
+
+# ChatGPT Search
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+
+# OpenAI crawler
+User-agent: GPTBot
+Allow: /
+Disallow: /admin/
+
+# ChatGPT user requests
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin/
+
+# Anthropic Claude
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin/
+
+# Claude Search
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /admin/
+
+# Claude user requests
+User-agent: Claude-User
+Allow: /
+Disallow: /admin/
+
+# Perplexity Search
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+
+# Perplexity user requests
+User-agent: Perplexity-User
+Allow: /
+Disallow: /admin/
+
+# DuckDuckGo Search
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /admin/
+
+# Cohere AI
+User-agent: cohere-ai
+Allow: /
+Disallow: /admin/
+
+# Meta AI
+User-agent: Meta-ExternalAgent
+Allow: /
+Disallow: /admin/
+
+# Common Crawl (AI training data)
+User-agent: CCBot
+Allow: /
+Disallow: /admin/
+
+# Every other crawler
 User-agent: *
 Allow: /
 Disallow: /admin/
