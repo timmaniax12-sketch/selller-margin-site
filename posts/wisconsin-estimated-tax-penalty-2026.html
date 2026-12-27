@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M99F76B2J4"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-M99F76B2J4');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wisconsin Estimated Tax Penalty 2026: 12% Flat, $500 Floor</title>
+<meta name="description" content="Wisconsin charges 12% a year underpayment interest, not a penalty: $500 floor, 90% or 100% harbor, no 110% step, 365/304/212/90 days to April 15, 2027.">
+<link rel="canonical" href="https://feeandnet.com/posts/wisconsin-estimated-tax-penalty-2026">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Wisconsin Estimated Tax Penalty 2026: 12% Flat, $500 Floor">
+<meta property="og:description" content="Wisconsin charges underpayment interest, not a penalty, at 12% a year fixed by statute (Wis. Stat. § 71.84(1)). Schedule U takes the lesser of 90% of 2026 Wisconsin tax and 100% of 2025 Wisconsin tax, split into four 25% installments due April 15, June 15 and September 15, 2026 and January 15, 2027; the worksheet stops if line 3 minus credits and withholding is under $500, and there is no 110% harbor. Day counts to April 15, 2027 are 365, 304, 212 and 90, and all four missed cost 7.98% of the required annual payment, $957.50 on $12,000. Includes the 2026 Wisconsin tax schedule (3.5/4.4/5.3/7.65%, $13,960 or $25,840 standard deduction, $700 exemption), Schedule U line by line (Part I lines 1 to 8, short method lines 9 to 15, regular method lines 16 to 29, annualized worksheet lines 30 to 50), exception codes 02 to 10 and waivers, farmers and fishers (March 1, 2027), the February 1, 2027 return-as-payment rule, Maya in Madison ($111.70), Devon in Milwaukee ($47.88 against $126.03), Priya in Green Bay and Nadia in Mequon on the 110% rule, Noah in Kenosha ($400 refund, $28.72), Robin in Eau Claire ($130.57 on the annualized method), Walter in Door County (code 04), Elena in Appleton ($10.03) and Tasha in Racine ($244.16), a scale table from $500 to $100,000, a timing table from $0 to $957.50, a comparison with the IRS and eleven states, ten mistakes, a checklist and a 28-question FAQ.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261226">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Wisconsin Estimated Tax Penalty 2026: 12% Flat, $500 Floor",
+  "description": "A guide to Wisconsin's underpayment interest on estimated individual income tax for tax year 2026, read on December 27, 2026. Primary sources: Wis. Stat. § 71.84(1) (interest at 12 percent per year on any underpayment of estimated tax, for the period from the installment due date to the 15th day of the 4th month after the taxable year or the date paid, whichever is earlier), Wis. Stat. § 71.09 (who shall pay; installment due dates on the 15th day of the 4th, 6th and 9th months and the 1st month of the next year; 25% of the lesser of 90% of the tax shown on the return or the tax shown on the preceding year's return; annualized installments at 22.5%, 45%, 67.5% and 90% with recapture; exceptions: tax minus withholding less than $500, prior full-year resident with zero liability and a 12-month return, casualty or disaster, retirement after age 62 or disability, federal § 7508A extension; farmers and fishers two-thirds gross income, January 15 payment or March 1 return; exception to the final installment for a return filed and paid by January 31), § 71.82 (12% on assessments, 3% refund interest, 1.5% per month delinquent interest), the 2026 Schedule U (D-104, R. 7-26: Part I lines 1 to 8 with the $500 stop on line 6 and the prior-year tax on line 7; Part II short method lines 9 to 15 with .0798 and the .0003287 per-day credit for days paid before April 15, 2027; Part III regular method lines 16 to 29 with four columns dated April 15, June 15, September 15, 2026 and January 15, 2027, withholding, underpayment and overpayment, carryback and carryforward, net underpayment, day counts on lines 25 and 26, interest at days ÷ 365 × .12 on lines 27 and 28; Part IV annualized worksheet lines 30 to 50 with periods 3/31, 5/31, 8/31, 12/31 and factors 4, 2.4, 1.5, 1), the 2026 Schedule U Instructions (D-114, R. 11-26, applicable laws as of November 19, 2026: the exception codes 02 to 10, the four carryback and carryforward rules, the February 1, 2027 line 17 exception, the waiver procedures), the 2026 Form 1 (I-010) and Form 1 Instructions (I-111: due April 15, 2027; line 45 underpayment interest with exception code bracket; line 47 interest at 12% a year; the 2026 Standard Deduction Table and Tax Rate Schedules; the $50 late-filing fee, 5% a month negligence penalty up to 25%, 18% a year delinquent interest, 1% a month extension interest; the 2026 filing thresholds), the 2026 Form 1-ES Instructions (D-101A, R. 1-26: the $500 trigger, the 90%/100%/annualized test, the four due dates, the other payment dates table, the return-as-a-payment rule, farmers and fishers, the 2026 Standard Deduction Schedules and Tax Rate Schedules 3.5/4.4/5.3/7.65%), and 2025 Wisconsin Act 118 (repeal of § 71.09(11)(f) and (g)). Department pages: Underpayment Interest (November 13, 2026), Individual Income Tax - Estimated Tax Payments (November 17, 2026, with 2027 dates April 15, June 15, September 15, 2027 and January 18, 2028), Individual Income Tax Deadlines and Late-Filed Returns (January 14, 2026). Worked arithmetic with Python Decimal and the printed daily factor .0003287: day counts 365, 304, 212 and 90 (total 971); column factors 0.1199755, 0.0999248, 0.0696844 and 0.0295830; all-missed 7.98% of the required annual payment, $79.79 per $1,000, $957.50 on $12,000 regular and $957.60 short ($957.70 at exact 12% ÷ 365); scale table $500 to $100,000; timing table from $0 to $957.50 on $12,000 (full payment January 15, 2027 costs $602.51); the $500 cliff ($499 is zero, $500 costs $15.96 on a $50-a-quarter shortfall); Maya $3,715.20 tax, $2,600 prior-year ceiling, $650 a quarter, $111.70 all missed; Devon $3,002.88 tax, $2,400 requirement, $1,800 withholding, $47.88, actual December withholding $126.03; Priya $5,498.73 MFJ tax, $3,800 prior-year ceiling, $950 a quarter, $111.70, without a 2025 return $203.38; Nadia $9,000 tax and $6,000 prior year, $478.75 against $526.63 under a 110% rule; Noah $2,400 tax, $400 refund, $28.72; Robin $80,000 seasonal income, line 50 332.59, 226.15, 339.24 and 1,502.02, $130.57 against $191.50; Walter $1,980 requirement, code 04, March 1 deadline, $29.29 if the return is not filed; Elena two late payments $4.11 and $5.92, total $10.03; Tasha $3,400 tax, no 2025 return, $244.16; a comparison at $12,000 with Illinois, New Jersey, Virginia, New York, Georgia, Massachusetts, Michigan, California, Pennsylvania, North Carolina, the IRS and Ohio; ten mistakes, a twelve-item checklist and a 28-question FAQ. Flagged: the 10% sentence in the Form 1 line 45 instructions against the $500 test in the statute and Schedule U; line 2 credits against the statute's withholding-only wording; whole-dollar forms against cent formulas; the truncated daily factor .0003287; column rounding; whether unpaid line 45 interest accrues further interest; codes 03 and 07 not in § 71.09(11)(a) to (e); the placement of mid-year late payments; the 110% comparison; the tax table; the 2027 dates from the Department page; comparison figures from earlier guides; simplified examples.",
+  "articleSection": "Taxes",
+  "keywords": [
+    "Wisconsin Estimated Tax Penalty",
+    "Wisconsin Estimated Tax Penalty 2026",
+    "Wisconsin Underpayment Interest",
+    "Wisconsin Schedule U",
+    "Wisconsin Form 1-ES",
+    "Wisconsin Estimated Tax Payments",
+    "Wisconsin 90% Safe Harbor",
+    "Wisconsin Estimated Tax Penalty Calculator",
+    "Wisconsin Estimated Tax Calculator",
+    "Wisconsin Underpayment Interest Rate"
+  ],
+  "datePublished": "2026-12-27",
+  "dateModified": "2026-12-27",
+  "author": {
+    "@type": "Organization",
+    "name": "FeeAndNet"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "FeeAndNet"
+  },
+  "mainEntityOfPage": "https://feeandnet.com/posts/wisconsin-estimated-tax-penalty-2026"
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7259628573380057" crossorigin="anonymous"></script>
+</head>
+<body data-analytics-category="Taxes">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="FeeAndNet home">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="13" width="3.4" height="6" rx="1" fill="#fff" opacity=".85"/><rect x="10.3" y="9" width="3.4" height="10" rx="1" fill="#fff" opacity=".93"/><rect x="16.6" y="5" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+      </span>
+      <span class="brand-name">Fee<span>And</span>Net</span>
+    </a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    <nav class="nav" aria-label="Main">
+      <a href="/#calculators">Calculators</a>
+      <a href="/simulator" class="nav-sim">🎮 Simulator</a>
+      <a href="/quiz" class="nav-tool">🎯 Quiz</a>
+      <a href="/battle" class="nav-tool">⚔️ Battle</a>
+      <a href="/" class="is-active">Guides</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a class="nav-cta" href="/#calculators">Open calculators</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <div class="breadcrumb"><a href="/">Home</a> / <a href="/posts/">Guides</a> / Wisconsin estimated tax penalty</div>
+      <span class="post-tag">Taxes</span>
+      <h1>Wisconsin Estimated Tax Penalty 2026: 12% Flat, $500 Floor</h1>
+      <p class="lead">Wisconsin's Schedule U charges underpayment interest, not a penalty: 12% a year fixed by statute, on the lesser of 90% of your 2026 tax and 100% of your 2025 tax, with no 110% harbor. Four equal installments are due April 15, June 15 and September 15, 2026 and January 15, 2027, the worksheet stops under $500, and all four missed cost 7.98%. Here is the form line by line, the exception codes and eight Wisconsin filers.</p>
+      <p class="meta">Published December 27, 2026 &middot; 56 min read</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <article class="prose">
+<p class="kicker">Wisconsin does not call its charge on late estimated tax a penalty. <strong>Schedule U</strong> computes <strong>underpayment interest</strong> at one rate fixed by statute, <strong>12% a year</strong> (Wis. Stat. § 71.84(1)), on each of four 25% installments, from its own due date to the earlier of the date paid or <strong>April 15, 2027</strong>. There is no quarterly reset, no separate percentage penalty on top, and no 110% safe harbor for high earners: the required annual payment is the lesser of <strong>90% of your 2026 Wisconsin tax</strong> and <strong>100% of your 2025 Wisconsin tax</strong>, and the worksheet stops if the tax left after credits and withholding is less than <strong>$500</strong>.</p>
+
+<p>This guide takes the 2026 Wisconsin Schedule U (D-104, R. 7-26) and its instructions (D-114, R. 11-26) apart line by line, then works eight Wisconsin filers through it: Maya in Madison, Devon in Milwaukee, Priya in Green Bay, Noah in Kenosha, Robin in Eau Claire, Walter in Door County, Elena in Appleton and Tasha in Racine, plus Nadia in Mequon on the 110% question. Every figure was computed in Python with Decimal, using the daily factor the form prints (.0003287) and noting where the exact 12% ÷ 365 differs by a few cents.</p>
+
+<p>The arithmetic that really matters fits in one table. Wisconsin spreads the required annual payment into four <em>equal</em> installments of 25%, one for each of <strong>Wednesday, April 15, 2026; Monday, June 15, 2026; Tuesday, September 15, 2026; and Friday, January 15, 2027</strong>. Each column's underpayment runs from its own due date to the earlier of the date paid or <strong>Thursday, April 15, 2027</strong>, when the 2026 Form 1 is due. The day counts to April 15, 2027 are <strong>365, 304, 212 and 90</strong>. Left entirely unpaid until the return due date, the interest is <strong>7.98%</strong> of the required annual payment: <strong>$79.79</strong> per $1,000, or <strong>$957.50</strong> on $12,000 by the regular method and <strong>$957.60</strong> by the short method. That is the second-highest figure among the states in this series, behind only Illinois's flat 10% penalty and far above New Jersey's $798.00 and Virginia's $786.16.</p>
+
+<p>The primary sources, all read on December 27, 2026, are the Wisconsin Schedule U, its instructions, the 2026 Form 1 and Form 1 instructions, the 2026 Form 1-ES instructions, the Wisconsin Statutes (§§ 71.09, 71.82 and 71.84), the Department of Revenue's underpayment, estimated tax and late-filing pages, and 2025 Wisconsin Act 118. The formal citation list is at the end of this guide.</p>
+
+<p>Filers come to this charge under several names: the Wisconsin Estimated Tax Penalty 2026, Wisconsin Underpayment Interest, or a search for a Wisconsin Estimated Tax Calculator. They are all the same worksheet: Wisconsin Schedule U, <em>Underpayment of Estimated Tax by Individuals, Partnerships, and Fiduciaries</em>, attached to Form 1, Form 1NPR, Form 2 or Form 3, with the 2026 figures below.</p>
+
+<div class="callout">
+  <strong>The numbers to remember.</strong> Rate: <strong>12% a year</strong>, fixed by statute, simple, counted day by day (<strong>.0003287</strong> per day on the form; 12% ÷ 365 = .000328768). Day counts to April 15, 2027: <strong>365, 304, 212 and 90</strong>. All four missed: <strong>7.98%</strong> of the required annual payment, <strong>$79.79</strong> per $1,000, <strong>$957.50</strong> on $12,000 (short method <strong>$957.60</strong>). Required annual payment (Schedule U line 8) = the lesser of <strong>90% of your 2026 net tax after other credits</strong> (line 4) and <strong>100% of your 2025 tax after refundable credits</strong> (line 7), split into four equal installments (line 16); there is no 110% step. Floor: if line 3 minus withholding (line 6) is <strong>less than $500</strong>, stop, no interest. Due dates: <strong>April 15, 2026; June 15, 2026; September 15, 2026; January 15, 2027</strong>. Withholding is credited <strong>25% on each due date</strong> unless you establish actual dates (code 08). Farmers and fishers: two-thirds gross income, pay January 15 or file and pay by <strong>March 1, 2027</strong> (code 04). Report the total on <strong>Form 1 line 45</strong>, enter the exception code in the bracket, and attach Schedule U. <strong>Friday, January 15, 2027</strong> is 19 days from the date this was written; a person who files the 2026 return and pays in full by <strong>Monday, February 1, 2027</strong> (January 31 is a Sunday) may have that payment treated as the January 15 installment if none was required for September 15 or earlier. The 2026 return is due <strong>Thursday, April 15, 2027</strong>.
+</div>
+
+<div class="toc">
+  <strong>In this guide</strong>
+  <ol>
+    <li><a href="#quick">The short answer: 12% a year, a $500 floor and no 110% harbor</a></li>
+    <li><a href="#what">What Wisconsin's charge is: underpayment interest under Wis. Stat. § 71.84(1), not a penalty</a></li>
+    <li><a href="#rate">The 12% rate: fixed by statute, the same all year and in 2027</a></li>
+    <li><a href="#threshold">Who has to pay Wisconsin estimated tax in 2026: the $500 test and the 90% / 100% / annualized rule</a></li>
+    <li><a href="#calendar">The four due dates and day counts: April 15, June 15, September 15, 2026 and January 15, 2027</a></li>
+    <li><a href="#witax">How the 2026 Wisconsin income tax is built: 3.5/4.4/5.3/7.65%, $13,960 or $25,840, $700</a></li>
+    <li><a href="#sellers">What a Wisconsin seller owes: tax by Schedule C profit, and who owes no estimates</a></li>
+    <li><a href="#part1">Schedule U Part I, lines 1 to 8: net tax, credits, 90%, withholding, the $500 stop and last year's tax</a></li>
+    <li><a href="#floor">The $500 floor: $499 stops the worksheet, $500 does not</a></li>
+    <li><a href="#part2">Part II, the short method (lines 9 to 15): 7.98% and the days-paid-before-April-15 formula</a></li>
+    <li><a href="#part3">Part III, the regular method (lines 16 to 29): four columns, carryback and carryforward, and the late-payment line</a></li>
+    <li><a href="#part4">Part IV, annualized income (lines 30 to 50): x4, x2.4, x1.5, x1 and the 22.5/45/67.5/90% shares</a></li>
+    <li><a href="#exceptions">Exceptions and waivers: codes 02 to 10, and what Wisconsin will not excuse</a></li>
+    <li><a href="#farmers">Farmers and fishers: two-thirds, January 15 or March 1, 2027, and code 04</a></li>
+    <li><a href="#jan31">The February 1, 2027 rule: file and pay by then and the January 15 installment counts</a></li>
+    <li><a href="#maya">Maya in Madison: a $3,715.20 tax, a $2,600 prior-year ceiling and $111.70</a></li>
+    <li><a href="#devon">Devon in Milwaukee: W-2 plus 1099, withholding credited $450 a quarter, $47.88</a></li>
+    <li><a href="#priya">Priya in Green Bay: married filing jointly, the prior-year ceiling, and the 110% rule Wisconsin does not have</a></li>
+    <li><a href="#noah">Noah in Kenosha: a $400 refund and a $28.72 underpayment interest bill</a></li>
+    <li><a href="#robin">Robin in Eau Claire: a seasonal year on the annualized worksheet, $130.57 instead of $191.50</a></li>
+    <li><a href="#walter">Walter in Door County: fishing income, code 04 and a March 1, 2027 deadline</a></li>
+    <li><a href="#elena">Elena in Appleton: two late payments and the line 22 carryback ($10.03)</a></li>
+    <li><a href="#tasha">Tasha in Racine: no 2025 return, so 90% of 2026 tax is the only harbor</a></li>
+    <li><a href="#scale">What Wisconsin underpayment interest runs from $500 to $100,000</a></li>
+    <li><a href="#timing">Timing: from $0 to $957.50 on a $12,000 required payment</a></li>
+    <li><a href="#compare">Wisconsin against the IRS and eleven states on $12,000</a></li>
+    <li><a href="#after">After April 15, 2027: extension, late filing and late payment charges, and interest</a></li>
+    <li><a href="#paying">Paying and reporting: Form 1-ES, My Tax Account, Form 1 line 45 and the 2027 calendar</a></li>
+    <li><a href="#mistakes">Ten mistakes that trigger Wisconsin underpayment interest</a></li>
+    <li><a href="#checklist">The January 15, 2027 checklist</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#sources">Sources and editorial note</a></li>
+  </ol>
+</div>
+
+<h2 id="quick">The short answer: 12% a year, a $500 floor and no 110% harbor</h2>
+
+<p>Wisconsin's estimated tax rules sit in <strong>Wis. Stat. § 71.09</strong> (who pays, when, how much, and the exceptions), and the charge itself in <strong>§ 71.84(1)</strong>: "in the case of any underpayment of estimated tax by an individual, estate or trust ... there shall be added to the aggregate tax for the taxable year interest at the rate of <strong>12 percent per year</strong> on the amount of the underpayment for the period of the underpayment." The period runs "from the due date of the installment until either the 15th day of the 4th month beginning after the end of the taxable year or the date of payment, whichever is earlier", for a calendar-year 2026 filer, from each installment date to the earlier of the payment date or <strong>April 15, 2027</strong>.</p>
+
+<p>The charge is computed on <strong>Wisconsin Schedule U</strong>, <em>Underpayment of Estimated Tax by Individuals, Partnerships, and Fiduciaries</em>. The 2026 form (D-104, R. 7-26) and its instructions (D-114, R. 11-26) are published, and the Department's <em>Underpayment Interest</em> page was updated on November 13, 2026. Everything below comes from those documents and the statutes they cite.</p>
+
+<p>The table below answers the questions Wisconsin filers actually search for. Each answer is expanded in its own section further down.</p>
+
+<table>
+  <thead><tr><th>Question</th><th>Short answer</th></tr></thead>
+  <tbody>
+    <tr><td>What is the Wisconsin estimated tax penalty?</td><td>Schedule U, <em>Underpayment of Estimated Tax by Individuals, Partnerships, and Fiduciaries</em>. It is <strong>underpayment interest</strong> under Wis. Stat. § 71.84(1) at 12% a year on each installment's shortfall, from the due date to the date paid or April 15, 2027. Reported on Form 1 line 45 (Form 1NPR line 74, Form 2 line 24, Form 3 line 3).</td></tr>
+    <tr><td>What rate does Wisconsin charge for 2026?</td><td><strong>12% a year</strong>, every day of 2026 and 2027: it is written into § 71.84(1) and does not move with the federal rate or an annual bulletin. Counted day by day, simple, no compounding: the form prints .0003287 a day (12% ÷ 365 = .000328768).</td></tr>
+    <tr><td>When are the 2026 Wisconsin estimated tax payments due?</td><td><strong>Wednesday, April 15, 2026; Monday, June 15, 2026; Tuesday, September 15, 2026; Friday, January 15, 2027</strong>. Each is 25% of the required annual payment (Schedule U line 16).</td></tr>
+    <tr><td>How much must I pay?</td><td>The lesser of <strong>90% of your 2026 Wisconsin tax</strong> after other credits (line 4) and <strong>100% of your 2025 Wisconsin tax</strong> after refundable credits (line 7), split into four equal installments. There is no 110% step for higher income in Wisconsin.</td></tr>
+    <tr><td>When must I start paying estimates?</td><td>If you expect to owe, after subtracting withholding and credits, <strong>at least $500</strong> of 2026 Wisconsin tax, and your withholding is less than the smallest of 90% of 2026 tax, 100% of 2025 tax, or 90% of annualized 2026 tax (2026 Form 1-ES instructions).</td></tr>
+    <tr><td>How much is the charge if I paid nothing all year?</td><td><strong>7.98%</strong> of the required annual payment, paid April 15, 2027: <strong>$79.79</strong> per $1,000, <strong>$957.50</strong> on $12,000 (regular method; <strong>$957.60</strong> by the short method). Per column on $3,000: $359.93 (April 15), $299.77 (June 15), $209.05 (September 15), $88.75 (January 15).</td></tr>
+    <tr><td>Is there a threshold below which there is no charge?</td><td>Yes: if line 3 minus your 2026 Wisconsin withholding (Schedule U line 6) is <strong>less than $500</strong>, stop; you do not owe underpayment interest. $499 is zero and $500 is not.</td></tr>
+    <tr><td>Is there a flat penalty on top of the interest?</td><td>No. Schedule U is simple daily interest and nothing else. Separate late-filing, late-payment and extension charges, plus 12% interest on any unpaid tax (Form 1 line 47), begin only after April 15, 2027.</td></tr>
+    <tr><td>Does withholding count, and when?</td><td>Yes. Wisconsin withholding is credited <strong>one-fourth on each due date</strong> unless you show actual withholding dates (Schedule U line 18; exception code 08). Refundable credits (line 2) are subtracted before the 90% test, and estimated payments sit on line 17 by the period paid.</td></tr>
+    <tr><td>Can I owe the charge and still get a refund?</td><td>Yes. "You may owe underpayment interest even if you are due a refund" (2026 Form 1 instructions, line 45). Owing the charge depends on when the tax was paid, not on the bottom line of the return.</td></tr>
+    <tr><td>Are there exceptions?</td><td>Yes: a prior full-year zero-liability year (code 02), estates and grantor trusts (03), farmers and fishers (04), casualty or disaster (05), retired at 62+ or disabled (06), active duty outside the U.S. (07), uneven withholding or annualized income (08), net operating loss (09), and a federal disaster extension (10).</td></tr>
+    <tr><td>What if I pay the whole thing on January 15, 2027?</td><td>Only the fourth column is on time. On a $12,000 requirement, paying all $12,000 on January 15, 2027 costs <strong>$602.51</strong>, the first three columns still accrued 275, 214 and 122 days; only the fourth is wiped out.</td></tr>
+    <tr><td>Where do I report it?</td><td><strong>Form 1 line 45</strong> ("Underpayment interest. Fill in exception code - See Sch. U"), carried to line 46 ("Amount you owe"). Enter the exception code in the bracket to the left of line 45 and attach Schedule U.</td></tr>
+    <tr><td>When is the 2026 Wisconsin return due?</td><td><strong>Thursday, April 15, 2027</strong>. A federal extension (for example Form 4868) gives Wisconsin an automatic six-month extension to October 15, 2027, but it does not extend the time to pay; interest runs at 1% a month during the extension.</td></tr>
+    <tr><td>Is there a calculator?</td><td>The Department publishes Schedule U and its instructions; the FeeAndNet 1099 estimator at <a href="/#calc-tax">/#calc-tax</a> handles the federal side and the reverse fee calculator at <a href="/#calc-reverse">/#calc-reverse</a> handles pricing. Everything in this guide is arithmetic you can reproduce on Schedule U itself.</td></tr>
+  </tbody>
+</table>
+
+<p>Two dates anchor the rest of this guide. The fourth 2026 installment is due <strong>Friday, January 15, 2027</strong>, which is 19 days from the date this was written. The 2026 Wisconsin return, and the end of every Schedule U column, is <strong>Thursday, April 15, 2027</strong>. Everything between those dates accrues at the same <strong>12%</strong> rate, because Wisconsin's rate does not change with the quarter.</p>
+
+<h2 id="what">What Wisconsin's charge is: underpayment interest under Wis. Stat. § 71.84(1), not a penalty</h2>
+
+<p>Wisconsin's own forms never use the word "penalty" for this charge. The Form 1 line is "Underpayment interest," the Department's page is "Underpayment Interest," and the statute calls it interest. That is not a naming nicety: it tells you how the arithmetic works. There is no flat percentage of tax added at the end; there is no "25% of the shortfall" a Michigan filer would recognize; there is no $10-per-installment minimum. The charge is the shortfall multiplied by 12% a year for the number of days it stayed unpaid, column by column.</p>
+
+<p>The rules are spread over two statutes and one form. Section <strong>71.09</strong> decides who must pay estimated tax, when each installment is due, how much each installment must be, and when no interest is charged. Section <strong>71.84(1)</strong> supplies the rate and the period. <strong>Schedule U</strong> does the arithmetic, and the <strong>2026 Form 1 instructions</strong> (line 45) tell you where the result goes.</p>
+
+<p>What the 2026 Schedule U instructions say, in the Department's words:</p>
+
+<ul>
+  <li>"Use Schedule U to see if you owe interest for underpaying your estimated tax and, if you do, to figure the amount of interest you owe. It may be used by individuals, partnerships, estates, and trusts."</li>
+  <li>"If you did not pay enough estimated tax by any due date, or if you did not have enough Wisconsin income tax withheld, you may be charged interest on the underpayment. This is true even if you have a refund when you file your tax return. Underpayment interest is figured separately for each due date. Therefore, you may owe underpayment interest for an earlier payment due date, even if you pay enough tax later to make up the underpayment."</li>
+  <li>"In general, you may owe underpayment interest for 2026 if you did not pay at least the smaller of 90% of your current year (2026) tax liability, or 100% of your prior year (2025) tax liability if you filed a 2025 return that covered a full 12 months."</li>
+</ul>
+
+<p>Wisconsin has several other charges around a late or underpaid return, and they are easy to mix up with underpayment interest. The table below lays out the ones a 2026 filer can meet, and where each one goes.</p>
+
+<table>
+  <thead><tr><th>Charge</th><th>When it applies</th><th>How much</th><th>Where it goes</th></tr></thead>
+  <tbody>
+    <tr><td>Underpayment interest (Schedule U)</td><td>An installment due April 15, June 15 or September 15, 2026 or January 15, 2027 was underpaid and no exception applies</td><td>Underpayment × 12% a year × days ÷ 365, per column; 7.98% of the required annual payment if all four are missed to April 15, 2027</td><td>Form 1 line 45, then line 46; attach Schedule U</td></tr>
+    <tr><td>Interest on tax due with the return (Form 1 line 47)</td><td>Tax shown on the return is unpaid after April 15, 2027, even with an extension</td><td>12% a year from the due date of the 2026 return to the date paid</td><td>Form 1 line 47 ("Interest")</td></tr>
+    <tr><td>Extension-period interest</td><td>Filed within the extension but the tax was not paid by April 15, 2027</td><td>1% a month (12% a year) on the unpaid tax during the extension period</td><td>Charged with the return or billed later</td></tr>
+    <tr><td>Late-filing fee</td><td>2026 return filed after April 15, 2027 with no extension</td><td>$50</td><td>Billed or assessed</td></tr>
+    <tr><td>Negligence penalty for failure to timely file</td><td>Return filed late without an extension</td><td>5% a month of the tax required to be shown on the return, maximum 25%</td><td>Billed or assessed</td></tr>
+    <tr><td>Delinquent interest</td><td>Tax not paid when due (after April 15, 2027, outside an extension)</td><td>1.5% a month (18% a year)</td><td>Billed or assessed</td></tr>
+    <tr><td>Refund interest</td><td>A refund is issued more than 90 days after the due date or filing date</td><td>3% a year (Wis. Stat. § 71.82(1)(b))</td><td>Paid with the refund</td></tr>
+    <tr><td>Installment agreement and collection</td><td>A balance due is put on a payment plan or sent to collection</td><td>$20 installment agreement fee; unpaid bills carry 18% a year and a collection fee of the greater of $35 or 6.5% of the unpaid amount</td><td>Billed by the Department</td></tr>
+  </tbody>
+</table>
+
+<p>Two consequences follow from the way the charge is built. First, <strong>the 2026 Form 1 line 45 instruction opens with a gate</strong>: "You owe UPI if one of the following applies: Line 44 is at least $500 and it is more than 10% of the tax shown on your return; [or] you did not pay enough estimated tax by any of the due dates. This is true even if you are due a refund." The second sentence is the one that matters: a return can show a refund and still carry underpayment interest, and a filer who paid too little in April can owe even if the year ends in overpayment. The "more than 10%" phrase has no counterpart in § 71.09(11)(a) or on Schedule U line 6, which use only the $500 test; this guide follows the statute and the form and flags the sentence at the end.</p>
+
+<p>Second, <strong>leaving Schedule U off the return does not make the charge go away</strong>. Schedule U is the Department's own worksheet, and the Form 1 instructions put the burden on the filer: "If the Exceptions above do not apply, see Schedule U to find out if you owe UPI, and to figure the amount if necessary. ... Include Schedule U with your Form 1." The form's own instructions say that if line 20 is zero in all four columns, you do not complete the rest of the form, and that an exception code goes in the bracket to the left of Form 1 line 45 whenever you claim an exception, request a waiver, or use the annualized method. File Schedule U with an exception code omitted and the Department may assess the interest it computes.</p>
+
+<p>Wisconsin's Schedule U is also used by partnerships and fiduciaries (Form 3 and Form 2 filers). This guide's examples are individuals and married couples filing Form 1, since most FeeAndNet readers are sole proprietors and freelancers. Partnerships and estates use the same four columns and the same 12% rate, with the changes listed in the form instructions.</p>
+
+<h2 id="rate">The 12% rate: fixed by statute, the same all year and in 2027</h2>
+
+<p>Most states set an annual underpayment rate that moves with the federal short-term rate or the bank prime rate. Wisconsin is not one of them. Filers searching for the Wisconsin Underpayment Interest Rate will find it printed on Schedule U lines 27 and 28 as .12 over 365, and on line 14 as .0003287 a day. Section 71.84(1) writes the number into the statute: "interest at the rate of <strong>12 percent per year</strong> on the amount of the underpayment for the period of the underpayment." The 2026 Schedule U line 27 and line 28 print the formula as <strong>Days ÷ 365 × .12 × Amount</strong>, and line 14 prints the daily factor <strong>.0003287</strong>. There is no annual certification, no quarterly Tax Bulletin, and no high-income adjustment.</p>
+
+<p>That makes Wisconsin's arithmetic the simplest in this series and also the most expensive per day for a high-balance filer: 12% ÷ 365 is <strong>0.0328767% a day</strong>, about <strong>33 cents a day per $1,000</strong> of underpayment. Over a full 365 days that is $120 per $1,000; over the 365/304/212/90 days of a fully missed year it is $79.79 per $1,000, or 7.98% of the annual requirement.</p>
+
+<table>
+  <thead><tr><th>Measure</th><th>Rate</th><th>How it is counted</th><th>Source</th></tr></thead>
+  <tbody>
+    <tr><td>Underpayment interest (Schedule U)</td><td><strong>12% a year</strong></td><td>Simple, day by day, days ÷ 365 × .12 × amount, per column to April 15, 2027 or date paid</td><td>Wis. Stat. § 71.84(1); Schedule U lines 27 and 28</td></tr>
+    <tr><td>Daily factor printed on the form</td><td>.0003287 a day</td><td>12% ÷ 365 rounded down to seven decimals (.000328768 exact)</td><td>Schedule U line 14; lines 27 and 28 print ÷ 365 × .12</td></tr>
+    <tr><td>Interest on tax due with the return</td><td>12% a year</td><td>From the due date of the return (April 15, 2027) to the date paid</td><td>2026 Form 1 instructions, lines 44 and 47</td></tr>
+    <tr><td>Extension-period interest</td><td>1% a month (12% a year)</td><td>On unpaid tax during the extension period; pay by April 15, 2027 to avoid it</td><td>2026 Form 1 instructions, extension section</td></tr>
+    <tr><td>Delinquent interest</td><td>1.5% a month (18% a year)</td><td>After the due date, outside an extension, until paid</td><td>Wis. Stat. § 71.82(2)(a); DOR late-filed returns page</td></tr>
+    <tr><td>Refund interest</td><td>3% a year</td><td>On refunds issued more than 90 days after the due date or filing date</td><td>Wis. Stat. § 71.82(1)(b); 2026 Form 1 instructions, line 42</td></tr>
+    <tr><td>Federal underpayment rate, for comparison</td><td>7% in 2026 (6% in Q2), 8% in Q1 2027</td><td>Quarterly, compounded daily</td><td>IRS quarterly interest rates; IR-2026-144</td></tr>
+  </tbody>
+</table>
+
+<p>Read down the "rate" column and the pattern is unusual: Wisconsin charges the same 12% on a 2026 estimated-tax shortfall as on tax that is simply unpaid with the return (line 47), and only after the return due date passes without an extension does the rate jump to 18% a month-basis delinquent interest. There is no separate percentage penalty on an underpayment of estimated tax, and no "110% of last year's tax" harbor that would raise the required payment for someone whose federal adjusted gross income topped $150,000. Wisconsin's rule is 90% of this year or 100% of last year, for every income level.</p>
+
+<p>The rate also does not change at the turn of the year. Where Virginia's 2026 columns split across 8%, 9% and 10% at quarter boundaries, a Wisconsin column runs from its 2026 due date to April 15, 2027 at one rate, 12%, for the whole distance. A payment made in June 2026, September 2026 or February 2027 stops interest on its own date; there is no rate change to wait for or avoid. One consequence for planning: paying <em>early</em> never lowers the rate, so the only way to reduce underpayment interest is to pay the shortfall sooner or to lower the required annual payment by using the prior-year tax or the annualized method.</p>
+
+<p>For the record, the same 12% appears throughout Wisconsin's tax code: § 71.82(1)(a) adds 12% a year to subsequently assessed taxes, and the 2026 Form 1 instructions state the same 12% for interest on tax due with the return (line 47). What changed for 2026 in the immediate neighborhood is not the rate but the paperwork: 2025 Wisconsin Act 118 (2025 Senate Bill 529, enacted March 27, 2026) repealed two obsolete exceptions in § 71.09(11), paragraphs (f) and (g), leaving the five exceptions in paragraphs (a) to (e) that Schedule U's exception codes 02 to 10 implement.</p>
+
+<h2 id="threshold">Who has to pay Wisconsin estimated tax in 2026: the $500 test and the 90% / 100% / annualized rule</h2>
+
+<p>Wisconsin's estimated tax rule starts with a dollar test. The 2026 Form 1-ES instructions say: "You must pay Wisconsin estimated tax for 2026 if you expect to owe, after subtracting your withholding and credits, <strong>at least $500 in tax for 2026</strong> and you expect your withholding to be less than the smallest of (1) 90% of the tax shown on your 2026 income tax return, (2) 100% of the tax shown on your 2025 income tax return, assuming the return covered 12 months, or (3) 90% of the tax shown on your 2026 income tax return, computed by annualizing your taxable income."</p>
+
+<p>Three things are worth noting about that sentence. First, the $500 is measured <strong>after subtracting withholding and credits</strong>, so a W-2 job that covers most of the bill can take a side business out of the estimated tax system entirely. Second, the 100% prior-year alternative is available only if the 2025 return <strong>covered a full 12 months</strong>; a short-year return (a move into or out of Wisconsin, a part-year return) does not qualify, and neither does a year with no return filed. Third, there is <strong>no 110% alternative</strong> for higher incomes: 100% is 100% whatever the filer's income.</p>
+
+<p>The Department's <em>Estimated Tax Payments</em> page (updated November 17, 2026) applies the same rule to 2027 and adds a note for part-year residents and nonresidents: "Yes, if tax has not been withheld from a Wisconsin source of income. This requirement holds true even if you had no Wisconsin filing requirement last year."</p>
+
+<p>The table below puts the three estimated tax tests next to each other and shows where each is measured and what it controls.</p>
+
+<table>
+  <thead><tr><th>Test</th><th>What is compared</th><th>Effect</th><th>Source</th></tr></thead>
+  <tbody>
+    <tr><td>Do I have to make estimated payments?</td><td>Expected 2026 Wisconsin tax minus withholding and credits, <strong>at least $500</strong>, and withholding less than 90% of 2026 tax, 100% of 2025 tax or 90% of annualized 2026 tax</td><td>If under $500 after withholding and credits, no estimated payments are required</td><td>2026 Form 1-ES instructions, "Who Must Pay Estimated Tax"</td></tr>
+    <tr><td>Will Schedule U stop at line 6?</td><td>2026 net tax after other credits (line 3) minus Wisconsin withholding (line 5), <strong>less than $500</strong></td><td>"If less than $500, do not complete or file this form"</td><td>2026 Schedule U line 6; Wis. Stat. § 71.09(11)(a)</td></tr>
+    <tr><td>What is the required annual payment?</td><td>The lesser of <strong>90% of 2026 net tax after other credits</strong> (line 4) and <strong>100% of 2025 tax after refundable credits</strong> (line 7)</td><td>Split into four equal 25% installments (line 16)</td><td>2026 Schedule U lines 4, 7, 8, 16; § 71.09(13)(a)</td></tr>
+    <tr><td>What if my income was uneven?</td><td>90% (22.5%, 45%, 67.5%, 90% cumulative) of tax on annualized 2026 income (Part IV)</td><td>Lowers the installment for an early period; the difference is recaptured later</td><td>2026 Schedule U Part IV; § 71.09(13)(d)</td></tr>
+    <tr><td>What about last year's zero?</td><td>No Wisconsin tax liability for 2025, full-year Wisconsin resident, 12-month 2025 return</td><td>No underpayment interest; exception code 02</td><td>§ 71.09(11)(b); Schedule U instructions</td></tr>
+  </tbody>
+</table>
+
+<p><strong>How many installments.</strong> Unlike Virginia, Wisconsin does not spread a late start over three, two or one equal installments in the ordinary case. Section 71.09(12) sets four installments, the 15th day of the 4th, 6th and 9th months of the taxable year and the 15th day of the first month of the next taxable year, and § 71.09(13)(a) makes each installment <strong>25%</strong> of the required annual payment. The 2026 Form 1-ES instructions do give a first-payment-date table for someone whose estimated tax requirement is first met later in the year:</p>
+
+<table>
+  <thead><tr><th>If the requirement to pay estimated tax is met after</th><th>First payment date</th><th>Of the estimated tax due, pay</th><th>Note</th></tr></thead>
+  <tbody>
+    <tr><td>March 31, 2026 and before June 1, 2026</td><td>June 15, 2026</td><td>1/2</td><td>Any remaining payments should be 1/4 of the required annual payment</td></tr>
+    <tr><td>May 31, 2026 and before September 1, 2026</td><td>September 15, 2026</td><td>3/4</td><td>Remaining payment 1/4</td></tr>
+    <tr><td>August 31, 2026</td><td>January 15, 2027</td><td>All</td><td>One payment for the year</td></tr>
+  </tbody>
+</table>
+
+<p>Read that table next to Schedule U line 16, which simply divides the annual requirement by four and fills all four columns. A filer who first met the requirement after March 31, 2026 and paid half on June 15 and a quarter on each of September 15 and January 15 will have an overpayment in the June column of one quarter of the requirement, which the line 22 carryback rule can move back to the April 15 column, at the date paid. That mechanism is the same one the Elena section below uses for late payments.</p>
+
+<p>Two exceptions change the pattern altogether. <strong>Farmers and fishers</strong> who meet the two-thirds gross income test may pay in full by January 15, 2027 or file and pay by March 1, 2027 (see the Walter section). And a filer who <strong>files the 2026 return and pays the balance in full by February 1, 2027</strong> may have that payment treated as the January 15, 2027 installment, if no estimated tax was required for September 15 or earlier (see the February 1 rule section).</p>
+
+<p><strong>What counts as tax.</strong> Section 71.09(1)(b) defines "tax shown on the return" and "tax for the taxable year" as "the net tax imposed under s. 71.02 after reduction for exemptions to, and credits against, that tax but before reduction by amounts withheld under subch. X and before reduction for amounts paid as estimated tax." In Form 1 terms, that is the net tax on line 23 (after nonrefundable credits), before withholding on line 29 and estimated payments on line 30. Schedule U line 1 pulls that figure and line 2 then subtracts the refundable credits (Form 1 lines 31 to 36), because the Department's instructions for line 2 say to use the total of the refundable credits.</p>
+
+<h2 id="calendar">The four due dates and day counts: April 15, June 15, September 15, 2026 and January 15, 2027</h2>
+
+<p>For a calendar-year filer, the 2026 Schedule U has four columns, (a) to (d), with the dates printed across the top: <strong>April 15, 2026; June 15, 2026; September 15, 2026; and January 15, 2027</strong>. Line 26 asks for the "number of days from the due date of the installment to the date balance due on tax return was paid or April 15, 2027, whichever is earlier." If nothing is paid until the 2026 return is filed, those days are <strong>365, 304, 212 and 90</strong>.</p>
+
+<table>
+  <thead><tr><th>Column</th><th>Due date</th><th>Days to April 15, 2027</th><th>Factor per $1 of underpayment (printed .0003287 a day)</th><th>Interest on $1,000 of shortfall, all missed</th></tr></thead>
+  <tbody>
+    <tr><td>(a)</td><td>Wednesday, April 15, 2026</td><td><strong>365</strong></td><td>0.1199755 (11.9976%)</td><td>$119.98</td></tr>
+    <tr><td>(b)</td><td>Monday, June 15, 2026</td><td><strong>304</strong></td><td>0.0999248 (9.9925%)</td><td>$99.92</td></tr>
+    <tr><td>(c)</td><td>Tuesday, September 15, 2026</td><td><strong>212</strong></td><td>0.0696844 (6.9684%)</td><td>$69.68</td></tr>
+    <tr><td>(d)</td><td>Friday, January 15, 2027</td><td><strong>90</strong></td><td>0.0295830 (2.9583%)</td><td>$29.58</td></tr>
+    <tr><td>All four</td><td>Equal 25% installments</td><td>971 in total</td><td>0.0797994 per $1 of the annual requirement</td><td>$79.79 per $1,000 of the annual requirement</td></tr>
+  </tbody>
+</table>
+
+<p>The daily chart is short because the rate never changes. Each column's factor is simply days × .0003287. Check the sum: 365 + 304 + 212 + 90 = 971; divided by four is 242.75 days, and 242.75 × .0003287 = 0.0797916, the <strong>.0798</strong> the short method prints on line 13. The exact 12% ÷ 365 gives 0.000328767 a day, so a $12,000 requirement all missed is $957.70 exact, $957.50 with the printed factor, and $957.60 by the short method. The form's own arithmetic is the printed factor; the differences are a few cents per $12,000 and are flagged where they appear.</p>
+
+<p>What a single late payment costs is easiest to see per $1,000 of underpayment in each column. This is the table to keep next to your calendar:</p>
+
+<table>
+  <thead><tr><th>Date paid</th><th>Column (a): $1,000 from April 15, 2026</th><th>Column (b): $1,000 from June 15, 2026</th><th>Column (c): $1,000 from September 15, 2026</th><th>Column (d): $1,000 from January 15, 2027</th></tr></thead>
+  <tbody>
+    <tr><td>June 15, 2026</td><td>$20.05</td><td>$0.00</td><td>not due</td><td>not due</td></tr>
+    <tr><td>September 15, 2026</td><td>$50.29</td><td>$30.24</td><td>$0.00</td><td>not due</td></tr>
+    <tr><td>December 15, 2026</td><td>$80.20</td><td>$60.15</td><td>$29.91</td><td>not due</td></tr>
+    <tr><td>January 15, 2027</td><td>$90.39</td><td>$70.34</td><td>$40.10</td><td>$0.00</td></tr>
+    <tr><td>February 20, 2027</td><td>$102.23</td><td>$82.18</td><td>$51.93</td><td>$11.83</td></tr>
+    <tr><td>March 1, 2027</td><td>$105.18</td><td>$85.13</td><td>$54.89</td><td>$14.79</td></tr>
+    <tr><td>April 1, 2027</td><td>$115.37</td><td>$95.32</td><td>$65.08</td><td>$24.98</td></tr>
+    <tr><td>April 15, 2027</td><td>$119.98</td><td>$99.92</td><td>$69.68</td><td>$29.58</td></tr>
+  </tbody>
+</table>
+
+<p>Read across the January 15, 2027 row: a $1,000 first installment that is a full year late costs $90.39, while a $1,000 fourth installment paid on its own due date costs nothing. Read down the April 15 column: each day of delay adds about 33 cents per $1,000. Those are the only two facts a Wisconsin filer needs to know about timing.</p>
+
+<p>Every date above is a normal business day: April 15, 2026 is a Wednesday; June 15, 2026 a Monday; September 15, 2026 a Tuesday; January 15, 2027 a Friday; and April 15, 2027 a Thursday. The Form 1-ES instructions add the general weekend rule: "If any due date falls on a Saturday, Sunday, or legal holiday, use the next business day." That matters for the next calendar rather than this one, the 2027 fourth installment falls on <strong>Saturday, January 15, 2028</strong>, and with January 17, 2028 a Monday holiday (Martin Luther King Jr. Day), the next business day is <strong>Tuesday, January 18, 2028</strong>, which is the date the Department's estimated tax page prints for the fourth 2027 installment.</p>
+
+<h2 id="witax">How the 2026 Wisconsin income tax is built: 3.5/4.4/5.3/7.65%, $13,960 or $25,840, $700</h2>
+
+<p>Schedule U line 1 starts from "your 2026 net tax (from Form 1, line 23)." To use that number you have to know how Form 1 line 23 is built. Wisconsin starts from federal adjusted gross income (Form 1 line 1), adds Wisconsin additions (Schedule AD) and subtracts Wisconsin subtractions (Schedule SB) to reach Wisconsin income (line 7), for a sole proprietor, that is usually Schedule C net profit minus one-half self-employment tax, the self-employed health insurance deduction and retirement contributions Wisconsin allows. The Department's 2026 Form 1 instructions then subtract the standard deduction (line 8), the exemption deduction (line 10c: $700 per exemption plus $250 for each spouse 65 or older), and apply the rate schedule to line 12, with nonrefundable credits on lines 13 to 21 producing net tax on line 23.</p>
+
+<p>The 2026 rate schedule for full-year residents is printed on the 2026 Form 1-ES instructions and the Form 1 instructions. The rates are the same 3.5%, 4.4%, 5.3% and 7.65% the 2025 schedule used; the bracket dollars rose for 2026 (the single bracket tops went from $14,680 / $50,480 / $323,290 in 2025 to $15,110 / $51,950 / $332,720 in 2026).</p>
+
+<table>
+  <thead><tr><th>Rate</th><th>Single, head of household, estates and trusts: taxable income over</th><th>Tax on the base</th><th>Married filing jointly: taxable income over</th><th>Tax on the base</th></tr></thead>
+  <tbody>
+    <tr><td>3.5%</td><td>$0</td><td>$0</td><td>$0</td><td>$0</td></tr>
+    <tr><td>4.4%</td><td>$15,110</td><td>$528.85</td><td>$20,150</td><td>$705.25</td></tr>
+    <tr><td>5.3%</td><td>$51,950</td><td>$2,149.81</td><td>$69,260</td><td>$2,866.09</td></tr>
+    <tr><td>7.65%</td><td>$332,720</td><td>$17,030.62</td><td>$443,630</td><td>$22,707.70</td></tr>
+  </tbody>
+</table>
+
+<p>Married filing separately uses its own schedule (brackets $10,080, $34,630 and $221,820 with base taxes $352.80, $1,433.00 and $11,354.07). Nonresidents and part-year residents using Form 1NPR prorate the brackets by the ratio of Wisconsin income to federal adjusted gross income. A taxable income under $100,000 is looked up in the Form 1 tax table, which works in $100 income lines and can differ from the schedule by a dollar or two; a taxable income of $100,000 or more uses the tax computation worksheet on page 44 of the instructions. The examples in this guide use the rate schedule and note that the tax table may round by a few dollars.</p>
+
+<p>The standard deduction is where Wisconsin differs sharply from the flat-dollar states in this series. It is <strong>income-limited</strong>: a single filer gets the full $13,960 only up to $20,119 of Wisconsin income, then loses 12 cents of deduction per dollar to zero at $136,453. Married filing jointly gets $25,840 up to $29,039 and loses 19.778% a dollar to zero at $159,690.</p>
+
+<table>
+  <thead><tr><th>Filing status</th><th>Full standard deduction</th><th>Wisconsin income where the phase-out begins</th><th>Phase-out</th><th>Zero at</th></tr></thead>
+  <tbody>
+    <tr><td>Single</td><td>$13,960</td><td>$20,119</td><td>12% of income over $20,119</td><td>$136,453</td></tr>
+    <tr><td>Head of household</td><td>$18,030</td><td>$20,119</td><td>22.515% from $20,119 to $58,827; then $13,960 less 12% of income over $58,827</td><td>$136,453</td></tr>
+    <tr><td>Married filing jointly</td><td>$25,840</td><td>$29,039</td><td>19.778% of income over $29,039</td><td>$159,690</td></tr>
+    <tr><td>Married filing separately</td><td>$12,280</td><td>$13,779</td><td>19.778% of income over $13,779</td><td>$75,869</td></tr>
+  </tbody>
+</table>
+
+<p>For 2026 the exemption deduction is <strong>$700</strong> per exemption (you, a spouse on a joint return, and each dependent) plus <strong>$250</strong> for each spouse who is 65 or older; a dependent on someone else's return does not qualify for the exemption. That $700 is the figure that makes a single seller's tax start above $28,000 of Wisconsin income (see the next section). The filing thresholds for 2026 are separate and lower: a single filer under 65 must file at $14,660 of gross income; married filing jointly with both spouses under 65 at $27,240; head of household at $18,730.</p>
+
+<table>
+  <thead><tr><th>2026 filing status</th><th>Under 65: gross income of at least</th><th>65 or older: gross income of at least</th></tr></thead>
+  <tbody>
+    <tr><td>Single</td><td>$14,660</td><td>$14,910</td></tr>
+    <tr><td>Married filing jointly</td><td>$27,240</td><td>$27,490 (one spouse 65+) / $27,740 (both)</td></tr>
+    <tr><td>Married filing separately</td><td>$12,980</td><td>$13,230</td></tr>
+    <tr><td>Head of household</td><td>$18,730</td><td>$18,980</td></tr>
+  </tbody>
+</table>
+
+<p>Two practical notes from the Form 1 instructions. "If your birthday falls on January 1, 2027, you are considered to be a year older as of December 31, 2026." And the return is due <strong>Thursday, April 15, 2027</strong>: "Your return is due April 15, 2027." A filer who cannot file on time may use any federal extension provision for Wisconsin (a copy of federal Form 4868 or a statement naming the federal extension), but "you will owe interest on any tax that you have not paid by April 15, 2027. This applies even though you may have an extension of time to file."</p>
+
+<h2 id="sellers">What a Wisconsin seller owes: tax by Schedule C profit, and who owes no estimates</h2>
+
+<p>Most FeeAndNet readers are single filers with a Schedule C business and no other Wisconsin adjustments, so their Wisconsin income (Form 1 line 7) is close to the federal Schedule C net profit minus one-half self-employment tax and the self-employed health insurance and retirement deductions. The exact bridge is in the 2026 Form 1 instructions and Schedule SB; the income tax table below is the part that matters for Schedule U line 1. It assumes a single filer under 65, the standard deduction, the $700 exemption, no credits and no withholding.</p>
+
+<table>
+  <thead><tr><th>Schedule C net profit (Wisconsin income, single)</th><th>Standard deduction</th><th>Taxable income</th><th>2026 Wisconsin tax before credits</th><th>90% of the tax (line 4 if no prior-year figure)</th><th>Estimated payments required?</th></tr></thead>
+  <tbody>
+    <tr><td>$15,000</td><td>$13,960</td><td>$340</td><td>$11.90</td><td>$10.71</td><td>No: tax after withholding and credits is under $500</td></tr>
+    <tr><td>$20,000</td><td>$13,960</td><td>$5,340</td><td>$186.90</td><td>$168.21</td><td>No: $500 or less</td></tr>
+    <tr><td>$25,000</td><td>$13,374.28</td><td>$10,925.72</td><td>$382.40</td><td>$344.16</td><td>No: under $500</td></tr>
+    <tr><td>$28,000</td><td>$13,014.28</td><td>$14,285.72</td><td>$500.00</td><td>$450.00</td><td>At the $500 line: $500.00</td></tr>
+    <tr><td>$30,000</td><td>$12,774.28</td><td>$16,525.72</td><td>$591.14</td><td>$532.03</td><td>Yes if no withholding</td></tr>
+    <tr><td>$40,000</td><td>$11,574.28</td><td>$27,725.72</td><td>$1,083.94</td><td>$975.55</td><td>Yes</td></tr>
+    <tr><td>$50,000</td><td>$10,374.28</td><td>$38,925.72</td><td>$1,576.74</td><td>$1,419.07</td><td>Yes</td></tr>
+    <tr><td>$60,000</td><td>$9,174.28</td><td>$50,125.72</td><td>$2,069.54</td><td>$1,862.59</td><td>Yes</td></tr>
+    <tr><td>$72,000</td><td>$7,734.28</td><td>$63,565.72</td><td>$2,765.44</td><td>$2,488.90</td><td>Yes</td></tr>
+    <tr><td>$80,000</td><td>$6,774.28</td><td>$72,525.72</td><td>$3,240.32</td><td>$2,916.29</td><td>Yes</td></tr>
+    <tr><td>$100,000</td><td>$4,374.28</td><td>$94,925.72</td><td>$4,427.52</td><td>$3,984.77</td><td>Yes</td></tr>
+    <tr><td>$120,000</td><td>$1,974.28</td><td>$117,325.72</td><td>$5,614.72</td><td>$5,053.25</td><td>Yes</td></tr>
+    <tr><td>$150,000</td><td>$0</td><td>$149,300</td><td>$7,309.36</td><td>$6,578.42</td><td>Yes</td></tr>
+  </tbody>
+</table>
+
+<p>The $500 line is a neat number: at <strong>$28,000</strong> of Wisconsin income a single filer's standard deduction is $13,014.28, taxable income is $14,285.72, and 3.5% of that is exactly $500.00. A dollar less of income and the tax is $499.96. For a married couple filing jointly with no dependents ($1,400 of exemptions), the same table looks like this:</p>
+
+<table>
+  <thead><tr><th>Joint Schedule C net profit (Wisconsin income, MFJ)</th><th>Standard deduction</th><th>Taxable income</th><th>2026 Wisconsin tax before credits</th><th>90% of the tax</th></tr></thead>
+  <tbody>
+    <tr><td>$30,000</td><td>$25,649.93</td><td>$2,950.07</td><td>$103.25</td><td>$92.93</td></tr>
+    <tr><td>$40,000</td><td>$23,672.13</td><td>$14,927.87</td><td>$522.48</td><td>$470.23</td></tr>
+    <tr><td>$50,000</td><td>$21,694.33</td><td>$26,905.67</td><td>$1,002.50</td><td>$902.25</td></tr>
+    <tr><td>$60,000</td><td>$19,716.53</td><td>$38,883.47</td><td>$1,529.52</td><td>$1,376.57</td></tr>
+    <tr><td>$80,000</td><td>$15,760.93</td><td>$62,839.07</td><td>$2,583.57</td><td>$2,325.21</td></tr>
+    <tr><td>$100,000</td><td>$11,805.33</td><td>$86,794.67</td><td>$3,795.43</td><td>$3,415.89</td></tr>
+    <tr><td>$128,000</td><td>$6,267.49</td><td>$120,332.51</td><td>$5,572.93</td><td>$5,015.64</td></tr>
+    <tr><td>$150,000</td><td>$1,916.33</td><td>$146,683.67</td><td>$6,969.54</td><td>$6,272.59</td></tr>
+    <tr><td>$200,000</td><td>$0</td><td>$198,600</td><td>$9,721.11</td><td>$8,749.00</td></tr>
+  </tbody>
+</table>
+
+<p>Who owes no Wisconsin estimated tax at all? Five groups: a filer whose 2026 tax after withholding and credits is under $500; one whose withholding already covers 90% of 2026 tax, 100% of 2025 tax or 90% of annualized tax; a full-year 2025 resident whose 2025 Wisconsin tax liability was zero (exception code 02 on Schedule U, and no estimated payments for 2026); a farmer or fisher who meets the two-thirds test and files and pays by March 1, 2027 (code 04); and someone outside the return-filing thresholds altogether. Note the difference between the $500 estimated payment trigger, which is measured after withholding and credits, and Schedule U line 6, which subtracts <strong>other (refundable) credits and withholding</strong> from the net tax: a filer with $1,500 of net tax, a $600 refundable credit and $500 of withholding has $400 left on line 6 and owes no underpayment interest, while the same filer with no credit and no withholding has $1,500 left and does.</p>
+
+<p>For the federal side, self-employment tax, the standard deduction and QBI, see <a href="/posts/self-employment-tax-15-3-explained">Self-employment tax 15.3% explained</a> and <a href="/posts/schedule-c-deductions-online-sellers">Schedule C deductions for online sellers</a>. For a quick estimate of the federal and state bill together, the FeeAndNet 1099 estimator runs at <a href="/#calc-tax">/#calc-tax</a>.</p>
+
+<h2 id="part1">Schedule U Part I, lines 1 to 8: net tax, credits, 90%, withholding, the $500 stop and last year's tax</h2>
+
+<p>Part I of Schedule U is the "Required Annual Payment" block, and every filer completes it. Lines 1 to 6 decide whether the worksheet applies at all; lines 7 and 8 decide the dollar figure the four installments are measured against. Here is the form, line by line, with what the 2026 instructions say to put on each line.</p>
+
+<table>
+  <thead><tr><th>Line</th><th>2026 Schedule U wording</th><th>What goes there</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Fill in your 2026 net tax (from Form 1, line 23; Form 1NPR, line 52; Form 2, line 10; or Form 3, line 1)</td><td>Net tax after nonrefundable credits, before withholding and estimated payments. If you filed an amended 2026 return, use the amended return's amounts.</td></tr>
+    <tr><td>2</td><td>Other credits, excluding withholding and estimated payments</td><td>Total refundable credits: Form 1 lines 31 to 36 (Form 1NPR lines 60 to 65; Form 2 lines 14 and 15). Earned income credit, homestead credit, farmland preservation credit, veterans credit and the rest.</td></tr>
+    <tr><td>3</td><td>Subtract line 2 from line 1. If zero or less, do not complete or file this form</td><td>Net tax minus the refundable credits. A filer whose credits exceed the tax drops out here.</td></tr>
+    <tr><td>4</td><td>Multiply line 3 by 90% (.90)</td><td>The 90% harbor on 2026 tax.</td></tr>
+    <tr><td>5</td><td>Wisconsin tax withheld for 2026</td><td>Form 1 line 29 (withholding statements).</td></tr>
+    <tr><td>6</td><td>Subtract line 5 from line 3. If less than $500, do not complete or file this form</td><td>The floor. $499 stops the worksheet; $500 does not.</td></tr>
+    <tr><td>7</td><td>Fill in your prior year (2025) tax (see instructions)</td><td>2025 net tax (2025 Form 1 line 22; Form 1NPR line 52; Form 2 line 10; Form 3 line 1) less 2025 refundable credits (Form 1 lines 30 to 35; Form 1NPR lines 60 to 65; Form 2 lines 14 and 15). See the cautions below.</td></tr>
+    <tr><td>8</td><td>Required annual payment. Fill in the smaller of line 4 or line 7 (see instructions)</td><td>If line 5 is equal to or more than line 8, stop: you do not owe underpayment interest.</td></tr>
+  </tbody>
+</table>
+
+<p><strong>Line 7 is where most of the planning lives.</strong> The instructions for line 7 add four rules that are easy to miss:</p>
+
+<ul>
+  <li><strong>No 2025 return, short 2025 year, or a large estate or trust:</strong> "Do not complete line 7 if any one of the following applies. Instead, fill in the amount from line 4 on line 8." The three triggers are: you did not file a 2025 Wisconsin income tax return; your 2025 return was for less than 12 months (a short-year return); or the taxpayer is an estate or trust with 2026 taxable income of $20,000 or more.</li>
+  <li><strong>Adjusted or amended 2025 return:</strong> "If your 2025 return was adjusted either by the department or by the filing of an amended return, use the adjusted amounts when determining your prior year tax."</li>
+  <li><strong>Filing status changed:</strong> if you file jointly for 2026 but did not file jointly for 2025, add the tax on your 2025 return to the tax on your spouse's 2025 return and put the total on line 7. If you filed jointly for 2025 but are not filing jointly for 2026, your 2025 tax is your share of the joint tax: figure what each spouse would have paid separately for 2025 and multiply the joint tax by your separate liability divided by both spouses' separate liabilities.</li>
+  <li><strong>Prior-year figure from the 2025 form's line numbers:</strong> the 2025 Form 1 put net tax on line 22 and refundable credits on lines 30 to 35, while the 2026 Form 1 uses line 23 and lines 31 to 36. The Schedule U instructions cite both sets.</li>
+</ul>
+
+<p>There is one more line-8 rule that catches filers who think a prior-year number is automatic: "If the amount on line 5 is equal to or more than the amount on line 8, do not complete the rest of Schedule U. You do not owe underpayment interest." Withholding is compared with line 8 as a whole before any of the four quarterly columns are filled in. A filer with $2,600 of 2025 tax and $2,600 of 2026 withholding has met the 100% harbor even if the withholding arrived in December.</p>
+
+<h2 id="floor">The $500 floor: $499 stops the worksheet, $500 does not</h2>
+
+<p>Schedule U line 6 is a cliff. "Subtract line 5 from line 3. If less than $500, do not complete or file this form." When the leftover is $499 the Department charges nothing; when it is $500 the filer continues to line 8 and the whole shortfall is charged, not just the excess over $500. Note what line 6 does and does not subtract: it subtracts <strong>refundable credits (line 2) and Wisconsin withholding (line 5)</strong>, but it does not subtract estimated payments, those are tested against line 8 later, through line 12 or line 17.</p>
+
+<p>Take a single filer with 2026 net tax of $2,000, 2025 tax of $1,700, and 2026 withholding of about $1,500, paid evenly:</p>
+
+<table>
+  <thead><tr><th>2026 Wisconsin withholding</th><th>Line 6: line 3 minus line 5</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>$1,501</td><td>$499</td><td><strong>$0</strong>: less than $500, stop at line 6</td></tr>
+    <tr><td>$1,500</td><td>$500</td><td><strong>$15.96</strong>: line 8 is $1,700 (lesser of 90% = $1,800 and 2025 = $1,700), $425 a quarter; withholding $375 a quarter leaves $50 a quarter; 50 × 971 days × .0003287 = $15.96</td></tr>
+    <tr><td>$1,000</td><td>$1,000</td><td><strong>$55.85</strong>: $425 a quarter less $250 a quarter, $175 a quarter short; 175 × 971 × .0003287 (short method $55.86)</td></tr>
+    <tr><td>$0</td><td>$2,000</td><td><strong>$135.65</strong>: $425 a quarter short; 425 × 971 × .0003287 (short method $135.66)</td></tr>
+  </tbody>
+</table>
+
+<p>One dollar of withholding is worth $15.96 of underpayment interest in this example, because the interest is computed on the whole per-quarter shortfall once the floor is crossed. The short method gives the same $15.96: line 12 is $1,700 minus $1,500 = $200, and $200 × .0798 = $15.96.</p>
+
+<p>Three related lines matter alongside the floor:</p>
+
+<ul>
+  <li><strong>Line 3 zero or less.</strong> If refundable credits equal or exceed net tax, the form says "do not complete or file this form." No estimated payments are required and no underpayment interest can arise.</li>
+  <li><strong>The "more than 10%" sentence in the Form 1 instructions.</strong> The 2026 Form 1 instructions (line 45) say: "You owe UPI if one of the following applies: Line 44 is at least $500 and it is more than 10% of the tax shown on your return; [or] you did not pay enough estimated tax by any of the due dates. This is true even if you are due a refund." The "tax shown on your return" there is defined as Form 1 line 23 minus lines 31 to 36. A filer with $8,000 of tax, $7,400 of withholding and no estimated payments has line 44 = $600, which is at least $500 but only 7.5% of $8,000: the first bullet fails and the second bullet still applies. Because § 71.09(11)(a) and Schedule U line 6 use the $500 test alone, this guide follows the statute and the form; the 10% sentence is recorded as a flagged conflict.</li>
+  <li><strong>The floor is not an allowance.</strong> At $500 the charge runs on the full $500 shortfall, not on $1 over the line.</li>
+</ul>
+
+<h2 id="part2">Part II, the short method (lines 9 to 15): 7.98% and the days-paid-before-April-15 formula</h2>
+
+<p>If you made no estimated payments (or only withholding) or you made four equal estimated payments on the due dates, Part II does the whole worksheet in seven lines. The instructions are explicit about when it is not available: "Do not use the short method if you made any of your estimated tax payments late; you want to use the annualized income installment method; you treat withholding as paid when it was actually withheld, instead of in four equal amounts; or you claim a waiver for any period."</p>
+
+<table>
+  <thead><tr><th>Line</th><th>2026 Schedule U wording</th><th>What to fill</th></tr></thead>
+  <tbody>
+    <tr><td>9</td><td>Fill in the amount, if any, from line 5 above</td><td>2026 Wisconsin withholding</td></tr>
+    <tr><td>10</td><td>Fill in the total amount, if any, of estimated tax payments you made</td><td>Form 1 line 30, all four quarters</td></tr>
+    <tr><td>11</td><td>Add lines 9 and 10</td><td>Total withholding plus estimates</td></tr>
+    <tr><td>12</td><td>Total underpayment for year. Subtract line 11 from line 8. If the result is zero or less, stop here; you do not owe underpayment interest</td><td>The year's unpaid required payment</td></tr>
+    <tr><td>13</td><td>Multiply line 12 by .0798 and fill in the result</td><td>The full-year charge if nothing was paid before April 15, 2027</td></tr>
+    <tr><td>14</td><td>If the amount on line 12 was paid on or after 4/15/27, enter -0-. If paid before 4/15/27: Amount on line 12 × Number of days paid before 4/15/27 × .0003287</td><td>A credit for paying early</td></tr>
+    <tr><td>15</td><td>Underpayment interest. Subtract line 14 from line 13. Also write this amount on line 45 of Form 1 ...</td><td>The short-method result; attach Schedule U</td></tr>
+  </tbody>
+</table>
+
+<p>Where does .0798 come from? It is the average of the four columns' factors: the four due dates to April 15, 2027 are 365, 304, 212 and 90 days, total 971, average 242.75 days, and 242.75 × .0003287 = 0.07979, printed as .0798. It is 7.98% of the unpaid required payment. On a $12,000 requirement with nothing paid, line 12 is $12,000, line 13 is <strong>$957.60</strong>, and line 15 is $957.60; the regular method's four columns add up to $957.50, and the exact 12% ÷ 365 gives $957.70.</p>
+
+<p>Line 14 rewards paying before the return is due. If Maya (line 12 = $1,400) paid that $1,400 on February 20, 2027, the days paid before April 15, 2027 are 54: line 14 = 1,400 × 54 × .0003287 = $24.85, and line 15 = $111.72 - $24.85 = <strong>$86.87</strong>. Pay the same $1,400 on the due date of the return, April 15, 2027, and line 14 is zero: the full $111.72 stands. The short method gives one line for the whole year, which is convenient but blunt: it assumes the unpaid amount was unpaid from April 15, 2026.</p>
+
+<p>Two cautions on Part II. First, "total amount ... of estimated tax payments you made" is the whole year's estimated payments from Form 1 line 30, including any 2025 overpayment applied to 2026. Second, because the short method cannot be used if any payment was late or if you use the annualized method, a filer whose income was uneven should not assume Part II is the cheaper route; Part IV may cut the bill (Robin's section).</p>
+
+<h2 id="part3">Part III, the regular method (lines 16 to 29): four columns, carryback and carryforward, and the late-payment line</h2>
+
+<p>Part III is the heart of Schedule U. It has four columns, one for each installment date, and nine lines per column. The form instructions describe the mechanics exactly; the table below is the form with the instruction for each line.</p>
+
+<table>
+  <thead><tr><th>Line</th><th>2026 Schedule U wording</th><th>How to fill it</th></tr></thead>
+  <tbody>
+    <tr><td>16</td><td>Divide line 8 by four (4) and see instructions</td><td>25% of the required annual payment in each column. Farmers and fishers: line 8 in column (d), 0 in (a) to (c). Annualized filers: line 50 of Part IV.</td></tr>
+    <tr><td>17</td><td>Estimated tax paid (see instructions)</td><td>Estimated payments for each installment period. "Do not fill in on line 17 any payment made after January 15, 2027. Any payment made after January 15, 2027, and before April 15, 2027, should be entered on line 22 as a late payment."</td></tr>
+    <tr><td>18</td><td>Tax withheld (see instructions)</td><td>"You are considered to have paid one-fourth of any withheld Wisconsin income tax on each payment due date unless you can show otherwise." Actual dates: exception code 08.</td></tr>
+    <tr><td>19</td><td>Add lines 17 and 18. This is your total payment</td><td>Per column.</td></tr>
+    <tr><td>20</td><td>If line 19 is smaller than line 16, subtract line 19 from line 16. This is your underpayment</td><td>Per column. If line 20 is zero in all four columns, stop: no underpayment.</td></tr>
+    <tr><td>21</td><td>If line 19 is larger than line 16, subtract line 16 from line 19. This is your overpayment</td><td>Per column; moves to line 22 or 23.</td></tr>
+    <tr><td>22</td><td>Carryback of overpayment or late payment (see instructions)</td><td>Overpayments from a later column carried back to an earlier underpayment, and payments made after January 15, 2027 and before April 15, 2027, entered in column (d) up to line 20.</td></tr>
+    <tr><td>23</td><td>Carryforward of overpayment (see instructions)</td><td>Overpayments carried forward to the next underpaid column.</td></tr>
+    <tr><td>24</td><td>Subtract the total of lines 22 and 23 from line 20. This is your net underpayment</td><td>Per column; the amount that runs to line 28.</td></tr>
+    <tr><td>25</td><td>Number of days from the due date of the installment to the date carryback amount on line 22 was paid</td><td>Only where line 22 has a figure; feeds line 27.</td></tr>
+    <tr><td>26</td><td>Number of days from the due date of the installment to the date balance due on tax return was paid or April 15, 2027, whichever is earlier</td><td>Feeds line 28. 365, 304, 212 and 90 if paid on April 15, 2027.</td></tr>
+    <tr><td>27</td><td>Interest: Days on line 25 / 365 × .12 × Amount on line 22</td><td>Interest on the carryback or late payment amount.</td></tr>
+    <tr><td>28</td><td>Interest: Days on line 26 / 365 × .12 × Amount on line 24</td><td>Interest on the net underpayment.</td></tr>
+    <tr><td>29</td><td>Underpayment interest. Fill in the sum of all amounts on lines 27 and 28. Also write this amount on line 45 of Form 1 ...</td><td>The regular-method total.</td></tr>
+  </tbody>
+</table>
+
+<p><strong>The carryback and carryforward rules.</strong> Wisconsin does not let a later overpayment erase an earlier shortfall retroactively; it moves the money to the shortfall as of the date it was paid, and charges line 27 interest for the days between the due date and that payment date. The instructions set the order in four numbered rules:</p>
+
+<ol>
+  <li>An overpayment on line 21, column (a) is carried <strong>forward</strong> to the next installment period with an underpayment (line 23), and any remainder to the next one, and so on.</li>
+  <li>An overpayment in column (b) is carried <strong>back</strong> to an underpayment in column (a) on line 22 first; any remaining excess is carried forward to the next underpaid period on line 23.</li>
+  <li>An overpayment in column (c) is carried back to underpayment(s) in column (b), then column (a), on line 22; any remaining excess is carried forward to column (d) on line 23.</li>
+  <li>An overpayment in column (d) is carried back to underpayment(s) in column (c), then (b), then (a), on line 22.</li>
+</ol>
+
+<p>The instructions print three worked examples of these rules, reproduced here because they show how lines 22 and 23 actually fill:</p>
+
+<table>
+  <thead><tr><th>Example from the 2026 Schedule U instructions</th><th>Column (a)</th><th>Column (b)</th><th>Column (c)</th><th>Column (d)</th></tr></thead>
+  <tbody>
+    <tr><td>Line 20 (underpayment)</td><td></td><td>$400</td><td>$400</td><td>$400</td></tr>
+    <tr><td>Line 21 (overpayment)</td><td>$1,000</td><td></td><td></td><td></td></tr>
+    <tr><td>Line 23 (carryforward)</td><td></td><td>$400</td><td>$400</td><td>$200</td></tr>
+    <tr><td>Line 20 (underpayment), second example</td><td>$500</td><td>$500</td><td>$500</td><td></td></tr>
+    <tr><td>Line 21 (overpayment), second example</td><td></td><td></td><td></td><td>$1,200</td></tr>
+    <tr><td>Line 22 (carryback), second example</td><td>$200</td><td>$500</td><td>$500</td><td></td></tr>
+    <tr><td>Line 20 (underpayment), third example</td><td></td><td>$600</td><td></td><td>$600</td></tr>
+    <tr><td>Line 21 (overpayment), third example</td><td>$500</td><td></td><td>$500</td><td></td></tr>
+    <tr><td>Line 22 (carryback), third example</td><td></td><td>$100</td><td></td><td></td></tr>
+    <tr><td>Line 23 (carryforward), third example</td><td></td><td>$500</td><td></td><td>$400</td></tr>
+  </tbody>
+</table>
+
+<p><strong>Late payments after January 15, 2027.</strong> Anything paid after January 15, 2027 and before April 15, 2027 goes on line 22, column (d), "however, do not fill in more than the amount on line 20. Any excess may be carried back to the next prior period, etc." That is how a payment made with the return on April 15, 2027 reduces the columns: it is credited against column (d)'s line 20 first, then the excess back through (c), (b) and (a), and line 27 charges each credit from its column's due date to the payment date. Because the payment date is April 15, 2027, the line 25 days are the full 365, 304, 212 and 90, which is why paying with the return has the same interest as not paying until the return is filed (Noah's section).</p>
+
+<p><strong>A payment made late in the year but before January 15, 2027</strong> is handled the same way through the overpayment on line 21 of the period in which it was paid and a line 22 carryback to the earlier shortfall, with line 25 counting the days from the due date to the date paid. The instructions require "a statement showing a separate computation for each payment" when more than one payment is applied to a given installment.</p>
+
+<p><strong>Withholding on line 18.</strong> The default is one-fourth of the year's Wisconsin withholding in each column. "If your tax was not withheld evenly throughout the year, you may fill in the amounts actually withheld during each period. Also, enter exception code '08' in the space on the underpayment interest line of your return." Showing actual dates can help (withholding front-loaded) or hurt (a December bonus): Devon's section shows the December case costing $78.15 more than the equal split.</p>
+
+<p><strong>What line 29 becomes.</strong> The total of lines 27 and 28 is the underpayment interest. It goes on Form 1 line 45 (Form 1NPR line 74; Form 2 line 24; Form 3 line 3). If the return shows a refund, "subtract the UPI from the overpayment you show on line 41 and adjust lines 42 and 43 if necessary" (2026 Form 1 instructions). If the return shows a balance due, line 45 is added to line 44 on line 46, "Amount you owe."</p>
+
+<h2 id="part4">Part IV, annualized income (lines 30 to 50): x4, x2.4, x1.5, x1 and the 22.5/45/67.5/90% shares</h2>
+
+<p>If your income did not arrive evenly through 2026, a seasonal Etsy shop, a consulting year that started in the fall, a large Q4 payout, Part IV lowers the required installment for the early due dates by annualizing the income you had actually received. The statutory hook is § 71.09(13)(d): the taxpayer "may pay the amount under this paragraph rather than the amount under par. (a)," at 22.5% for the first installment, 45% for the second, 67.5% for the third and 90% for the fourth of the tax computed by annualizing income, and "any taxpayer who pays an amount calculated under this paragraph shall increase the next installment computed under par. (a) by an amount equal to the difference." That last clause is the recapture: the money you skipped early must be made up later.</p>
+
+<table>
+  <thead><tr><th>Line</th><th>2026 Schedule U Part IV wording</th><th>Column A (1/1 to 3/31/26)</th><th>Column B (1/1 to 5/31/26)</th><th>Column C (1/1 to 8/31/26)</th><th>Column D (1/1 to 12/31/26)</th></tr></thead>
+  <tbody>
+    <tr><td>30</td><td>Fill in your Wisconsin income for each period shown</td><td>First 3 months</td><td>First 5 months</td><td>First 8 months</td><td>Full year</td></tr>
+    <tr><td>31</td><td>Annualization amounts</td><td>4</td><td>2.4</td><td>1.5</td><td>1</td></tr>
+    <tr><td>32</td><td>Annualized income (multiply line 30 by line 31)</td><td>line 30 × 4</td><td>line 30 × 2.4</td><td>line 30 × 1.5</td><td>line 30 × 1</td></tr>
+    <tr><td>33</td><td>Standard deduction and net operating loss (see instructions)</td><td>From the 2026 Standard Deduction Table using line 32; plus any NOL</td><td>Same</td><td>Same</td><td>Same</td></tr>
+    <tr><td>34</td><td>Subtract line 33 from line 32</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>35</td><td>Fill in your deduction for exemptions (see instructions)</td><td>$700 each, plus $250 for 65+</td><td>Same</td><td>Same</td><td>Same</td></tr>
+    <tr><td>36</td><td>Subtract line 35 from line 34</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>37</td><td>Fill in your tax on the amount on line 36 (see instructions)</td><td>2026 rate schedule</td><td>Same</td><td>Same</td><td>Same</td></tr>
+    <tr><td>38</td><td>Fill in your nonrefundable credits (see instructions)</td><td>Form 1 line 22</td><td>Same</td><td>Same</td><td>Same</td></tr>
+    <tr><td>39</td><td>Subtract line 38 from line 37. If zero or less, fill in -0-</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>40</td><td>Fill in your refundable credits (see instructions)</td><td>Form 1 lines 31 to 36</td><td>Same</td><td>Same</td><td>Same</td></tr>
+    <tr><td>41</td><td>Subtract line 40 from line 39. If zero or less, fill in -0-</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>42</td><td>Applicable percentage</td><td>22.5%</td><td>45%</td><td>67.5%</td><td>90%</td></tr>
+    <tr><td>43</td><td>Multiply line 41 by line 42</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>44</td><td>Fill in the combined amounts of line 50 from all preceding columns</td><td>(blank)</td><td>prior line 50</td><td>sum of prior line 50</td><td>sum of prior line 50</td></tr>
+    <tr><td>45</td><td>Subtract line 44 from line 43. If zero or less, fill in -0-</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>46</td><td>Divide line 8 in Part I by four (4) and fill in the result in each column</td><td>line 8 ÷ 4</td><td>line 8 ÷ 4</td><td>line 8 ÷ 4</td><td>line 8 ÷ 4</td></tr>
+    <tr><td>47</td><td>Fill in the amount from line 49 of the preceding column of this worksheet</td><td>(blank)</td><td>prior line 49</td><td>prior line 49</td><td>prior line 49</td></tr>
+    <tr><td>48</td><td>Add lines 46 and 47</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>49</td><td>Subtract line 45 from line 48. If zero or less, fill in -0-</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>50</td><td>Fill in the smaller of line 45 or line 48 here and on line 16 of Schedule U (see instructions)</td><td></td><td></td><td></td><td></td></tr>
+  </tbody>
+</table>
+
+<p>Read lines 43 to 50 as a ratchet. Line 43 is the annualized threshold for the period, cumulative. Line 44 subtracts the amounts already counted in earlier periods (line 50 of the prior columns), so line 45 is what is still owed for this period under the annualized method. Line 46 is the ordinary 25% installment, and line 47 adds the shortfall that the earlier columns skipped (line 49), so line 48 is the ordinary installment plus the catch-up. Line 50 takes the <strong>smaller</strong> of the annualized amount and the ordinary-plus-catch-up amount and puts it on line 16. The caution under the worksheet says it all: "The total of the amounts on line 50 should equal line 8 of Part I of Schedule U," and "if the above worksheet is used to figure the amount to enter in any column of line 16 of Schedule U, it must be used to figure the amounts to enter in all four columns."</p>
+
+<p>Line 33 uses the 2026 Standard Deduction Table with the annualized income on line 32; line 35 uses the exemption deduction from Form 1 line 10c; nonresident and part-year residents use the larger of Wisconsin or federal income on line 30 and prorate the tax on line 37 by the ratio of annualized Wisconsin income to annualized federal adjusted gross income. Estates and trusts use different period-ending dates (2/28, 4/30, 7/31 and 11/30) and factors (6, 3, 1.71429 and 1.09091). Partnerships use 7.9% on line 36 for the tax on line 37.</p>
+
+<p>The instructions ask for exception code <strong>08</strong> on the Form 1 line 45 bracket when Part IV is used, or <strong>09</strong> if a net operating loss carryforward or carryback sits on line 33.</p>
+
+<h2 id="exceptions">Exceptions and waivers: codes 02 to 10, and what Wisconsin will not excuse</h2>
+
+<p>Wisconsin's Schedule U instructions list nine exception codes for individuals and fiduciaries. The instructions say: "If more than one exception code applies to you, enter the lowest applicable code number in the space." Only the exact code for the listed situation applies; there is no general "reasonable cause" box.</p>
+
+<table>
+  <thead><tr><th>Code</th><th>Exception</th><th>What it requires</th><th>Where it comes from</th></tr></thead>
+  <tbody>
+    <tr><td>02</td><td>Prior full-year resident 12-month tax return was zero</td><td>Wisconsin resident for all of 2025, 2025 Wisconsin tax liability of zero, and a 2025 return (or would have been required) covering a full 12 months. Not available if you or your spouse were a nonresident or part-year resident of Wisconsin for 2025.</td><td>Wis. Stat. § 71.09(11)(b)</td></tr>
+    <tr><td>03</td><td>Estate or grantor trust within 2 years of date of death</td><td>An estate or grantor trust funded on account of a decedent's death, for a tax year ending within two years after the date of death. Entered on Form 2.</td><td>§ 71.09(2); Schedule U instructions</td></tr>
+    <tr><td>04</td><td>Farming or fishing</td><td>Gross income from farming or fishing during 2025 or 2026 is at least two-thirds of total gross income, and you file the 2026 return and pay the balance on or before March 1, 2027. Joint return: total gross income of the couple. A partnership cannot use code 04.</td><td>§ 71.09(1)(a), (3), (4)</td></tr>
+    <tr><td>05</td><td>Casualty, disaster, or other unusual circumstance</td><td>Underpayment caused by casualty, disaster or other unusual circumstance; a partial or total waiver application.</td><td>§ 71.09(11)(c)</td></tr>
+    <tr><td>06</td><td>Retired or disabled</td><td>In 2025 or 2026 you retired after age 62 or became disabled, and the underpayment was due to reasonable cause and not willful neglect; a waiver application.</td><td>§ 71.09(11)(d)</td></tr>
+    <tr><td>07</td><td>Active duty stationed outside of the U.S.</td><td>You were on active duty with the U.S. Armed Forces and stationed outside the continental United States; a waiver application.</td><td>§ 71.09(2); Schedule U instructions</td></tr>
+    <tr><td>08</td><td>Tax not withheld evenly throughout the year</td><td>You use actual withholding dates on line 18 instead of one-fourth per quarter, or you use the annualized income installment method in Part IV.</td><td>Schedule U instructions, lines 18 and 30 to 50</td></tr>
+    <tr><td>09</td><td>Net operating loss</td><td>You have a net operating loss carryforward or carryback on line 33 of Part IV. Use code 09 instead of 08.</td><td>Schedule U instructions, line 33</td></tr>
+    <tr><td>10</td><td>Presidentially declared disaster or terroristic or military action</td><td>You qualify for a federal extension of time to file or to make federal estimated payments under 26 USC § 7508A because of a presidentially declared disaster or terroristic or military action. A state-declared disaster that qualifies under § 7508A is code 05 instead.</td><td>§ 71.09(11)(e)</td></tr>
+  </tbody>
+</table>
+
+<p><strong>Waivers.</strong> Three of the codes (05, 06 and 07) are waiver applications rather than automatic exceptions. The instructions describe two versions: for a <strong>partial waiver</strong>, "complete lines 1 through 8 and 16 through 29 of Schedule U" and include an explanation of how you qualify and how much should be waived; for a <strong>total waiver</strong>, "do not complete Schedule U. Instead, include an explanation with your return titled 'Application for Waiver of Interest on Underpayment of Estimated Tax.'" The instruction to enter the code still applies.</p>
+
+<p><strong>What Wisconsin will not excuse.</strong> The Schedule U instructions list no first-time abatement, no general "I didn't have the cash" excuse, and no automatic relief for a first year as a Wisconsin filer. A filer who moved to Wisconsin in 2025 and filed a part-year 2025 return has neither the 100% prior-year harbor (line 7 cannot be used for a short year) nor code 02 (which requires a full year of Wisconsin residence and a 12-month return). What that filer does have is the 90% safe harbor on 2026 tax, and the annualized method if income came late. Tasha's section shows the arithmetic.</p>
+
+<p>The Department's <em>Underpayment Interest</em> page summarizes the effect of these rules: "You will not owe underpayment interest if your prior year tax return was for a tax year of 12 full months ... and either you had no tax liability for the prior year and you were a Wisconsin resident for all of the prior year, or you have paid in the smaller of 90% of your current year tax liability or 100% of your prior year Wisconsin tax liability." The note adds: "The comparison to your prior year Wisconsin tax liability does not apply if you did not file a Wisconsin tax return for the prior year."</p>
+
+<h2 id="farmers">Farmers and fishers: two-thirds, January 15 or March 1, 2027, and code 04</h2>
+
+<p>Wisconsin gives farmers and fishers their own installment structure. Section 71.09(1)(a) defines "farmers or fishers" as individuals, estates or trusts "whose estimated gross income from farming or fishing for the taxable year is at least two-thirds of the total estimated gross income from all sources for the taxable year or ... whose gross income from farming or fishing for the preceding taxable year was at least two-thirds of the total gross income from all sources shown on that return." A joint return counts both spouses' income.</p>
+
+<p>What they get: § 71.09(3) says payments "may be made at any time on or before the 15th day of the first month of the succeeding taxable year", January 15, 2027, and § 71.09(4) says a farmer or fisher who files a return "on or before the first day of the 3rd month of the succeeding taxable year", <strong>March 1, 2027</strong>, and pays in full satisfies the required installments. On Schedule U, line 16 is filled with <strong>0 in columns (a), (b) and (c)</strong> and the whole of line 8 in column (d), and exception code <strong>04</strong> goes in the Form 1 line 45 bracket. The instructions warn: "Failure to fill in the exception code may result in an assessment for UPI."</p>
+
+<table>
+  <thead><tr><th>Farmer or fisher's choice</th><th>What to do</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>Pay all estimated tax by January 15, 2027</td><td>One payment of line 8 on the fourth due date</td><td>$0 interest; Schedule U line 16 is 0, 0, 0, line 8</td></tr>
+    <tr><td>File the 2026 return and pay in full by March 1, 2027</td><td>Return filed, balance paid, code 04 on line 45</td><td>$0 interest; no need to make estimated payments</td></tr>
+    <tr><td>Pay on March 1, 2027 but do not file the return</td><td>Payment alone, no return by the date</td><td>Interest from January 15 to March 1: 45 days at 12% on the line 8 amount</td></tr>
+    <tr><td>Pay with the return on April 15, 2027</td><td>Late for the January 15 installment</td><td>90 days of interest on the whole line 8 amount (in column d)</td></tr>
+    <tr><td>Do not qualify (fishing under two-thirds)</td><td>Ordinary rules: four equal installments</td><td>All-missed charge of 7.98% of line 8</td></tr>
+  </tbody>
+</table>
+
+<p>Walter's section works a Door County fisher through all five rows. Two housekeeping points: the exception is for individuals, estates and trusts only (a partnership cannot use code 04), and the two-thirds test can be met on either the current year or the preceding year's gross income.</p>
+
+<h2 id="jan31">The February 1, 2027 rule: file and pay by then and the January 15 installment counts</h2>
+
+<p>Section 71.09(14), "Exception to final installment," gives a narrow escape from the fourth installment: "If a taxpayer files a return for a calendar year on or before January 31 of the succeeding calendar year ... and pays in full at the time of such filing the amount computed on the return as payable, then, if estimated taxes are not required to be paid on or before the 15th day of the 9th month of the taxable year but are required to be paid on or before January 15 of the succeeding taxable year ..., such return shall be considered as such payment."</p>
+
+<p>The 2026 Schedule U instructions put it on line 17: "If you file your 2026 income tax return and pay the balance due by <strong>February 1, 2027</strong>, that payment will be accepted as your January 15 installment payment. However, this exception only applies if you were not required to make any estimated payment for the September 15 or earlier due dates. This generally requires you to have computed your estimated payments using the annualized income method in Part IV."</p>
+
+<p>Why February 1 and not January 31? January 31, 2027 is a Sunday, and Wisconsin's general weekend rule moves the date to the next business day, Monday, February 1, 2027. The 2025 form said February 2, 2026 for the same reason (February 1, 2026 was a Sunday).</p>
+
+<p>Three limits to keep in mind. The rule only rescues the <strong>January 15</strong> installment; it does not undo interest on the April 15, June 15 or September 15 columns, which is why it "generally requires" the annualized method, those earlier columns must already be zero or met. The return must be filed <strong>and paid in full</strong>, not just filed. And it is not a substitute for the 90%/100% harbor: if you owe interest for an earlier quarter, filing early does not erase it.</p>
+
+<h2 id="maya">Maya in Madison: a $3,715.20 tax, a $2,600 prior-year ceiling and $111.70</h2>
+
+<p>Maya is a single freelance designer in Madison who also sells digital templates. Her 2026 Wisconsin income (Form 1 line 7, after one-half self-employment tax and her other Wisconsin adjustments) is <strong>$88,000</strong>. She claims the standard deduction and one $700 exemption, has no credits, and had $1,200 of Wisconsin tax withheld from a part-time job during 2026.</p>
+
+<p>Her 2026 tax, from the rate schedule: the single standard deduction phases out, $13,960 less 12% of ($88,000 - $20,119) = $5,814.28, leaving taxable income of $81,485.72 and tax of $2,149.81 + 5.3% of ($81,485.72 - $51,950) = <strong>$3,715.20</strong>. (Form 1's tax table works in $100 income lines and may show a dollar or two less; the rate schedule is used here.) Her 2025 Wisconsin net tax, after refundable credits, was <strong>$2,600</strong>.</p>
+
+<table>
+  <thead><tr><th>Maya's 2026 Schedule U, Part I</th><th>Line</th><th>Amount</th></tr></thead>
+  <tbody>
+    <tr><td>2026 net tax (Form 1 line 23)</td><td>1</td><td>$3,715.20</td></tr>
+    <tr><td>Other credits (refundable credits)</td><td>2</td><td>$0</td></tr>
+    <tr><td>Line 1 minus line 2</td><td>3</td><td>$3,715.20</td></tr>
+    <tr><td>90% of line 3</td><td>4</td><td>$3,343.68</td></tr>
+    <tr><td>Wisconsin tax withheld for 2026</td><td>5</td><td>$1,200.00</td></tr>
+    <tr><td>Line 3 minus line 5 (at least $500, so continue)</td><td>6</td><td>$2,515.20</td></tr>
+    <tr><td>2025 tax after refundable credits</td><td>7</td><td>$2,600.00</td></tr>
+    <tr><td>Required annual payment: smaller of line 4 or line 7</td><td>8</td><td><strong>$2,600.00</strong></td></tr>
+  </tbody>
+</table>
+
+<p>The prior-year figure is the lesser one, so Maya's required annual payment is $2,600, not the $3,343.68 that 90% of 2026 tax would require. That is the 100% harbor at work: she pays 100% of last year's bill and owes nothing, provided each installment is on time.</p>
+
+<table>
+  <thead><tr><th>Maya's 2026 Schedule U, Part III (regular method)</th><th>(a) April 15, 2026</th><th>(b) June 15, 2026</th><th>(c) September 15, 2026</th><th>(d) January 15, 2027</th></tr></thead>
+  <tbody>
+    <tr><td>16. Line 8 ÷ 4: required installment</td><td>$650.00</td><td>$650.00</td><td>$650.00</td><td>$650.00</td></tr>
+    <tr><td>17. Estimated tax paid</td><td>$0</td><td>$0</td><td>$0</td><td>$0</td></tr>
+    <tr><td>18. Tax withheld ($1,200 ÷ 4)</td><td>$300.00</td><td>$300.00</td><td>$300.00</td><td>$300.00</td></tr>
+    <tr><td>19. Total payment</td><td>$300.00</td><td>$300.00</td><td>$300.00</td><td>$300.00</td></tr>
+    <tr><td>20. Underpayment</td><td>$350.00</td><td>$350.00</td><td>$350.00</td><td>$350.00</td></tr>
+    <tr><td>24. Net underpayment</td><td>$350.00</td><td>$350.00</td><td>$350.00</td><td>$350.00</td></tr>
+    <tr><td>25. Days on line 25 (no carryback)</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>26. Days to April 15, 2027</td><td>365</td><td>304</td><td>212</td><td>90</td></tr>
+    <tr><td>28. Interest: days ÷ 365 × .12 × $350</td><td>$41.99</td><td>$34.97</td><td>$24.39</td><td>$10.35</td></tr>
+    <tr><td>29. Underpayment interest, total across the four columns</td><td>$111.70</td><td></td><td></td><td></td></tr>
+  </tbody>
+</table>
+
+<p>Maya's underpayment interest is <strong>$111.70</strong>: $350 a quarter for 365, 304, 212 and 90 days at .0003287 a day. The short method gives <strong>$111.72</strong> (line 12 = $2,600 - $1,200 = $1,400; × .0798), and the exact 12% ÷ 365 gives $111.73, differences of a few cents depending on the convention, all shown here.</p>
+
+<p>What if Maya had paid the $1,400 shortfall at different times? The table shows the column-by-column effect, computed with the regular method (350 × .0003287 × the days from each due date to the payment date):</p>
+
+<table>
+  <thead><tr><th>$1,400 shortfall paid on</th><th>(a) April 15</th><th>(b) June 15</th><th>(c) September 15</th><th>(d) January 15</th><th>Total interest</th></tr></thead>
+  <tbody>
+    <tr><td>June 15, 2026</td><td>$7.02</td><td>$0</td><td>$0</td><td>$0</td><td><strong>$7.02</strong></td></tr>
+    <tr><td>September 15, 2026</td><td>$17.60</td><td>$10.58</td><td>$0</td><td>$0</td><td><strong>$28.18</strong></td></tr>
+    <tr><td>December 15, 2026</td><td>$28.07</td><td>$21.05</td><td>$10.47</td><td>$0</td><td><strong>$59.59</strong></td></tr>
+    <tr><td>January 15, 2027</td><td>$31.64</td><td>$24.62</td><td>$14.04</td><td>$0</td><td><strong>$70.30</strong></td></tr>
+    <tr><td>February 20, 2027</td><td>$35.78</td><td>$28.76</td><td>$18.18</td><td>$4.14</td><td><strong>$86.86</strong> (short method $86.87)</td></tr>
+    <tr><td>April 15, 2027 (with the return)</td><td>$41.99</td><td>$34.97</td><td>$24.39</td><td>$10.35</td><td><strong>$111.70</strong></td></tr>
+  </tbody>
+</table>
+
+<p>The shape of the table is the whole lesson of Schedule U: paying the shortfall in June stops the April column at $7.02; paying in January leaves the first three columns running for 275, 214 and 122 days; paying with the return on April 15, 2027 changes nothing from paying nothing at all until then. Note that the February 20 row uses the regular method's days (311, 250, 158 and 36) and comes to $86.86; the short method's line 14 formula (1,400 × 54 days before April 15, 2027 × .0003287 = $24.85; $111.72 - $24.85) gives $86.87.</p>
+
+<h2 id="devon">Devon in Milwaukee: W-2 plus 1099, withholding credited $450 a quarter, $47.88</h2>
+
+<p>Devon works a W-2 job in Milwaukee and runs a weekend resale business on the side. His 2026 Wisconsin income is <strong>$76,000</strong>: the standard deduction phases out to $13,960 - 12% × ($76,000 - $20,119) = $7,254.28, taxable income is $68,045.72 after the $700 exemption, and the 2026 tax is $2,149.81 + 5.3% × ($68,045.72 - $51,950) = <strong>$3,002.88</strong>. His 2025 Wisconsin net tax was <strong>$2,400</strong>. His employer withheld <strong>$1,800</strong> of Wisconsin tax over the year.</p>
+
+<table>
+  <thead><tr><th>Devon's 2026 Schedule U, Part I</th><th>Line</th><th>Amount</th></tr></thead>
+  <tbody>
+    <tr><td>2026 net tax</td><td>1</td><td>$3,002.88</td></tr>
+    <tr><td>Other credits</td><td>2</td><td>$0</td></tr>
+    <tr><td>Line 3</td><td>3</td><td>$3,002.88</td></tr>
+    <tr><td>90% of line 3</td><td>4</td><td>$2,702.59</td></tr>
+    <tr><td>Wisconsin tax withheld</td><td>5</td><td>$1,800.00</td></tr>
+    <tr><td>Line 6 (at least $500, so continue)</td><td>6</td><td>$1,202.88</td></tr>
+    <tr><td>2025 tax</td><td>7</td><td>$2,400.00</td></tr>
+    <tr><td>Required annual payment: smaller of line 4 or line 7</td><td>8</td><td><strong>$2,400.00</strong></td></tr>
+  </tbody>
+</table>
+
+<p>Line 8 is again the 2025 figure ($2,400), so the quarterly installment is $600. Withholding, credited one-fourth per due date, is $450 a quarter, leaving an underpayment of <strong>$150 a quarter</strong>.</p>
+
+<table>
+  <thead><tr><th>Devon's Part III</th><th>(a) April 15</th><th>(b) June 15</th><th>(c) September 15</th><th>(d) January 15</th></tr></thead>
+  <tbody>
+    <tr><td>16. Required installment</td><td>$600.00</td><td>$600.00</td><td>$600.00</td><td>$600.00</td></tr>
+    <tr><td>18. Withholding, one-fourth each</td><td>$450.00</td><td>$450.00</td><td>$450.00</td><td>$450.00</td></tr>
+    <tr><td>20. Underpayment</td><td>$150.00</td><td>$150.00</td><td>$150.00</td><td>$150.00</td></tr>
+    <tr><td>26. Days to April 15, 2027</td><td>365</td><td>304</td><td>212</td><td>90</td></tr>
+    <tr><td>28. Interest</td><td>$18.00</td><td>$14.99</td><td>$10.45</td><td>$4.44</td></tr>
+    <tr><td>29. Underpayment interest, total across the four columns</td><td>$47.88</td><td></td><td></td><td></td></tr>
+  </tbody>
+</table>
+
+<p>Devon's underpayment interest is <strong>$47.88</strong>, or $47.88 by the short method (line 12 = $2,400 - $1,800 = $600; × .0798). If he had aimed at 90% of 2026 tax instead, $2,702.59, or $675.65 a quarter, he would have paid $302.59 more than the prior-year harbor requires and still owed $0 interest. That is the trade the 100% harbor offers: predictable, slightly lower payments in a year when income rose.</p>
+
+<h3>What actual withholding dates do to Devon's $47.88</h3>
+
+<p>Line 18 says you are considered to have paid one-fourth of the withholding on each due date <em>unless you can show otherwise</em>. Devon's default is the equal split, which is the best case for him. Suppose instead his employer held back almost nothing until December and withheld the whole $1,800 on December 15, 2026. If he reports the actual dates (and enters exception code <strong>08</strong>), line 18 becomes 0, 0, 0 and $1,800 in column (d). Column (d) then shows a $1,200 overpayment on line 21, which the carryback rules send to column (c) ($600) and then column (b) ($600) on line 22, leaving column (a) with its full $600 underpayment.</p>
+
+<table>
+  <thead><tr><th>Devon's actual withholding: $1,800 all on December 15, 2026</th><th>(a) April 15</th><th>(b) June 15</th><th>(c) September 15</th><th>(d) January 15</th></tr></thead>
+  <tbody>
+    <tr><td>16. Required installment</td><td>$600.00</td><td>$600.00</td><td>$600.00</td><td>$600.00</td></tr>
+    <tr><td>18. Actual withholding</td><td>$0</td><td>$0</td><td>$0</td><td>$1,800.00</td></tr>
+    <tr><td>20. Underpayment</td><td>$600.00</td><td>$600.00</td><td>$600.00</td><td>$0</td></tr>
+    <tr><td>22. Carryback from column (d) overpayment ($1,200)</td><td></td><td>$600.00</td><td>$600.00</td><td></td></tr>
+    <tr><td>24. Net underpayment</td><td>$600.00</td><td>$0</td><td>$0</td><td>$0</td></tr>
+    <tr><td>25. Days from due date to date paid (December 15, 2026)</td><td></td><td>183</td><td>91</td><td></td></tr>
+    <tr><td>26. Days to April 15, 2027</td><td>365</td><td></td><td></td><td></td></tr>
+    <tr><td>27 and 28. Interest</td><td>$71.99</td><td>$36.09</td><td>$17.95</td><td>$0</td></tr>
+    <tr><td>29. Underpayment interest, total across the four columns</td><td>$126.03</td><td></td><td></td><td></td></tr>
+  </tbody>
+</table>
+
+<p>Showing actual dates costs Devon <strong>$78.15</strong> more ($126.03 against $47.88), December withholding cannot rescue April. If the $1,800 had been withheld on December 31 instead, the day counts would be 365 (column a), 199 (b) and 107 (c), for $71.99 + $39.25 + $21.10 = $132.34. The default equal split exists for the taxpayer's benefit, which is why a filer who was not withheld evenly does not have to prove it. And if Devon had had no withholding at all: the $600 a quarter underpayment runs the full year, $191.50 by the regular method and $191.52 by the short method.</p>
+
+<h2 id="priya">Priya in Green Bay: married filing jointly, the prior-year ceiling, and the 110% rule Wisconsin does not have</h2>
+
+<p>Priya and her husband live in Green Bay and run an online home-goods shop together (one Schedule C). Their 2026 Wisconsin income is <strong>$128,000</strong>. Married filing jointly, their standard deduction phases out to $25,840 - 19.778% × ($128,000 - $29,039) = $6,267.49; they claim four exemptions (themselves and two children) at $700 each = $2,800; taxable income is $118,932.51; and their 2026 tax is $2,866.09 + 5.3% × ($118,932.51 - $69,260) = <strong>$5,498.73</strong>. Their 2025 joint Wisconsin net tax was <strong>$3,800</strong>, and $2,400 of Wisconsin tax was withheld from Priya's part-time payroll job.</p>
+
+<table>
+  <thead><tr><th>Priya's 2026 Schedule U, Part I</th><th>Line</th><th>Amount</th></tr></thead>
+  <tbody>
+    <tr><td>2026 net tax</td><td>1</td><td>$5,498.73</td></tr>
+    <tr><td>Other credits</td><td>2</td><td>$0</td></tr>
+    <tr><td>Line 3</td><td>3</td><td>$5,498.73</td></tr>
+    <tr><td>90% of line 3</td><td>4</td><td>$4,948.86</td></tr>
+    <tr><td>Wisconsin tax withheld</td><td>5</td><td>$2,400.00</td></tr>
+    <tr><td>Line 6 (at least $500, so continue)</td><td>6</td><td>$3,098.73</td></tr>
+    <tr><td>2025 tax after refundable credits</td><td>7</td><td>$3,800.00</td></tr>
+    <tr><td>Required annual payment: smaller of line 4 or line 7</td><td>8</td><td><strong>$3,800.00</strong></td></tr>
+  </tbody>
+</table>
+
+<p>Line 8 is $3,800, so the quarterly installment is $950. Withholding is credited $600 a quarter, leaving a $350 shortfall in each column, the same pattern as Maya, with the same result: <strong>$111.70</strong> if nothing was paid until April 15, 2027 ($111.72 short method: $3,800 - $2,400 = $1,400, × .0798). If Priya had instead paid 90% of the 2026 tax ($4,948.86, or $1,237.22 a quarter), she would have paid $1,148.86 more than the prior-year ceiling requires and owed $0.</p>
+
+<p>Three variations show how much the prior-year harbor is worth:</p>
+
+<table>
+  <thead><tr><th>Priya's variations</th><th>Required annual payment (line 8)</th><th>Quarterly installment</th><th>Underpayment per quarter</th><th>All-missed interest</th></tr></thead>
+  <tbody>
+    <tr><td>As filed: 2025 return, $3,800 prior-year tax</td><td>$3,800.00</td><td>$950.00</td><td>$350.00</td><td><strong>$111.70</strong></td></tr>
+    <tr><td>No 2025 Wisconsin return (line 7 cannot be used)</td><td>$4,948.86</td><td>$1,237.22</td><td>$637.22</td><td><strong>$203.38</strong> (short method $203.40)</td></tr>
+    <tr><td>No withholding at all</td><td>$3,800.00</td><td>$950.00</td><td>$950.00</td><td><strong>$303.21</strong> (short method $303.24)</td></tr>
+    <tr><td>Paid 90% of 2026 tax instead ($1,237.22 a quarter)</td><td>$3,800.00</td><td>$1,237.22 paid</td><td>$0</td><td><strong>$0</strong></td></tr>
+    <tr><td>If Wisconsin had a federal-style 110% rule: $4,180</td><td>$4,180.00</td><td>$1,045.00</td><td>$445.00</td><td><strong>$142.03</strong></td></tr>
+  </tbody>
+</table>
+
+<p>Read the second row: a couple who moved to Wisconsin in 2025 and filed a part-year 2025 return cannot use the 100% prior-year figure (line 7 is skipped when the 2025 return covered less than 12 months), so the required annual payment becomes 90% of 2026 tax, $4,948.86, and the same year of missed estimates costs $203.38 instead of $111.70. And the last row is the 110% question below.</p>
+
+<h3>Nadia in Mequon: what a 110% rule would have added</h3>
+
+<p>Federal estimated tax rules require 110% of the prior year's tax when the prior year's adjusted gross income exceeded $150,000, and a few states copy that step. Wisconsin does not: § 71.09(13)(a) 2. is "the tax shown on the return for the preceding year," with no high-income multiplier, and the Form 1-ES instructions say the same. Nadia, a consultant in Mequon with 2025 federal AGI of $220,000, has 2025 Wisconsin net tax of $6,000 and 2026 Wisconsin tax of $9,000.</p>
+
+<table>
+  <thead><tr><th>Nadia's required annual payment</th><th>Line 4 (90% of 2026)</th><th>Line 7 (2025 tax)</th><th>Line 8, Wisconsin rule</th><th>If a 110% rule applied</th><th>All-missed interest, Wisconsin</th><th>All-missed, 110% rule</th></tr></thead>
+  <tbody>
+    <tr><td>$9,000 tax, $6,000 prior year, 2025 AGI $220,000</td><td>$8,100.00</td><td>$6,000.00</td><td><strong>$6,000.00</strong></td><td>$6,600.00</td><td><strong>$478.75</strong> (short method $478.80)</td><td>$526.63</td></tr>
+  </tbody>
+</table>
+
+<p>Wisconsin's line 8 is $6,000, or $1,500 a quarter; a 110% rule would require $6,600, or $1,650 a quarter. A filer who paid $6,000 and stopped would owe $0 in Wisconsin and $47.88 under a 110% rule (6,600 × .0798 = $526.63 against $478.75; the $600 difference is $47.88). The 110% step never applies in Wisconsin, whatever the income.</p>
+
+<h2 id="noah">Noah in Kenosha: a $400 refund and a $28.72 underpayment interest bill</h2>
+
+<p>Noah is a single seller in Kenosha. His 2026 Wisconsin net tax is <strong>$2,400</strong> and his 2025 Wisconsin net tax was also $2,400, so line 4 and line 7 are both $2,160: 90% of $2,400. Line 8 is <strong>$2,160</strong>, or $540 a quarter. His W-2 withholding was <strong>$1,800</strong>, or $450 a quarter, leaving $90 a quarter unpaid. In April 2027, with the return, he pays the $1,000 balance the return shows: total payments of $2,800 against a tax of $2,400, for a <strong>$400 refund</strong>.</p>
+
+<table>
+  <thead><tr><th>Noah's 2026 Schedule U, Part III</th><th>(a) April 15</th><th>(b) June 15</th><th>(c) September 15</th><th>(d) January 15</th></tr></thead>
+  <tbody>
+    <tr><td>16. Required installment ($2,160 ÷ 4)</td><td>$540.00</td><td>$540.00</td><td>$540.00</td><td>$540.00</td></tr>
+    <tr><td>17. Estimated tax paid before January 15, 2027</td><td>$0</td><td>$0</td><td>$0</td><td>$0</td></tr>
+    <tr><td>18. Withholding, one-fourth each</td><td>$450.00</td><td>$450.00</td><td>$450.00</td><td>$450.00</td></tr>
+    <tr><td>20. Underpayment</td><td>$90.00</td><td>$90.00</td><td>$90.00</td><td>$90.00</td></tr>
+    <tr><td>22. Late payment of $1,000 on April 15, 2027, carried back</td><td>$90.00</td><td>$90.00</td><td>$90.00</td><td>$90.00</td></tr>
+    <tr><td>24. Net underpayment</td><td>$0</td><td>$0</td><td>$0</td><td>$0</td></tr>
+    <tr><td>25. Days from due date to April 15, 2027</td><td>365</td><td>304</td><td>212</td><td>90</td></tr>
+    <tr><td>27. Interest on line 22</td><td>$10.80</td><td>$8.99</td><td>$6.27</td><td>$2.66</td></tr>
+    <tr><td>29. Underpayment interest, total across the four columns</td><td>$28.72</td><td></td><td></td><td></td></tr>
+  </tbody>
+</table>
+
+<p>Noah's underpayment interest is <strong>$28.72</strong>, and his refund is $400. The instructions explain how: the $1,000 paid after January 15, 2027 and before April 15, 2027 goes on line 22 in column (d) "however, do not fill in more than the amount on line 20"; the excess carries back through (c), (b) and (a), up to the $90 line 20 in each. Because the payment date is April 15, 2027, line 25 is the full 365, 304, 212 and 90 days, so paying with the return wipes out the line 24 underpayment but leaves line 27 interest identical to paying nothing at all.</p>
+
+<p>Two comparisons make the point sharper. If Noah had paid the $1,000 on <strong>January 15, 2027</strong> instead, it would have been an on-time fourth installment of $540 (with a $460 overpayment carried back to (c), (b) and (a)), and the line 25 days for the 275, 214 and 122 days to January 15 would give 90 × .0003287 × 611 = <strong>$18.08</strong>. And if Noah had had no withholding at all, the result would be $172.34: the $1,000 late payment covers column (d)'s $540 and $460 of column (c), leaving $540 in (a), $540 in (b) and $80 in (c) to run to April 15, 2027, $64.79 + $53.96 + $5.57 = $124.32 on line 28, plus $15.97 + $32.05 = $48.02 on line 27.</p>
+
+<p>What Noah should remember: a refund on the bottom line does not mean Schedule U is blank. The charge is about timing, and Wisconsin checks each of the four dates separately. "You may owe underpayment interest even if you are due a refund" (2026 Form 1 instructions, line 41 note).</p>
+
+<h2 id="robin">Robin in Eau Claire: a seasonal year on the annualized worksheet, $130.57 instead of $191.50</h2>
+
+<p>Robin sells handmade woolens in Eau Claire, and almost all of her income arrives in the fourth quarter. Her 2026 Wisconsin income was <strong>$12,000</strong> through March 31, <strong>$18,000</strong> through May 31, <strong>$30,000</strong> through August 31, and <strong>$80,000</strong> for the year. She is single, claims the standard deduction and one $700 exemption, has no withholding and made no estimated payments. Her 2025 Wisconsin net tax was <strong>$2,400</strong>.</p>
+
+<p>On the ordinary Schedule U rules, her 2026 tax of $3,240.32 (standard deduction $6,774.28, taxable income $72,525.72) gives a line 4 of $2,916.29, and line 7 of $2,400 is smaller, so line 8 is $2,400 and the required installment is $600 a quarter. Left entirely unpaid, that costs $600 × .0003287 × 971 = <strong>$191.50</strong> (short method $191.52).</p>
+
+<p>Robin's income was not there to pay in April or June. Part IV annualizes what she had actually earned by each date. Here is her Part IV worksheet, all four columns, with the 2026 numbers.</p>
+
+<table>
+  <thead><tr><th>Robin's 2026 Schedule U, Part IV</th><th>Column A: 1/1 to 3/31/26</th><th>Column B: 1/1 to 5/31/26</th><th>Column C: 1/1 to 8/31/26</th><th>Column D: 1/1 to 12/31/26</th></tr></thead>
+  <tbody>
+    <tr><td>30. Wisconsin income for the period</td><td>$12,000</td><td>$18,000</td><td>$30,000</td><td>$80,000</td></tr>
+    <tr><td>31. Annualization amount</td><td>4</td><td>2.4</td><td>1.5</td><td>1</td></tr>
+    <tr><td>32. Annualized income</td><td>$48,000</td><td>$43,200</td><td>$45,000</td><td>$80,000</td></tr>
+    <tr><td>33. Standard deduction (2026 table)</td><td>$10,614.28</td><td>$11,190.28</td><td>$10,974.28</td><td>$6,774.28</td></tr>
+    <tr><td>34. Line 32 minus line 33</td><td>$37,385.72</td><td>$32,009.72</td><td>$34,025.72</td><td>$73,225.72</td></tr>
+    <tr><td>35. Exemption deduction</td><td>$700</td><td>$700</td><td>$700</td><td>$700</td></tr>
+    <tr><td>36. Taxable income</td><td>$36,685.72</td><td>$31,309.72</td><td>$33,325.72</td><td>$72,525.72</td></tr>
+    <tr><td>37. Tax (2026 single schedule)</td><td>$1,478.18</td><td>$1,241.64</td><td>$1,330.34</td><td>$3,240.32</td></tr>
+    <tr><td>38. Nonrefundable credits</td><td>$0</td><td>$0</td><td>$0</td><td>$0</td></tr>
+    <tr><td>39. Line 37 minus line 38</td><td>$1,478.18</td><td>$1,241.64</td><td>$1,330.34</td><td>$3,240.32</td></tr>
+    <tr><td>40. Refundable credits</td><td>$0</td><td>$0</td><td>$0</td><td>$0</td></tr>
+    <tr><td>41. Line 39 minus line 40</td><td>$1,478.18</td><td>$1,241.64</td><td>$1,330.34</td><td>$3,240.32</td></tr>
+    <tr><td>42. Applicable percentage</td><td>22.5%</td><td>45%</td><td>67.5%</td><td>90%</td></tr>
+    <tr><td>43. Line 41 × line 42</td><td>$332.59</td><td>$558.74</td><td>$897.98</td><td>$2,916.29</td></tr>
+    <tr><td>44. Combined line 50 from preceding columns</td><td>$0</td><td>$332.59</td><td>$558.74</td><td>$897.98</td></tr>
+    <tr><td>45. Line 43 minus line 44</td><td>$332.59</td><td>$226.15</td><td>$339.24</td><td>$2,018.31</td></tr>
+    <tr><td>46. Line 8 ÷ 4</td><td>$600.00</td><td>$600.00</td><td>$600.00</td><td>$600.00</td></tr>
+    <tr><td>47. Line 49 from the preceding column</td><td>$0</td><td>$267.41</td><td>$641.26</td><td>$902.02</td></tr>
+    <tr><td>48. Line 46 plus line 47</td><td>$600.00</td><td>$867.41</td><td>$1,241.26</td><td>$1,502.02</td></tr>
+    <tr><td>49. Line 48 minus line 45</td><td>$267.41</td><td>$641.26</td><td>$902.02</td><td>$0</td></tr>
+    <tr><td>50. Smaller of line 45 or line 48, to line 16</td><td><strong>$332.59</strong></td><td><strong>$226.15</strong></td><td><strong>$339.24</strong></td><td><strong>$1,502.02</strong></td></tr>
+  </tbody>
+</table>
+
+<p>Check the caution printed under the worksheet: the line 50 amounts add to $2,400.00, which equals line 8. The total is right by construction, the annualized method changes <em>when</em> the requirement falls due, not the annual total.</p>
+
+<table>
+  <thead><tr><th>Robin's line 16 and the interest on it</th><th>(a) April 15</th><th>(b) June 15</th><th>(c) September 15</th><th>(d) January 15</th></tr></thead>
+  <tbody>
+    <tr><td>16. Required installment from line 50</td><td>$332.59</td><td>$226.15</td><td>$339.24</td><td>$1,502.02</td></tr>
+    <tr><td>17. Estimated tax paid</td><td>$0</td><td>$0</td><td>$0</td><td>$0</td></tr>
+    <tr><td>20. Underpayment</td><td>$332.59</td><td>$226.15</td><td>$339.24</td><td>$1,502.02</td></tr>
+    <tr><td>26. Days to April 15, 2027</td><td>365</td><td>304</td><td>212</td><td>90</td></tr>
+    <tr><td>28. Interest</td><td>$39.90</td><td>$22.60</td><td>$23.64</td><td>$44.43</td></tr>
+    <tr><td>29. Total</td><td>$130.57</td><td></td><td></td><td></td></tr>
+  </tbody>
+</table>
+
+<p>The annualized method cuts Robin's underpayment interest from <strong>$191.50</strong> to <strong>$130.57</strong>, a saving of <strong>$60.93</strong>. It does not clear it: the fourth column now carries $1,502.02, the recaptured three quarters plus the fourth, and runs 90 days to April 15, 2027. And notice the odd shape of line 32: $48,000 for the first period, then $43,200 for the second, because $6,000 earned in April and May annualizes to less than $12,000 in the first quarter. Annualized income can fall from one column to the next; the statute's recapture clause (line 47, line 49) makes the earlier shortfall come due later, so the total always returns to line 8. If Robin had paid nothing and not used Part IV, her bill would have been $191.50; with Part IV it is $130.57; and she must enter exception code <strong>08</strong> in the Form 1 line 45 bracket.</p>
+
+<h2 id="walter">Walter in Door County: fishing income, code 04 and a March 1, 2027 deadline</h2>
+
+<p>Walter is a commercial fisher in Door County who also sells smoked-fish gift boxes online. In 2026 his gross income was $180,000 from fishing and $40,000 from the online gift boxes, 81.8% from fishing, comfortably over the <strong>two-thirds</strong> test (§ 71.09(1)(a)). His 2026 Wisconsin tax is <strong>$2,200</strong> and his 2025 Wisconsin tax was $2,000; his 2026 withholding is $0 and he made no estimated payments. Line 4 is $1,980 (90% of $2,200), line 7 is $2,000, and line 8 is <strong>$1,980</strong>.</p>
+
+<table>
+  <thead><tr><th>Walter's Schedule U with code 04</th><th>(a) April 15</th><th>(b) June 15</th><th>(c) September 15</th><th>(d) January 15</th></tr></thead>
+  <tbody>
+    <tr><td>16. Required installment (farmer or fisher: line 8 in the last column, 0 in the first three)</td><td>$0</td><td>$0</td><td>$0</td><td>$1,980.00</td></tr>
+  </tbody>
+</table>
+
+<p>With line 16 filled that way, Walter's choices and their cost are:</p>
+
+<table>
+  <thead><tr><th>Walter's choice</th><th>What happens</th><th>Underpayment interest</th></tr></thead>
+  <tbody>
+    <tr><td>Pay $1,980 by January 15, 2027</td><td>One payment on the fourth due date</td><td><strong>$0</strong></td></tr>
+    <tr><td>File the 2026 return and pay in full by March 1, 2027</td><td>Exception code 04 entered on Form 1 line 45</td><td><strong>$0</strong></td></tr>
+    <tr><td>Pay on February 20, 2027, no return yet</td><td>36 days from January 15</td><td>$23.43</td></tr>
+    <tr><td>Pay on March 1, 2027 but do not file the return</td><td>45 days from January 15</td><td>$29.29</td></tr>
+    <tr><td>Pay with the return on April 15, 2027</td><td>90 days from January 15</td><td>$58.57</td></tr>
+    <tr><td>Not a qualifying fisher (under two-thirds)</td><td>Ordinary $495 a quarter, all missed</td><td>$157.99 (short method $158.00)</td></tr>
+  </tbody>
+</table>
+
+<p>Three details from the 2026 Schedule U instructions and § 71.09. First, the <strong>two-thirds test</strong> can be met on either the current year's estimated gross income or the preceding year's gross income shown on the return, and a joint return counts both spouses' income. Second, "a partnership cannot use exception code 04. Under sec. 71.09(1)(a), Wis. Stats., a farmer or fisher must be an individual, estate, or trust." Third, "if your gross income from farming or fishing for 2025 or 2026 is at least two-thirds of your total gross income, fill in the amount from line 8 in the last column of line 16. Fill in 0 (zero) in the first three columns. Also, enter exception code '04' in the space on the underpayment interest line of your return." If the code is missing, "failure to fill in the exception code may result in an assessment for UPI" (2026 Form 1 instructions, line 45 example).</p>
+
+<p>The March 1, 2027 deadline is a Monday; February 1, 2027 (the return-as-payment date for other filers) does not apply to Walter, his date is the first day of the third month, and the payment must be accompanied by the filed return to qualify for code 04.</p>
+
+<h2 id="elena">Elena in Appleton: two late payments and the line 22 carryback ($10.03)</h2>
+
+<p>Elena is a single reseller in Appleton whose required annual payment (line 8) for 2026 is <strong>$2,000</strong>, so her line 16 installment is <strong>$500</strong> in each column and she has no withholding. She paid $500 on April 15, 2026 on time; paid the second $500 <strong>late, on July 10, 2026</strong>; paid the third $500 on September 15, 2026 on time; and paid the fourth $500 <strong>late, on February 20, 2027</strong>. She files her 2026 return on April 15, 2027.</p>
+
+<table>
+  <thead><tr><th>Elena's Part III</th><th>(a) April 15, 2026</th><th>(b) June 15, 2026</th><th>(c) September 15, 2026</th><th>(d) January 15, 2027</th></tr></thead>
+  <tbody>
+    <tr><td>16. Required installment</td><td>$500.00</td><td>$500.00</td><td>$500.00</td><td>$500.00</td></tr>
+    <tr><td>17. Estimated tax paid in the period</td><td>$500.00</td><td>$0</td><td>$1,000.00</td><td>$0</td></tr>
+    <tr><td>19. Total payment</td><td>$500.00</td><td>$0</td><td>$1,000.00</td><td>$0</td></tr>
+    <tr><td>20. Underpayment</td><td>$0</td><td>$500.00</td><td>$0</td><td>$500.00</td></tr>
+    <tr><td>21. Overpayment</td><td>$0</td><td>$0</td><td>$500.00</td><td>$0</td></tr>
+    <tr><td>22. Carryback of overpayment or late payment</td><td>$0</td><td>$500.00 (July 10 payment)</td><td>$0</td><td>$500.00 (February 20 payment)</td></tr>
+    <tr><td>24. Net underpayment</td><td>$0</td><td>$0</td><td>$0</td><td>$0</td></tr>
+    <tr><td>25. Days from due date to date line 22 amount was paid</td><td></td><td>25</td><td></td><td>36</td></tr>
+    <tr><td>27. Interest on line 22</td><td>$0</td><td>$4.11</td><td>$0</td><td>$5.92</td></tr>
+    <tr><td>29. Total</td><td>$10.03</td><td></td><td></td><td></td></tr>
+  </tbody>
+</table>
+
+<p>Elena's two late payments cost <strong>$10.03</strong>: $4.11 for the 25 days from June 15 to July 10, and $5.92 for the 36 days from January 15 to February 20. How each is placed on the form matters. The July 10 payment falls in period (c) (June 16 to September 15), so it goes on line 17, column (c), together with the September 15 payment: $1,000 against a $500 installment produces a $500 overpayment on line 21, which line 22 carries back to column (b) with 25 days from June 15. The February 20, 2027 payment is after January 15, 2027 and before April 15, 2027, so it cannot go on line 17 at all: it goes on line 22, column (d), up to the $500 line 20, with 36 days from January 15.</p>
+
+<p>The same payments at other dates would cost:</p>
+
+<table>
+  <thead><tr><th>Elena's fourth $500 paid on</th><th>Days from January 15, 2027</th><th>Interest</th></tr></thead>
+  <tbody>
+    <tr><td>January 20, 2027</td><td>5</td><td>$0.82</td></tr>
+    <tr><td>January 25, 2027</td><td>10</td><td>$1.64</td></tr>
+    <tr><td>February 20, 2027</td><td>36</td><td>$5.92</td></tr>
+    <tr><td>March 1, 2027</td><td>45</td><td>$7.40</td></tr>
+    <tr><td>April 1, 2027</td><td>76</td><td>$12.49</td></tr>
+    <tr><td>April 15, 2027 (with the return)</td><td>90</td><td>$14.79</td></tr>
+  </tbody>
+</table>
+
+<p>And the second $500, if it had waited until September 15 instead of July 10, would have cost 92 days rather than 25: $15.12 instead of $4.11. What Elena's table shows is that Wisconsin's late-payment mechanism is not punitive beyond the interest: a payment made late is still credited to the unpaid installment as of the date it was made, and only the days in between are charged.</p>
+
+<h2 id="tasha">Tasha in Racine: no 2025 return, so 90% of 2026 tax is the only harbor</h2>
+
+<p>Tasha moved to Racine in August 2025 and filed a part-year Wisconsin return (Form 1NPR) for 2025. She started a print-on-demand shop in 2026 and has 2026 Wisconsin net tax of <strong>$3,400</strong> with no withholding and no estimated payments.</p>
+
+<table>
+  <thead><tr><th>Tasha's 2026 Schedule U, Part I</th><th>Line</th><th>Amount</th></tr></thead>
+  <tbody>
+    <tr><td>2026 net tax</td><td>1</td><td>$3,400.00</td></tr>
+    <tr><td>Other credits</td><td>2</td><td>$0</td></tr>
+    <tr><td>Line 3</td><td>3</td><td>$3,400.00</td></tr>
+    <tr><td>90% of line 3</td><td>4</td><td>$3,060.00</td></tr>
+    <tr><td>Wisconsin tax withheld</td><td>5</td><td>$0</td></tr>
+    <tr><td>Line 6 (at least $500, so continue)</td><td>6</td><td>$3,400.00</td></tr>
+    <tr><td>2025 tax: line 7 cannot be used (part-year return, less than 12 months)</td><td>7</td><td>blank</td></tr>
+    <tr><td>Required annual payment: line 4 goes on line 8</td><td>8</td><td><strong>$3,060.00</strong></td></tr>
+  </tbody>
+</table>
+
+<p>Tasha's required annual payment is $3,060, or $765 a quarter; with nothing paid until April 15, 2027, her underpayment interest is 765 × .0003287 × 971 = <strong>$244.16</strong> (short method $244.19). Two facts explain why it is not lower. First, line 7's caution: "Do not complete line 7 if ... your 2025 tax return was for less than 12 months." Her part-year 2025 return cannot supply a prior-year tax figure, so line 8 is 90% of 2026 tax. Second, exception code 02 is not available: it requires that "you were a Wisconsin resident for the entire 2025 year, your tax liability for 2025 was zero, and your 2025 tax return was ... for a full 12 months." A part-year resident fails the residence test. (Section 71.09(13)(b) is explicit that the prior-year alternative "does not apply if the preceding taxable year was less than 12 months or if the taxpayer did not file a return for the preceding taxable year.")</p>
+
+<p>What would have changed Tasha's bill: a full-year 2025 Wisconsin return with zero tax (code 02, $0); withholding of $2,600 or more (line 5 equal to line 8, $0); or, if her 2026 income arrived late in the year, the annualized method of Part IV. Steady income pays the full 90% each quarter.</p>
+
+<h2 id="scale">What Wisconsin underpayment interest runs from $500 to $100,000</h2>
+
+<p>The table below applies the printed daily factor (.0003287) to a range of required annual payments: the 25% quarterly installment, the short-method line 13, the regular-method total with all four installments missed to April 15, 2027, and the same total per $1,000.</p>
+
+<table>
+  <thead><tr><th>Required annual payment (line 8)</th><th>Quarterly installment (line 16)</th><th>Short method (line 13, × .0798)</th><th>Regular method, all four missed (line 29)</th><th>Regular method per $1,000</th></tr></thead>
+  <tbody>
+    <tr><td>$500</td><td>$125.00</td><td>$39.90</td><td>$39.90</td><td>$79.79</td></tr>
+    <tr><td>$1,000</td><td>$250.00</td><td>$79.80</td><td>$79.79</td><td>$79.79</td></tr>
+    <tr><td>$2,000</td><td>$500.00</td><td>$159.60</td><td>$159.58</td><td>$79.79</td></tr>
+    <tr><td>$3,000</td><td>$750.00</td><td>$239.40</td><td>$239.38</td><td>$79.79</td></tr>
+    <tr><td>$4,000</td><td>$1,000.00</td><td>$319.20</td><td>$319.17</td><td>$79.79</td></tr>
+    <tr><td>$5,000</td><td>$1,250.00</td><td>$399.00</td><td>$398.96</td><td>$79.79</td></tr>
+    <tr><td>$6,000</td><td>$1,500.00</td><td>$478.80</td><td>$478.75</td><td>$79.79</td></tr>
+    <tr><td>$8,000</td><td>$2,000.00</td><td>$638.40</td><td>$638.34</td><td>$79.79</td></tr>
+    <tr><td>$10,000</td><td>$2,500.00</td><td>$798.00</td><td>$797.92</td><td>$79.79</td></tr>
+    <tr><td>$12,000</td><td>$3,000.00</td><td>$957.60</td><td>$957.50</td><td>$79.79</td></tr>
+    <tr><td>$15,000</td><td>$3,750.00</td><td>$1,197.00</td><td>$1,196.88</td><td>$79.79</td></tr>
+    <tr><td>$20,000</td><td>$5,000.00</td><td>$1,596.00</td><td>$1,595.84</td><td>$79.79</td></tr>
+    <tr><td>$25,000</td><td>$6,250.00</td><td>$1,995.00</td><td>$1,994.80</td><td>$79.79</td></tr>
+    <tr><td>$50,000</td><td>$12,500.00</td><td>$3,990.00</td><td>$3,989.60</td><td>$79.79</td></tr>
+    <tr><td>$100,000</td><td>$25,000.00</td><td>$7,980.00</td><td>$7,979.19</td><td>$79.79</td></tr>
+  </tbody>
+</table>
+
+<p>The per-$1,000 column is constant because the rate is flat: $79.79 per $1,000 by the regular method with the printed factor, $79.80 by the short method, $79.81 at the exact 12% ÷ 365. The regular-method figures use per-column rounding, which is why $1,000 shows $79.79 while the short method shows $79.80; the gap widens to $0.81 at $100,000.</p>
+
+<h2 id="timing">Timing: from $0 to $957.50 on a $12,000 required payment</h2>
+
+<p>Take a filer with a $12,000 required annual payment (line 8), so $3,000 a quarter, and no withholding. The table below shows what different payment timings cost by April 15, 2027, using the regular method with the printed daily factor.</p>
+
+<table>
+  <thead><tr><th>Payment pattern</th><th>Underpayment interest</th></tr></thead>
+  <tbody>
+    <tr><td>All four paid on time (April 15, June 15, September 15, 2026, January 15, 2027)</td><td><strong>$0</strong></td></tr>
+    <tr><td>Full $12,000 paid on April 15, 2026 (all at once, on the first due date)</td><td><strong>$0</strong></td></tr>
+    <tr><td>Full $12,000 paid June 15, 2026</td><td>$60.15</td></tr>
+    <tr><td>Full $12,000 paid September 15, 2026</td><td>$241.59</td></tr>
+    <tr><td>Full $12,000 paid December 15, 2026</td><td>$510.81</td></tr>
+    <tr><td>Full $12,000 paid January 15, 2027</td><td>$602.51</td></tr>
+    <tr><td>Only the April 15, 2026 installment missed (paid April 15, 2027)</td><td>$359.93</td></tr>
+    <tr><td>Only the June 15, 2026 installment missed (paid April 15, 2027)</td><td>$299.77</td></tr>
+    <tr><td>Only the September 15, 2026 installment missed (paid April 15, 2027)</td><td>$209.05</td></tr>
+    <tr><td>Only the January 15, 2027 installment missed (paid April 15, 2027)</td><td>$88.75</td></tr>
+    <tr><td>April 15 and June 15 missed (paid April 15, 2027)</td><td>$659.70</td></tr>
+    <tr><td>First three missed (paid April 15, 2027)</td><td>$868.75</td></tr>
+    <tr><td>All four missed, paid with the return April 15, 2027</td><td><strong>$957.50</strong> (short method $957.60)</td></tr>
+    <tr><td>First installment missed, paid September 15, 2026</td><td>$150.87</td></tr>
+    <tr><td>Second installment missed, paid September 15, 2026</td><td>$90.72</td></tr>
+    <tr><td>Only the January 15, 2027 installment missed, paid February 20, 2027</td><td>$35.50</td></tr>
+    <tr><td>Only the January 15, 2027 installment missed, paid March 1, 2027</td><td>$44.37</td></tr>
+  </tbody>
+</table>
+
+<p>Two readings stand out. First, a single full payment on January 15, 2027 still costs $602.51, because the first three columns ran 275, 214 and 122 days; paying all four on time is the only $0. Second, the April 15 column alone costs $359.93 if missed, and the other three columns together add another $597.57, so the first column is about 38% of the all-missed $957.50, in line with its 365 days out of 971.</p>
+
+<h2 id="compare">Wisconsin against the IRS and eleven states on $12,000</h2>
+
+<p>The other guides in this series use a $12,000 required annual payment, all four installments missed, paid on the return due date, with each state's own rate and day count. Those figures are carried here for comparison and were not re-verified on December 27, 2026; the Wisconsin figure is computed in this guide. Wisconsin's $957.50 (7.98%) ranks second, ahead of New Jersey and Virginia and behind only Illinois.</p>
+
+<table>
+  <thead><tr><th>Jurisdiction</th><th>Charge on $12,000, all four missed, paid at the return due date</th><th>Percent of $12,000</th><th>Rate structure</th></tr></thead>
+  <tbody>
+    <tr><td>Illinois</td><td>$1,200.00</td><td>10.00%</td><td>Flat percentage penalty</td></tr>
+    <tr><td><strong>Wisconsin (2026)</strong></td><td><strong>$957.50</strong></td><td><strong>7.98%</strong></td><td>Flat 12% a year, simple daily (.0003287), four columns to April 15, 2027</td></tr>
+    <tr><td>New Jersey</td><td>$798.00</td><td>6.65%</td><td>Prime + 3% = 10.00%, monthly</td></tr>
+    <tr><td>Virginia (2026)</td><td>$786.16</td><td>6.55%</td><td>8% / 9% / 10% daily blocks, simple, $1,000 floor</td></tr>
+    <tr><td>New York</td><td>$783.48</td><td>6.53%</td><td>Quarterly rates, 25% installments</td></tr>
+    <tr><td>Georgia (100% harbor)</td><td>$718.28</td><td>5.99%</td><td>Flat 9% simple interest, 70% or 100% harbor</td></tr>
+    <tr><td>Massachusetts</td><td>$664.26</td><td>5.54%</td><td>7% to 9% simple interest, 80% harbor</td></tr>
+    <tr><td>Michigan</td><td>$628.49 (interest) / $3,628.49 with the 25% penalty</td><td>5.24% / 30.24%</td><td>25% or 10% per quarter plus interest</td></tr>
+    <tr><td>California</td><td>$593.98</td><td>4.95%</td><td>7% annual with 30/40/0/30 installments</td></tr>
+    <tr><td>Pennsylvania</td><td>$592.10</td><td>4.93%</td><td>Flat 7% (2026) rising to 8% (2027), simple</td></tr>
+    <tr><td>North Carolina</td><td>$591.95</td><td>4.93%</td><td>Flat annual rate</td></tr>
+    <tr><td>IRS (federal Form 2210)</td><td>$584.47</td><td>4.87%</td><td>Federal underpayment rate, quarterly</td></tr>
+    <tr><td>Ohio</td><td>$558.27</td><td>4.65%</td><td>Flat 7% a year, four cumulative columns</td></tr>
+    <tr><td>Georgia (70% harbor)</td><td>$502.79</td><td>4.19%</td><td>70% of the balance due</td></tr>
+  </tbody>
+</table>
+
+<p>The feature comparison is where Wisconsin differs from the typical 90% state:</p>
+
+<table>
+  <thead><tr><th>Feature</th><th>Wisconsin 2026</th><th>The typical 90% state</th></tr></thead>
+  <tbody>
+    <tr><td>Installment dates</td><td>April 15, June 15, September 15, 2026; January 15, 2027; four equal 25% installments</td><td>Same federal pattern (April 15, June 15, September 15, January 15)</td></tr>
+    <tr><td>Safe harbor</td><td>Lesser of 90% of 2026 tax or 100% of 2025 tax; <strong>no 110% step</strong></td><td>90%/100%, often 110% above $150,000</td></tr>
+    <tr><td>Rate</td><td>Flat 12% a year fixed by statute, every day, simple, /365</td><td>Annual or quarterly rate that moves</td></tr>
+    <tr><td>Floor</td><td>Line 6 under $500: stop; $500 is charged in full</td><td>$500 or $1,000 total underpayment floor</td></tr>
+    <tr><td>Short method</td><td>Line 12 × .0798, with the line 14 early-payment credit at .0003287 a day</td><td>Different factor each year; restricted</td></tr>
+    <tr><td>Annualized method</td><td>Periods 3/31, 5/31, 8/31, 12/31; factors 4, 2.4, 1.5, 1; 22.5/45/67.5/90%; recapture built in</td><td>22.5/45/67.5/90% or 25/50/75/100%</td></tr>
+    <tr><td>Carryback and carryforward</td><td>Four ordered rules; late payments after January 15, 2027 on line 22 with day counts</td><td>Varies; some states net overpayments</td></tr>
+    <tr><td>Farmers and fishers</td><td>Two-thirds gross income; January 15 payment or March 1, 2027 return; line 16 all in (d); code 04</td><td>Varies; often February or March 1</td></tr>
+    <tr><td>Return as payment</td><td>File and pay by February 1, 2027 (January 31 is a Sunday) to count as the January 15 installment, if none required for September 15 or earlier</td><td>Unusual</td></tr>
+    <tr><td>Withholding timing</td><td>25% on each due date by default; actual dates with code 08</td><td>Usually equal; sometimes actual</td></tr>
+    <tr><td>Waiver</td><td>Codes 05, 06, 07 with an explanation; the instructions list no first-time abatement</td><td>Varies; some have first-time abatement</td></tr>
+    <tr><td>After the due date</td><td>$50 late-filing fee, 5% a month negligence penalty (max 25%), 18% a year delinquent interest, 1% a month during an extension, 12% on tax due with the return</td><td>Varied</td></tr>
+  </tbody>
+</table>
+
+<h2 id="after">After April 15, 2027: extension, late filing and late payment charges, and interest</h2>
+
+<p>Schedule U stops at April 15, 2027. What happens after that date is governed by the 2026 Form 1 instructions and the Department's late-filed returns page (updated January 14, 2026):</p>
+
+<ul>
+  <li><strong>Extension.</strong> "You can use any federal extension provision for Wisconsin, even if you are filing your federal return by April 15." No application to Wisconsin is needed before filing; include a copy of federal Form 4868 or a statement naming the federal extension. Wisconsin allows a 180-day (six-month) extension period to October 15, 2027. "You will owe interest on any tax that you have not paid by April 15, 2027. This applies even though you may have an extension of time to file." During the extension the rate is 1% a month (12% a year) on unpaid tax; "you can avoid the 1% per month interest charge during the extension period by paying the tax by April 15, 2027."</li>
+  <li><strong>Late-filing fee.</strong> If the return is not filed by April 15, 2027 and no extension applies: $50.</li>
+  <li><strong>Negligence penalty for failure to timely file.</strong> 5% a month of the tax required to be shown on the return, up to a maximum of 25%.</li>
+  <li><strong>Delinquent interest.</strong> 1.5% a month (18% a year) on tax not paid when due, after the due date and outside an extension.</li>
+  <li><strong>Interest on tax due with the return (Form 1 line 47).</strong> "Interest on any tax due is 12% per year from the due date of your 2026 return." It is entered on line 47 and added to the amount you owe; do not include it in lines 44 or 46.</li>
+  <li><strong>Payment plans and collection.</strong> An installment agreement carries a $20 fee; "bills not paid in full by the due date become liable for additional interest of 18% per year and a delinquent tax collection fee of the greater of $35 or 6.5% of the unpaid amount." Unpaid liabilities can be certified to the Treasury Offset Program, which can reduce federal refunds.</li>
+</ul>
+
+<p>An example using Maya's numbers. Her 2026 tax is $3,715.20 with $1,200 withheld, so $2,515.20 is due with the return on April 15, 2027, plus underpayment interest of $111.70 on line 45. Suppose she files and pays on May 15, 2027, without an extension: interest on the tax due at 12% for 30 days is $2,515.20 × .12 × 30 ÷ 365 = $24.81; the late-filing fee is $50; and the negligence penalty for the first month is 5% of the tax required to be shown on the return, $185.76 (with $49.95 added for each further month up to 25%). If she instead files an extension and pays on October 15, 2027, the extension interest for the 183 days from April 15 to October 15 is $2,515.20 × .12 × 183 ÷ 365 = $151.33, with no late-filing fee. In either case the $111.70 of underpayment interest from line 45 stands, and the instructions do not say whether an unpaid line 45 amount itself accrues further interest after April 15, 2027; treat it as part of the balance due that date (flagged below).</p>
+
+<h2 id="paying">Paying and reporting: Form 1-ES, My Tax Account, Form 1 line 45 and the 2027 calendar</h2>
+
+<p><strong>Paying estimated tax.</strong> The 2026 Form 1-ES instructions list the ways to pay with Wisconsin Form 1-ES: complete and print the interactive voucher, or pay at the Department's website through Quick Pay or My Tax Account (tap.revenue.wi.gov/pay); direct debit is free, and credit card, Apple Pay and PayPal go through a third-party processor with a $1 transaction fee plus a 2.25% processing fee. Paper vouchers go to the address printed on the voucher; to get personalized vouchers call (608) 266-1961. You and your spouse may pay estimated tax jointly or separately, and joint payments may be divided between you in any manner you choose. Before claiming estimated payments on Form 1 line 30, the instructions advise checking the Department's estimated tax payments inquiry application; joint and separate payments, carryforwards from 2025 and K-1 withholding all need to match the Department's records.</p>
+
+<p><strong>Reporting the charge.</strong> When the return is filed, Schedule U line 29 goes to <strong>Form 1 line 45</strong> ("Underpayment interest. Fill in exception code - See Sch. U"). Enter the exception code in the bracket to the left of line 45, and attach Schedule U. If the return shows overpayment, "subtract the UPI from the overpayment you show on line 41 and adjust lines 42 and 43 if necessary" (line 45 instructions). If it shows a balance due, line 45 is added to line 44 on line 46. Form 1NPR uses line 74, Form 2 line 24, Form 3 line 3.</p>
+
+<p><strong>E-filing.</strong> WisTax is the Department's free e-file application for Form 1 and Schedule H through My Tax Account; most filers e-file through tax software and pay by electronic funds transfer, scheduling payment as late as April 15, 2027. Forms for 2026 are due Thursday, April 15, 2027.</p>
+
+<p><strong>The 2027 estimated tax year.</strong> If the 2027 return will show a balance due of $500 or more, the Department says to make 2027 estimated payments beginning April 15, 2027 using Form 1-ES, or increase withholding. The Department's estimated tax page lists the 2027 dates as April 15, 2027; June 15, 2027; September 15, 2027; and January 18, 2028. The simplest safe harbor for 2027 is 100% of your 2026 Wisconsin tax: since Wisconsin has no 110% step, last year's tax is a fixed, known number for every income level.</p>
+
+<table>
+  <thead><tr><th>Date</th><th>What happens</th><th>Detail</th></tr></thead>
+  <tbody>
+    <tr><td>Friday, January 15, 2027</td><td>Fourth 2026 installment due</td><td>25% of line 8. Alternatively, file the 2026 return and pay in full by February 1, 2027 if no payment was required for September 15 or earlier</td></tr>
+    <tr><td>Sunday, January 31, 2027</td><td>Statutory date for the return-as-payment rule</td><td>Weekend rule moves it to Monday, February 1, 2027</td></tr>
+    <tr><td>Monday, February 1, 2027</td><td>Last day to file and pay in full and have the payment count as the January 15 installment</td><td>Section 71.09(14); 2026 Schedule U instructions, line 17 exception</td></tr>
+    <tr><td>Monday, March 1, 2027</td><td>Farmer or fisher deadline to file and pay in full for code 04</td><td>Or pay the whole line 8 on January 15, 2027</td></tr>
+    <tr><td>Thursday, April 15, 2027</td><td>2026 Form 1 due; Schedule U clock stops; first 2027 installment due</td><td>2027 Form 1-ES Voucher 1</td></tr>
+    <tr><td>Tuesday, June 15, 2027</td><td>Second 2027 installment</td><td>2027 Form 1-ES Voucher 2</td></tr>
+    <tr><td>Wednesday, September 15, 2027</td><td>Third 2027 installment</td><td>2027 Form 1-ES Voucher 3</td></tr>
+    <tr><td>Friday, October 15, 2027</td><td>Extended due date (six months, federal extension)</td><td>Not an extension to pay; 12% interest during the extension</td></tr>
+    <tr><td>Saturday, January 15, 2028</td><td>Fourth 2027 installment falls on a Saturday</td><td>January 17 is Martin Luther King Jr. Day, so the next business day is Tuesday, January 18, 2028</td></tr>
+  </tbody>
+</table>
+
+<p>The FeeAndNet calculators are free and run in the browser: the 1099 tax estimator at <a href="/#calc-tax">/#calc-tax</a> for the federal tax behind line 1, the reverse fee calculator at <a href="/#calc-reverse">/#calc-reverse</a> for pricing, and the full set at <a href="/#calculators">/#calculators</a>.</p>
+
+<h2 id="mistakes">Ten mistakes that trigger Wisconsin underpayment interest</h2>
+
+<table>
+  <thead><tr><th>Mistake</th><th>What it costs</th><th>Do this instead</th></tr></thead>
+  <tbody>
+    <tr><td>1. Treating the $500 as an allowance</td><td>Assuming a $700 shortfall costs the interest on $200. At $500 on line 6 the whole shortfall is charged: $15.96 on a $50-a-quarter gap, $31.92 on a $100-a-quarter gap</td><td>Keep line 3 minus credits and withholding under $500, or expect the charge on all of it</td></tr>
+    <tr><td>2. Using a 110% prior-year figure</td><td>Paying 110% of 2025 tax when Wisconsin asks for 100%: Nadia would pay $6,600 instead of $6,000, $47.88 more interest exposure she did not have</td><td>Line 7 is 100% of 2025 tax after refundable credits, at every income</td></tr>
+    <tr><td>3. Assuming a refund means no Schedule U</td><td>Noah's $400 refund still carried $28.72 of underpayment interest</td><td>Run Schedule U whenever line 6 is $500 or more, whatever the bottom line</td></tr>
+    <tr><td>4. Spreading withholding to your own liking</td><td>Showing actual dates when they were back-loaded: Devon's $47.88 becomes $126.03 with $1,800 withheld in December</td><td>Take the default: one-fourth of withholding on each due date</td></tr>
+    <tr><td>5. Paying everything on January 15, 2027</td><td>$12,000 paid in one lump on January 15 still costs $602.51, because the first three columns ran 275, 214 and 122 days</td><td>Pay each 25% installment on its own date; the first three cannot be fixed retroactively</td></tr>
+    <tr><td>6. Using the short method when it is not allowed</td><td>Line 12 assumes the whole year is unpaid from April 15, 2026; the instructions forbid it if any payment was late, if you use annualized income, if you use actual withholding dates, or if you claim a waiver</td><td>Use Part III (regular) or Part IV (annualized) in those cases</td></tr>
+    <tr><td>7. Leaving out exception codes 04, 08 or 09</td><td>The 2026 Form 1 instructions warn: "Failure to fill in the exception code may result in an assessment for UPI"</td><td>Enter the code in the bracket to the left of Form 1 line 45 and attach Schedule U</td></tr>
+    <tr><td>8. Expecting a prior-year harbor after a part-year 2025 return</td><td>Tasha's part-year 2025 return cannot supply line 7: $3,060 required instead of a prior-year figure, $244.16 all missed</td><td>Use 90% of 2026 tax, or Part IV annualized income if 2026 income came late</td></tr>
+    <tr><td>9. Treating the extension as more time to pay</td><td>Extension interest 1% a month (12% a year) on unpaid tax, and 18% a year delinquent interest if no extension; $50 late-filing fee and 5% a month negligence penalty if no extension</td><td>Pay at least the balance by April 15, 2027, even if you file later</td></tr>
+    <tr><td>10. Missing the February 1, 2027 return-as-payment window</td><td>A filer with no requirement for September 15 or earlier who files and pays by February 1, 2027 gets the January 15 installment treated as paid; file on February 2 and it is late</td><td>Calendar February 1, 2027 (January 31 is a Sunday) for a full-year return filed and paid in full</td></tr>
+  </tbody>
+</table>
+
+<h2 id="checklist">The January 15, 2027 checklist</h2>
+
+<p>With the fourth installment due Friday, January 15, 2027, and the return due Thursday, April 15, 2027, this is the working list:</p>
+
+<ol>
+  <li>Estimate 2026 Wisconsin tax: Wisconsin income minus the 2026 standard deduction (phased out above $20,119 single or $29,039 joint) minus $700 per exemption, at 3.5/4.4/5.3/7.65%.</li>
+  <li>Write down 2025 Wisconsin tax after refundable credits (2025 Form 1 line 22 less lines 30 to 35); if the 2025 return was short or missing, line 7 is blank and 90% of 2026 tax is the requirement.</li>
+  <li>Line 4 is 90% of 2026 tax after other credits; line 8 is the smaller of line 4 or line 7; no 110% step.</li>
+  <li>Subtract refundable credits and 2026 withholding: if the leftover (line 6) is under $500, stop; nothing is due.</li>
+  <li>Divide line 8 by four: that is each installment (line 16).</li>
+  <li>Take total Wisconsin withholding divided by four; subtract from the installment for the gap in each column.</li>
+  <li>Pay the gap for January 15, 2027 with the Wisconsin Form 1-ES interactive voucher or Quick Pay / My Tax Account (direct debit is free).</li>
+  <li>If your income was uneven, run Part IV annualized income for the first three columns (factors 4, 2.4, 1.5, 1; percentages 22.5%, 45%, 67.5%) before deciding the January 15 amount, and enter code 08 (or 09 with an NOL).</li>
+  <li>If farming or fishing is two-thirds of gross income for 2025 or 2026, pay the whole line 8 by January 15, 2027 or file and pay by March 1, 2027 with code 04.</li>
+  <li>If you have no requirement for September 15 or earlier, you can file the 2026 return and pay in full by Monday, February 1, 2027 and have it count as the January 15 installment.</li>
+  <li>File Schedule U with Form 1, enter the exception code in the bracket to the left of line 45, carry line 29 to line 45, and adjust the refund (line 41) or amount owed (line 46) accordingly.</li>
+  <li>Plan 2027: 100% of 2026 Wisconsin tax is the safe harbor; the 2027 dates are April 15, June 15, September 15, 2027 and January 18, 2028.</li>
+</ol>
+
+<h2 id="faq">FAQ</h2>
+
+<details><summary>What is the Wisconsin estimated tax penalty?</summary><p>It is underpayment interest computed on Wisconsin Schedule U, <em>Underpayment of Estimated Tax by Individuals, Partnerships, and Fiduciaries</em>, under Wis. Stat. § 71.84(1). Wisconsin does not call it a penalty and adds no percentage penalty: the charge is 12% a year on each installment's underpayment, from the due date to the date paid or April 15, 2027. Report it on Form 1 line 45.</p></details>
+
+<details><summary>What rate does Wisconsin charge for 2026?</summary><p>12% a year, fixed by statute, for every day of 2026 and 2027. It does not move with the federal rate or a quarterly bulletin. The form's daily factor is .0003287 (12% ÷ 365 = .000328768), simple, without compounding.</p></details>
+
+<details><summary>When are the 2026 Wisconsin estimated tax payments due?</summary><p>Wednesday, April 15, 2026; Monday, June 15, 2026; Tuesday, September 15, 2026; and Friday, January 15, 2027. Each is 25% of the required annual payment (Schedule U line 16).</p></details>
+
+<details><summary>How much must I pay each quarter?</summary><p>One-fourth of the required annual payment on line 8: the lesser of 90% of your 2026 net tax after other credits (line 4) and 100% of your 2025 tax after refundable credits (line 7). There is no 110% step for higher income.</p></details>
+
+<details><summary>What is the Wisconsin 90% safe harbor?</summary><p>90% of your 2026 net tax after other credits (line 4), paid through withholding and timely estimated payments. If 100% of your 2025 tax after refundable credits is smaller, that becomes line 8. Farmers and fishers who meet the two-thirds test file and pay by March 1, 2027 instead.</p></details>
+
+<details><summary>Is there a 110% harbor for high income?</summary><p>No. Section 71.09(13)(a) 2. uses 100% of the preceding year's tax at every income level. Nadia in Mequon, with 2025 AGI of $220,000 and 2025 tax of $6,000, has a line 8 of $6,000, not the $6,600 a federal-style 110% rule would produce.</p></details>
+
+<details><summary>Is there a threshold below which no interest is due?</summary><p>Yes. Schedule U line 6: if line 3 (net tax minus other credits) minus line 5 (2026 Wisconsin withholding) is less than $500, "do not complete or file this form." $499 is zero; $500 is not, and the charge then runs on the full shortfall.</p></details>
+
+<details><summary>Do I have to make estimated payments at all?</summary><p>If you expect to owe, after subtracting withholding and credits, at least $500 of 2026 Wisconsin tax, and your withholding is less than the smallest of 90% of 2026 tax, 100% of 2025 tax (12-month return) or 90% of annualized 2026 tax. Part-year residents and nonresidents with Wisconsin-source income not withheld must pay too, even with no prior filing requirement.</p></details>
+
+<details><summary>How much is the charge if I paid nothing all year?</summary><p>7.98% of the required annual payment, paid April 15, 2027: $79.79 per $1,000, $957.50 on $12,000 by the regular method, $957.60 by the short method, $957.70 at exact 12% ÷ 365. Per $3,000 column: $359.93 (April 15), $299.77 (June 15), $209.05 (September 15), $88.75 (January 15).</p></details>
+
+<details><summary>How is withholding credited?</summary><p>One-fourth of the year's Wisconsin withholding on each due date, unless you show actual withholding dates (exception code 08). Showing actual dates helps if withholding was front-loaded and hurts if it came late: Devon's $47.88 becomes $126.03 when $1,800 was withheld in December.</p></details>
+
+<details><summary>What is the short method?</summary><p>Part II, lines 9 to 15: total underpayment (line 8 minus withholding and estimated payments) × .0798, reduced by the line 14 credit for any days paid before April 15, 2027. It can be used only if you made no estimated payments or four equal timely payments, and not if a payment was late, you use annualized income, you use actual withholding dates, or you claim a waiver.</p></details>
+
+<details><summary>When must I use the regular method?</summary><p>If any estimated payment was late, if you use the annualized income installment method (Part IV), if you treat withholding as paid when actually withheld, or if you claim a waiver for any period. Part III has four columns and 14 lines, including carryback and carryforward.</p></details>
+
+<details><summary>Can an overpayment in one quarter cancel an earlier shortfall?</summary><p>Not retroactively. An overpayment goes on line 21 and is carried back (line 22) or forward (line 23) to another period's shortfall, with line 27 charging interest for the days from the shortfall's due date to the date the overpayment was paid.</p></details>
+
+<details><summary>What if I pay after January 15, 2027 but before April 15, 2027?</summary><p>It goes on line 22, column (d), up to the column (d) line 20; any excess carries back to columns (c), (b) and (a). Line 25 counts the days from each due date to the payment date. Paying on April 15, 2027 gives the full 365, 304, 212 and 90 days, so it reduces no underpayment interest.</p></details>
+
+<details><summary>My return shows a refund. Do I still owe underpayment interest?</summary><p>Yes, if an installment was underpaid. "You may owe underpayment interest even if you are due a refund" (2026 Form 1 instructions). Noah's $400 refund still carried $28.72. The charge depends on timing, not on the bottom line.</p></details>
+
+<details><summary>How does the annualized income method work?</summary><p>Part IV compares 90% of tax on annualized income for the first 3, 5 and 8 months (factors 4, 2.4, 1.5; percentages 22.5%, 45%, 67.5%) and 90% for the full year, carries forward the prior line 50, adds the skipped amounts back (line 47), and puts the smaller of line 45 or line 48 on line 16. You must use it for all four columns and enter code 08 (or 09 with an NOL). The line 50 totals must equal line 8.</p></details>
+
+<details><summary>Can annualized income be lower in a later column?</summary><p>Yes. Robin's annualized income is $48,000 for the first period and $43,200 for the second because little income arrived in April and May. Line 45 subtracts the prior columns' line 50 from line 43, so the cumulative method still works.</p></details>
+
+<details><summary>Who can use the farming and fishing exception?</summary><p>An individual, estate or trust whose gross income from farming or fishing was at least two-thirds of total gross income in 2025 or 2026 (joint return: both spouses' income). Pay the whole line 8 by January 15, 2027, or file the return and pay in full by March 1, 2027, enter code 04, and put 0, 0, 0 and line 8 on line 16. A partnership cannot use code 04.</p></details>
+
+<details><summary>What is the February 1, 2027 rule?</summary><p>Under § 71.09(14), a taxpayer who files the 2026 return and pays in full by January 31 of the succeeding year (February 1, 2027, because January 31 is a Sunday) may have that payment treated as the January 15 installment, but only if no estimated tax was required for September 15 or earlier. It generally takes the annualized method to qualify.</p></details>
+
+<details><summary>What exceptions exist besides farming and fishing?</summary><p>Prior full-year resident with zero 2025 liability and a 12-month return (code 02); estate or grantor trust within two years of death (03); casualty, disaster or unusual circumstance (05); retired after 62 or disabled with reasonable cause (06); active duty outside the continental U.S. (07); uneven withholding or annualized income (08); net operating loss (09); federal § 7508A disaster extension (10).</p></details>
+
+<details><summary>How do waivers work?</summary><p>Codes 05, 06 and 07 are waiver applications. For a partial waiver, complete lines 1 to 8 and 16 to 29 of Schedule U and include an explanation of how you qualify and how much to waive; for a total waiver, do not complete Schedule U and include an explanation titled "Application for Waiver of Interest on Underpayment of Estimated Tax." Enter the code on the return.</p></details>
+
+<details><summary>Is there a first-year or first-time abatement?</summary><p>No. The only "first year" relief is code 02, which requires a full year of Wisconsin residence in 2025, zero 2025 liability, and a 12-month 2025 return. A part-year 2025 resident like Tasha uses 90% of 2026 tax.</p></details>
+
+<details><summary>What happens after April 15, 2027?</summary><p>Extension interest at 1% a month (12% a year) during a federal six-month extension to October 15, 2027; late-filing fee $50; negligence penalty 5% a month up to 25%; delinquent interest 1.5% a month (18% a year); interest on tax due with the return at 12% a year (Form 1 line 47). An installment agreement carries a $20 fee.</p></details>
+
+<details><summary>Where do I report underpayment interest?</summary><p>Form 1 line 45 ("Underpayment interest. Fill in exception code - See Sch. U"), carried to line 46; enter the exception code in the bracket to the left of line 45 and attach Schedule U. Form 1NPR line 74, Form 2 line 24, Form 3 line 3 for other filers.</p></details>
+
+<details><summary>When is the 2026 Wisconsin return due?</summary><p>Thursday, April 15, 2027. A federal extension gives Wisconsin an automatic six-month extension to October 15, 2027, but does not extend the time to pay.</p></details>
+
+<details><summary>Does Wisconsin use a different rate for 2027?</summary><p>No. Section 71.84(1) fixes the rate at 12% a year, and the 2027 estimated payments due April 15, 2027 through January 18, 2028 use the same Schedule U structure and the same 12%.</p></details>
+
+<details><summary>Is there a Wisconsin estimated tax penalty calculator?</summary><p>The Department publishes Schedule U and its instructions, and the arithmetic is simple enough to do on the form: each column's underpayment × .0003287 × days to April 15, 2027 or the payment date. The FeeAndNet 1099 estimator at /#calc-tax covers the federal tax behind line 1.</p></details>
+
+<details><summary>Is this tax or legal advice?</summary><p>No. It is a plain-English summary of the 2026 Wisconsin Schedule U, its instructions, Form 1 and the Wisconsin Statutes, read on December 27, 2026. Confirm your own numbers with the Department of Revenue or a Wisconsin licensed tax professional.</p></details>
+
+<h2 id="sources">Sources and editorial note</h2>
+
+<p>Everything in this guide was read on December 27, 2026. Primary sources are the Wisconsin Department of Revenue's 2026 forms, instructions and pages, the Wisconsin Statutes, and the federal interest rate releases used for comparison:</p>
+
+<ul>
+  <li><strong>2026 Wisconsin Schedule U, Underpayment of Estimated Tax by Individuals, Partnerships, and Fiduciaries (D-104, R. 7-26)</strong>: Part I lines 1 to 8 (net tax from Form 1 line 23; other credits; line 3 minus line 2; 90%; Wisconsin withholding; the $500 stop on line 6; 2025 tax on line 7; required annual payment, smaller of line 4 or line 7); Part II lines 9 to 15 (withholding, estimated payments, total underpayment, .0798, the .0003287 per-day credit for days paid before 4/15/27, line 15 to Form 1 line 45); Part III lines 16 to 29 (line 8 ÷ 4; estimated tax paid; withholding; total payment; underpayment and overpayment; carryback of overpayment or late payment; carryforward; net underpayment; days on line 25 and line 26; interest lines 27 and 28 with ÷ 365 × .12; line 29 total); Part IV lines 30 to 50 (periods 1/1 to 3/31/26, 5/31/26, 8/31/26, 12/31/26; factors 4, 2.4, 1.5, 1; annualized income; standard deduction and net operating loss; exemptions; tax; nonrefundable and refundable credits; percentages 22.5%, 45%, 67.5%, 90%; prior line 50; smaller of line 45 or line 48); the due dates printed at the top of the columns (April 15, 2026; June 15, 2026; Sept. 15, 2026; Jan. 15, 2027).</li>
+  <li><strong>2026 Wisconsin Schedule U Instructions (D-114, R. 11-26, applicable laws and rules as of November 19, 2026)</strong>: purpose; who must pay underpayment interest (90% current or 100% prior year from a 12-month 2025 return; estates and trusts with taxable income of $20,000 or more cannot use the prior-year alternative); exception codes 02, 03, 04, 05, 06, 07, 08, 09, 10; exceptions (prior full-year resident zero liability; estate or grantor trust within 2 years of death; farming or fishing two-thirds and March 1, 2027; federal § 7508A disaster; state-declared disaster under code 05; waiver for casualty, disaster or other unusual circumstance; retirement after age 62 or disability; active duty outside the continental U.S.); waiver procedure (partial: lines 1 to 8 and 16 to 29 plus explanation; total: no Schedule U, an application headed "Application for Waiver of Interest on Underpayment of Estimated Tax"); Part I line 2 (refundable credits lines 31 to 36 of Form 1), line 7 (2025 net tax line 22 less refundable credits lines 30 to 35; adjusted or amended returns; joint-to-separate and separate-to-joint rules; no line 7 if no 2025 return, a short year, or an estate or trust with 2026 taxable income of $20,000 or more), line 8 (if line 5 is at least line 8, stop); Part II (when the short method is and is not allowed); Part III line 16 (divide line 8 by four; farming or fishing line 8 in the last column and 0 in the first three; partnership cannot use code 04), line 17 (no payments after January 15, 2027; the February 1, 2027 exception when no payment was required for September 15 or earlier), line 18 (one-fourth of withholding on each date unless actual dates shown with code 08), lines 22 and 23 (the four carryback and carryforward rules and three worked examples; late payment after January 15, 2027 on line 22 column (d) up to line 20 with excess carried back), lines 25 to 29 (separate computation for each payment applied to a given installment); Part IV (code 08, or 09 with an NOL; line 30 nonresident rule, larger of Wisconsin or federal income; line 33 standard deduction table and NOL; line 35 exemption deduction; line 37 tax; line 38 nonrefundable credits; line 40 refundable credits; line 42 percentages; line 44 prior line 50; line 46 line 8 ÷ 4; line 47 prior line 49; line 50 smaller of line 45 or line 48; the three cautions).</li>
+  <li><strong>2025 Wisconsin Schedule U (D-104, R. 7-25) and 2025 Schedule U Instructions (D-114, R. 11-25)</strong>: the same .0798 and .0003287 factors, the same 12% formula, the same exception code list; line 17's February 2, 2026 date (February 1, 2026 was a Sunday) for comparison with February 1, 2027.</li>
+  <li><strong>2026 Form 1 (Wisconsin income tax, I-010)</strong>: line 1 federal adjusted gross income; line 4 additions; line 6 subtractions; line 7 Wisconsin income; line 8 standard deduction; line 10 exemptions ($700 each, $250 for 65 or older); line 11 taxable income; line 12 tax; line 23 net tax; lines 24 to 27 other items; line 28 total; line 29 Wisconsin tax withheld; line 30 2026 estimated tax payments; lines 31 to 36 refundable credits; line 40 total payments less amended amounts; line 41 overpayment; line 42 refund; line 43 applied to 2027; line 44 amount underpaid; line 45 underpayment interest with exception code bracket; line 46 amount you owe; line 47 interest; mail to PO Box 268 (payment enclosed) or PO Box 59 (refund).</li>
+  <li><strong>2026 Form 1 Instructions (I-111)</strong>: "New in 2026" items; due date Thursday, April 15, 2027; who must file (gross income thresholds $14,660 / $27,240 / $12,980 / $18,730, plus age-65 amounts and $2,000 for nonresidents); how to get an extension (any federal extension provision; interest on unpaid tax; 1% a month during the extension; the 180-day extension period; farmers and fishers March 1, 2027); filing your return (WisTax, e-file); penalties for not filing returns or filing incorrect returns (18% delinquent interest, civil penalties up to 100%); estimated tax payments required for next year ($500 balance due, Form 1-ES); line 41 and 42 notes (underpayment interest deducted from the refund; refund interest 3% a year); line 44 note (interest on tax due 12% a year from the due date); line 45 underpayment interest (the two bullet conditions; exceptions; farmers and fishers code 04 and the March 1, 2027 warning; figure UPI on Schedule U and include it with Form 1; amended return procedures); line 46 amount you owe (payment methods; installment agreements $20; 18% additional interest and the collection fee of the greater of $35 or 6.5%); line 47 interest 12% a year; 2026 Standard Deduction Table ($13,960 / $18,030 / $25,840 / $12,280; phase-out ranges and rates); 2026 Tax Table and Tax Computation Worksheet (taxable income under $100,000 uses the table; $100,000 or more uses the worksheet); Wisconsin School District Number.</li>
+  <li><strong>2026 Form 1-ES Instructions, Estimated Income Tax for Individuals, Estates, and Trusts (D-101A, R. 1-26)</strong>: who must pay estimated tax (at least $500 after withholding and credits; withholding less than the smallest of 90% of 2026 tax, 100% of 2025 tax from a 12-month return, or 90% of annualized 2026 tax); full-year residents, part-year residents, nonresidents, estates, and trusts; no 110% alternative; when to pay (April 15, 2026; June 15, 2026; September 15, 2026; January 15, 2027; pay all at once or in four equal installments); "Other payment dates" table (after March 31 and before June 1: June 15, pay 1/2; after May 31 and before September 1: September 15, pay 3/4; after August 31: January 15, pay all); the return-as-a-payment rule (file by January 31, 2027, pay the entire balance, and no estimated tax owed for September 2026 or earlier); farmers and fishers (two-thirds gross income for 2025 or 2026; pay all by January 15, 2027 or file and pay by March 1, 2027); fiscal year dates; weekend and holiday rule; how to use Form 1-ES (interactive voucher; (608) 266-1961; tap.revenue.wi.gov/pay; $1 transaction fee plus 2.25% for card, Apple Pay or PayPal); how to amend estimated tax payments; 2026 Estimated Income Tax Worksheet (lines 1 to 12; $700 exemptions plus $250 for 65 or older); 2026 Standard Deduction Schedule for Single, Head of Household, Married Filing Jointly and Married Filing Separately; 2026 Tax Rate Schedules for Full-Year Residents (Schedule A, B and C; nonresident proration example).</li>
+  <li><strong>Wisconsin Statutes</strong>: § 71.09 (1)(a) farmers or fishers two-thirds; (1)(b) "tax shown on the return"; (2) who shall pay, including active duty outside the continental United States and the estate and trust exceptions; (3) farmers or fishers pay by January 15; (4) farmers or fishers exception (file and pay by the first day of the 3rd month); (5) amount; (8) prepayments; (9) short year; (10) overpayment credited against the unpaid installment; (11)(a) fewer than $500 after withholding; (11)(b) prior year 12 months, no liability, full-year resident; (11)(c) casualty, disaster or other unusual circumstances; (11)(d) retired after age 62 or disabled; (11)(e) federal § 7508A extension; (12) installment due dates (15th day of the 4th, 6th and 9th months and the 1st month of the next year); (13)(a) 25% of the lower of 90% of the tax shown on the return or the tax shown on the prior year's return; (13)(b) prior-year alternative not available for a short year or no return; (13)(c) estates and trusts with taxable income of $20,000 or more; (13)(d) 22.5%, 45%, 67.5%, 90% annualized installments and the increase of the next installment; (14) exception to the final installment (return filed on or before January 31 and paid in full if no estimated tax was required on or before the 15th day of the 9th month); history note including 2025 a. 118; § 71.82(1)(a) 12% on assessments, (1)(b) refund interest 3%, (2)(a) delinquent interest 1.5% per month; § 71.84(1) interest at 12% per year on any underpayment of estimated tax, period from the installment due date to the 15th day of the 4th month after the year or the date paid; § 71.02 net tax; § 71.06 rates.</li>
+  <li><strong>2025 Wisconsin Act 118 (2025 Senate Bill 529, enacted March 27, 2026, published March 28, 2026)</strong>: repeal of obsolete tax credits and provisions, including § 71.09(11)(f) and (g), leaving the five exceptions in (a) to (e).</li>
+  <li><strong>Department of Revenue pages</strong>: <em>Underpayment Interest</em> (updated November 13, 2026: applicability as of November 13, 2026 to §§ 71.03, 71.09, 71.64 and Tax 2.04; 12% a year; estimated payments generally required if the return shows a net tax due of $500 or more; underpayment interest computed separately for each installment due date; exceptions for no prior-year liability and full-year residence or the smaller of 90% current / 100% prior); <em>Individual Income Tax - Estimated Tax Payments</em> (updated November 17, 2026: $500 balance due; part-year and nonresident requirement; 2027 dates April 15, 2027, June 15, 2027, September 15, 2027 and January 18, 2028; Quick Pay, My Tax Account, interactive Form 1-ES voucher, (608) 266-2486; how to verify estimated tax payments; K-1 withholding); <em>Individual Income Tax Deadlines and Late-Filed Returns</em> (updated January 14, 2026: paper return three conditions; $50 late-filing fee; delinquent interest 1.5% per month and 1% per month during an extension; negligence penalty 5% per month up to 25%; 180-day extension; perfection period).</li>
+  <li><strong>IRS, for the comparison table</strong>: IR-2026-144 (November 24, 2026: 8% for the first quarter of 2027); Rev. Rul. 2026-25 (federal short-term rate 5%, underpayment 8% for Q1 2027); 2026 quarterly rates 7% (Q1), 6% (Q2), 7% (Q3), 7% (Q4); the standard mileage rates page read on December 27, 2026 (the 2027 standard mileage rate had not been announced: the page's latest row is 2026 July 1 to December 31, 76 cents, IR-2026-29, and the latest news release is IR-2026-154 of December 23, 2026), which is why this guide covers Wisconsin Schedule U instead of the 2027 mileage rate.</li>
+  <li><strong>Earlier guides in this series</strong>, for the $12,000 comparison figures only (not re-verified on December 27, 2026): Illinois ($1,200.00), New Jersey ($798.00), Virginia ($786.16), New York ($783.48), Georgia ($718.28 and $502.79), Massachusetts ($664.26), Michigan ($628.49 and $3,628.49), California ($593.98), Pennsylvania ($592.10), North Carolina ($591.95), IRS ($584.47), Ohio ($558.27).</li>
+</ul>
+
+<p><strong>Flagged: what is not stated or is stated two ways.</strong> (1) The 2026 Form 1 instructions (line 45) say "You owe UPI if ... line 44 is at least $500 and it is more than 10% of the tax shown on your return," but Wis. Stat. § 71.09(11)(a) and Schedule U line 6 use only the $500 test (after other credits and withholding). This guide follows the statute and Schedule U; the 10% sentence has no counterpart in either. (2) Section 71.09(11)(a) speaks of "tax shown on the return ... minus amounts withheld," while Schedule U line 2 subtracts other (refundable) credits before line 5 subtracts withholding; the form and its instructions are followed here. (3) Form 1 is printed with "NO COMMAS; NO CENTS," and Schedule U is a whole-dollar form, while the instructions' formulas produce cents; the examples compute to the cent per column and note rounding. (4) The printed daily factor is .0003287 (12% ÷ 365 truncated to seven decimals); the exact factor gives $957.70 on $12,000 against $957.50 with the printed factor, and the short method gives $957.60. (5) Column-by-column rounding can differ by a cent or two from the unrounded sum (Maya $111.70 regular against $111.72 short and $111.73 exact; February 20 $86.86 regular against $86.87 short). (6) The instructions do not state whether an unpaid line 45 amount itself accrues further interest after April 15, 2027; it is treated as part of the balance due on that date. (7) The 2026 Schedule U instructions describe exception codes 03 (estate or grantor trust within 2 years of death) and 07 (active duty outside the continental U.S.) that do not appear among the five paragraphs of § 71.09(11)(a) to (e); they rest on § 71.09(2)'s exclusions and the instructions, and are listed as the form lists them. (8) How a payment made after a due date but before January 15, 2027 is placed (line 17 in the period paid, overpayment on line 21, carryback on line 22) is not spelled out beyond the instructions for lines 17, 21 and 22; Elena's section adopts that mechanism. (9) A late payment larger than one column's line 20 is carried back "to the next prior period, etc."; the cascade is read from the line 22 instruction. (10) The 2025 Act 118 repeal of § 71.09(11)(f) and (g) is described by the Act as a repeal of obsolete provisions; the 2026 Schedule U instructions list no codes for them. (11) The tax table on Form 1 works in $100 income lines and may differ by a dollar or two from the rate schedule used in the examples. (12) The 2027 estimated payment dates (April 15, June 15, September 15, 2027 and January 18, 2028) come from the Department's estimated tax page (updated November 17, 2026); the 2027 Form 1-ES itself was not reviewed. (13) The comparison figures for other states and the IRS are from the earlier guides in this series, each computed on a $12,000 required annual payment under that guide's assumptions. (14) The examples are simplified (full-year Wisconsin residents, single unless stated, no credits except where stated, income limited to what is listed) and are not tax, legal or financial advice.</p>
+
+<p>Read next: <a href="/posts/virginia-estimated-tax-penalty-2026">Virginia 760C estimated tax penalty 2026</a> &middot; <a href="/posts/georgia-estimated-tax-penalty-2026">Georgia 500 UET estimated tax penalty 2026</a> &middot; <a href="/posts/ohio-estimated-tax-penalty-2026">Ohio IT/SD 2210 estimated tax penalty 2026</a> &middot; <a href="/posts/michigan-estimated-tax-penalty-2026">Michigan estimated tax penalty 2026</a> &middot; <a href="/posts/north-carolina-estimated-tax-penalty-2026">North Carolina estimated tax penalty 2026</a> &middot; <a href="/posts/pennsylvania-estimated-tax-penalty-2026">Pennsylvania estimated tax penalty 2026</a> &middot; <a href="/posts/new-jersey-estimated-tax-penalty-2026">New Jersey estimated tax penalty 2026</a> &middot; <a href="/posts/massachusetts-estimated-tax-penalty-2026">Massachusetts estimated tax penalty 2026</a> &middot; <a href="/posts/new-york-estimated-tax-penalty-2026">New York estimated tax penalty 2026</a> &middot; <a href="/posts/california-estimated-tax-penalty-2026">California estimated tax penalty 2026</a> &middot; <a href="/posts/illinois-estimated-tax-penalty-2026">Illinois estimated tax penalty 2026</a> &middot; <a href="/posts/irs-underpayment-penalty-2026">IRS underpayment penalty 2026</a> &middot; <a href="/posts/1099-quarterly-taxes-2026">1099 quarterly taxes 2026</a> &middot; <a href="/posts/self-employment-tax-15-3-explained">Self-employment tax 15.3% explained</a> &middot; <a href="/posts/schedule-c-deductions-online-sellers">Schedule C deductions for online sellers</a> &middot; <a href="/posts/qbi-deduction-2026-sellers">QBI deduction for sellers</a> &middot; <a href="/posts/llc-vs-sole-proprietor-tax-math">LLC vs sole proprietor tax math</a> &middot; <a href="/posts/w2-vs-1099-misclassification-3509">W-2 vs 1099 misclassification</a> &middot; <a href="/posts/irs-2027-tax-brackets">2027 tax brackets</a> &middot; <a href="/posts/irs-mileage-rate-2026-split">2026 IRS mileage rate split</a> &middot; <a href="/posts/home-office-deduction-simplified-vs-actual">Home office deduction</a> &middot; <a href="/posts/us-sales-tax-nexus-marketplace-facilitator">Sales tax nexus and marketplace facilitator</a> &middot; <a href="/posts/bookkeeping-monthly-close-1099-sellers">Monthly close for 1099 sellers</a></p>
+      <nav class="post-tags" aria-label="Related topics">
+        <span class="post-tags-label">Topics</span>
+        <a class="tag-chip" href="/posts/?q=Wisconsin+Estimated+Tax+Penalty">Wisconsin Estimated Tax Penalty</a>
+        <a class="tag-chip" href="/posts/?q=Wisconsin+Estimated+Tax+Penalty+2026">Wisconsin Estimated Tax Penalty 2026</a>
+        <a class="tag-chip" href="/posts/?q=Wisconsin+Underpayment+Interest">Wisconsin Underpayment Interest</a>
+        <a class="tag-chip" href="/posts/?q=Wisconsin+Schedule+U">Wisconsin Schedule U</a>
+        <a class="tag-chip" href="/posts/?q=Wisconsin+Form+1-ES">Wisconsin Form 1-ES</a>
+        <a class="tag-chip" href="/posts/?q=Wisconsin+Estimated+Tax+Payments">Wisconsin Estimated Tax Payments</a>
+        <a class="tag-chip" href="/posts/?q=Wisconsin+90%25+Safe+Harbor">Wisconsin 90% Safe Harbor</a>
+        <a class="tag-chip" href="/posts/?q=Wisconsin+Estimated+Tax+Penalty+Calculator">Wisconsin Estimated Tax Penalty Calculator</a>
+        <a class="tag-chip" href="/posts/?q=Wisconsin+Estimated+Tax+Calculator">Wisconsin Estimated Tax Calculator</a>
+        <a class="tag-chip" href="/posts/?q=Wisconsin+Underpayment+Interest+Rate">Wisconsin Underpayment Interest Rate</a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/">
+          <span class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="13" width="3.4" height="6" rx="1" fill="#fff" opacity=".85"/><rect x="10.3" y="9" width="3.4" height="10" rx="1" fill="#fff" opacity=".93"/><rect x="16.6" y="5" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+          </span>
+          <span class="brand-name">Fee<span>And</span>Net</span>
+        </a>
+        <p>Free profit calculators and plain-English fee guides for online sellers and freelancers.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Calculators</h4>
+        <a href="/#calc-etsy">Etsy fees</a>
+        <a href="/#calc-fba">FBA vs Shopify</a>
+        <a href="/#calc-reverse">PayPal &amp; Stripe</a>
+        <a href="/#calc-tiktok">TikTok Shop</a>
+        <a href="/#calc-tax">1099 tax</a>
+      </div>
+      <div class="footer-col">
+        <h4>Guides</h4>
+        <a href="/posts/etsy-seller-fees-2026">Etsy fees 2026</a>
+        <a href="/posts/paypal-vs-stripe-fees-freelancers">PayPal vs Stripe</a>
+        <a href="/posts/amazon-fba-vs-shopify-2026">FBA vs Shopify</a>
+        <a href="/posts/tiktok-shop-fees-break-even">TikTok Shop fees</a>
+        <a href="/posts/1099-quarterly-taxes-2026">1099 quarterly taxes</a>
+      </div>
+      <div class="footer-col">
+        <h4>Site</h4>
+        <a href="/simulator" class="footer-sim">🎮 Margin Reset Simulator</a>
+        
+        <a href="/about">About &amp; editorial policy</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy">Privacy policy</a>
+        <a href="/terms">Terms &amp; disclaimer</a>
+        <a href="/">All guides</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 FeeAndNet. Calculators are free and run in your browser.</p>
+      <p>Not affiliated with Etsy, Amazon, Shopify, TikTok, PayPal, Stripe, Meta, StockX, eBay or the IRS.</p>
+    </div>
+    <p class="footer-disclaimer">Figures are estimates provided for planning only and do not constitute financial, tax or legal advice. Platform fees and tax rules change; confirm current rates with the platform or a licensed professional before making business decisions.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/app.js" defer></script>
+<script defer src="/assets/analytics.js?v=20261225"></script>
+</body>
+</html>
