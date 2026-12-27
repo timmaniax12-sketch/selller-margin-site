@@ -3,12 +3,20 @@
   <channel>
     <title>FeeAndNet — Free Seller Fee &amp; Profit Calculators</title>
     <link>https://feeandnet.com/</link>
-    <description>Free fee and profit calculators and 119 in-depth guides for online sellers and freelancers: Etsy, Amazon FBA, Shopify, TikTok Shop, eBay, Poshmark, PayPal, Stripe, shipping rates and US 1099 taxes.</description>
+    <description>Free fee and profit calculators and 120 in-depth guides for online sellers and freelancers: Etsy, Amazon FBA, Shopify, TikTok Shop, eBay, Poshmark, PayPal, Stripe, shipping rates and US 1099 taxes.</description>
     <language>en-us</language>
     <copyright>© 2026 FeeAndNet</copyright>
     <generator>FeeAndNet scripts/generate-feeds.py</generator>
     <lastBuildDate>Sun, 27 Dec 2026 12:00:00 +0000</lastBuildDate>
     <atom:link href="https://feeandnet.com/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Arizona Estimated Tax Penalty 2026: 10% Cap, $75,000 Gate</title>
+      <link>https://feeandnet.com/posts/arizona-estimated-tax-penalty-2026</link>
+      <guid isPermaLink="true">https://feeandnet.com/posts/arizona-estimated-tax-penalty-2026</guid>
+      <pubDate>Sun, 27 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Taxes</category>
+      <description>Arizona charges 6%, 7% and 8% by quarter on underpaid 2026 estimates, capped at 10%, and only if Arizona gross income topped $75,000 in both years.</description>
+    </item>
     <item>
       <title>Minnesota Estimated Tax Penalty 2026: 7% Flat, $500 Floor</title>
       <link>https://feeandnet.com/posts/minnesota-estimated-tax-penalty-2026</link>
