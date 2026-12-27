@@ -3,12 +3,20 @@
   <channel>
     <title>FeeAndNet — Free Seller Fee &amp; Profit Calculators</title>
     <link>https://feeandnet.com/</link>
-    <description>Free fee and profit calculators and 118 in-depth guides for online sellers and freelancers: Etsy, Amazon FBA, Shopify, TikTok Shop, eBay, Poshmark, PayPal, Stripe, shipping rates and US 1099 taxes.</description>
+    <description>Free fee and profit calculators and 119 in-depth guides for online sellers and freelancers: Etsy, Amazon FBA, Shopify, TikTok Shop, eBay, Poshmark, PayPal, Stripe, shipping rates and US 1099 taxes.</description>
     <language>en-us</language>
     <copyright>© 2026 FeeAndNet</copyright>
     <generator>FeeAndNet scripts/generate-feeds.py</generator>
     <lastBuildDate>Sun, 27 Dec 2026 12:00:00 +0000</lastBuildDate>
     <atom:link href="https://feeandnet.com/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Minnesota Estimated Tax Penalty 2026: 7% Flat, $500 Floor</title>
+      <link>https://feeandnet.com/posts/minnesota-estimated-tax-penalty-2026</link>
+      <guid isPermaLink="true">https://feeandnet.com/posts/minnesota-estimated-tax-penalty-2026</guid>
+      <pubDate>Sun, 27 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Taxes</category>
+      <description>Minnesota charges 7% a year in lieu of interest on underpaid 2026 estimates, with a $500 floor. Miss all four and M15's short method caps it at 2%: $240 on $12,000.</description>
+    </item>
     <item>
       <title>Iowa Estimated Tax Penalty 2026: 10%, 9%, $1,000 Floor</title>
       <link>https://feeandnet.com/posts/iowa-estimated-tax-penalty-2026</link>
