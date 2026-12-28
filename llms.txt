@@ -1,11 +1,11 @@
 # FeeAndNet
 
-> FeeAndNet — Free Seller Fee & Profit Calculators: five free, browser-based calculators (Etsy fees, Amazon FBA vs Shopify, PayPal & Stripe reverse fees, TikTok Shop, US 1099 quarterly tax) plus 122 in-depth guides on seller fees, payments, shipping and taxes for online sellers and freelancers.
+> FeeAndNet — Free Seller Fee & Profit Calculators: five free, browser-based calculators (Etsy fees, Amazon FBA vs Shopify, PayPal & Stripe reverse fees, TikTok Shop, US 1099 quarterly tax) plus 123 in-depth guides on seller fees, payments, shipping and taxes for online sellers and freelancers.
 
 FeeAndNet is an independent, ad-supported reference site for people who sell online or work for themselves. Every calculator shows its formula, runs entirely in your browser with no sign-up (nothing you type is sent anywhere), and ends with a plain-English diagnosis, a next step and matching guides. Rates come from platform fee schedules and IRS publications and are re-checked quarterly. Not affiliated with Etsy, Amazon, Shopify, TikTok, PayPal, Stripe or the IRS. Figures are estimates for planning only and are not financial, tax or legal advice.
 
 - Language: English (en-US)
-- Guides: 122 (newest: 2026-12-28)
+- Guides: 123 (newest: 2026-12-28)
 - Last updated: 2026-12-28
 - This file: https://feeandnet.com/llms.txt
 - Contact: https://feeandnet.com/contact
@@ -122,8 +122,9 @@ All five calculators live on the home page, one tab each; the anchors below open
 - [Wise vs PayPal Payouts: 3% Lost Inside FX Markup](https://feeandnet.com/posts/wise-vs-paypal-international-payouts): Wise charges a visible fee from 0.23% at the mid-market rate. PayPal charges less up front and 3-4% inside the exchange rate. The difference on $10,000.
 - [PayPal vs Stripe for Freelancers: 2.9% Is Never 2.9%](https://feeandnet.com/posts/paypal-vs-stripe-fees-freelancers): Compare PayPal and Stripe fees in 2026, learn the reverse-fee formula that tells you exactly what to invoice, and avoid the fixed-fee trap that quietly costs freelancers 4% or more.
 
-## Taxes guides (32)
+## Taxes guides (33)
 
+- [Rhode Island Estimated Tax Penalty 2026: 12%, 80% Harbor](https://feeandnet.com/posts/rhode-island-estimated-tax-penalty-2026): Rhode Island charges 12% a year on underpaid installments, an 80% harbor and a $250 floor. Miss all four: $79.81 per $1,000, $957.70 on $12,000.
 - [Nebraska Estimated Tax Penalty 2026: 8% Fixed, $500 Floor](https://feeandnet.com/posts/nebraska-estimated-tax-penalty-2026): Nebraska charges 8% simple on underpaid installments, a $500 floor and no short method. Miss all four: $53.21 per $1,000, $638.47 on $12,000.
 - [Missouri Estimated Tax Penalty 2026: 7% Simple, $500 Floor](https://feeandnet.com/posts/missouri-estimated-tax-penalty-2026): Missouri charges 7% simple by the day with no compounding, a $500 floor and no 110% tier. Miss all four installments: $558.60 on $12,000.
 - [Arizona Estimated Tax Penalty 2026: 10% Cap, $75,000 Gate](https://feeandnet.com/posts/arizona-estimated-tax-penalty-2026): Arizona charges 6%, 7% and 8% by quarter on underpaid 2026 estimates, capped at 10%, and only if Arizona gross income topped $75,000 in both years.
@@ -188,7 +189,7 @@ All five calculators live on the home page, one tab each; the anchors below open
 
 ## Feeds and sitemap
 
-- [Sitemap](https://feeandnet.com/sitemap.xml): XML sitemap of every page on FeeAndNet (131 URLs).
-- [RSS feed](https://feeandnet.com/rss.xml): RSS 2.0 feed of all 122 guides, newest first.
-- [Guide index](https://feeandnet.com/posts/): Searchable, filterable index of all 122 guides.
+- [Sitemap](https://feeandnet.com/sitemap.xml): XML sitemap of every page on FeeAndNet (132 URLs).
+- [RSS feed](https://feeandnet.com/rss.xml): RSS 2.0 feed of all 123 guides, newest first.
+- [Guide index](https://feeandnet.com/posts/): Searchable, filterable index of all 123 guides.
 - [llms.txt](https://feeandnet.com/llms.txt): This file.
