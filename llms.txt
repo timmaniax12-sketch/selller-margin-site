@@ -124,7 +124,7 @@ All five calculators live on the home page, one tab each; the anchors below open
 
 ## Taxes guides (34)
 
-- [Indiana Estimated Tax Penalty 2026: 10%, $1,000 Floor](https://feeandnet.com/posts/indiana-estimated-tax-penalty-2026): Indiana charges a flat 10% on the underpayment for each missed installment, with a $1,000 floor and no day count. Miss all four: $1,200 on $12,000.
+- [Indiana Estimated Tax Penalty 2026: 10% Flat, $1,000 Floor](https://feeandnet.com/posts/indiana-estimated-tax-penalty-2026): Indiana charges a flat 10% on the underpayment for each missed installment, with a $1,000 floor and no day count. Miss all four: $1,200 on $12,000.
 - [Rhode Island Estimated Tax Penalty 2026: 12%, 80% Harbor](https://feeandnet.com/posts/rhode-island-estimated-tax-penalty-2026): Rhode Island charges 12% a year on underpaid installments, an 80% harbor and a $250 floor. Miss all four: $79.81 per $1,000, $957.70 on $12,000.
 - [Nebraska Estimated Tax Penalty 2026: 8% Fixed, $500 Floor](https://feeandnet.com/posts/nebraska-estimated-tax-penalty-2026): Nebraska charges 8% simple on underpaid installments, a $500 floor and no short method. Miss all four: $53.21 per $1,000, $638.47 on $12,000.
 - [Missouri Estimated Tax Penalty 2026: 7% Simple, $500 Floor](https://feeandnet.com/posts/missouri-estimated-tax-penalty-2026): Missouri charges 7% simple by the day with no compounding, a $500 floor and no 110% tier. Miss all four installments: $558.60 on $12,000.
