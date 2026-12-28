@@ -3,12 +3,20 @@
   <channel>
     <title>FeeAndNet — Free Seller Fee &amp; Profit Calculators</title>
     <link>https://feeandnet.com/</link>
-    <description>Free fee and profit calculators and 121 in-depth guides for online sellers and freelancers: Etsy, Amazon FBA, Shopify, TikTok Shop, eBay, Poshmark, PayPal, Stripe, shipping rates and US 1099 taxes.</description>
+    <description>Free fee and profit calculators and 122 in-depth guides for online sellers and freelancers: Etsy, Amazon FBA, Shopify, TikTok Shop, eBay, Poshmark, PayPal, Stripe, shipping rates and US 1099 taxes.</description>
     <language>en-us</language>
     <copyright>© 2026 FeeAndNet</copyright>
     <generator>FeeAndNet scripts/generate-feeds.py</generator>
     <lastBuildDate>Mon, 28 Dec 2026 12:00:00 +0000</lastBuildDate>
     <atom:link href="https://feeandnet.com/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Nebraska Estimated Tax Penalty 2026: 8% Fixed, $500 Floor</title>
+      <link>https://feeandnet.com/posts/nebraska-estimated-tax-penalty-2026</link>
+      <guid isPermaLink="true">https://feeandnet.com/posts/nebraska-estimated-tax-penalty-2026</guid>
+      <pubDate>Mon, 28 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Taxes</category>
+      <description>Nebraska charges 8% simple on underpaid installments, a $500 floor and no short method. Miss all four: $53.21 per $1,000, $638.47 on $12,000.</description>
+    </item>
     <item>
       <title>Missouri Estimated Tax Penalty 2026: 7% Simple, $500 Floor</title>
       <link>https://feeandnet.com/posts/missouri-estimated-tax-penalty-2026</link>
