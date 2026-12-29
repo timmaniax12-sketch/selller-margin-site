@@ -1,11 +1,11 @@
 # FeeAndNet
 
-> FeeAndNet — Free Seller Fee & Profit Calculators: five free, browser-based calculators (Etsy fees, Amazon FBA vs Shopify, PayPal & Stripe reverse fees, TikTok Shop, US 1099 quarterly tax) plus 126 in-depth guides on seller fees, payments, shipping and taxes for online sellers and freelancers.
+> FeeAndNet — Free Seller Fee & Profit Calculators: five free, browser-based calculators (Etsy fees, Amazon FBA vs Shopify, PayPal & Stripe reverse fees, TikTok Shop, US 1099 quarterly tax) plus 127 in-depth guides on seller fees, payments, shipping and taxes for online sellers and freelancers.
 
 FeeAndNet is an independent, ad-supported reference site for people who sell online or work for themselves. Every calculator shows its formula, runs entirely in your browser with no sign-up (nothing you type is sent anywhere), and ends with a plain-English diagnosis, a next step and matching guides. Rates come from platform fee schedules and IRS publications and are re-checked quarterly. Not affiliated with Etsy, Amazon, Shopify, TikTok, PayPal, Stripe or the IRS. Figures are estimates for planning only and are not financial, tax or legal advice.
 
 - Language: English (en-US)
-- Guides: 126 (newest: 2026-12-29)
+- Guides: 127 (newest: 2026-12-29)
 - Last updated: 2026-12-29
 - This file: https://feeandnet.com/llms.txt
 - Contact: https://feeandnet.com/contact
@@ -122,8 +122,9 @@ All five calculators live on the home page, one tab each; the anchors below open
 - [Wise vs PayPal Payouts: 3% Lost Inside FX Markup](https://feeandnet.com/posts/wise-vs-paypal-international-payouts): Wise charges a visible fee from 0.23% at the mid-market rate. PayPal charges less up front and 3-4% inside the exchange rate. The difference on $10,000.
 - [PayPal vs Stripe for Freelancers: 2.9% Is Never 2.9%](https://feeandnet.com/posts/paypal-vs-stripe-fees-freelancers): Compare PayPal and Stripe fees in 2026, learn the reverse-fee formula that tells you exactly what to invoice, and avoid the fixed-fee trap that quietly costs freelancers 4% or more.
 
-## Taxes guides (36)
+## Taxes guides (37)
 
+- [Connecticut Estimated Tax Penalty 2026: 1% Monthly Rule](https://feeandnet.com/posts/connecticut-estimated-tax-penalty-2026): Connecticut charges 1% a month, or any part of a month, on underpaid estimated tax against a 90% harbor and a $1,000 floor. Miss all four on $12,000: $960.
 - [Oklahoma Estimated Tax Penalty 2026: 20% Interest a Year](https://feeandnet.com/posts/oklahoma-estimated-tax-penalty-2026): Oklahoma charges 20% a year on underpaid estimated tax, day by day, against a 70% harbor with $1,000 and $500 floors. Miss all four on $12,000: $1,596.17.
 - [IRS Mileage Rate 2027: 76.5 Cents a Business Mile](https://feeandnet.com/posts/irs-mileage-rate-2027): The IRS set the 2027 business mileage rate at 76.5 cents a mile, up from 76. Medical and moving fall to 22.5 cents and charity stays 14. What 12,000 miles is worth.
 - [Indiana Estimated Tax Penalty 2026: 10% Flat, $1,000 Floor](https://feeandnet.com/posts/indiana-estimated-tax-penalty-2026): Indiana charges a flat 10% on the underpayment for each missed installment, with a $1,000 floor and no day count. Miss all four: $1,200 on $12,000.
@@ -192,7 +193,7 @@ All five calculators live on the home page, one tab each; the anchors below open
 
 ## Feeds and sitemap
 
-- [Sitemap](https://feeandnet.com/sitemap.xml): XML sitemap of every page on FeeAndNet (135 URLs).
-- [RSS feed](https://feeandnet.com/rss.xml): RSS 2.0 feed of all 126 guides, newest first.
-- [Guide index](https://feeandnet.com/posts/): Searchable, filterable index of all 126 guides.
+- [Sitemap](https://feeandnet.com/sitemap.xml): XML sitemap of every page on FeeAndNet (136 URLs).
+- [RSS feed](https://feeandnet.com/rss.xml): RSS 2.0 feed of all 127 guides, newest first.
+- [Guide index](https://feeandnet.com/posts/): Searchable, filterable index of all 127 guides.
 - [llms.txt](https://feeandnet.com/llms.txt): This file.
