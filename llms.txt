@@ -124,7 +124,7 @@ All five calculators live on the home page, one tab each; the anchors below open
 
 ## Taxes guides (40)
 
-- [Maine Estimated Tax Penalty 2026: 0.75% a Month Compounded](https://feeandnet.com/posts/maine-estimated-tax-penalty-2026): Maine's estimated tax penalty is interest at 0.75% a month for 2026 (9% a year), compounded monthly, and any part of a month counts: $41.05 on $175 a quarter.
+- [Maine Estimated Tax Penalty 2026: The 0.75% Month Rule](https://feeandnet.com/posts/maine-estimated-tax-penalty-2026): Maine's estimated tax penalty is interest at 0.75% a month for 2026 (9% a year), compounded monthly, and any part of a month counts: $41.05 on $175 a quarter.
 - [2027 Form W-4 Side Income: Step 4(a) & Self-Employment](https://feeandnet.com/posts/form-w-4-2027-side-income): The 2027 Form W-4 names self-employment in Step 4(a). Net profit goes there, the 15.3% self-employment tax on Step 4(c): $18,000 costs $5,487.51.
 - [Kansas Estimated Tax Penalty 2026: 8% Interest, $500 Floor](https://feeandnet.com/posts/kansas-estimated-tax-penalty-2026): Kansas charges 8% a year, by the day, on underpaid estimated tax against a 90% harbor and a $500 floor. Miss all four on $12,000: $638.47.
 - [Connecticut Estimated Tax Penalty 2026: 1% Monthly Rule](https://feeandnet.com/posts/connecticut-estimated-tax-penalty-2026): Connecticut charges 1% a month, or any part of a month, on underpaid estimated tax against a 90% harbor and a $1,000 floor. Miss all four on $12,000: $960.
