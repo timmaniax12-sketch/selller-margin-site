@@ -124,7 +124,7 @@ All five calculators live on the home page, one tab each; the anchors below open
 
 ## Taxes guides (45)
 
-- [Hawaii Estimated Tax Penalty 2026: 60% Harbor, 2/3% Monthly](https://feeandnet.com/posts/hawaii-estimated-tax-penalty-2026): Hawaii's 2026 estimated tax penalty is 2/3% a month on Form N-210: a 60% safe harbor, a $500 floor, 20th due dates, no 110% tier and $640.32 on a $12,000 year.
+- [Hawaii Estimated Tax Penalty 2026: 60% Harbor, 2/3% Rule](https://feeandnet.com/posts/hawaii-estimated-tax-penalty-2026): Hawaii's 2026 estimated tax penalty is 2/3% a month on Form N-210: a 60% safe harbor, a $500 floor, 20th due dates, no 110% tier and $640.32 on a $12,000 year.
 - [Arkansas Estimated Tax Penalty 2026: 10% & $1,000 Floor](https://feeandnet.com/posts/arkansas-estimated-tax-penalty-2026): Arkansas's 2026 estimated tax penalty is 10% a year on Form AR2210, charged by the day with a $1,000 floor, a 90%/100% harbor and no 110% tier.
 - [Maryland Estimated Tax Penalty 2026: Form 502UP Interest](https://feeandnet.com/posts/maryland-estimated-tax-penalty-2026): Maryland's 2026 estimated tax penalty is 10.8133% interest on Form 502UP, charged by the month: a $500 floor, a 90%/110% harbor for everyone, and 9.995% for 2027.
 - [West Virginia Estimated Tax Penalty 2026: 11.5% Daily Rule](https://feeandnet.com/posts/west-virginia-estimated-tax-penalty-2026): West Virginia's 2026 estimated tax penalty is 11.5% a year by the day on Form IT-210: a $600 floor, 90%/100% harbor, no 110% step, and a February 1 rule.
