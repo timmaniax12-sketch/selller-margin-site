@@ -3,12 +3,20 @@
   <channel>
     <title>FeeAndNet — Free Seller Fee &amp; Profit Calculators</title>
     <link>https://feeandnet.com/</link>
-    <description>Free fee and profit calculators and 136 in-depth guides for online sellers and freelancers: Etsy, Amazon FBA, Shopify, TikTok Shop, eBay, Poshmark, PayPal, Stripe, shipping rates and US 1099 taxes.</description>
+    <description>Free fee and profit calculators and 137 in-depth guides for online sellers and freelancers: Etsy, Amazon FBA, Shopify, TikTok Shop, eBay, Poshmark, PayPal, Stripe, shipping rates and US 1099 taxes.</description>
     <language>en-us</language>
     <copyright>© 2026 FeeAndNet</copyright>
     <generator>FeeAndNet scripts/generate-feeds.py</generator>
     <lastBuildDate>Thu, 31 Dec 2026 12:00:00 +0000</lastBuildDate>
     <atom:link href="https://feeandnet.com/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Oregon Estimated Tax Penalty 2026: 8% Daily OR-10 Ledger</title>
+      <link>https://feeandnet.com/posts/oregon-estimated-tax-penalty-2026</link>
+      <guid isPermaLink="true">https://feeandnet.com/posts/oregon-estimated-tax-penalty-2026</guid>
+      <pubDate>Thu, 31 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Taxes</category>
+      <description>Oregon's 2026 estimated tax penalty is 8% daily interest on Form OR-10: a 90% harbor, no 110% tier, a $1,000 floor, $638 on a $12,000 missed year.</description>
+    </item>
     <item>
       <title>Vermont Estimated Tax Penalty 2026: 7.75% &amp; 1% Monthly</title>
       <link>https://feeandnet.com/posts/vermont-estimated-tax-penalty-2026</link>
