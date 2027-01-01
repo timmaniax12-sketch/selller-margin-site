@@ -5,8 +5,8 @@
 FeeAndNet is an independent, ad-supported reference site for people who sell online or work for themselves. Every calculator shows its formula, runs entirely in your browser with no sign-up (nothing you type is sent anywhere), and ends with a plain-English diagnosis, a next step and matching guides. Rates come from platform fee schedules and IRS publications and are re-checked quarterly. Not affiliated with Etsy, Amazon, Shopify, TikTok, PayPal, Stripe or the IRS. Figures are estimates for planning only and are not financial, tax or legal advice.
 
 - Language: English (en-US)
-- Guides: 137 (newest: 2026-12-31)
-- Last updated: 2026-12-31
+- Guides: 137 (newest: 2027-01-01)
+- Last updated: 2027-01-01
 - This file: https://feeandnet.com/llms.txt
 - Contact: https://feeandnet.com/contact
 
